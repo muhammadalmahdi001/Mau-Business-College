@@ -1,0 +1,285 @@
+{
+  "at": "2026-11-08T08:55:12.093Z",
+  "killed": 30,
+  "total": 30,
+  "results": [
+    {
+      "id": "M01",
+      "what": "event signature check removed",
+      "file": "shared/utilities/sig.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-167: reload swaps an event secret with no restart: same port, old secret refused, new ",
+        "RULE: an unsigned, mis-signed or stale request is refused"
+      ]
+    },
+    {
+      "id": "M02",
+      "what": "replay window (timestamp) check removed",
+      "file": "shared/utilities/sig.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-164: a stale timestamp is refused with the sender's clock skew, and replays and a full",
+        "RULE: an unsigned, mis-signed or stale request is refused"
+      ]
+    },
+    {
+      "id": "M03",
+      "what": "replay (nonce) detection removed",
+      "file": "integration/event-bus/bus.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-164: a stale timestamp is refused with the sender's clock skew, and replays and a full",
+        "RULE: the same signed request cannot be replayed"
+      ]
+    },
+    {
+      "id": "M04",
+      "what": "labs may issue official results",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: only the portal may issue official results, and portal results must be official"
+      ]
+    },
+    {
+      "id": "M05",
+      "what": "portal results may be unofficial",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: only the portal may issue official results, and portal results must be official"
+      ]
+    },
+    {
+      "id": "M06",
+      "what": "source authority matrix ignored",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: a source may only publish the event types it is the authority for"
+      ]
+    },
+    {
+      "id": "M07",
+      "what": "cross-institution exchange allowed",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: unknown identities and identities of another institution are refused"
+      ]
+    },
+    {
+      "id": "M08",
+      "what": "a learner may assess themselves",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: only an active assessor decides competence, never on themselves, and a practice resu"
+      ]
+    },
+    {
+      "id": "M09",
+      "what": "non-assessors may decide competence",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: only an active assessor decides competence, never on themselves, and a practice resu"
+      ]
+    },
+    {
+      "id": "M10",
+      "what": "source address allow-list not enforced",
+      "file": "integration/gateway/gateway.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-163: a source with an allow-list is refused from any other address, before its body is"
+      ]
+    },
+    {
+      "id": "M11",
+      "what": "CIDR matching accepts everything",
+      "file": "integration/security/abuse.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-163: a source with an allow-list is refused from any other address, before its body is",
+        "INT-163: CIDR matching accepts the right addresses and fails closed on malformed rules"
+      ]
+    },
+    {
+      "id": "M12",
+      "what": "size classes disabled",
+      "file": "integration/gateway/gateway.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-163: a login body over its size class is refused with 413 before it is parsed; bigger ",
+        "INT-164: a stale timestamp is refused with the sender's clock skew, and replays and a full"
+      ]
+    },
+    {
+      "id": "M13",
+      "what": "slow-request deadline disabled",
+      "file": "integration/gateway/gateway.mjs",
+      "status": "killed",
+      "failing": [
+        "tests/integration/batch2-protect.test.mjs"
+      ]
+    },
+    {
+      "id": "M14",
+      "what": "per-institution quota disabled",
+      "file": "integration/gateway/gateway.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-163: one institution flooding the ingest hits its own quota while another institution ",
+        "INT-164: a stale timestamp is refused with the sender's clock skew, and replays and a full"
+      ]
+    },
+    {
+      "id": "M15",
+      "what": "replay store cap removed",
+      "file": "integration/event-bus/bus.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-164: the replay store has a hard cap and fails closed (503) instead of forgetting"
+      ]
+    },
+    {
+      "id": "M16",
+      "what": "step-up grant not bound to the administrator",
+      "file": "integration/security/stepup.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-162: step-up grants are bound to one identity, expire, and cannot be forged"
+      ]
+    },
+    {
+      "id": "M17",
+      "what": "step-up grant never expires",
+      "file": "integration/security/stepup.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-162: step-up grants are bound to one identity, expire, and cannot be forged"
+      ]
+    },
+    {
+      "id": "M18",
+      "what": "shared rate limiter never limits",
+      "file": "integration/security/ratestore.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-165: two gateways sharing one database enforce one login limit",
+        "INT-165: two limiters on one database file share one limit; the window resets"
+      ]
+    },
+    {
+      "id": "M19",
+      "what": "reload accepts an invalid configuration",
+      "file": "integration/ops/reload.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-167: reload swaps listed secrets and settings in place, never touches what needs a res"
+      ]
+    },
+    {
+      "id": "M20",
+      "what": "OIDC nonce not checked",
+      "file": "integration/portal/oidc.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-190: ID-token validation accepts a good token and refuses every defect (alg none, HMAC"
+      ]
+    },
+    {
+      "id": "M21",
+      "what": "OIDC algorithm allow-list removed",
+      "file": "integration/portal/oidc.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-190: ID-token validation accepts a good token and refuses every defect (alg none, HMAC"
+      ]
+    },
+    {
+      "id": "M22",
+      "what": "OIDC signature not verified",
+      "file": "integration/portal/oidc.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-190: ID-token validation accepts a good token and refuses every defect (alg none, HMAC"
+      ]
+    },
+    {
+      "id": "M23",
+      "what": "OIDC audience not checked",
+      "file": "integration/portal/oidc.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-190: ID-token validation accepts a good token and refuses every defect (alg none, HMAC"
+      ]
+    },
+    {
+      "id": "M24",
+      "what": "deep links accept any VTL service text",
+      "file": "integration/links/links.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-154: deep links are only ever relative, only to /app and /vtl, and strictly validated"
+      ]
+    },
+    {
+      "id": "M25",
+      "what": "a learner sees everyone's records in the dashboard",
+      "file": "integration/dashboard/dashboard.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-149: the dashboard shows a learner only their own records and separates official from "
+      ]
+    },
+    {
+      "id": "M26",
+      "what": "audit export row hashes not verified",
+      "file": "integration/governance/auditexport.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-172: a signed audit export verifies offline and any alteration is detected; filtered e"
+      ]
+    },
+    {
+      "id": "M27",
+      "what": "erasure leaves notification text",
+      "file": "integration/governance/subject.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-174 / INT-175: subject export is complete, and erasure pseudonymises without breaking "
+      ]
+    },
+    {
+      "id": "M28",
+      "what": "log scrubber disabled",
+      "file": "shared/utilities/scrub.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-168: a real gateway log file contains no e-mail address or token even when a request p",
+        "INT-168: the scrubber masks e-mail addresses, bearer and signed tokens, secrets by key nam"
+      ]
+    },
+    {
+      "id": "M29",
+      "what": "portal role map accepts any role",
+      "file": "integration/authentication/role-table.mjs",
+      "status": "killed",
+      "failing": [
+        "INT-192: the role table is the single source: round-trips both ways, default-deny, overrid"
+      ]
+    },
+    {
+      "id": "M30",
+      "what": "unknown identities accepted in events",
+      "file": "integration/data-exchange/exchange.mjs",
+      "status": "killed",
+      "failing": [
+        "RULE: unknown identities and identities of another institution are refused"
+      ]
+    }
+  ]
+}

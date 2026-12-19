@@ -1,0 +1,12 @@
+# Example Prometheus scrape job. The metrics token is MAU_METRICS_TOKEN (the endpoint is disabled in production without one).
+scrape_configs:
+  - job_name: mau-gateway
+    metrics_path: /metrics
+    scheme: https
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/mau-metrics.token
+    static_configs:
+      - targets: ['vbl.mau.ac.ke']
+rule_files:
+  - /etc/prometheus/mau-alerts.yml

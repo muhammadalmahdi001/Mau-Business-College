@@ -1,0 +1,15 @@
+{
+  "event_id": "example-programme-reference-0001",
+  "type": "programme.reference",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "code": "PROG-ICT",
+    "title": "ICT Technician",
+    "cohort_codes": [
+      "COH-2026-A"
+    ]
+  }
+}

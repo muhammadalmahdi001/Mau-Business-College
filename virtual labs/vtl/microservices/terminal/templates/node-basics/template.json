@@ -1,0 +1,1 @@
+{ "title": "Node.js basics", "summary": "Modules, async code, file reading and a tiny test, using only what comes with Node.", "needs": [], "run": "node index.js && node --test", "tags": ["node"] }

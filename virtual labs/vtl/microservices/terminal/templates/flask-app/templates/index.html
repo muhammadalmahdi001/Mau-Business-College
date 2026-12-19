@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Flask notes</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px}li{padding:4px 0}</style></head>
+<body>
+<h1>Flask notes</h1>
+<ul id="notes">{% for n in notes %}<li>{{ n.text }}</li>{% endfor %}</ul>
+<form id="f"><input id="t" placeholder="New note" required> <button>Add</button></form>
+<script>
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t.value }) });
+  if (r.ok) { const n = await r.json(); notes.insertAdjacentHTML('beforeend', '<li></li>'); notes.lastChild.textContent = n.text; t.value = ''; }
+};
+</script></body></html>

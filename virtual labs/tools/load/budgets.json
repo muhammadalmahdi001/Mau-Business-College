@@ -1,0 +1,28 @@
+{
+  "_note": "Pass/fail budgets per scenario. The numbers are what a small shared machine must achieve; the TARGET host and target user count are chosen by the institution, so measure there (node tools/load/run-local.mjs --concurrency N) and set your own budgets here.",
+  "scale": {
+    "target_concurrent_signins": 300,
+    "run_here": 60
+  },
+  "login_storm": {
+    "max_error_rate": 0.01,
+    "p95_ms_per_concurrent_signin": 70,
+    "min_rps": 10,
+    "_note": "VBL hashes passwords on one process (~19 sign-ins/s measured); with the gateway's admission queue nobody fails, but the last of N simultaneous sign-ins waits about N/19 seconds. 300 simultaneous = ~16 s. Faster hosts or more VBL processes lower it."
+  },
+  "event_ingest": {
+    "max_error_rate": 0.0,
+    "p95_ms": 500,
+    "min_rps": 100
+  },
+  "mixed_traffic": {
+    "max_error_rate": 0.01,
+    "p95_ms": 1500,
+    "min_rps": 50
+  },
+  "websocket_collab": {
+    "max_error_rate": 0.02,
+    "p95_ms": 3000,
+    "min_rps": 5
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mau.event.envelope.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "type",
+    "version",
+    "source",
+    "occurred_at",
+    "institution_code",
+    "data"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "type": {
+      "enum": [
+        "identity.provisioned",
+        "student.provisioned",
+        "trainer.provisioned",
+        "programme.reference",
+        "unit.reference",
+        "cohort.reference",
+        "competency.reference",
+        "assessment.result",
+        "evidence.reference",
+        "attendance.record",
+        "notification.created",
+        "timetable.event",
+        "service.health"
+      ]
+    },
+    "version": {
+      "const": "v1"
+    },
+    "source": {
+      "enum": [
+        "vbl",
+        "vtl",
+        "portal",
+        "gateway"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "institution_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

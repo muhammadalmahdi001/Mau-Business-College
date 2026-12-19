@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mau.data.service.health.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service",
+    "status"
+  ],
+  "properties": {
+    "service": {
+      "enum": [
+        "vbl",
+        "vtl",
+        "gateway"
+      ]
+    },
+    "status": {
+      "enum": [
+        "up",
+        "degraded",
+        "down"
+      ]
+    },
+    "detail": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

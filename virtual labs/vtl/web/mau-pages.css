@@ -1,0 +1,19 @@
+/* MAU portal look for the trainer utility pages (registers, timetable, seating, topology, autopilot, signing). */
+:root{--bg:rgb(var(--c-paper));--fg:rgb(var(--c-ink));--mut:rgb(var(--c-ink)/.6);--bd:rgb(var(--c-line));--ac:rgb(var(--c-navy));--ok:rgb(var(--c-ok));--er:rgb(var(--c-bad));--card:rgb(var(--c-surface))}
+body{font:14px/1.5 var(--mau-sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--mau-display);font-weight:500}
+h2{font-size:1.5rem}
+a{color:rgb(var(--c-navy))}
+button{color:rgb(var(--c-paper));background:rgb(var(--c-navy));border-color:rgb(var(--c-navy));border-radius:2px;font-weight:500;padding:.5rem 1rem}
+button:hover{background:rgb(var(--c-navy-dark))}
+button.sec{background:transparent;color:rgb(var(--c-ink));border-color:rgb(var(--c-ink)/.25)}
+#labs .on{color:rgb(var(--c-paper))}
+input,select,textarea{background:rgb(var(--c-surface));border-radius:2px;border-color:rgb(var(--c-line))}
+.card,.stat,.job,pre,#cv{border-radius:0;background:rgb(var(--c-surface))}
+th{background:rgb(var(--c-paper));font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.mau-pagebrand{display:flex;align-items:center;gap:.75rem;padding:.5rem 1rem;background:rgb(var(--c-surface));border-bottom:1px solid rgb(var(--c-line))}
+.mau-pagebrand a{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:rgb(var(--c-navy-dark))}
+.mau-pagebrand .mau-logo{height:2.5rem;width:auto}
+.mau-pagebrand b{display:block;font:600 .875rem var(--mau-sans);letter-spacing:.025em;text-transform:uppercase}
+.mau-pagebrand small{display:block;font:500 11px var(--mau-mono);letter-spacing:.025em;text-transform:uppercase;color:rgb(var(--c-ink)/.7)}
+main{height:calc(100vh - 3.6rem - 49px)}

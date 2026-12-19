@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Technology Lab</title><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="mau-icon.png"><script src="mau.js"></script><link rel="stylesheet" href="mau.css"><link rel="stylesheet" href="mau-pages.css"></head>
+<body><div class="mau-pagebrand"><a href="/platform/"><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo"><span><b>MAU Business College</b><small>Technology Lab</small></span></a></div>
+<div id="login" class="card"><h2>Sign in (development identities)</h2><p>Password for all dev users: <code>vtl-dev</code>. In the integrated system the main portal owns identity and SSO (see <code>docs/PORTAL_INTEGRATION.md</code>).</p>
+<select id="user" aria-label="user"></select> <input id="pw" type="password" value="vtl-dev" aria-label="password"> <button id="go">Sign in</button><p id="lerr" class="err"></p></div>
+<main id="app" hidden>
+<aside><input id="q" placeholder="Search features…" aria-label="Search features"><div id="labs"></div><ul id="list"></ul></aside>
+<section id="panel"><p>Select a feature on the left.</p></section>
+</main>
+<script src="app.js" type="module"></script></body></html>

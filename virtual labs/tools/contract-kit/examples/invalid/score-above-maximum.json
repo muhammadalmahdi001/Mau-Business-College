@@ -1,0 +1,19 @@
+{
+  "event_id": "example-assessment-result-0001",
+  "type": "assessment.result",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0001",
+    "source_assessment_id": "GRADE-1001",
+    "result_kind": "summative",
+    "unit_ref": "ICT-U01",
+    "score": 120,
+    "max_score": 100,
+    "outcome": "pass",
+    "decided_at": "2026-02-02T08:00:00Z",
+    "official": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "event_id": "example-unit-reference-0001",
+  "type": "unit.reference",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "code": "ICT-U01",
+    "title": "Install network cabling",
+    "programme_code": "PROG-ICT",
+    "labs": [
+      "vtl"
+    ],
+    "lab_features": [
+      "NET-101"
+    ],
+    "surprise": true
+  }
+}

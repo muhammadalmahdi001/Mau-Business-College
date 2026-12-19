@@ -1,0 +1,14 @@
+{
+  "event_id": "example-trainer-provisioned-0001",
+  "type": "trainer.provisioned",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0002",
+    "portal_staff_id": "S-2001",
+    "role": "trainer",
+    "account_status": "active"
+  }
+}

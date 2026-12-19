@@ -1,0 +1,15 @@
+{
+  "event_id": "example-attendance-record-0001",
+  "type": "attendance.record",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0001",
+    "session_ref": "SESSION-1",
+    "status": "present",
+    "recorded_at": "2026-02-02T08:00:00Z",
+    "unit_ref": "ICT-U01"
+  }
+}

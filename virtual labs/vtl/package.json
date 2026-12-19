@@ -1,0 +1,23 @@
+{
+  "name": "vtl",
+  "version": "6.0.0-batch6",
+  "private": true,
+  "type": "module",
+  "description": "Virtual Technology Lab - batch 6 (zero-dependency, runs on Node >= 20)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node core/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "register": "node scripts/gen-register.mjs",
+    "catalogue": "node scripts/gen-catalogue.mjs",
+    "service": "node core/standalone.mjs",
+    "test:terminal": "node --test microservices/terminal/tests/*.test.mjs",
+    "terminal": "node microservices/terminal/server.mjs",
+    "ailab": "node microservices/ailab/server.mjs",
+    "test:ailab": "node --test --test-concurrency=1 microservices/ailab/tests/*.test.mjs",
+    "netlab": "node microservices/netlab/server.mjs",
+    "test:netlab": "node --test --test-concurrency=1 microservices/netlab/tests/*.test.mjs"
+  }
+}

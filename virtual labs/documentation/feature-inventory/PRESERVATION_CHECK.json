@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-10T04:19:16.869Z",
+  "subsystems": {
+    "vbl": {
+      "original_files": 307,
+      "present_files": 307,
+      "byte_identical": 307,
+      "missing": [],
+      "modified": [],
+      "extra": []
+    },
+    "vtl": {
+      "original_files": 535,
+      "present_files": 535,
+      "byte_identical": 535,
+      "missing": [],
+      "modified": [],
+      "extra": []
+    }
+  },
+  "result": "every original file present and byte-identical"
+}

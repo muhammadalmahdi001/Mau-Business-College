@@ -1,0 +1,10 @@
+.env
+data/
+data-test-*/
+node_modules/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.log

@@ -1,0 +1,14 @@
+{
+  "event_id": "example-cohort-reference-0001",
+  "type": "cohort.reference",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "code": "COH-2026-A",
+    "title": "January 2026 intake",
+    "programme_code": "PROG-ICT",
+    "starts_on": "2026-01-12"
+  }
+}

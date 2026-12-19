@@ -1,0 +1,1 @@
+{ "title": "Train a classifier", "summary": "Predict crop blight from weather with scikit-learn: split, train, evaluate, save, predict.", "needs": ["ml"], "run": "python train.py", "tags": ["python", "machine-learning"] }

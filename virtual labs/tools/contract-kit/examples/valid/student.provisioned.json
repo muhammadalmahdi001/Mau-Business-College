@@ -1,0 +1,16 @@
+{
+  "event_id": "example-student-provisioned-0001",
+  "type": "student.provisioned",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0001",
+    "portal_student_id": "P-1001",
+    "registration_number": "REG/2026/001",
+    "cohort_id": "COH-2026-A",
+    "programme_id": "PROG-ICT",
+    "account_status": "active"
+  }
+}

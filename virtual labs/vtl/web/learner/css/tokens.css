@@ -1,0 +1,126 @@
+/* Design tokens. js/lib/theme.mjs resolves the "system" preference to light or dark and sets
+   data-theme on <html>, so there is exactly one dark palette to maintain. */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+
+  --bg: #F7F5EF;
+  --surface: #FFFFFF;
+  --surface-2: #F1EFE8;
+  --surface-3: #E8E4D8;
+  --border: #D8D2C4;
+  --border-strong: #BDB5A3;
+  --text: #14181B;
+  --text-2: #3F464B;
+  --text-3: #6B7176;
+
+  --brand: #1B3A4B;
+  --brand-strong: #122733;
+  --brand-soft: #EDF0F1;
+  --brand-text: #F7F5EF;
+  --accent: #E8A33D;
+  --accent-soft: #FBEFD9;
+
+  --ok: #2F5233;
+  --ok-soft: #E3ECE3;
+  --warn: #8A5A12;
+  --warn-soft: #FAEBD0;
+  --bad: #B42318;
+  --bad-soft: #FBE4E1;
+  --info: #2E5468;
+  --info-soft: #E2ECF1;
+
+  --heat-0: #EDEAE0;
+  --heat-1: #C9D8E0;
+  --heat-2: #8FB0C2;
+  --heat-3: #4E7C94;
+  --heat-4: #1B3A4B;
+
+  --chart-1: #1B3A4B;
+  --chart-2: #E8A33D;
+  --chart-3: #2F5233;
+  --chart-4: #7B5E9B;
+  --chart-5: #2E7D8C;
+  --chart-6: #B42318;
+  --chart-7: #8A8F3A;
+  --chart-8: #5B6FC4;
+
+  --radius-sm: 2px;
+  --radius: 2px;
+  --radius-lg: 4px;
+  --shadow-1: 0 1px 2px rgba(20, 30, 55, 0.06), 0 1px 3px rgba(20, 30, 55, 0.08);
+  --shadow-2: 0 4px 16px rgba(20, 30, 55, 0.12);
+  --shadow-3: 0 18px 48px rgba(20, 30, 55, 0.24);
+  --focus: 0 0 0 2px rgba(232, 163, 61, 0.6);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --sidebar-w: 288px;
+  --topbar-h: 64px;
+  --content-max: 1240px;
+  --ctl-h: 36px;
+  --row-pad: 10px;
+  --speed: 140ms;
+  color-scheme: light;
+}
+
+:root[data-density="compact"] {
+  --ctl-h: 30px;
+  --row-pad: 6px;
+  --space-4: 12px;
+  --space-5: 18px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121619;
+  --surface: #1B2125;
+  --surface-2: #232C32;
+  --surface-3: #2C373E;
+  --border: #343C42;
+  --border-strong: #4A555D;
+  --text: #E8E6E0;
+  --text-2: #B9BCBB;
+  --text-3: #8D9498;
+  --brand: #8FB8CF;
+  --brand-strong: #B0D0E2;
+  --brand-soft: #26353F;
+  --brand-text: #121619;
+  --accent: #F3C578;
+  --accent-soft: #3A2C12;
+  --ok: #7CC48A;
+  --ok-soft: #16301D;
+  --warn: #F3C578;
+  --warn-soft: #382A0C;
+  --bad: #FCA5A5;
+  --bad-soft: #3B1618;
+  --info: #8FB8CF;
+  --info-soft: #14293A;
+  --heat-0: #232C32;
+  --heat-1: #2B4452;
+  --heat-2: #3F6A82;
+  --heat-3: #5F93AE;
+  --heat-4: #8FB8CF;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.65);
+  --focus: 0 0 0 2px rgba(243, 197, 120, 0.6);
+  color-scheme: dark;
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

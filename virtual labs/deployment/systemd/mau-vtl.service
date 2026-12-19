@@ -1,0 +1,40 @@
+[Unit]
+Description=MAU Virtual Technology Lab (VTL)
+Documentation=file:///opt/mau/README.md
+After=network-online.target 
+Wants=network-online.target 
+PartOf=mau.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=mau
+Group=mau
+WorkingDirectory=/opt/mau/vtl
+EnvironmentFile=/etc/mau/mau.env
+Environment=MAU_DATA_DIR=/var/lib/mau
+ExecStart=/usr/bin/node core/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGTERM
+LimitNOFILE=65536
+MemoryMax=1G
+TasksMax=512
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/mau
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+Environment=VTL_BASE_PATH=/vtl
+Environment=PORT=4100
+
+[Install]
+WantedBy=mau.target

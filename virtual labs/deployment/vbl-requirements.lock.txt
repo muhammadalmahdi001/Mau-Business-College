@@ -1,0 +1,4 @@
+# Pinned versions of VBL's OPTIONAL Python packages (the originals declare ranges). Versions are the ones the integration tests ran with.
+# Install with: pip install -r deployment/vbl-requirements.lock.txt
+cryptography==50.0.2
+reportlab==5.0.1

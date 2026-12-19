@@ -1,0 +1,19 @@
+{
+  "suite": "VBL original (sh backend/run_tests.sh)",
+  "executed": true,
+  "exit_code": 0,
+  "tests_run": 305,
+  "status": "passed",
+  "skipped_tests": 0,
+  "route_sweep": {
+    "routes": 804,
+    "driven": 763,
+    "skipped_on_purpose": 41,
+    "problems": 0
+  },
+  "seconds": 86,
+  "not_executed": [
+    "--browser Chromium/playwright screens (needs playwright + a browser)"
+  ],
+  "finished_at": "2026-12-17T20:16:15.020Z"
+}

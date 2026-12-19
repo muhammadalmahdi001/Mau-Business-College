@@ -1,0 +1,94 @@
+# NOT executed in the build environment (no Docker daemon was available): validate with `docker compose config` and
+# `docker compose up --build` on a host with Docker. Only the gateway publishes a port; VBL and VTL are internal.
+name: mau-virtual-practical-platform
+services:
+  vbl:
+    build: { context: ., dockerfile: deployment/docker/vbl.Dockerfile }
+    environment:
+      VBL_SECRET: ${MAU_VBL_SECRET:?set MAU_VBL_SECRET}
+      VBL_DATA_KEY: ${VBL_DATA_KEY:?set VBL_DATA_KEY}
+      VBL_TRUST_PROXY: "1"
+      PORTAL_SSO_SECRET: ${MAU_PORTAL_SSO_SECRET:-}                       # only needed for portal-issued sign-in (MAU_LOGIN_MODE=portal|both)
+      VBL_DEFAULT_INSTITUTION_CODE: ${VBL_DEFAULT_INSTITUTION_CODE:-}
+    volumes: [ "vbl-data:/data" ]
+    networks: [ internal ]
+    restart: unless-stopped
+  vtl:
+    build: { context: ., dockerfile: deployment/docker/vtl.Dockerfile }
+    environment:
+      VTL_SECRET: ${MAU_VTL_SECRET:?set MAU_VTL_SECRET}
+      VTL_DATA: /data
+      VTL_PORTAL_JWT_SECRET: ${MAU_VTL_PORTAL_JWT_SECRET:?set MAU_VTL_PORTAL_JWT_SECRET}
+      VTL_PORTAL_SECRET: ${MAU_VTL_PORTAL_SECRET:?set MAU_VTL_PORTAL_SECRET}
+      VTL_PORTAL_ISSUER: ${MAU_SSO_ISSUER:-mau-gateway}
+      VTL_PORTAL_AUDIENCE: ${MAU_VTL_AUDIENCE:-virtual-technology-lab}
+      VTL_DEV_PASSWORD: ${MAU_VTL_DEV_PASSWORD:?set a random value; VTL built-in dev accounts are not used in production}
+    volumes: [ "vtl-data:/data" ]
+    networks: [ internal ]
+    restart: unless-stopped
+  gateway:
+    build: { context: ., dockerfile: deployment/docker/gateway.Dockerfile }
+    depends_on: [ vbl, vtl ]
+    environment:
+      MAU_ENV: production
+      MAU_PUBLIC_URL: ${MAU_PUBLIC_URL:?set MAU_PUBLIC_URL (https)}
+      MAU_VBL_URL: http://vbl:8000
+      MAU_VTL_URL: http://vtl:4100
+      MAU_TRUST_PROXY: "1"
+      MAU_INTEGRATION_DB: /data/integration.db
+      MAU_VTL_PORTAL_JWT_SECRET: ${MAU_VTL_PORTAL_JWT_SECRET:?}
+      MAU_VTL_PORTAL_SECRET: ${MAU_VTL_PORTAL_SECRET:?}
+      MAU_EVENT_SECRET_VBL: ${MAU_EVENT_SECRET_VBL:?}
+      MAU_EVENT_SECRET_VTL: ${MAU_EVENT_SECRET_VTL:?}
+      MAU_EVENT_SECRET_PORTAL: ${MAU_EVENT_SECRET_PORTAL:?}
+      MAU_VBL_WEBHOOK_SECRET: ${MAU_VBL_WEBHOOK_SECRET:?}
+      # optional, all off by default (INT-128..INT-147); see .env.example
+      MAU_SECRETS_KEY: ${MAU_SECRETS_KEY:-}
+      MAU_REQUIRE_SECRETS_KEY: ${MAU_REQUIRE_SECRETS_KEY:-0}
+      MAU_LOGIN_MODE: ${MAU_LOGIN_MODE:-gateway}
+      MAU_PORTAL_SSO_SECRET: ${MAU_PORTAL_SSO_SECRET:-}
+      MAU_PORTAL_LOGIN_URL: ${MAU_PORTAL_LOGIN_URL:-}
+      MAU_PUBLISH_VBL: ${MAU_PUBLISH_VBL:-0}
+      MAU_VBL_SERVICE_ACCOUNTS: ${MAU_VBL_SERVICE_ACCOUNTS:-}
+      MAU_PUBLISH_INTERVAL_MS: ${MAU_PUBLISH_INTERVAL_MS:-60000}
+      MAU_POLL_INTERVAL_MS: ${MAU_POLL_INTERVAL_MS:-15000}
+      MAU_METRICS_TOKEN: ${MAU_METRICS_TOKEN:-}
+      MAU_REQUIRE_UNIT_REF: ${MAU_REQUIRE_UNIT_REF:-0}
+      # ---- batch 2 (INT-149..INT-210): all optional; empty or 0 = the behaviour before batch 2 ----
+      MAU_STEPUP: ${MAU_STEPUP:-0}
+      MAU_STEPUP_SECRET: ${MAU_STEPUP_SECRET:-}
+      MAU_STEPUP_TTL_SEC: ${MAU_STEPUP_TTL_SEC:-300}
+      MAU_AUDIT_SIGNING_KEY: ${MAU_AUDIT_SIGNING_KEY:-}
+      MAU_AUDIT_ARCHIVE_DIR: ${MAU_AUDIT_ARCHIVE_DIR:-/data/audit-archive}
+      MAU_SOURCE_ALLOWLIST: ${MAU_SOURCE_ALLOWLIST:-}
+      MAU_INSTITUTION_INGEST_RATE: ${MAU_INSTITUTION_INGEST_RATE:-0}
+      MAU_SIZE_AUTH: ${MAU_SIZE_AUTH:-65536}
+      MAU_BODY_TIMEOUT_MS: ${MAU_BODY_TIMEOUT_MS:-20000}
+      MAU_NONCE_MAX: ${MAU_NONCE_MAX:-200000}
+      MAU_RATE_STORE: ${MAU_RATE_STORE:-memory}
+      MAU_SIGNIN_CONCURRENCY: ${MAU_SIGNIN_CONCURRENCY:-8}
+      MAU_SIGNIN_QUEUE: ${MAU_SIGNIN_QUEUE:-2000}
+      MAU_ENRICH_WEBHOOKS: ${MAU_ENRICH_WEBHOOKS:-0}
+      MAU_PULL_VBL_NOTIFICATIONS: ${MAU_PULL_VBL_NOTIFICATIONS:-0}
+      MAU_NOTICE_TEXT: ${MAU_NOTICE_TEXT:-}
+      MAU_NOTICE_VERSION: ${MAU_NOTICE_VERSION:-1}
+      MAU_NOTICE_ENFORCE: ${MAU_NOTICE_ENFORCE:-0}
+      MAU_OIDC_ISSUER: ${MAU_OIDC_ISSUER:-}
+      MAU_OIDC_CLIENT_ID: ${MAU_OIDC_CLIENT_ID:-}
+      MAU_OIDC_CLIENT_SECRET: ${MAU_OIDC_CLIENT_SECRET:-}
+      MAU_OIDC_REDIRECT_URI: ${MAU_OIDC_REDIRECT_URI:-}
+      MAU_OIDC_ROLE_CLAIM: ${MAU_OIDC_ROLE_CLAIM:-role}
+      MAU_VBL_HOST: ${MAU_VBL_HOST:-}
+      MAU_VTL_HOST: ${MAU_VTL_HOST:-}
+      MAU_HOST_SCHEME: ${MAU_HOST_SCHEME:-https}
+      MAU_PORTAL_ROLE_MAP: ${MAU_PORTAL_ROLE_MAP:-}
+      MAU_PROXY_KEEPALIVE: ${MAU_PROXY_KEEPALIVE:-1}
+      MAU_LOG_FILE: ${MAU_LOG_FILE:-}
+      MAU_ACCESS_LOG: ${MAU_ACCESS_LOG:-0}
+      MAU_ENV_FILE: ${MAU_ENV_FILE:-}
+    ports: [ "127.0.0.1:8080:8080" ]     # bind to loopback; nginx (deployment/reverse-proxy) terminates TLS in front
+    volumes: [ "gateway-data:/data" ]
+    networks: [ internal ]
+    restart: unless-stopped
+volumes: { vbl-data: {}, vtl-data: {}, gateway-data: {} }
+networks: { internal: {} }

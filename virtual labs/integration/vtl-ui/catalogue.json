@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "about": "What the Virtual Technology Lab shows people. Read by the gateway (to enforce it) and by the browser (to present it). Feature codes are internal: they never appear on screen.",
+  "groups": [
+    {
+      "id": "computing",
+      "name": "Computing and technology",
+      "areas": [
+        "AILAB",
+        "CYBLAB",
+        "ICTL",
+        "IPLAB",
+        "SDLAB",
+        "AUTLAB",
+        "SIMCORE"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business and finance",
+      "areas": [
+        "BNKLAB",
+        "FSSLAB",
+        "INSLAB",
+        "STATLAB",
+        "PADLAB"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Office, design and records",
+      "areas": [
+        "OFFLAB",
+        "GDLAB",
+        "RMLAB"
+      ]
+    },
+    {
+      "id": "placement",
+      "name": "Work placement and assessment",
+      "areas": [
+        "ATTLAB",
+        "EVLAB"
+      ]
+    }
+  ],
+  "areas": {
+    "AILAB": {
+      "name": "AI and data science",
+      "blurb": "Clean data, train simple models and judge whether the results can be trusted."
+    },
+    "CYBLAB": {
+      "name": "Cybersecurity",
+      "blurb": "Assess risks, review logs and passwords, and plan how to protect systems."
+    },
+    "ICTL": {
+      "name": "ICT support",
+      "blurb": "Fix and plan IT services: permissions, backups, performance and help-desk work."
+    },
+    "IPLAB": {
+      "name": "Networking",
+      "blurb": "Addresses, subnets, routing and network design, from one host to a whole site."
+    },
+    "SDLAB": {
+      "name": "Software development",
+      "blurb": "Run and test code, trace flowcharts and practise core programming ideas."
+    },
+    "AUTLAB": {
+      "name": "Automation and scheduling",
+      "blurb": "Work with schedules, calendars, rate limits and rules that run on their own."
+    },
+    "SIMCORE": {
+      "name": "Practice data and simulation",
+      "blurb": "Generate realistic practice data and see how systems behave when things go wrong."
+    },
+    "BNKLAB": {
+      "name": "Banking operations",
+      "blurb": "Post transactions, balance tills, price loans and watch for suspicious activity."
+    },
+    "FSSLAB": {
+      "name": "Financial services and sales",
+      "blurb": "Work out the cost of credit, follow sales funnels and forecast a pipeline."
+    },
+    "INSLAB": {
+      "name": "Insurance",
+      "blurb": "Price premiums, settle claims and apply underwriting rules."
+    },
+    "STATLAB": {
+      "name": "Statistics",
+      "blurb": "Describe data, test ideas and show your working."
+    },
+    "PADLAB": {
+      "name": "Public administration",
+      "blurb": "Budgets, procurement and results frameworks for public bodies."
+    },
+    "OFFLAB": {
+      "name": "Office administration",
+      "blurb": "Mail merges, minutes, typing speed and other everyday office tasks."
+    },
+    "GDLAB": {
+      "name": "Graphic design",
+      "blurb": "Colour, type and print-readiness: the numbers behind good-looking work."
+    },
+    "RMLAB": {
+      "name": "Records management",
+      "blurb": "Retention, disposal, integrity checks and preserving records properly."
+    },
+    "ATTLAB": {
+      "name": "Industrial attachment",
+      "blurb": "Check logbooks, plan supervision visits and measure how well placements are going."
+    },
+    "EVLAB": {
+      "name": "Evidence and assessment",
+      "blurb": "How evidence is registered, checked and marked fairly."
+    }
+  },
+  "hidden": {
+    "about": "System plumbing and developer tools. Never listed, and the gateway refuses to run them for anyone.",
+    "prefixes": [
+      "PTL-"
+    ],
+    "ids": [
+      "SIM-003",
+      "SIM-004",
+      "SIM-009",
+      "SIM-016",
+      "AUT-303",
+      "AUT-212",
+      "EVL-011",
+      "EVL-015",
+      "EVL-020"
+    ],
+    "autopilot": true
+  },
+  "unlisted": {
+    "about": "Used by screens such as My portfolio, so they may run, but they are not exercises to browse.",
+    "ids": [
+      "EVL-004",
+      "EVL-010"
+    ]
+  },
+  "tools": {
+    "IPL-109": "topology",
+    "AUT-201": "timetable",
+    "AUT-202": "seating"
+  },
+  "evidence": {
+    "submit": "EVL-004",
+    "manifest": "EVL-010"
+  },
+  "starters": [
+    "STL-005",
+    "STL-006",
+    "IPL-002",
+    "ICTL-002",
+    "CYB-006",
+    "OFF-103"
+  ],
+  "overrides": {
+    "IPL-109": {
+      "title": "Network topology designer",
+      "summary": "Draw a network, then find its weak points: single points of failure, critical links, and the best route between two devices."
+    },
+    "AUT-201": {
+      "title": "Timetable generator",
+      "summary": "Builds a clash-free weekly timetable from teaching sessions, rooms and lecturer availability. No lecturer, group or room is double-booked and blocked slots are honoured. If a session cannot be placed, it tells you which one and why."
+    },
+    "AUT-202": {
+      "title": "Exam seating planner",
+      "summary": "Seats candidates across halls so that no two neighbours sit the same paper, skips broken seats, and works out how many invigilators each hall needs. Produces hall maps and a seating register."
+    },
+    "AUT-116": {
+      "summary": "Issues a certificate of practical competence only when the learner has a competent result for every required unit, with a code anyone can use to check it. It never replaces the official transcript."
+    }
+  },
+  "fieldOverrides": {
+    "AUT-201.save": {
+      "hidden": true
+    },
+    "AUT-202.candidates": {
+      "kind": "records",
+      "columns": [
+        {
+          "key": "id",
+          "type": "string"
+        },
+        {
+          "key": "unit",
+          "type": "string"
+        }
+      ],
+      "hint": "Leave this empty to use the practice cohort of 44 candidates, or add your own."
+    }
+  }
+}

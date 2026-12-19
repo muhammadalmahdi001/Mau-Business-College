@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mau.data.attendance.record.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unified_id",
+    "session_ref",
+    "status",
+    "recorded_at"
+  ],
+  "properties": {
+    "unified_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "session_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "status": {
+      "enum": [
+        "present",
+        "absent",
+        "late",
+        "excused"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "unit_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    }
+  }
+}

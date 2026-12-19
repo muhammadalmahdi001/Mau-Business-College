@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mau.data.identity.provisioned.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unified_id",
+    "role",
+    "account_status"
+  ],
+  "properties": {
+    "unified_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "role": {
+      "enum": [
+        "student",
+        "trainer",
+        "assessor",
+        "administrator",
+        "academic_administrator",
+        "ict_administrator",
+        "root_administrator"
+      ]
+    },
+    "vbl_user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "vtl_user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "portal_user_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "account_status": {
+      "enum": [
+        "active",
+        "suspended",
+        "closed"
+      ]
+    }
+  }
+}

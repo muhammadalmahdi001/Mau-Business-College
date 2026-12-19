@@ -1,0 +1,90 @@
+POST   /integration/v1/courses  [user]  Map a portal unit to a Lab programme/unit
+GET    /companies/{company_id}/purchase-orders/{po_id}/accounting  [any]  Accounting view of one purchase order: commitment, GRNI, invoiced
+GET    /email/outbox/{email_id}/preview  [user]  The exact message that would go on the wire
+POST   /videos/{video_id}/status  [user]  Publish or hide a video (staff)
+GET    /videos/{video_id}/report  [user]  Who has watched (staff)
+POST   /companies/{company_id}/journals/{journal_id}/reverse  [user]  Reverse a posted journal
+GET    /companies/{company_id}/journal-drafts/{draft_id}  [user]  One draft with its lines
+GET    /companies/{company_id}/prepayments/{schedule_id}  [user]  A prepayment schedule
+POST   /companies/{company_id}/payables/{doc_id}/allocate  [user]  Apply the on-account part of a payment or debit note to invoices (allocations: [{invoice_id, amount}])
+GET    /companies/{company_id}/payables/statement  [user]  Supplier statement
+POST   /companies/{company_id}/purchasing/requisitions/reorder  [user]  Raise a requisition for every product at or below its reorder level
+POST   /companies/{company_id}/purchasing/orders/{po_id}/match  [user]  Three-way match preview: order, receipts and supplier invoice
+POST   /companies/{company_id}/purchasing/rfqs/{rfq_id}/quotes  [user]  Record a supplier's quote
+POST   /companies/{company_id}/purchasing/rfqs/{rfq_id}/award  [user]  Award the RFQ to one supplier: creates the purchase order
+POST   /companies/{company_id}/suppliers/{supplier_id}/evaluations  [user]  Score a supplier
+PUT    /companies/{company_id}/suppliers/{supplier_id}  [user]  Edit a supplier
+PUT    /companies/{company_id}/products/{product_id}  [user]  Edit a product
+POST   /companies/{company_id}/payroll/runs/{run_id}/approve  [user]  Approve a run: books the payroll expense and liabilities
+POST   /companies/{company_id}/payroll/runs/{run_id}/pay  [user]  Pay an approved run from the bank
+GET    /companies/{company_id}/bank/cashbook  [user]  Cashbook of a bank account
+POST   /companies/{company_id}/bank/statements/generate  [user]  Generate a practice bank statement from the cashbook
+POST   /companies/{company_id}/bank/statements/import  [user]  Import a bank statement
+GET    /companies/{company_id}/bank/statements/{statement_id}  [user]  A bank statement with its lines
+POST   /companies/{company_id}/bank/reconciliations  [user]  Start a reconciliation of a statement
+POST   /companies/{company_id}/bank/reconciliations/{recon_id}/match  [user]  Match bank lines with cashbook lines
+POST   /companies/{company_id}/bank/reconciliations/{recon_id}/unmatch  [user]  Undo one match group
+POST   /companies/{company_id}/bank/reconciliations/{recon_id}/submit  [user]  Submit the reconciliation (books the adjustments)
+POST   /companies/{company_id}/bank/reconciliations/{recon_id}/check  [user]  Check a submitted reconciliation against the answer key (staff)
+POST   /companies/{company_id}/bank/disputes/{dispute_id}/followups  [user]  Add a follow-up note
+POST   /companies/{company_id}/bank/disputes/{dispute_id}/resolve  [user]  Resolve a dispute
+POST   /companies/{company_id}/petty-cash/floats  [user]  Open an imprest float
+PUT    /companies/{company_id}/petty-cash/floats/{float_id}/imprest  [user]  Change the imprest amount
+POST   /companies/{company_id}/petty-cash/floats/{float_id}/close  [user]  Close a float
+POST   /companies/{company_id}/petty-cash/floats/{float_id}/vouchers  [user]  Record a petty cash voucher
+POST   /companies/{company_id}/petty-cash/floats/{float_id}/replenish  [user]  Replenish the float from the bank
+POST   /companies/{company_id}/petty-cash/floats/{float_id}/counts  [user]  Count the cash in the box
+POST   /companies/{company_id}/fixed-assets/depreciation  [user]  Run depreciation up to a month end
+GET    /companies/{company_id}/fixed-assets/{asset_id}  [user]  One asset
+POST   /companies/{company_id}/fixed-assets/{asset_id}/dispose  [user]  Dispose of an asset (gain or loss on disposal)
+PUT    /companies/{company_id}/budgets/{budget_id}/lines  [user]  Change one line while the budget is a draft
+POST   /companies/{company_id}/budgets/{budget_id}/approve  [user]  Approve a budget
+PUT    /companies/{company_id}/tax/codes/{tax_code}/active  [user]  Activate or deactivate a tax code
+GET    /companies/{company_id}/tax/codes/{tax_code}/rates  [user]  Rates of a tax code
+GET    /companies/{company_id}/tax/transactions  [user]  Tax transactions
+GET    /companies/{company_id}/tax/calendar  [user]  Statutory filing calendar for a year
+GET    /companies/{company_id}/records/{record_id}/history  [user]  Every version of a record and the audit events on it
+GET    /companies/{company_id}/records/{record_id}/comments  [user]  Comments on a record
+POST   /companies/{company_id}/records/{record_id}/comments  [user]  Comment on a record
+POST   /companies/{company_id}/management/allocate-cost  [user]  Allocate a cost across bases in proportion to their weights (exact to the minor unit)
+POST   /companies/{company_id}/management/abc-costing  [user]  Activity-based costing simulation
+POST   /companies/{company_id}/management/relevant-costs  [user]  Split a list of costs into relevant and irrelevant for a decision
+POST   /companies/{company_id}/management/make-or-buy  [user]  Make-or-buy scenario
+POST   /companies/{company_id}/management/pricing  [user]  Pricing scenario: COST_PLUS (markup_bp) or TARGET_MARGIN (target_margin_bp)
+POST   /companies/{company_id}/management/capacity  [user]  Constrained-resource product mix (body: capacity_units, a positive number, and products)
+GET    /companies/{company_id}/management/report  [user]  Management accounting report for one period
+GET    /companies/{company_id}/audit/engagements/{engagement_id}/samples/{sample_id}  [user]  One drawn sample
+GET    /companies/{company_id}/fiscal-years/current  [user]  The fiscal year marked current
+GET    /companies/{company_id}/fiscal-years/{fiscal_year_id}/summary  [user]  Profit, assets, liabilities and equity for one fiscal year
+PUT    /companies/{company_id}/fiscal-years/{fiscal_year_id}/current  [user]  Mark a fiscal year as the current one
+PUT    /companies/{company_id}/treasury/accounts/{account_id}/status  [user]  Close or reopen a treasury account
+GET    /companies/{company_id}/treasury/schedules/{schedule_id}  [user]  One scheduled item
+POST   /companies/{company_id}/treasury/schedules/receipts  [user]  Schedule an expected receipt
+POST   /companies/{company_id}/treasury/schedules/{schedule_id}/cancel  [user]  Cancel a scheduled item
+POST   /companies/{company_id}/treasury/schedules/{schedule_id}/execute  [user]  Run an approved item: posts the journal
+GET    /flags/{name}  [user]  Is a feature on for me? (any signed-in person)
+GET    /companies/{company_id}/org/profit-centres/{pc_id}/report  [user]  Won business against target for a profit centre in a month
+GET    /companies/{company_id}/org/business-units/{unit_id}/report  [user]  A business unit's cost and profit centres rolled up
+GET    /companies/{company_id}/org/branches/{branch_id}/report  [user]  A branch and what is attached to it
+POST   /companies/{company_id}/bins/{bin_id}/take  [user]  Take stock out of a bin
+GET    /companies/{company_id}/documents/search  [user]  Search documents by title, content and tags
+GET    /companies/{company_id}/vacancies/{vacancy_id}/pipeline  [user]  Applicants by stage for a vacancy
+POST   /attachments/logbook/{record_id}/return  [user]  Return a logbook entry to the student for changes
+POST   /companies/{company_id}/records/{record_id}/submit-evidence  [user]  Freeze a snapshot of a company record as assessable evidence for a competency
+GET    /companies/{company_id}/records/{record_id}/documents  [user]  Documents linked to a record
+POST   /companies/{company_id}/projects/expenses/{record_id}/pay  [user]  Pay a recorded project expense: posts a journal (expense account debit, bank credit)
+GET    /companies/{company_id}/ledgers/{ledger}/parties/{party_id}/balance  [user]  One customer's (AR) or supplier's (AP) balance in minor units
+GET    /companies/{company_id}/tax/transactions/{tax_transaction_id}  [user]  One tax transaction with its tax code and direction
+GET    /companies/{company_id}/journal-templates/{template_id}  [user]  One journal template with its lines
+GET    /companies/{company_id}/delegations/active  [user]  Who currently holds an employee's authority on a date (null when no live delegation)
+GET    /companies/{company_id}/approvals/check  [user]  Does this role satisfy the approval matrix for a document type and amount?
+POST   /companies/{company_id}/crm/leads/{lead_id}/assign  [user]  Assign a lead to a sales employee
+POST   /companies/{company_id}/crm/segments/{segment_id}/refresh  [user]  Recompute a customer segment's members for a period
+POST   /companies/{company_id}/marketing/campaigns/{campaign_id}/simulate  [user]  Deterministic funnel simulation (reach to revenue) from budget, channel and seed
+GET    /companies/{company_id}/purchasing/rfqs/{rfq_id}/evaluation  [user]  Rank the submitted quotes by weighted price, delivery and quality
+POST   /companies/{company_id}/procurement/fraud-cases/raise  [user]  Open a case for every procurement red flag in the period that has none yet
+POST   /companies/{company_id}/documents/{doc_id}/dispose  [user]  Dispose of a document whose retention period has ended
+GET    /companies/{company_id}/skus/find  [user]  Find a SKU by code or barcode
+POST   /companies/{company_id}/expense-claims/{claim_id}/pay  [user]  Pay an approved expense claim: expense debit, bank credit, claim marked paid
+POST   /companies/{company_id}/billing/subscriptions/run  [user]  Invoice every active subscription that is due and move its next billing date (safe to repeat for a date)
+POST   /companies/{company_id}/processes/{process_id}/start  [user]  Run a business process through the workflow engine for a subject

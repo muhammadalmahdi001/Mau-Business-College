@@ -1,0 +1,16 @@
+{
+  "event_id": "example-notification-created-0001",
+  "type": "notification.created",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "dedupe_key": "grade-1001",
+    "unified_id": "mp_0001",
+    "title": "Result published",
+    "body": "Your result is ready.",
+    "severity": "info",
+    "link": "/platform/"
+  }
+}

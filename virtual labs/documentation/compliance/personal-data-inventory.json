@@ -1,0 +1,208 @@
+{
+  "generated_from": "integration/governance/inventory.mjs",
+  "counts": {
+    "direct": 2,
+    "pseudonymous": 9,
+    "indirect": 5,
+    "credential": 7,
+    "technical": 63
+  },
+  "inventory": {
+    "identities": {
+      "purpose": "Maps one person across VBL, VTL and the portal",
+      "retention": "life of the account; direct identifiers removed on erasure",
+      "columns": {
+        "unified_id": "pseudonymous",
+        "institution_code": "technical",
+        "role": "technical",
+        "vbl_user_id": "pseudonymous",
+        "vtl_user_id": "pseudonymous",
+        "portal_user_id": "pseudonymous",
+        "registration_number": "direct",
+        "cohort_id": "indirect",
+        "programme_id": "indirect",
+        "account_status": "technical",
+        "vtl_role_override": "technical",
+        "display_name": "direct",
+        "created_at": "technical",
+        "updated_at": "technical"
+      }
+    },
+    "events": {
+      "purpose": "Append-only log of events exchanged by contract",
+      "retention": "policy decision (append-only); carries pseudonymous ids",
+      "columns": {
+        "seq": "technical",
+        "event_id": "technical",
+        "type": "technical",
+        "source": "technical",
+        "institution_code": "technical",
+        "occurred_at": "technical",
+        "received_at": "technical",
+        "payload": "pseudonymous",
+        "payload_sha256": "technical"
+      }
+    },
+    "subscriptions": {
+      "purpose": "Subscribers that receive events",
+      "retention": "until removed",
+      "columns": {
+        "name": "technical",
+        "url": "technical",
+        "secret": "credential",
+        "types": "technical",
+        "active": "technical",
+        "created_at": "technical"
+      }
+    },
+    "deliveries": {
+      "purpose": "Delivery state per event and subscriber",
+      "retention": "with the event log",
+      "columns": {
+        "id": "technical",
+        "event_seq": "technical",
+        "subscription": "technical",
+        "status": "technical",
+        "attempts": "technical",
+        "next_attempt_at": "technical",
+        "last_error": "technical",
+        "acked_at": "technical"
+      }
+    },
+    "nonces": {
+      "purpose": "Replay protection for signed requests",
+      "retention": "two replay windows (minutes)",
+      "columns": {
+        "nonce": "technical",
+        "seen_at": "technical"
+      }
+    },
+    "revoked_tokens": {
+      "purpose": "Hashes of ended sessions",
+      "retention": "until the token would have expired",
+      "columns": {
+        "token_hash": "credential",
+        "revoked_at": "technical",
+        "exp": "technical"
+      }
+    },
+    "records": {
+      "purpose": "Exchanged records: results, evidence pointers, attendance, notifications, timetable, references",
+      "retention": "policy decision; notification text and lab event copies redacted on erasure",
+      "columns": {
+        "id": "technical",
+        "kind": "technical",
+        "rkey": "technical",
+        "institution_code": "technical",
+        "unified_id": "pseudonymous",
+        "source": "technical",
+        "event_seq": "technical",
+        "payload": "indirect",
+        "created_at": "technical"
+      }
+    },
+    "webhook_secrets": {
+      "purpose": "Per-institution VBL webhook secrets",
+      "retention": "until rotated",
+      "columns": {
+        "institution_id": "technical",
+        "institution_code": "technical",
+        "secret": "credential",
+        "updated_at": "technical"
+      }
+    },
+    "cursors": {
+      "purpose": "Poller positions",
+      "retention": "operational",
+      "columns": {
+        "name": "technical",
+        "value": "technical"
+      }
+    },
+    "issued_tokens": {
+      "purpose": "Hashes of sessions the gateway issued, so they can be ended",
+      "retention": "until expiry",
+      "columns": {
+        "token_hash": "credential",
+        "unified_id": "pseudonymous",
+        "lab": "technical",
+        "exp": "technical"
+      }
+    },
+    "audit_log": {
+      "purpose": "Hash-chained audit trail",
+      "retention": "policy decision (append-only); actors and targets are pseudonymous ids",
+      "columns": {
+        "seq": "technical",
+        "ts": "technical",
+        "actor": "pseudonymous",
+        "action": "technical",
+        "target": "pseudonymous",
+        "detail": "indirect",
+        "prev_hash": "technical",
+        "hash": "technical"
+      }
+    },
+    "rate_windows": {
+      "purpose": "Shared rate-limit counters",
+      "retention": "minutes; keys are hashed or addresses",
+      "columns": {
+        "bucket": "technical",
+        "key": "indirect",
+        "window_start": "technical",
+        "n": "technical"
+      }
+    },
+    "audit_archives": {
+      "purpose": "Register of archived audit segments",
+      "retention": "permanent register",
+      "columns": {
+        "id": "technical",
+        "first_seq": "technical",
+        "last_seq": "technical",
+        "row_count": "technical",
+        "last_hash": "technical",
+        "file_name": "technical",
+        "file_sha256": "technical",
+        "created_at": "technical"
+      }
+    },
+    "oidc_pending": {
+      "purpose": "In-flight OIDC sign-ins",
+      "retention": "10 minutes",
+      "columns": {
+        "state_hash": "credential",
+        "nonce": "credential",
+        "verifier": "credential",
+        "exp": "technical",
+        "return_to": "technical"
+      }
+    }
+  },
+  "external": [
+    {
+      "store": "VBL database (SQLite file or demo memory)",
+      "owner": "Virtual Business Lab",
+      "holds": "accounts, passwords (hashed), MFA, evidence content and versions, assessments, placements, notifications",
+      "note": "Subject requests go to VBL's own tools."
+    },
+    {
+      "store": "VTL data directory (JSON store)",
+      "owner": "Virtual Technology Lab",
+      "holds": "workspaces, submissions, event log with actor ids, collaboration history",
+      "note": "Subject requests go to VTL's own tools."
+    },
+    {
+      "store": "Gateway logs (MAU_LOG_FILE)",
+      "owner": "Platform operations",
+      "holds": "request ids, routes, status codes, truncated address hashes; scrubbed of e-mail addresses and tokens",
+      "note": "Rotated by size; retention per operations policy."
+    },
+    {
+      "store": "Backups (tools/ops/backup.mjs)",
+      "owner": "Platform operations",
+      "holds": "copies of everything above",
+      "note": "Retention and encryption of backup media are an operations decision."
+    }
+  ]
+}

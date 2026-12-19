@@ -1,0 +1,16 @@
+{
+  "event_id": "example-evidence-reference-0001",
+  "type": "evidence.reference",
+  "version": "v1",
+  "source": "vbl",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0001",
+    "source_evidence_id": "EV-1",
+    "version": 1,
+    "sha256": "abc123",
+    "submitted_at": "2026-02-02T08:00:00Z",
+    "decision": "pending"
+  }
+}

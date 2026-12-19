@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-11-08T08:51:14.089Z",
+  "node": "v22.23.4",
+  "suites": [
+    {
+      "suite": "VBL original (sh backend/run_tests.sh)",
+      "executed": true,
+      "exit_code": 0,
+      "tests_run": 305,
+      "status": "passed",
+      "skipped_tests": 0,
+      "route_sweep": {
+        "routes": 804,
+        "driven": 763,
+        "skipped_on_purpose": 41,
+        "problems": 0
+      },
+      "seconds": 91,
+      "not_executed": [
+        "--browser Chromium/playwright screens (needs playwright + a browser)"
+      ],
+      "finished_at": "2026-11-08T03:57:43.984Z"
+    },
+    {
+      "suite": "VTL original (node --test tests/*.test.mjs)",
+      "executed": true,
+      "exit_code": 0,
+      "tests_run": 521,
+      "passed": 521,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "status": "passed",
+      "seconds": 55,
+      "finished_at": "2026-11-08T03:57:43.985Z"
+    },
+    {
+      "suite": "new-unit",
+      "executed": true,
+      "exit_code": 0,
+      "tests": 66,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "seconds": 34
+    },
+    {
+      "suite": "new-integration",
+      "executed": true,
+      "exit_code": 0,
+      "tests": 89,
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "seconds": 55
+    },
+    {
+      "suite": "new-security",
+      "executed": true,
+      "exit_code": 0,
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "seconds": 6
+    },
+    {
+      "suite": "new-end-to-end",
+      "executed": true,
+      "exit_code": 0,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "seconds": 1
+    },
+    {
+      "suite": "new-browser",
+      "executed": true,
+      "exit_code": 0,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "status": "passed",
+      "seconds": 23
+    }
+  ],
+  "not_executed": [
+    "Docker build/compose (no Docker daemon in the build environment; compose YAML parse only)",
+    "nginx -t, TLS, HSTS and WebSocket through nginx (no nginx)",
+    "Real main-portal integration (portal does not exist yet; contracts are exercised with a signed stand-in)",
+    "A real OIDC identity provider (the in-repo test provider was used)",
+    "CI pipelines on a CI service (references checked only)",
+    "Prometheus/Grafana/Alertmanager loading the generated rules and dashboard",
+    "24-hour soak (a 3-minute soak ran) and load on the target host",
+    "systemd install and reboot survival on a real host (systemd-analyze verify only)",
+    "Screen-reader review, Kiswahili translation review, external penetration test",
+    "Real SMTP / portal-sync / roster-drop delivery by the VBL workers"
+  ]
+}

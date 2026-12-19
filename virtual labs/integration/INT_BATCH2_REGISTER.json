@@ -1,0 +1,2113 @@
+{
+  "batch": 2,
+  "codes": [
+    "INT-149",
+    "INT-150",
+    "INT-151",
+    "INT-152",
+    "INT-153",
+    "INT-154",
+    "INT-155",
+    "INT-156",
+    "INT-157",
+    "INT-158",
+    "INT-159",
+    "INT-160",
+    "INT-161",
+    "INT-162",
+    "INT-163",
+    "INT-164",
+    "INT-165",
+    "INT-166",
+    "INT-167",
+    "INT-168",
+    "INT-169",
+    "INT-170",
+    "INT-171",
+    "INT-172",
+    "INT-173",
+    "INT-174",
+    "INT-175",
+    "INT-176",
+    "INT-177",
+    "INT-178",
+    "INT-179",
+    "INT-180",
+    "INT-181",
+    "INT-182",
+    "INT-183",
+    "INT-184",
+    "INT-185",
+    "INT-186",
+    "INT-187",
+    "INT-188",
+    "INT-189",
+    "INT-190",
+    "INT-191",
+    "INT-192",
+    "INT-193",
+    "INT-194",
+    "INT-195",
+    "INT-196",
+    "INT-197",
+    "INT-198",
+    "INT-199",
+    "INT-200",
+    "INT-201",
+    "INT-202",
+    "INT-203",
+    "INT-204",
+    "INT-205",
+    "INT-206",
+    "INT-207",
+    "INT-208",
+    "INT-209",
+    "INT-210",
+    "INT-211"
+  ],
+  "colour_key": {
+    "green": "built and tested here",
+    "yellow": "partly built or partly proven (gap named)",
+    "black": "fully built but cannot be tested here (reason given)",
+    "blank": "not built"
+  },
+  "features": [
+    {
+      "code": "INT-149",
+      "name": "Unified learner dashboard",
+      "does": "One call returns official vs lab results, competencies, evidence by decision, attendance rate, notifications and next sessions, scoped to the caller.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/dashboard/dashboard.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-150",
+      "name": "Unified activity timeline",
+      "does": "Results, evidence, attendance, notifications and timetable merged newest first with kind filter and paging.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/dashboard/dashboard.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-151",
+      "name": "Unified search",
+      "does": "Searches units, competencies, timetable, notifications and own results; ranked; terms are data never SQL; access-scoped.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/dashboard/dashboard.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-152",
+      "name": "Timetable calendar feed (.ics)",
+      "does": "Standards-conforming iCalendar: CRLF, 75-octet folding, escaping, UTC, cohort filter, cancelled status.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/dashboard/dashboard.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Opening the file in real calendar apps (Google, Outlook, Apple) was not done.",
+      "black": ""
+    },
+    {
+      "code": "INT-153",
+      "name": "Staff worklist",
+      "does": "Evidence awaiting a decision (latest version only), stale ones flagged, resubmissions, per-unit counts, recent decisions; staff only.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/dashboard/dashboard.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-154",
+      "name": "Contextual lab switching (deep links)",
+      "does": "Unit, VTL service or VBL page becomes a relative deep link; /platform/go redirects; only /app and /vtl targets can be produced.",
+      "prd": [
+        "PRD-UXA-06"
+      ],
+      "status": "green",
+      "files": [
+        "integration/links/links.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs",
+        "tests/security/batch2-fuzz.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Does not open a specific item inside a VBL page beyond its hash route.",
+      "black": ""
+    },
+    {
+      "code": "INT-155",
+      "name": "Platform home v2",
+      "does": "Progress cards, next sessions, timeline, search, calendar download, staff worklist, language switcher on the home page.",
+      "prd": [
+        "(new)"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/public/index.html",
+        "integration/gateway/public/platform.js",
+        "integration/gateway/public/platform.css"
+      ],
+      "tests": [
+        "tests/browser/batch2-ui.test.mjs",
+        "tests/browser/a11y-perf.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-156",
+      "name": "English and Kiswahili",
+      "does": "All platform strings externalised; switcher; remembered; browser language decides by default; completeness and placeholders checked.",
+      "prd": [
+        "PRD-UXA-05"
+      ],
+      "status": "yellow",
+      "files": [
+        "integration/gateway/public/i18n.js",
+        "integration/gateway/public/help.html"
+      ],
+      "tests": [
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The Kiswahili wording has not been reviewed by a native speaker (a decision item: translations review).",
+      "black": ""
+    },
+    {
+      "code": "INT-157",
+      "name": "Help and onboarding pages",
+      "does": "Learner, trainer and administrator guides in both languages, linked from the platform home and from the lab menu.",
+      "prd": [
+        "PRD-UXA-07"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/public/help.html",
+        "integration/gateway/public/help.js",
+        "integration/gateway/public/shell.js"
+      ],
+      "tests": [
+        "tests/browser/batch2-ui.test.mjs",
+        "tests/browser/a11y-perf.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-158",
+      "name": "Privacy notice before sign-in",
+      "does": "Configurable notice shown before sign-in; optional enforcement (428 without the version); acceptance recorded in the audit log.",
+      "prd": [
+        "PRD-DAT-04"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/gateway.mjs",
+        "integration/gateway/public/platform.js"
+      ],
+      "tests": [
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The wording is the institution's decision; no text ships by default.",
+      "black": ""
+    },
+    {
+      "code": "INT-159",
+      "name": "VBL webhook enrichment",
+      "does": "A verified VBL webhook about assessments/evidence triggers an immediate fetch through the service accounts and publishes contract events; raw webhook kept; coalesced per institution.",
+      "prd": [
+        "PRD-FLW-03"
+      ],
+      "status": "green",
+      "files": [
+        "integration/publishers/webhook-enrich.mjs",
+        "integration/publishers/vbl-publisher.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Service-account policy (read-only scope) is a decision item; real VBL webhook delivery worker to the gateway was simulated with a signed request.",
+      "black": ""
+    },
+    {
+      "code": "INT-160",
+      "name": "VBL notification bridge",
+      "does": "Reads a signed-in person's VBL notifications with their own token and relays each once as notification.created (dedupe); token never stored.",
+      "prd": [
+        "PRD-FLW-06"
+      ],
+      "status": "yellow",
+      "files": [
+        "integration/publishers/vbl-notifications.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The demo VBL has no notifications to read, so the field mapping (title/subject/message, severity, created_at) is inferred and tested with canned items, not with real VBL notification data.",
+      "black": ""
+    },
+    {
+      "code": "INT-161",
+      "name": "VTL evidence bridge (contract-ready)",
+      "does": "When VTL emits the FULL 64-hex hash with task and version, relays it as evidence.reference owned by the learner.",
+      "prd": [
+        "PRD-FLW-04"
+      ],
+      "status": "black",
+      "files": [
+        "integration/event-bus/bus.mjs"
+      ],
+      "tests": [],
+      "evidence": [],
+      "unproven": "Real VTL emits only a 12-character prefix today, so nothing flows. Needs approval of an original-file change (PRD-ORG-01).",
+      "black": "Cannot be tested against real VTL: it depends on an original VTL file change that has not been approved. Logic exists in bus.mjs (mapEvidence) and was exercised only through the poller path with synthetic events earlier in the build."
+    },
+    {
+      "code": "INT-162",
+      "name": "Admin step-up",
+      "does": "MAU_STEPUP=1: dangerous admin actions need a recent password (and MFA code) re-confirmation; signed stateless grant bound to one administrator.",
+      "prd": [
+        "PRD-SEC-10"
+      ],
+      "status": "green",
+      "files": [
+        "integration/security/stepup.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-163",
+      "name": "Abuse protection",
+      "does": "Size classes, slow-body deadline (408), source address allow-lists, per-institution ingest quota.",
+      "prd": [
+        "PRD-SEC-11"
+      ],
+      "status": "green",
+      "files": [
+        "integration/security/abuse.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-protect.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-164",
+      "name": "Replay and clock-skew policy",
+      "does": "Nonce store hard cap (fails closed, 503), sender clock-skew hint on stale timestamps, reject-reason metrics, clock-skew gauge per lab.",
+      "prd": [
+        "PRD-SEC-09"
+      ],
+      "status": "green",
+      "files": [
+        "integration/event-bus/bus.mjs",
+        "integration/health/health.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-protect.test.mjs",
+        "tests/integration/batch2-monitoring.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "NTP-failure behaviour on a real host was not exercised (skew is simulated).",
+      "black": ""
+    },
+    {
+      "code": "INT-165",
+      "name": "Shared rate limiter",
+      "does": "MAU_RATE_STORE=sqlite: gateways sharing one database share rate limits (atomic fixed window).",
+      "prd": [
+        "PRD-SEC-02"
+      ],
+      "status": "green",
+      "files": [
+        "integration/security/ratestore.mjs",
+        "integration/identity-mapping/store.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-protect.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Two gateways on two HOSTS sharing a network database file were not tested (two on one machine were).",
+      "black": ""
+    },
+    {
+      "code": "INT-166",
+      "name": "Session administration and instant revocation",
+      "does": "List and end a person's sessions; an ended token is refused on every replica at once (read from the shared table, not a cache).",
+      "prd": [
+        "PRD-SEC-03"
+      ],
+      "status": "green",
+      "files": [
+        "integration/sso/sso.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Short-lived tokens with silent refresh were not added.",
+      "black": ""
+    },
+    {
+      "code": "INT-167",
+      "name": "Live configuration and secret reload",
+      "does": "SIGHUP, POST /admin/reload or MAU_ENV_FILE swap secrets and limits in a running gateway without dropping a connection; refuses invalid configuration.",
+      "prd": [
+        "PRD-OPS-08",
+        "PRD-SEC-13"
+      ],
+      "status": "green",
+      "files": [
+        "integration/ops/reload.mjs",
+        "integration/ops/envfile.mjs",
+        "integration/gateway/main.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-protect.test.mjs",
+        "tests/integration/batch2-monitoring.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "SIGHUP delivery under systemd was not exercised (no systemd running here); the same code path is exercised by the endpoint and the API.",
+      "black": ""
+    },
+    {
+      "code": "INT-168",
+      "name": "Request ids, scrubbed JSON logs, rotation",
+      "does": "X-Request-Id on every response and to the labs; e-mail/token scrubbing; size-rotated log file; hashed addresses in access logs.",
+      "prd": [
+        "PRD-OPS-03"
+      ],
+      "status": "green",
+      "files": [
+        "shared/utilities/scrub.mjs",
+        "shared/utilities/logsink.mjs",
+        "shared/utilities/log.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-protect.test.mjs",
+        "tests/unit/batch2-ops.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "VBL and VTL do not write the request id in their own logs (originals), so a single id is traceable gateway and lab request headers, not through the labs' log files.",
+      "black": ""
+    },
+    {
+      "code": "INT-169",
+      "name": "SQLite tuning and index review",
+      "does": "busy_timeout, WAL settings, 10 new indexes, range query instead of LIKE; query-plan guard fails on any full scan of a hot query; old databases upgrade in place.",
+      "prd": [
+        "PRD-PRF-03"
+      ],
+      "status": "green",
+      "files": [
+        "integration/identity-mapping/store.mjs",
+        "integration/data-exchange/exchange.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-ops.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-170",
+      "name": "Proxy keep-alive pooling",
+      "does": "Pooled connections gateway to labs; request id carried; one safe retry for GET/HEAD when a pooled socket was just closed.",
+      "prd": [
+        "PRD-PRF-02"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-protect.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The latency gain on a real campus network was not measured (loopback only).",
+      "black": ""
+    },
+    {
+      "code": "INT-171",
+      "name": "Backup and restore of all three stores",
+      "does": "Consistent snapshots (VACUUM INTO, VTL copy-until-stable), manifest with SHA-256, optional HMAC signature, verify, restore with checks.",
+      "prd": [
+        "PRD-OPS-04"
+      ],
+      "status": "green",
+      "files": [
+        "tools/ops/backup.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-ops.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Sealed (encrypted) VBL databases are copied as is, not opened; cross-store atomicity needs the labs' write path paused (the manifest reports the window).",
+      "black": ""
+    },
+    {
+      "code": "INT-172",
+      "name": "Signed audit export with offline verifier",
+      "does": "Ed25519-signed, filterable export of the audit chain; verify with only the file and the public key; per-row hashes catch an already-tampered log.",
+      "prd": [
+        "PRD-DAT-06"
+      ],
+      "status": "green",
+      "files": [
+        "integration/governance/auditexport.mjs",
+        "tools/ops/audit-export.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-173",
+      "name": "Audit archive segments",
+      "does": "Contiguous signed segments written to disk and registered append-only; verification checks files, signatures, continuity and agreement with the live chain.",
+      "prd": [
+        "PRD-OPS-10"
+      ],
+      "status": "yellow",
+      "files": [
+        "integration/governance/auditexport.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The live log is never pruned (append-only triggers); retention pruning after archival is not provided and is a policy decision.",
+      "black": ""
+    },
+    {
+      "code": "INT-174",
+      "name": "Data-subject export",
+      "does": "One person's identity, records, events, audit lines and pointers to what each lab holds, with an integrity hash.",
+      "prd": [
+        "PRD-DAT-03"
+      ],
+      "status": "green",
+      "files": [
+        "integration/governance/subject.mjs",
+        "tools/ops/subject-export.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-175",
+      "name": "Erasure by pseudonymisation",
+      "does": "Removes direct identifiers, closes the account, ends sessions, redacts notification text and lab-event copies, records the erasure; the audit chain still verifies.",
+      "prd": [
+        "PRD-DAT-02"
+      ],
+      "status": "yellow",
+      "files": [
+        "integration/governance/subject.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Notification text inside the append-only event log is retained (events cannot be rewritten); retention policy is a decision item.",
+      "black": ""
+    },
+    {
+      "code": "INT-176",
+      "name": "Personal-data inventory",
+      "does": "Declared classification of every table and column, checked against the live schema; generated Markdown and JSON.",
+      "prd": [
+        "PRD-DAT-01"
+      ],
+      "status": "green",
+      "files": [
+        "integration/governance/inventory.mjs",
+        "tools/compliance/inventory.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs"
+      ],
+      "evidence": [
+        "documentation/compliance/PERSONAL_DATA_INVENTORY.md"
+      ],
+      "unproven": "Legal review and lawful basis are the controller's decisions.",
+      "black": ""
+    },
+    {
+      "code": "INT-177",
+      "name": "Alert rules, dashboard and examples",
+      "does": "14 Prometheus rules, a 14-panel Grafana dashboard, scrape and Alertmanager examples generated from one list.",
+      "prd": [
+        "PRD-OPS-02"
+      ],
+      "status": "yellow",
+      "files": [
+        "tools/ops/alerts.mjs",
+        "deployment/monitoring/prometheus-alerts.yml",
+        "deployment/monitoring/grafana-dashboard.json"
+      ],
+      "tests": [
+        "tests/integration/batch2-monitoring.test.mjs",
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Verified: YAML parses, every referenced metric exists in a live /metrics, and in simulated incidents the watched metric crosses the threshold. NOT verified: Prometheus loading the rules and actually firing/notifying, Grafana importing the dashboard.",
+      "black": ""
+    },
+    {
+      "code": "INT-178",
+      "name": "Metrics v2",
+      "does": "Reject reasons, rate-limited, abuse refusals, step-up, OIDC, reloads, clock skew, audit-chain-ok, replay store size, sign-in queue; no personal data in labels.",
+      "prd": [
+        "PRD-OPS-01"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-protect.test.mjs",
+        "tests/integration/batch2-monitoring.test.mjs",
+        "tests/integration/batch2-api.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-179",
+      "name": "systemd units",
+      "does": "Gateway, VBL, VTL, VBL webhook worker and a target: ordering, restart policy, limits, sandboxing, reload; verified with systemd-analyze.",
+      "prd": [
+        "PRD-OPS-06"
+      ],
+      "status": "yellow",
+      "files": [
+        "tools/ops/systemd.mjs",
+        "deployment/systemd/mau-gateway.service"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Verified by systemd-analyze (found and fixed a misplaced StartLimit setting). NOT verified: installing the units, surviving a reboot, resource limits enforced on a real host.",
+      "black": ""
+    },
+    {
+      "code": "INT-180",
+      "name": "VBL worker supervision",
+      "does": "MAU_VBL_WORKERS selects webhooks/email/sync/sis; each starts only when its prerequisites are set; every skipped worker says why; default unchanged.",
+      "prd": [
+        "PRD-OPS-11"
+      ],
+      "status": "yellow",
+      "files": [
+        "launcher/workers.mjs",
+        "launcher/platform.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Each worker was started once against a real VBL database (--once) and exited cleanly. Real SMTP delivery, a real portal sync target and a real roster drop folder were not exercised.",
+      "black": ""
+    },
+    {
+      "code": "INT-181",
+      "name": "Load test suite with budgets",
+      "does": "Login storm, event ingest, mixed lab traffic and WebSocket collaboration against real VBL/VTL with pass/fail budgets.",
+      "prd": [
+        "PRD-PRF-01"
+      ],
+      "status": "green",
+      "files": [
+        "tools/load/load.mjs",
+        "tools/load/run-local.mjs",
+        "tools/load/budgets.json"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "tests/results/load-report-300-signins.json",
+        "documentation/operations/LOAD_AND_SOAK_RESULTS.md"
+      ],
+      "unproven": "Run on the build machine only. The target host and real user count were not tested.",
+      "black": ""
+    },
+    {
+      "code": "INT-182",
+      "name": "Soak harness",
+      "does": "Steady traffic with sampling of memory, heap, descriptors and event-loop delay; trend fit; fails on a climb.",
+      "prd": [
+        "PRD-PRF-05"
+      ],
+      "status": "yellow",
+      "files": [
+        "tools/load/soak.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "tests/results/soak-report.json"
+      ],
+      "unproven": "A 3-minute run: 294,443 requests, 0 errors, flat memory. The 24-hour soak required for production has NOT been executed.",
+      "black": ""
+    },
+    {
+      "code": "INT-183",
+      "name": "Capacity measurement",
+      "does": "Seeds N learners through the real bus and reports ingest rate, database size per 1,000 learners, memory and read-view latency.",
+      "prd": [
+        "PRD-OPS-09"
+      ],
+      "status": "green",
+      "files": [
+        "tools/load/capacity.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "documentation/operations/CAPACITY_PLAN.md"
+      ],
+      "unproven": "Measured on the build machine; re-run on the target host.",
+      "black": ""
+    },
+    {
+      "code": "INT-184",
+      "name": "Static security scan",
+      "does": "Eleven security rules and a syntax check over everything the project owns; zero high findings; scan-ok for accepted lines.",
+      "prd": [
+        "PRD-SEC-07"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/static-scan.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Not a substitute for a commercial SAST tool or code review.",
+      "black": ""
+    },
+    {
+      "code": "INT-185",
+      "name": "SBOM and supply-chain audit",
+      "does": "CycloneDX SBOM; proves zero third-party packages in the gateway; reports VBL optional Python packages and that they are unpinned; pinned lock file provided.",
+      "prd": [
+        "PRD-SEC-06"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/sbom.mjs",
+        "deployment/vbl-requirements.lock.txt"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "documentation/security/SBOM.cdx.json",
+        "documentation/security/SUPPLY_CHAIN_AUDIT.md"
+      ],
+      "unproven": "No vulnerability database lookup (no internet): versions are listed, not checked against advisories.",
+      "black": ""
+    },
+    {
+      "code": "INT-186",
+      "name": "Fuzz and property tests",
+      "does": "Seeded: validator, JWT, HMAC, ID-token, CIDR, scrubber, role table, deep links, calendar writer and the router (thousands of cases each).",
+      "prd": [
+        "PRD-SEC-08"
+      ],
+      "status": "green",
+      "files": [
+        "tests/security/batch2-fuzz.test.mjs"
+      ],
+      "tests": [
+        "tests/security/batch2-fuzz.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Thousands of cases per target, not millions; no coverage-guided fuzzer.",
+      "black": ""
+    },
+    {
+      "code": "INT-187",
+      "name": "Mutation testing of security rules",
+      "does": "Breaks 30 security rules one at a time in a scratch copy and requires a test to fail for each; found and closed 3 gaps in the tests.",
+      "prd": [
+        "PRD-VER-10"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/mutate.mjs",
+        "tests/security/batch2-rules.test.mjs"
+      ],
+      "tests": [
+        "tests/security/batch2-rules.test.mjs"
+      ],
+      "evidence": [
+        "tests/results/mutation-report.json"
+      ],
+      "unproven": "30 hand-chosen mutations of the new and exchange rules; not every gateway rule (for example the proxy and the original suites).",
+      "black": ""
+    },
+    {
+      "code": "INT-188",
+      "name": "Kill -9 durability test",
+      "does": "Gateway killed mid-load three times: nothing lost or duplicated, audit chain intact, delivery resumes, only in-flight events can be delivered twice (at-least-once).",
+      "prd": [
+        "PRD-VER-08"
+      ],
+      "status": "green",
+      "files": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Gateway only. VBL and VTL data durability under kill -9 depends on their own stores; the demo VBL is in memory.",
+      "black": ""
+    },
+    {
+      "code": "INT-189",
+      "name": "Chaos journey",
+      "does": "Random kills/restarts of VBL and VTL during a scripted journey: no 500s, only the affected lab degrades, event ingest unaffected, full recovery, chain intact.",
+      "prd": [
+        "PRD-QLT-05"
+      ],
+      "status": "green",
+      "files": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Seeded, 14 rounds, not in CI; network partitions and disk-full were not simulated.",
+      "black": ""
+    },
+    {
+      "code": "INT-190",
+      "name": "OpenID Connect sign-in",
+      "does": "Authorisation code + PKCE, ID-token validation (RS256/ES256 only, issuer, audience, expiry, nonce, signature, key rollover), mapped into the portal assertion.",
+      "prd": [
+        "PRD-PRT-03"
+      ],
+      "status": "green",
+      "files": [
+        "integration/portal/oidc.mjs",
+        "tools/portal-simulator/oidc-provider.mjs",
+        "integration/gateway/gateway.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs",
+        "tests/security/batch2-fuzz.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Tested against the in-repo test provider and in a real browser. NOT tested against a real provider (Keycloak, Entra ID, Google): the portal's identity provider is a decision item.",
+      "black": ""
+    },
+    {
+      "code": "INT-191",
+      "name": "Per-lab host names",
+      "does": "vbl.* and vtl.* host names: \"/\" goes to the lab, session handed over with a one-time code between hosts; behind a switch.",
+      "prd": [
+        "PRD-PRT-08"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/gateway.mjs",
+        "integration/gateway/public/platform.js",
+        "deployment/reverse-proxy/nginx-lab-hosts.conf.example"
+      ],
+      "tests": [
+        "tests/integration/batch2-api.test.mjs",
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Browser-tested with *.localhost names only. Real DNS, TLS certificates and the nginx example were not tested.",
+      "black": ""
+    },
+    {
+      "code": "INT-192",
+      "name": "Role-name reconciliation table",
+      "does": "One table for portal, VBL, neutral and VTL roles; override by environment; default-deny; both directions tested.",
+      "prd": [
+        "PRD-PRT-10"
+      ],
+      "status": "green",
+      "files": [
+        "integration/authentication/role-table.mjs",
+        "integration/authentication/roles.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-units.test.mjs",
+        "tests/integration/batch2-api.test.mjs",
+        "tests/security/batch2-fuzz.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The real portal's role names are not known (decision item); the table is the current best guess.",
+      "black": ""
+    },
+    {
+      "code": "INT-193",
+      "name": "Mono-repo merge kit",
+      "does": "Dry-run merge into a skeleton portal repo: workspace entry, namespaced scripts, CI workflow, checklist; proves preservation and that all variables are MAU_ namespaced.",
+      "prd": [
+        "PRD-PRT-09"
+      ],
+      "status": "green",
+      "files": [
+        "tools/release/monorepo-merge.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Merged into a skeleton, not the real portal repository (its structure is a decision item).",
+      "black": ""
+    },
+    {
+      "code": "INT-194",
+      "name": "Contract compatibility and versioning",
+      "does": "Frozen v1 contracts with a breaking-change checker, a migration registry and compatibility tests that keep v1 clients working when a v2 exists.",
+      "prd": [
+        "PRD-QLT-03"
+      ],
+      "status": "green",
+      "files": [
+        "shared/schemas/compat.mjs",
+        "shared/schemas/versions.mjs",
+        "tools/quality/contracts.mjs",
+        "shared/contracts/frozen-v1"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-195",
+      "name": "Pre-merge preservation gate",
+      "does": "Blocks a change to vbl/ or vtl/ unless approved, and independently re-checks the tree against the original manifests.",
+      "prd": [
+        "PRD-QLT-02"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/preservation-gate.mjs",
+        "tools/quality/preservation-lib.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-196",
+      "name": "Upstream-update procedure",
+      "does": "Given a newer VBL/VTL archive: exactly what changed against the preserved manifests and whether any of 14 integration touchpoints disappeared.",
+      "prd": [
+        "PRD-QLT-07"
+      ],
+      "status": "green",
+      "files": [
+        "tools/release/upstream-diff.mjs",
+        "tools/release/touchpoints.json"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-197",
+      "name": "Release builder",
+      "does": "Version stamp, SHA-256 manifest, Ed25519 signature, changelog from the register, reproducible zip (two builds identical); verify command.",
+      "prd": [
+        "PRD-QLT-06"
+      ],
+      "status": "green",
+      "files": [
+        "tools/release/build-release.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs",
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-198",
+      "name": "CI pipeline definitions",
+      "does": "GitHub Actions and GitLab CI files running the gates, tests, coverage and release; a checker proves every command referenced exists.",
+      "prd": [
+        "PRD-QLT-01"
+      ],
+      "status": "black",
+      "files": [
+        ".github/workflows/ci.yml",
+        ".gitlab-ci.yml",
+        "tools/quality/ci-check.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "The pipelines have never run on a CI service.",
+      "black": "There is no CI service in the build environment. Only the references (files, npm scripts, required steps) are checked, not that the pipeline runs green."
+    },
+    {
+      "code": "INT-199",
+      "name": "Coverage floor",
+      "does": "Node built-in coverage of integration/ and shared/ over the in-process suites with an enforced floor.",
+      "prd": [
+        "PRD-QLT-04"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/coverage.mjs",
+        "tools/quality/coverage-floor.json"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Measured 89.5% average line coverage over the in-process suites; the proxy and lab-process paths are covered by the integration suites but not counted.",
+      "black": ""
+    },
+    {
+      "code": "INT-200",
+      "name": "Documentation completeness checks",
+      "does": "Generated environment and endpoint references (stale = failure), every variable described, links resolve, ```sh doc-test examples executed.",
+      "prd": [
+        "PRD-QLT-08"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/docs-check.mjs",
+        "tools/quality/env-descriptions.json"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "documentation/deployment/ENVIRONMENT_REFERENCE.md",
+        "documentation/api/INTEGRATION_ENDPOINTS.md"
+      ],
+      "unproven": "Architecture diagrams as images were not added.",
+      "black": ""
+    },
+    {
+      "code": "INT-201",
+      "name": "Type check of the new modules",
+      "does": "TypeScript checkJs over 34 batch-2 modules (opt-in per file, nothing compiled): zero errors.",
+      "prd": [
+        "PRD-QLT-09"
+      ],
+      "status": "yellow",
+      "files": [
+        "tools/quality/typecheck.mjs",
+        "tsconfig.check.json"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Only the new modules are type-checked; the gateway file was not split or typed (a large refactor with regression risk).",
+      "black": ""
+    },
+    {
+      "code": "INT-202",
+      "name": "Measured attack-surface map and pen-test kit",
+      "does": "Every endpoint probed without credentials (GET and POST), the result published; external-tester checklist and report template.",
+      "prd": [
+        "PRD-SEC-12"
+      ],
+      "status": "green",
+      "files": [
+        "tools/quality/attack-surface.mjs",
+        "documentation/security/PENTEST_CHECKLIST.md",
+        "documentation/security/PENTEST_REPORT_TEMPLATE.md"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "documentation/security/ATTACK_SURFACE_MAP.md"
+      ],
+      "unproven": "An external penetration test has not been performed (needs a third party).",
+      "black": ""
+    },
+    {
+      "code": "INT-203",
+      "name": "Secret rotation runbook and checker",
+      "does": "16 secrets with sharing, method, impact and verification; strength, uniqueness and must-be-equal checks that never print a value; hot rotation exercised on a running gateway.",
+      "prd": [
+        "PRD-SEC-13"
+      ],
+      "status": "green",
+      "files": [
+        "tools/ops/rotation.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs",
+        "tests/integration/batch2-monitoring.test.mjs"
+      ],
+      "evidence": [
+        "documentation/security/SECRET_ROTATION_RUNBOOK.md"
+      ],
+      "unproven": "Coordinated rotations that also need VBL/VTL restarts were not exercised end to end.",
+      "black": ""
+    },
+    {
+      "code": "INT-204",
+      "name": "Accessibility audit",
+      "does": "Automated structure, names, labels, contrast in light and dark, focus rings, keyboard order and 44 px touch targets on every page; defects found and fixed.",
+      "prd": [
+        "PRD-UXA-01",
+        "PRD-UXA-02"
+      ],
+      "status": "yellow",
+      "files": [
+        "tests/browser/a11y-perf.test.mjs",
+        "integration/gateway/public/platform.css"
+      ],
+      "tests": [
+        "tests/browser/a11y-perf.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Automated only. A screen-reader pass with a person (NVDA/VoiceOver) and a manual WCAG 2.2 AA review have NOT been done.",
+      "black": ""
+    },
+    {
+      "code": "INT-205",
+      "name": "Weight and speed budget",
+      "does": "Home page: 5 requests, 36 KB, interactive in about 1.2 s on a throttled phone profile (CPU x4, 1.6 Mbps, 150 ms RTT); shell under 10 KB; enforced.",
+      "prd": [
+        "PRD-PRF-04"
+      ],
+      "status": "green",
+      "files": [
+        "tests/browser/a11y-perf.test.mjs",
+        "tools/quality/budgets.json"
+      ],
+      "tests": [
+        "tests/browser/a11y-perf.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Emulated throttling in headless Chromium, not a physical low-end phone.",
+      "black": ""
+    },
+    {
+      "code": "INT-206",
+      "name": "Browser suite v2",
+      "does": "Home v2, Kiswahili, notice, OIDC click-through, per-lab hand-over, deep links, admin step-up and the staff worklist in real Chromium.",
+      "prd": [
+        "PRD-VER-01",
+        "PRD-VER-02",
+        "PRD-VER-03"
+      ],
+      "status": "yellow",
+      "files": [
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "tests": [
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "Chromium only (not Firefox/Safari); not wired into a CI job; screenshots are not stored.",
+      "black": ""
+    },
+    {
+      "code": "INT-207",
+      "name": "Docker Compose and nginx pass-through",
+      "does": "Every new setting passed through docker-compose.yml and .env.example; nginx example for per-lab host names, request id and metrics restriction.",
+      "prd": [
+        "PRD-VER-05",
+        "PRD-VER-06"
+      ],
+      "status": "black",
+      "files": [
+        "docker-compose.yml",
+        ".env.example",
+        "deployment/reverse-proxy/nginx-lab-hosts.conf.example"
+      ],
+      "tests": [],
+      "evidence": [],
+      "unproven": "Compose file parses as YAML; images were never built; nginx -t was never run.",
+      "black": "No Docker daemon and no nginx in the build environment. The compose file was only parsed as YAML and the nginx file was never loaded."
+    },
+    {
+      "code": "INT-208",
+      "name": "Administration console v2",
+      "does": "Step-up prompt, sessions list and end, live reload, audit export/archive/verify, subject export and erasure from the console.",
+      "prd": [
+        "PRD-UXA-08"
+      ],
+      "status": "green",
+      "files": [
+        "integration/gateway/public/admin.html",
+        "integration/gateway/public/admin.js"
+      ],
+      "tests": [
+        "tests/browser/batch2-ui.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-209",
+      "name": "Sign-in admission control",
+      "does": "Queues sign-in calls to VBL (8 at a time, 2000 waiting) so a burst is served in order; found by the 300-user load test (84% failed before, 0% after).",
+      "prd": [
+        "PRD-PRF-01"
+      ],
+      "status": "green",
+      "files": [
+        "integration/security/gate.mjs",
+        "integration/sso/sso.mjs",
+        "integration/portal/portal-sso.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "tests/results/load-report-300-signins.json"
+      ],
+      "unproven": "VBL's own speed (about 19 sign-ins/s here) is unchanged, so the last of 300 simultaneous sign-ins still waits about 15 s; VBL's per-address limit (VBL_LOGIN_IP_RATE) must be raised for a campus behind one NAT.",
+      "black": ""
+    },
+    {
+      "code": "INT-210",
+      "name": "MFA through the unified sign-in",
+      "does": "Enrolled user needs the code; a role under an MFA policy gets a LIMITED session (no VTL, no platform data) until enrolled; after enrolment the sign-in is complete.",
+      "prd": [
+        "PRD-VER-04"
+      ],
+      "status": "green",
+      "files": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "tests": [
+        "tests/integration/batch2-resilience.test.mjs"
+      ],
+      "evidence": [],
+      "unproven": "",
+      "black": ""
+    },
+    {
+      "code": "INT-211",
+      "name": "Timed disaster-recovery drill",
+      "does": "Scripted: build and verify a release, back up three stores, destroy, restore, start, check; steps timed; runbook with proposed RPO/RTO.",
+      "prd": [
+        "PRD-OPS-05"
+      ],
+      "status": "yellow",
+      "files": [
+        "tools/ops/dr-drill.mjs"
+      ],
+      "tests": [
+        "tests/unit/batch2-tools.test.mjs"
+      ],
+      "evidence": [
+        "documentation/operations/DISASTER_RECOVERY.md"
+      ],
+      "unproven": "Rebuilding a whole HOST (OS, Docker, TLS, DNS) and a drill by the people who will do it were not done.",
+      "black": ""
+    }
+  ],
+  "prd_items": [
+    {
+      "code": "PRD-VER-01",
+      "item": "Browser test suite for the platform home",
+      "status": "Partly done",
+      "int": "INT-206",
+      "note": "Real Chromium tests run here; not wired into a CI job; no stored screenshots."
+    },
+    {
+      "code": "PRD-VER-02",
+      "item": "Browser test of the injected shell inside VBL and VTL",
+      "status": "Partly done",
+      "int": "INT-206, INT-157",
+      "note": "Menu, Esc, sign-out, Help link, hand-over tested; no Tab-order audit inside the labs' own pages."
+    },
+    {
+      "code": "PRD-VER-03",
+      "item": "Cross-lab single sign-on in a real browser",
+      "status": "Done and tested",
+      "int": "INT-206, INT-191",
+      "note": "Same tab, new tab, and per-lab host names all tested in Chromium."
+    },
+    {
+      "code": "PRD-VER-04",
+      "item": "MFA unified-login test",
+      "status": "Done and tested",
+      "int": "INT-210",
+      "note": "Enrolled user, MFA policy with limited session, enrolment, full session; against real VBL."
+    },
+    {
+      "code": "PRD-VER-05",
+      "item": "Run Docker Compose end to end",
+      "status": "Black: built, cannot be tested here",
+      "int": "INT-207",
+      "note": "No Docker daemon here."
+    },
+    {
+      "code": "PRD-VER-06",
+      "item": "Run the nginx config",
+      "status": "Black: built, cannot be tested here",
+      "int": "INT-207",
+      "note": "No nginx here."
+    },
+    {
+      "code": "PRD-VER-07",
+      "item": "Production-mode full run on a real host",
+      "status": "Not executed: needs infrastructure or a third party",
+      "int": "-",
+      "note": "Needs a real host."
+    },
+    {
+      "code": "PRD-VER-08",
+      "item": "Upgrade/restart tests (kill -9)",
+      "status": "Partly done",
+      "int": "INT-188, INT-189",
+      "note": "Gateway proven; VBL/VTL own-store durability not (demo VBL is in memory)."
+    },
+    {
+      "code": "PRD-VER-09",
+      "item": "VBL --browser suite in the integrated tree",
+      "status": "Done and tested",
+      "int": "-",
+      "note": "VBL's own Chromium suite (backend/tests/browser_more_tools.py) ran in this tree: exit 0, \"all screens answered\"; log in tests/results/vbl-browser-suite.log."
+    },
+    {
+      "code": "PRD-VER-10",
+      "item": "Mutation-style negative testing",
+      "status": "Done and tested",
+      "int": "INT-187",
+      "note": "30 rules, all killed after closing 3 test gaps."
+    },
+    {
+      "code": "PRD-FLW-01",
+      "item": "VBL assessment-decision publisher",
+      "status": "Done in batch 1",
+      "int": "INT-130",
+      "note": ""
+    },
+    {
+      "code": "PRD-FLW-02",
+      "item": "VBL evidence-reference publisher",
+      "status": "Done in batch 1",
+      "int": "INT-131",
+      "note": ""
+    },
+    {
+      "code": "PRD-FLW-03",
+      "item": "VBL webhook enrichment",
+      "status": "Done and tested",
+      "int": "INT-159",
+      "note": "Service-account policy is still your decision."
+    },
+    {
+      "code": "PRD-FLW-04",
+      "item": "VTL submission/evidence bridge",
+      "status": "Black: built, cannot be tested here",
+      "int": "INT-161",
+      "note": "Real VTL emits only a 12-char hash; needs an approved original-file change."
+    },
+    {
+      "code": "PRD-FLW-05",
+      "item": "Attendance publishers",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "VBL exposes attendance per live session with no list to enumerate; needs a VBL route."
+    },
+    {
+      "code": "PRD-FLW-06",
+      "item": "Notification bridge",
+      "status": "Partly done",
+      "int": "INT-160",
+      "note": "Field mapping inferred (demo VBL has no notifications)."
+    },
+    {
+      "code": "PRD-FLW-07",
+      "item": "Competency reference sync",
+      "status": "Done in batch 1",
+      "int": "INT-132, INT-144",
+      "note": ""
+    },
+    {
+      "code": "PRD-FLW-08",
+      "item": "Poller hardening",
+      "status": "Done in batch 1",
+      "int": "INT-136",
+      "note": ""
+    },
+    {
+      "code": "PRD-FLW-09",
+      "item": "Reconciliation job",
+      "status": "Done in batch 1",
+      "int": "INT-133",
+      "note": ""
+    },
+    {
+      "code": "PRD-FLW-10",
+      "item": "Backfill tool",
+      "status": "Done in batch 1",
+      "int": "INT-133",
+      "note": "VBL exposes only the 200 most recent decisions per call."
+    },
+    {
+      "code": "PRD-PRT-01",
+      "item": "Portal simulator",
+      "status": "Done in batch 1",
+      "int": "INT-137",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRT-02",
+      "item": "Portal-issued SSO mode",
+      "status": "Done in batch 1",
+      "int": "INT-135",
+      "note": "Trainer sign-in needs a staff mapping in VBL."
+    },
+    {
+      "code": "PRD-PRT-03",
+      "item": "OIDC adapter",
+      "status": "Done and tested",
+      "int": "INT-190",
+      "note": "Tested against the in-repo provider and a real browser; no real IdP yet (your decision)."
+    },
+    {
+      "code": "PRD-PRT-04",
+      "item": "Portal contract test kit",
+      "status": "Done in batch 1",
+      "int": "INT-138",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRT-05",
+      "item": "Official unit list loader",
+      "status": "Done in batch 1",
+      "int": "INT-139",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRT-06",
+      "item": "Grade-return path",
+      "status": "Done in batch 1",
+      "int": "INT-143",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRT-07",
+      "item": "Account-lifecycle sync",
+      "status": "Done in batch 1",
+      "int": "INT-134",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRT-08",
+      "item": "Subdomain mode",
+      "status": "Done and tested",
+      "int": "INT-191",
+      "note": "Real DNS/TLS untested."
+    },
+    {
+      "code": "PRD-PRT-09",
+      "item": "Mono-repo packaging plan",
+      "status": "Done and tested",
+      "int": "INT-193",
+      "note": "Dry-run into a skeleton, not the real portal repo."
+    },
+    {
+      "code": "PRD-PRT-10",
+      "item": "Role-name reconciliation",
+      "status": "Done and tested",
+      "int": "INT-192",
+      "note": "The portal's real names are still needed."
+    },
+    {
+      "code": "PRD-SEC-01",
+      "item": "Encrypt secrets at rest",
+      "status": "Done in batch 1",
+      "int": "INT-128",
+      "note": "Key rotation now exercised end to end (INT-203)."
+    },
+    {
+      "code": "PRD-SEC-02",
+      "item": "Shared rate limiter and principal cache",
+      "status": "Done and tested",
+      "int": "INT-165",
+      "note": "Rate limiter shared; the principal cache is not (revocation does not use it)."
+    },
+    {
+      "code": "PRD-SEC-03",
+      "item": "Server-side revocation shared across replicas",
+      "status": "Partly done",
+      "int": "INT-166",
+      "note": "Instant shared revocation done; short-lived tokens with silent refresh not done."
+    },
+    {
+      "code": "PRD-SEC-04",
+      "item": "Tokens in httpOnly cookies",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "Needs edits to both lab frontends (original files)."
+    },
+    {
+      "code": "PRD-SEC-05",
+      "item": "Security headers audit",
+      "status": "Done in batch 1",
+      "int": "INT-140",
+      "note": "HSTS lives in nginx (not run here)."
+    },
+    {
+      "code": "PRD-SEC-06",
+      "item": "Dependency and supply-chain audit",
+      "status": "Done and tested",
+      "int": "INT-185",
+      "note": "No advisory database lookup (no internet)."
+    },
+    {
+      "code": "PRD-SEC-07",
+      "item": "Static analysis",
+      "status": "Done and tested",
+      "int": "INT-184",
+      "note": ""
+    },
+    {
+      "code": "PRD-SEC-08",
+      "item": "Fuzz and property tests",
+      "status": "Done and tested",
+      "int": "INT-186",
+      "note": ""
+    },
+    {
+      "code": "PRD-SEC-09",
+      "item": "Replay and clock-skew policy",
+      "status": "Done and tested",
+      "int": "INT-164",
+      "note": ""
+    },
+    {
+      "code": "PRD-SEC-10",
+      "item": "Admin-action step-up",
+      "status": "Done and tested",
+      "int": "INT-162",
+      "note": ""
+    },
+    {
+      "code": "PRD-SEC-11",
+      "item": "Abuse protection",
+      "status": "Done and tested",
+      "int": "INT-163",
+      "note": ""
+    },
+    {
+      "code": "PRD-SEC-12",
+      "item": "Penetration-test checklist and report template",
+      "status": "Partly done",
+      "int": "INT-202",
+      "note": "Kit and measured map done; the external test needs a third party."
+    },
+    {
+      "code": "PRD-SEC-13",
+      "item": "Secrets rotation runbook with tests",
+      "status": "Partly done",
+      "int": "INT-203",
+      "note": "Hot rotations exercised; restart-coordinated ones documented only."
+    },
+    {
+      "code": "PRD-OPS-01",
+      "item": "Metrics endpoint",
+      "status": "Done in batch 1",
+      "int": "INT-129, INT-178",
+      "note": ""
+    },
+    {
+      "code": "PRD-OPS-02",
+      "item": "Alert rules and dashboards",
+      "status": "Partly done",
+      "int": "INT-177",
+      "note": "Metrics and incident values verified; Prometheus/Grafana not run."
+    },
+    {
+      "code": "PRD-OPS-03",
+      "item": "Log pipeline",
+      "status": "Done and tested",
+      "int": "INT-168",
+      "note": "Labs' own logs do not carry the request id (originals)."
+    },
+    {
+      "code": "PRD-OPS-04",
+      "item": "Backup and restore",
+      "status": "Done and tested",
+      "int": "INT-171",
+      "note": ""
+    },
+    {
+      "code": "PRD-OPS-05",
+      "item": "Disaster-recovery runbook and drill",
+      "status": "Partly done",
+      "int": "INT-211",
+      "note": "Scripted drill passes; host rebuild and a human drill not done."
+    },
+    {
+      "code": "PRD-OPS-06",
+      "item": "Process supervision units",
+      "status": "Partly done",
+      "int": "INT-179",
+      "note": "Verified by systemd-analyze; not installed or rebooted."
+    },
+    {
+      "code": "PRD-OPS-07",
+      "item": "Graceful degradation page",
+      "status": "Done in batch 1",
+      "int": "INT-141",
+      "note": ""
+    },
+    {
+      "code": "PRD-OPS-08",
+      "item": "Zero-downtime reload",
+      "status": "Done and tested",
+      "int": "INT-167",
+      "note": ""
+    },
+    {
+      "code": "PRD-OPS-09",
+      "item": "Capacity plan",
+      "status": "Done and tested",
+      "int": "INT-183",
+      "note": "Numbers are for the build machine."
+    },
+    {
+      "code": "PRD-OPS-10",
+      "item": "Event-log retention and archival",
+      "status": "Partly done",
+      "int": "INT-173",
+      "note": "Archive and verify done; pruning not provided (policy decision)."
+    },
+    {
+      "code": "PRD-OPS-11",
+      "item": "Launcher for the other VBL workers",
+      "status": "Partly done",
+      "int": "INT-180",
+      "note": "Each started against a real DB; SMTP/portal/drop-folder delivery not exercised."
+    },
+    {
+      "code": "PRD-OPS-12",
+      "item": "Status page data feed",
+      "status": "Done in batch 1",
+      "int": "INT-145",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRF-01",
+      "item": "Load test suite",
+      "status": "Partly done",
+      "int": "INT-181, INT-209",
+      "note": "All 300 simultaneous sign-ins succeed; speed limited by VBL (about 19/s), last waits about 15 s; target host not tested."
+    },
+    {
+      "code": "PRD-PRF-02",
+      "item": "Proxy tuning",
+      "status": "Done and tested",
+      "int": "INT-170",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRF-03",
+      "item": "SQLite tuning and index review",
+      "status": "Done and tested",
+      "int": "INT-169",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRF-04",
+      "item": "Shell and home-page weight budget",
+      "status": "Done and tested",
+      "int": "INT-205",
+      "note": ""
+    },
+    {
+      "code": "PRD-PRF-05",
+      "item": "Soak test (24 h)",
+      "status": "Not executed: needs infrastructure or a third party",
+      "int": "INT-182",
+      "note": "Harness built; a 3-minute run done; 24 h not executed."
+    },
+    {
+      "code": "PRD-UXA-01",
+      "item": "Accessibility audit",
+      "status": "Partly done",
+      "int": "INT-204",
+      "note": "Automated audit done and defects fixed; no screen-reader pass."
+    },
+    {
+      "code": "PRD-UXA-02",
+      "item": "Mobile-first layout check",
+      "status": "Done and tested",
+      "int": "INT-204",
+      "note": "Home, help, admin and shell menu at 360 px."
+    },
+    {
+      "code": "PRD-UXA-03",
+      "item": "Multi-tab session behaviour",
+      "status": "Done in batch 1",
+      "int": "INT-142",
+      "note": ""
+    },
+    {
+      "code": "PRD-UXA-04",
+      "item": "Session-expiry warning",
+      "status": "Done in batch 1",
+      "int": "INT-146",
+      "note": ""
+    },
+    {
+      "code": "PRD-UXA-05",
+      "item": "Language support (English + Kiswahili)",
+      "status": "Partly done",
+      "int": "INT-156",
+      "note": "Kiswahili needs native-speaker review."
+    },
+    {
+      "code": "PRD-UXA-06",
+      "item": "Contextual lab switching",
+      "status": "Done and tested",
+      "int": "INT-154",
+      "note": ""
+    },
+    {
+      "code": "PRD-UXA-07",
+      "item": "First-run onboarding and help",
+      "status": "Done and tested",
+      "int": "INT-157",
+      "note": ""
+    },
+    {
+      "code": "PRD-UXA-08",
+      "item": "Admin console",
+      "status": "Done and tested",
+      "int": "INT-147, INT-208",
+      "note": ""
+    },
+    {
+      "code": "PRD-DAT-01",
+      "item": "Personal-data inventory",
+      "status": "Done and tested",
+      "int": "INT-176",
+      "note": "Legal review is yours."
+    },
+    {
+      "code": "PRD-DAT-02",
+      "item": "Retention and deletion tooling",
+      "status": "Partly done",
+      "int": "INT-175",
+      "note": "Event-log text retained (append-only); policy is yours."
+    },
+    {
+      "code": "PRD-DAT-03",
+      "item": "Data-subject export",
+      "status": "Done and tested",
+      "int": "INT-174",
+      "note": ""
+    },
+    {
+      "code": "PRD-DAT-04",
+      "item": "Consent and notice hooks",
+      "status": "Done and tested",
+      "int": "INT-158",
+      "note": "Wording is yours."
+    },
+    {
+      "code": "PRD-DAT-05",
+      "item": "Environment separation",
+      "status": "Done in batch 1",
+      "int": "INT-140",
+      "note": ""
+    },
+    {
+      "code": "PRD-DAT-06",
+      "item": "Audit-log export",
+      "status": "Done and tested",
+      "int": "INT-172",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-01",
+      "item": "CI pipeline",
+      "status": "Black: built, cannot be tested here",
+      "int": "INT-198",
+      "note": "No CI service here."
+    },
+    {
+      "code": "PRD-QLT-02",
+      "item": "Pre-merge preservation gate",
+      "status": "Done and tested",
+      "int": "INT-195",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-03",
+      "item": "Contract versioning policy",
+      "status": "Done and tested",
+      "int": "INT-194",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-04",
+      "item": "Coverage measurement",
+      "status": "Done and tested",
+      "int": "INT-199",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-05",
+      "item": "Chaos tests",
+      "status": "Done and tested",
+      "int": "INT-189",
+      "note": "Not in CI."
+    },
+    {
+      "code": "PRD-QLT-06",
+      "item": "Release process",
+      "status": "Done and tested",
+      "int": "INT-197",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-07",
+      "item": "Upstream-update procedure",
+      "status": "Done and tested",
+      "int": "INT-196",
+      "note": ""
+    },
+    {
+      "code": "PRD-QLT-08",
+      "item": "Documentation completeness pass",
+      "status": "Partly done",
+      "int": "INT-200",
+      "note": "Architecture diagrams as images not added."
+    },
+    {
+      "code": "PRD-QLT-09",
+      "item": "Gateway code split and typing",
+      "status": "Partly done",
+      "int": "INT-201",
+      "note": "New modules type-checked; gateway not split."
+    },
+    {
+      "code": "PRD-ORG-01",
+      "item": "VTL: full SHA-256 in submission.create",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "Needs your written approval (changes an original)."
+    },
+    {
+      "code": "PRD-ORG-02",
+      "item": "httpOnly cookies in both frontends",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "Needs your written approval."
+    },
+    {
+      "code": "PRD-ORG-03",
+      "item": "VTL VERSION to match batch 6",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "Cosmetic; needs approval."
+    },
+    {
+      "code": "PRD-ORG-04",
+      "item": "\"Return to platform home\" in lab headers",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "The injected shell already does this; native change needs approval."
+    },
+    {
+      "code": "PRD-ORG-05",
+      "item": "VTL accepts unified_id natively",
+      "status": "Not built: needs your decision or an original-file change",
+      "int": "-",
+      "note": "Gateway mapping already does this; native change needs approval."
+    }
+  ],
+  "findings": [
+    [
+      "Load test",
+      "300 simultaneous sign-ins failed 84% of the time (HTTP 503): the back of the pile outlived the 10-second upstream timeout, and each timeout also marked VBL unhealthy for everyone.",
+      "Fixed: sign-in admission queue (INT-209). Now 0% errors; the last of 300 waits about 15 s because VBL hashes passwords at about 19/s."
+    ],
+    [
+      "Load test",
+      "VBL refuses more than 20 sign-ins a minute from one address (VBL_LOGIN_IP_RATE). A campus behind one NAT address would hit this at lecture start.",
+      "Documented in the load results and capacity plan; VBL_LOGIN_IP_RATE is a VBL environment variable the launcher already passes through. No original file edited."
+    ],
+    [
+      "Accessibility audit",
+      "No visible focus ring on <select>; unstyled links and the skip link unreadable in dark mode; admin console had no h1; language select under 44 px; the admin console scrolled sideways at 360 px.",
+      "All fixed in platform.css / admin.html and now enforced by tests in light and dark mode."
+    ],
+    [
+      "systemd-analyze",
+      "StartLimitIntervalSec and StartLimitBurst were in the [Service] section, where systemd ignores them.",
+      "Fixed in the unit generator; verified clean."
+    ],
+    [
+      "Mutation testing",
+      "Three security rules could be removed without any test failing: the assessor-role rule (a test passed for the wrong reason), dashboard own-record scoping for staff, and the per-row hash check of an already-tampered audit log.",
+      "Tests added; all 30 mutations now killed."
+    ],
+    [
+      "My own test",
+      "A test I wrote appended text to the real vbl/backend/vbl/gateway.py through a symlink. The preservation gate caught it immediately.",
+      "File restored byte-for-byte from the uploaded archive and verified; the test now copies instead of linking, and a guard test asserts the originals are untouched after the file runs."
+    ],
+    [
+      "OIDC",
+      "The rate guard on JWKS refresh also blocked a legitimate key rollover that happened within 30 s of an earlier fetch.",
+      "Fixed: the guard now limits FORCED refreshes only; repeated unknown key ids still cannot flood the provider."
+    ],
+    [
+      "Session revocation",
+      "Putting the revoked-token check first changed a suspended account's answer from 403 to 401 and broke an existing test.",
+      "Moved after the account-state check; existing behaviour preserved, revocation still immediate."
+    ],
+    [
+      "Backup tool",
+      "Checking the audit chain by opening the backed-up database ran the schema on it and modified the very file being hashed.",
+      "The chain is now verified on a scratch copy."
+    ],
+    [
+      "Tooling",
+      "Node swallowed a --env-file flag meant for my script.",
+      "Flag renamed --envfile."
+    ],
+    [
+      "Test environment",
+      "Batch 1 browser tests were silently skipped here because Playwright was looked up in the wrong place; a Chromium was available all along.",
+      "Lookup widened (test files only). The browser suites now run, and VBL's own --browser suite also ran in the integrated tree."
+    ],
+    [
+      "Documentation",
+      "62 of 100 MAU_ settings were not in .env.example or any document.",
+      "Generated environment reference; the docs check now fails if a setting is undescribed or the reference is stale."
+    ],
+    [
+      "Router fuzz",
+      "A bearer token on any request makes the gateway ask VBL who it is; with VBL down it answers 503. This is correct, but the first version of the fuzz assertion called it a failure.",
+      "Assertion corrected; no request produced a 500 in 1,500 random requests."
+    ]
+  ],
+  "not_executed": [
+    [
+      "Docker Compose build and run; nginx -t, TLS, HTTPS redirect, WebSocket through TLS",
+      "No Docker daemon or nginx in the build environment.",
+      "PRD-VER-05, PRD-VER-06",
+      "Run docker compose up and nginx -t on the real host."
+    ],
+    [
+      "Production-mode run on a real host, systemd install and reboot survival",
+      "No real host or running systemd.",
+      "PRD-VER-07, PRD-OPS-06",
+      "Install deployment/systemd units and reboot."
+    ],
+    [
+      "24-hour soak",
+      "A session cannot run 24 hours; a 3-minute soak was run.",
+      "PRD-PRF-05",
+      "node tools/load/soak.mjs --minutes 1440 on the target."
+    ],
+    [
+      "Load on the target host at the real user count",
+      "Only the build machine was available.",
+      "PRD-PRF-01, PRD-OPS-09",
+      "node tools/load/run-local.mjs --signins N on the target; then capacity.mjs."
+    ],
+    [
+      "CI pipelines running on GitHub or GitLab",
+      "No CI service.",
+      "PRD-QLT-01",
+      "Push; the pipelines reference only real commands (checked)."
+    ],
+    [
+      "Prometheus loading the rules, firing and notifying; Grafana importing the dashboard",
+      "No Prometheus/Grafana/Alertmanager.",
+      "PRD-OPS-02",
+      "Load deployment/monitoring/ on the monitoring host."
+    ],
+    [
+      "A real OIDC identity provider",
+      "None reachable; the in-repo provider was used.",
+      "PRD-PRT-03",
+      "Point MAU_OIDC_* at the portal IdP."
+    ],
+    [
+      "The real main portal",
+      "It does not exist yet; the simulator stands in.",
+      "PRD-PRT-*",
+      "Use tools/contract-kit and the merge kit when it does."
+    ],
+    [
+      "Real SMTP delivery, portal sync target, roster drop folder for the VBL workers",
+      "No SMTP server, portal or roster source.",
+      "PRD-OPS-11",
+      "Set SMTP_HOST, PORTAL_WEBHOOK_URL, VBL_SIS_DROP_DIR."
+    ],
+    [
+      "Screen-reader testing and a manual WCAG 2.2 AA review",
+      "Needs a person with assistive technology.",
+      "PRD-UXA-01",
+      "NVDA/VoiceOver pass using the audit checklist."
+    ],
+    [
+      "Kiswahili translation review",
+      "Needs a native speaker.",
+      "PRD-UXA-05",
+      "Have i18n.js reviewed."
+    ],
+    [
+      "External penetration test",
+      "Needs a third party.",
+      "PRD-SEC-12",
+      "Hand over documentation/security/PENTEST_CHECKLIST.md."
+    ],
+    [
+      "Whole-host disaster-recovery drill by the people who will do it",
+      "Needs real infrastructure and people.",
+      "PRD-OPS-05",
+      "Follow documentation/operations/DISASTER_RECOVERY.md and time it."
+    ],
+    [
+      "VBL and VTL own-store durability under kill -9",
+      "Demo VBL keeps data in memory; VTL store is theirs.",
+      "PRD-VER-08",
+      "Repeat tests/integration/batch2-resilience.test.mjs with VBL on a file database."
+    ],
+    [
+      "Vulnerability-database lookup of the SBOM",
+      "No internet.",
+      "PRD-SEC-06",
+      "Feed documentation/security/SBOM.cdx.json to an advisory scanner."
+    ],
+    [
+      "Calendar-app import of the .ics feed; Firefox and Safari",
+      "Only Chromium available.",
+      "INT-152, INT-206",
+      "Import into Google/Outlook/Apple; run the browser suite in other engines."
+    ]
+  ]
+}

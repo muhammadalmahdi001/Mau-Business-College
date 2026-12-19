@@ -1,0 +1,80 @@
+{
+  "at": "2026-11-06T03:06:24.769Z",
+  "host": "linux",
+  "node": "v22.23.4",
+  "note": "measured on the build machine; not a statement about any other host",
+  "results": [
+    {
+      "name": "login_storm",
+      "concurrency": 300,
+      "seconds": 15.98,
+      "requests": 300,
+      "ok": 300,
+      "error_rate": 0,
+      "errors": {},
+      "rps": 18.8,
+      "p50_ms": 8715,
+      "p95_ms": 15631.6,
+      "p99_ms": 15904.7,
+      "max_ms": 15908.4
+    },
+    {
+      "name": "event_ingest",
+      "concurrency": 20,
+      "seconds": 4.02,
+      "requests": 2773,
+      "ok": 2773,
+      "error_rate": 0,
+      "errors": {},
+      "rps": 690.1,
+      "p50_ms": 26.7,
+      "p95_ms": 48.2,
+      "p99_ms": 66.5,
+      "max_ms": 162.2
+    },
+    {
+      "name": "mixed_traffic",
+      "concurrency": 30,
+      "seconds": 4.01,
+      "requests": 4986,
+      "ok": 4986,
+      "error_rate": 0,
+      "errors": {},
+      "rps": 1242.2,
+      "p50_ms": 21.1,
+      "p95_ms": 44.9,
+      "p99_ms": 65.4,
+      "max_ms": 133.6
+    },
+    {
+      "name": "websocket_collab",
+      "concurrency": 60,
+      "seconds": 0.21,
+      "requests": 120,
+      "ok": 120,
+      "error_rate": 0,
+      "errors": {},
+      "rps": 566,
+      "p50_ms": 89.3,
+      "p95_ms": 115.2,
+      "p99_ms": 116.8,
+      "max_ms": 117.1
+    },
+    {
+      "name": "login_storm_vbl_default_limit",
+      "concurrency": 300,
+      "seconds": 1.9,
+      "requests": 300,
+      "ok": 19,
+      "error_rate": 0.9367,
+      "errors": {
+        "429": 281
+      },
+      "rps": 158.1,
+      "p50_ms": 1105.9,
+      "p95_ms": 1279,
+      "p99_ms": 1279,
+      "max_ms": 1279
+    }
+  ]
+}

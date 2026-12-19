@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mau.data.timetable.event.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timetable_id",
+    "title",
+    "starts_at",
+    "ends_at",
+    "status"
+  ],
+  "properties": {
+    "timetable_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9_.:@/-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cohort_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "unit_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_.:-]+$"
+    },
+    "location": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "lab": {
+      "enum": [
+        "vbl",
+        "vtl"
+      ]
+    },
+    "status": {
+      "enum": [
+        "scheduled",
+        "cancelled",
+        "moved"
+      ]
+    }
+  }
+}

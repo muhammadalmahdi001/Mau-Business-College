@@ -1,0 +1,13 @@
+{
+  "suite": "VTL original (node --test tests/*.test.mjs)",
+  "executed": true,
+  "exit_code": 0,
+  "tests_run": 591,
+  "passed": 591,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "status": "passed",
+  "seconds": 53,
+  "finished_at": "2026-12-17T20:16:15.022Z"
+}

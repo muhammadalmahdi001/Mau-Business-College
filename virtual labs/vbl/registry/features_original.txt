@@ -1,0 +1,155 @@
+VB001|Virtual Company Generator
+VB002|Company Profile
+VB003|Organization Structure
+VB004|Employee Directory
+VB005|Customer Database
+VB006|Supplier Database
+VB007|Product & Service Catalogue
+BM001|Business Planning Laboratory
+BM002|Business Model Canvas
+BM003|Market Research Laboratory
+BM004|SWOT Analysis
+BM005|PESTEL Analysis
+BM010|CRM
+BM011|Sales Quotation
+BM012|Sales Order
+BM013|Invoice
+BM014|Customer Complaints
+BM020|Purchase Requisition
+BM021|Request for Quotation
+BM022|Supplier Evaluation
+BM023|Purchase Order
+BM024|Goods Received
+BM025|Procurement Exceptions
+BM030|Inventory Management
+BM031|Reorder System
+BM032|Stock Reconciliation
+BM040|Marketing Campaign Builder
+BM041|Campaign Simulator
+BM042|Marketing Report
+BM050|Recruitment
+BM051|Employee Onboarding
+BM052|Leave Management
+BM053|Performance Management
+BM054|HR Scenario Engine
+BM060|Business Email
+BM061|Business Letter
+BM062|Memo
+BM063|Report Writing
+BM064|Meeting Management
+BM065|Presentation
+BM070|Management Dashboard
+BM071|Management Problem
+BM072|Decision Submission
+BM073|Decision Consequence Engine
+AC001|Accounting Company Setup
+AC010|Invoice Processing
+AC011|Receipt Processing
+AC012|Credit Note
+AC013|Debit Note
+AC014|Purchase Order (Accounting)
+AC015|Delivery Note
+AC016|Expense Claim
+AC017|Bank Statement
+AC020|Chart of Accounts
+AC021|Journal Entry
+AC022|General Ledger
+AC023|Trial Balance
+AC024|Accounting Errors
+AC030|Customer Invoice
+AC031|Customer Payment
+AC032|Customer Statement
+AC033|Receivables Ageing
+AC034|Bad Debt Scenario
+AC040|Supplier Invoice
+AC041|Supplier Payment
+AC042|Supplier Statement
+AC043|Payables Ageing
+AC044|Supplier Reconciliation
+AC050|Cashbook
+AC051|Bank Transactions
+AC052|Bank Reconciliation
+AC053|Bank Error Scenario
+AC060|Petty Cash Transactions
+AC061|Imprest Management
+AC062|Petty Cash Reconciliation
+AC063|Petty Cash Exception
+AC070|Employee Payroll Database
+AC071|Payroll Processing
+AC072|Payroll Adjustments
+AC073|Payroll Accounting
+AC080|Asset Register
+AC081|Asset Acquisition
+AC082|Depreciation
+AC083|Asset Transfer
+AC084|Asset Disposal
+AC085|Asset Reconciliation
+AC090|Inventory Transactions
+AC091|Inventory Reconciliation
+AC092|Inventory Valuation
+AC093|Inventory Adjustment
+AC100|Statement of Profit/Loss
+AC101|Statement of Financial Position
+AC102|Supporting Schedules
+AC103|Financial Statement Review
+AC110|Sales Budget
+AC111|Purchases Budget
+AC112|Expense Budget
+AC113|Cash Budget
+AC114|Budget Variance
+AC120|Ratio Analysis
+AC121|Trend Analysis
+AC122|Profitability Analysis
+AC123|Liquidity Analysis
+AC124|Efficiency Analysis
+AC125|Management Report
+AC130|Control Environment
+AC131|Segregation of Duties
+AC132|Authorization Controls
+AC133|Documentation Controls
+AC134|Exception Detection
+AC135|Internal Control Scenario
+SC001|Scenario Builder
+SC002|Random Scenario Generator
+SC003|Difficulty Levels
+SC004|Deadline Engine
+SC005|Competing Tasks
+SC006|Unexpected Events
+SC007|Consequence Engine
+AI001|AI Customer
+AI002|AI Supplier
+AI003|AI Manager
+AI004|AI Employee
+AI005|AI Client
+AI006|AI Roleplay Assessment
+CE001|Competency Registry
+CE002|Competency Mapping
+CE003|Competency Status
+CE010|Evidence Capture
+CE011|Evidence Authenticity
+CE012|Evidence Portfolio
+CE013|Evidence Export
+AS001|Assessment Rubric Engine
+AS002|Assessor Dashboard
+AS003|Assessment Review
+AS004|Resubmission
+AS005|Assessment Audit Trail
+AT001|Attachment Placement
+AT002|Digital Logbook
+AT003|Employer Portal
+AT004|Attachment Competency Mapping
+VB100|Team Company
+VB101|Department Communication
+VB102|Interdepartmental Workflow
+AD001|Student Dashboard
+AD002|Trainer Dashboard
+AD003|Programme Dashboard
+AD004|Practical Skills Analytics
+AD010|Programme Manager
+AD011|Scenario Library
+AD012|Curriculum Mapping
+SEC001|Role-Based Access
+SEC002|Audit Logs
+SEC003|Assessment Locking
+SEC004|Evidence Versioning
+SEC005|Data Isolation

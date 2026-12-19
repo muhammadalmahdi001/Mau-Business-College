@@ -1,0 +1,19 @@
+{
+  "name": "MAU Virtual Technology Lab",
+  "short_name": "MAU VTL",
+  "description": "Practise workplace skills in simulated labs, with tracks, quizzes, review and a portfolio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F5EF",
+  "theme_color": "#1B3A4B",
+  "categories": ["education"],
+  "icons": [
+    { "src": "mau-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "mau-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "mau-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

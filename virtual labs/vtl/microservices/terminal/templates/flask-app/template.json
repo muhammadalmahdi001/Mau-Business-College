@@ -1,0 +1,1 @@
+{ "title": "Flask web app", "summary": "A small Python web app with a page, a JSON API and tests. Install the web-python set, run it, press Preview.", "needs": ["web-python"], "run": "python app.py", "tags": ["python", "web"] }

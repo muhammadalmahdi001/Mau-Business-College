@@ -1,0 +1,7 @@
+[Unit]
+Description=MAU Virtual Practical Platform
+Wants=mau-vbl.service mau-vtl.service mau-gateway.service mau-vbl-webhooks.service
+After=network-online.target
+
+[Install]
+WantedBy=multi-user.target

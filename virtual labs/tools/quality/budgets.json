@@ -1,0 +1,18 @@
+{
+  "_note": "Measured with tests/browser/a11y-perf.test.mjs in headless Chromium; budgets are the measured value plus headroom. Re-measure on the real target before relying on the timings. Budgets re-baselined for the MAU look: bundled fonts, the college logo and the sign-in photo.",
+  "home_signin": {
+    "max_requests": 18,
+    "max_bytes": 300000,
+    "max_interactive_ms_throttled": 3000
+  },
+  "home_signed_in_extra_requests": 12,
+  "shell": {
+    "max_bytes": 10000
+  },
+  "throttle": {
+    "cpu_slowdown": 4,
+    "down_kbps": 1600,
+    "up_kbps": 750,
+    "rtt_ms": 150
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "event_id": "example-competency-reference-0001",
+  "type": "competency.reference",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "competency_ref": {
+      "code": "ICT-C-001",
+      "title": "Terminate a cable",
+      "unit_code": "ICT-U01",
+      "programme_code": "PROG-ICT"
+    },
+    "source_system": "vtl",
+    "source_code": "NET-C-12"
+  }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "backlogId": "BL-001",
+  "title": "Real router/switch configuration against physical devices",
+  "originalReason": "Needs hardware; IPL-020 and IPL-101..113 are simulators only",
+  "builtAs": "IPL-301"
+ },
+ {
+  "backlogId": "BL-002",
+  "title": "Wireless site-survey with measured RSSI",
+  "originalReason": "Needs a survey instrument and a physical site",
+  "builtAs": "IPL-302"
+ },
+ {
+  "backlogId": "BL-003",
+  "title": "Guided OS installation on real machines",
+  "originalReason": "Physical hardware and a trainer are required",
+  "builtAs": "ICTL-301"
+ },
+ {
+  "backlogId": "BL-004",
+  "title": "Full SQL dialect beyond SELECT (DDL, joins with subqueries, transactions)",
+  "originalReason": "SDL-103 covers a declared subset only",
+  "builtAs": "SDL-301"
+ },
+ {
+  "backlogId": "BL-005",
+  "title": "Real-time collaborative code editing",
+  "originalReason": "Needs a websocket/CRDT layer; the server is request/response only",
+  "builtAs": "SDL-302"
+ },
+ {
+  "backlogId": "BL-006",
+  "title": "Live vulnerability scanning of authorised targets",
+  "originalReason": "Deliberately not implemented; needs a legal scope-of-work process",
+  "builtAs": "CYB-301"
+ },
+ {
+  "backlogId": "BL-007",
+  "title": "Neural-network training beyond small teaching models",
+  "originalReason": "No GPU or ML runtime in a zero-dependency build",
+  "builtAs": "AIL-301"
+ },
+ {
+  "backlogId": "BL-008",
+  "title": "Cash handling and till reconciliation with real currency",
+  "originalReason": "Physical workplace task",
+  "builtAs": "BNK-301"
+ },
+ {
+  "backlogId": "BL-009",
+  "title": "Physical archive scanning and conservation",
+  "originalReason": "Needs scanners and a records room",
+  "builtAs": "RM-301"
+ },
+ {
+  "backlogId": "BL-010",
+  "title": "Production connector to the main school portal",
+  "originalReason": "Portal side is unknown; signed routes, JWT exchange and OpenAPI are ready but untested against the real portal",
+  "builtAs": "PTL-301"
+ },
+ {
+  "backlogId": "BL-011",
+  "title": "Unit-of-competency mapping to the CDACC standard",
+  "originalReason": "The master spec and unit inventory were not in the batch 1 zip",
+  "builtAs": "PTL-302"
+ },
+ {
+  "backlogId": "BL-012",
+  "title": "Employer e-signature of logbooks",
+  "originalReason": "Needs an identity provider and legal sign-off rules",
+  "builtAs": "ATT-301"
+ },
+ {
+  "backlogId": "BL-013",
+  "title": "Email/SMS delivery of outbox messages",
+  "originalReason": "AUT-104 dispatches to a webhook; no SMTP or SMS gateway credentials exist",
+  "builtAs": "AUT-301"
+ },
+ {
+  "backlogId": "BL-014",
+  "title": "CMYK colour-managed proofing with ICC profiles",
+  "originalReason": "GDL-101 gives a naive conversion only",
+  "builtAs": "GDL-301"
+ },
+ {
+  "backlogId": "BL-015",
+  "title": "Timetable soft constraints (minimise gaps, travel between buildings, lecturer preferences) with local search",
+  "originalReason": "AUT-201 solves hard constraints exactly; soft-preference optimisation is not written",
+  "builtAs": "AUT-302"
+ },
+ {
+  "backlogId": "BL-016",
+  "title": "Live exam proctoring (webcam, screen and browser-lock monitoring)",
+  "originalReason": "Needs client-side software, camera access and a privacy impact assessment",
+  "builtAs": "AUT-303"
+ },
+ {
+  "backlogId": "BL-017",
+  "title": "LTI 1.3 ID-token signature verification against the platform JWKS",
+  "originalReason": "PTL-202 validates claims only; fetching the platform public keys needs outbound network",
+  "builtAs": "PTL-303"
+ },
+ {
+  "backlogId": "BL-018",
+  "title": "Mobile-money / payment-gateway sandbox (STK-push style flows)",
+  "originalReason": "Needs provider credentials and callbacks from an external gateway",
+  "builtAs": "BNK-302"
+ },
+ {
+  "backlogId": "BL-019",
+  "title": "Hardware-assisted ECC / SMART disk-health ingestion from real machines",
+  "originalReason": "Needs agents on physical hardware",
+  "builtAs": "ICTL-302"
+ },
+ {
+  "backlogId": "BL-020",
+  "title": "Scanner-verified barcode and RFID tracking of physical files",
+  "originalReason": "RM-204 generates Code 128; scanning and RFID readers are physical devices",
+  "builtAs": "RM-302"
+ }
+]

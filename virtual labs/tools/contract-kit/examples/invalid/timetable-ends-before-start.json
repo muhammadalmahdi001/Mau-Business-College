@@ -1,0 +1,19 @@
+{
+  "event_id": "example-timetable-event-0001",
+  "type": "timetable.event",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "timetable_id": "TT-1",
+    "title": "Practical session",
+    "starts_at": "2026-02-02T08:00:00Z",
+    "ends_at": "2026-02-02T07:00:00Z",
+    "cohort_id": "COH-2026-A",
+    "unit_ref": "ICT-U01",
+    "location": "Lab 2",
+    "lab": "vtl",
+    "status": "scheduled"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:2fed9474-15ec-4587-bcf6-99704f0acdcc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-05T02:02:00.709Z",
+    "component": {
+      "type": "application",
+      "name": "mau-virtual-practical-platform",
+      "version": "1.0.0-int1"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "gateway",
+      "name": "mau-integration-gateway",
+      "version": "1.0.0-int1",
+      "description": "gateway, shared code, launcher and tools (Node built-ins only)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c6e45d6eb0b0e1c762a07bf0582e3432834487194177653b448e3e6ed038533"
+        }
+      ],
+      "properties": [
+        {
+          "name": "third_party_runtime_imports",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "vbl",
+      "name": "virtual-business-lab",
+      "description": "original, preserved byte-for-byte",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14d93a7b21755725cc2c4f6125a9e5d52e847726ca5d2c7da2b9574f5a69b503"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "vtl",
+      "name": "virtual-technology-lab",
+      "version": "6.0.0-batch6",
+      "description": "original, preserved byte-for-byte; declares no dependencies",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0b653ba83e50d51229b9d46c2772d55975998aa894ee24f1869d9cf8bf2cd0a"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "node",
+      "name": "nodejs",
+      "version": "22.23.4",
+      "description": "runtime; needs node:sqlite (Node 22+) for the gateway"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi-cryptography",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "scope": "optional",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "properties": [
+        {
+          "name": "declared",
+          "value": "cryptography>=42.0"
+        },
+        {
+          "name": "pinned",
+          "value": "false"
+        },
+        {
+          "name": "declared_in",
+          "value": "vbl/backend/requirements-security.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pypi-reportlab",
+      "name": "reportlab",
+      "version": "5.0.1",
+      "scope": "optional",
+      "purl": "pkg:pypi/reportlab@5.0.1",
+      "properties": [
+        {
+          "name": "declared",
+          "value": "reportlab>=4.0"
+        },
+        {
+          "name": "pinned",
+          "value": "false"
+        },
+        {
+          "name": "declared_in",
+          "value": "vbl/backend/requirements-pdf.txt"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "vbl",
+      "dependsOn": [
+        "pypi-cryptography",
+        "pypi-reportlab"
+      ]
+    }
+  ]
+}

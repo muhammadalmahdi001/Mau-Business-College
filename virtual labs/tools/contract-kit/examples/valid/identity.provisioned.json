@@ -1,0 +1,14 @@
+{
+  "event_id": "example-identity-provisioned-0001",
+  "type": "identity.provisioned",
+  "version": "v1",
+  "source": "portal",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "unified_id": "mp_0001",
+    "role": "student",
+    "portal_user_id": "P-1001",
+    "account_status": "active"
+  }
+}

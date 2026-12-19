@@ -1,0 +1,12 @@
+{
+  "event_id": "example-service-health-0001",
+  "type": "service.health",
+  "version": "v1",
+  "source": "gateway",
+  "occurred_at": "2026-02-02T08:00:00Z",
+  "institution_code": "DEMO",
+  "data": {
+    "service": "vtl",
+    "status": "up"
+  }
+}

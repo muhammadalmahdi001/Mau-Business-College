@@ -1,0 +1,1526 @@
+[
+  {
+    "code": "INT-101",
+    "name": "Unified gateway and single-origin routing (VBL at original paths, /vtl, /api/v1/{vbl,vtl,integration}, /health)",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "INT-008",
+      "INT-010"
+    ],
+    "tests": [
+      "routing: platform home",
+      "original frontend assets",
+      "VTL real-time collaboration websocket"
+    ]
+  },
+  {
+    "code": "INT-102",
+    "name": "Root launcher: coordinated and per-subsystem start, health wait, supervised restart, status/stop, graceful shutdown",
+    "location": "launcher/platform.mjs",
+    "requirements": [
+      "INT-009"
+    ],
+    "tests": [
+      "graceful shutdown",
+      "independent startup"
+    ]
+  },
+  {
+    "code": "INT-103",
+    "name": "Independent failure handling: 503 for the dead subsystem only, other keeps serving, recovery without restart",
+    "location": "integration/gateway/gateway.mjs; integration/health/health.mjs",
+    "requirements": [
+      "INT-010"
+    ],
+    "tests": [
+      "VTL goes down",
+      "VTL comes back",
+      "VBL goes down",
+      "both subsystems down"
+    ]
+  },
+  {
+    "code": "INT-104",
+    "name": "Platform health: /health/live, /ready, /services, /vbl, /vtl, /integration with active probing",
+    "location": "integration/health/health.mjs",
+    "requirements": [
+      "INT-009"
+    ],
+    "tests": [
+      "VBL, VTL and the gateway all start"
+    ]
+  },
+  {
+    "code": "INT-105",
+    "name": "Unified sign-in: VBL credentials accepted, gateway-issued assertion exchanged at VTL's own SSO route; VBL and VTL logins untouched",
+    "location": "integration/sso/sso.mjs",
+    "requirements": [
+      "INT-013"
+    ],
+    "tests": [
+      "unified login: one sign-in",
+      "VBL keeps its own sign-in untouched",
+      "VTL verifies SSO assertions"
+    ]
+  },
+  {
+    "code": "INT-106",
+    "name": "Explicit role-mapping contract with default-deny and no escalation by equivalence",
+    "location": "integration/authentication/roles.mjs",
+    "requirements": [
+      "INT-014"
+    ],
+    "tests": [
+      "role mapping contract",
+      "default-deny",
+      "role contract: default deny"
+    ]
+  },
+  {
+    "code": "INT-107",
+    "name": "Identity map with immutable identifiers (portal/VBL/VTL ids, registration number, institution, cohort, programme, status)",
+    "location": "integration/identity-mapping/store.mjs",
+    "requirements": [
+      "INT-011",
+      "INT-012"
+    ],
+    "tests": [
+      "identity mapping: stable immutable ids"
+    ]
+  },
+  {
+    "code": "INT-108",
+    "name": "Administrative identity provisioning API (VBL tenant isolation decides visibility; overrides platform-admin only)",
+    "location": "integration/sso/sso.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "INT-011",
+      "INT-012"
+    ],
+    "tests": [
+      "identity provisioning",
+      "VTL admin override"
+    ]
+  },
+  {
+    "code": "INT-109",
+    "name": "Logout coordination across both labs with VTL token revocation at the gateway",
+    "location": "integration/sso/sso.mjs",
+    "requirements": [
+      "INT-013"
+    ],
+    "tests": [
+      "logout coordination"
+    ]
+  },
+  {
+    "code": "INT-110",
+    "name": "Event bus: unique ids, idempotent publish, HMAC signing, replay window, nonce rejection, conflict detection, durable event log",
+    "location": "integration/event-bus/bus.mjs",
+    "requirements": [
+      "INT-023"
+    ],
+    "tests": [
+      "signed event is accepted",
+      "same event_id with different content",
+      "signature security"
+    ]
+  },
+  {
+    "code": "INT-111",
+    "name": "Signed delivery to subscribers with exponential backoff, dead-letter queue, requeue and acknowledgement",
+    "location": "integration/event-bus/bus.mjs",
+    "requirements": [
+      "INT-023"
+    ],
+    "tests": [
+      "subscriptions deliver signed events",
+      "backoff grows exponentially"
+    ]
+  },
+  {
+    "code": "INT-112",
+    "name": "Versioned JSON-Schema contracts (v1) for identity, SSO, provisioning, references, competency, assessment, evidence, attendance, notification, timetable, health",
+    "location": "shared/schemas; integration/api-contracts/v1",
+    "requirements": [
+      "INT-022"
+    ],
+    "tests": [
+      "contract validation",
+      "schema validator",
+      "every event type has a data contract"
+    ]
+  },
+  {
+    "code": "INT-113",
+    "name": "Assessment result exchange preserving practice/formative/summative/competency decision/official distinction",
+    "location": "integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-018"
+    ],
+    "tests": [
+      "assessment exchange keeps"
+    ]
+  },
+  {
+    "code": "INT-114",
+    "name": "Evidence reference exchange: immutable versions, SHA-256 integrity, references only (no second evidence store)",
+    "location": "integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-017"
+    ],
+    "tests": [
+      "evidence references"
+    ]
+  },
+  {
+    "code": "INT-115",
+    "name": "Notification exchange with logical de-duplication",
+    "location": "integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-019"
+    ],
+    "tests": [
+      "notifications are not duplicated"
+    ]
+  },
+  {
+    "code": "INT-116",
+    "name": "Attendance exchange by reference (neither lab's attendance records replaced)",
+    "location": "integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-020"
+    ],
+    "tests": [
+      "signature security",
+      "authority matrix"
+    ]
+  },
+  {
+    "code": "INT-117",
+    "name": "Timetable consumption with the main portal as sole authority",
+    "location": "integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-021"
+    ],
+    "tests": [
+      "timetable: only the portal"
+    ]
+  },
+  {
+    "code": "INT-118",
+    "name": "Competency reference contract with source system preserved",
+    "location": "shared/schemas/definitions.mjs; integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "INT-016"
+    ],
+    "tests": [
+      "authority matrix"
+    ]
+  },
+  {
+    "code": "INT-119",
+    "name": "Data-driven practical-environment resolver (unit references decide which labs apply)",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "INT-015"
+    ],
+    "tests": [
+      "environments are data-driven"
+    ]
+  },
+  {
+    "code": "INT-120",
+    "name": "Common navigation shell injected into both frontends without modifying their files",
+    "location": "integration/gateway/public/shell.js; gateway.mjs",
+    "requirements": [
+      "Section 10"
+    ],
+    "tests": [
+      "routing: platform home"
+    ],
+    "partial": "Injection into VBL and VTL HTML is verified; interactive behaviour of the shell and home page was not exercised in a browser."
+  },
+  {
+    "code": "INT-121",
+    "name": "Platform home page with unified sign-in and lab launcher",
+    "location": "integration/gateway/public/index.html, platform.js",
+    "requirements": [
+      "Section 10"
+    ],
+    "tests": [
+      "routing: platform home"
+    ],
+    "partial": "Served and syntax-checked; not exercised in a browser."
+  },
+  {
+    "code": "INT-122",
+    "name": "Hash-chained append-only integration audit log with verification",
+    "location": "integration/audit/audit.mjs",
+    "requirements": [
+      "INT-007"
+    ],
+    "tests": [
+      "audit trail",
+      "store + audit"
+    ]
+  },
+  {
+    "code": "INT-123",
+    "name": "VBL webhook ingest (VBL's X-VBL-Signature scheme, per-institution secrets, de-duplication) - verified with a live VBL delivery",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "INT-024"
+    ],
+    "tests": [
+      "LIVE VBL webhook delivery",
+      "VBL webhook ingest verifies"
+    ]
+  },
+  {
+    "code": "INT-124",
+    "name": "VTL roster provisioning and event-feed polling through VTL's own signed portal routes; VTL competency decisions relayed as contract events, raw VTL events kept as references",
+    "location": "integration/gateway/gateway.mjs; integration/event-bus/bus.mjs",
+    "requirements": [
+      "INT-024"
+    ],
+    "tests": [
+      "VTL roster provisioning",
+      "REAL VTL work flows"
+    ]
+  },
+  {
+    "code": "INT-125",
+    "name": "Security controls: token refusal, rate limiting, cross-student and cross-institution isolation, CSP, request hygiene",
+    "location": "integration/gateway/gateway.mjs; shared/utilities",
+    "requirements": [
+      "INT-029"
+    ],
+    "tests": [
+      "unauthorized access",
+      "expired token",
+      "cross-student",
+      "cross-institution",
+      "role escalation",
+      "rate limiting",
+      "request hygiene",
+      "security headers"
+    ]
+  },
+  {
+    "code": "INT-126",
+    "name": "End-to-end unified journey (one sign-in, real VBL and VTL work)",
+    "location": "tests/end-to-end",
+    "requirements": [
+      "INT-015"
+    ],
+    "tests": [
+      "E2E: one sign-in",
+      "E2E: a student cannot",
+      "E2E: a trainer session"
+    ]
+  },
+  {
+    "code": "INT-127",
+    "name": "Docker, Compose and nginx deployment assets",
+    "location": "docker-compose.yml; deployment/",
+    "requirements": [
+      "Section 13"
+    ],
+    "tests": [],
+    "partial": "Written but NOT executed: no Docker daemon or nginx was available in the build environment."
+  },
+  {
+    "code": "INT-128",
+    "name": "Encryption at rest for subscriber and webhook secrets (AES-256-GCM, key from MAU_SECRETS_KEY), key rotation, plaintext inspector",
+    "location": "integration/secrets/secretbox.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-SEC-01"
+    ],
+    "tests": [
+      "INT-128 secret box",
+      "INT-128 key rotation",
+      "INT-128 bus seals"
+    ]
+  },
+  {
+    "code": "INT-129",
+    "name": "Prometheus /metrics: requests, latency, deliveries, event lag, service up, login denials, publisher/poller failures; fixed labels, token-protected, off in production without a token",
+    "location": "integration/observability/metrics.mjs",
+    "requirements": [
+      "PRD-OPS-01"
+    ],
+    "tests": [
+      "INT-129 metrics",
+      "OPS-01: /metrics needs its token",
+      "OPS-01: in production"
+    ]
+  },
+  {
+    "code": "INT-130",
+    "name": "VBL assessment-decision publisher: decided attempts to assessment.result (competency_decision, official=false) through VBL's authenticated read API; no VBL file changed",
+    "location": "integration/publishers/vbl-publisher.mjs",
+    "requirements": [
+      "PRD-FLW-01"
+    ],
+    "tests": [
+      "FLW-01/02",
+      "FLW-01: a Not-Yet-Competent"
+    ],
+    "partial": "automatic timer loop (start/back-off) and several service accounts are not exercised by a test; manual runs are"
+  },
+  {
+    "code": "INT-131",
+    "name": "VBL evidence-reference publisher: pointer, version and VBL's full 64-hex hash per evidence version; content is never copied",
+    "location": "integration/publishers/vbl-publisher.mjs",
+    "requirements": [
+      "PRD-FLW-02"
+    ],
+    "tests": [
+      "FLW-01/02"
+    ]
+  },
+  {
+    "code": "INT-132",
+    "name": "VBL competency-reference publisher (provisional lab codes)",
+    "location": "integration/publishers/vbl-publisher.mjs",
+    "requirements": [
+      "PRD-FLW-07"
+    ],
+    "tests": [
+      "FLW-07"
+    ]
+  },
+  {
+    "code": "INT-133",
+    "name": "Reconciliation (VBL decided vs gateway) and idempotent backfill, with admin endpoints",
+    "location": "integration/publishers/vbl-publisher.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-FLW-09",
+      "PRD-FLW-10"
+    ],
+    "tests": [
+      "FLW-09",
+      "FLW-10"
+    ],
+    "partial": "VBL exposes only its 200 most recent decisions per call, so older history is not reachable; the report says so"
+  },
+  {
+    "code": "INT-134",
+    "name": "Account-lifecycle sync: portal suspend/close/reactivate updates the identity map and ends every known VBL and VTL session at once",
+    "location": "integration/lifecycle/lifecycle.mjs; integration/sso/sso.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-PRT-07"
+    ],
+    "tests": [
+      "PRT-07: a portal suspension",
+      "PRT-07: closing"
+    ],
+    "partial": "sessions the gateway never saw (direct VBL logins that never touched the gateway) are not covered"
+  },
+  {
+    "code": "INT-135",
+    "name": "Portal-issued sign-in: portal assertion verified, passed to VBL's native /integration/v1/sso, VTL token minted; MAU_LOGIN_MODE gateway|portal|both retires the gateway login",
+    "location": "integration/portal/portal-sso.mjs; integration/gateway/gateway.mjs; launcher/platform.mjs",
+    "requirements": [
+      "PRD-PRT-02"
+    ],
+    "tests": [
+      "PRT-02: a portal assertion",
+      "PRT-02: replayed",
+      "PRT-02: MAU_LOGIN_MODE",
+      "INT-135 portal assertion"
+    ],
+    "partial": "staff (trainer) sign-in needs an admin-created VBL staff mapping; only the unmapped refusal is tested"
+  },
+  {
+    "code": "INT-136",
+    "name": "VTL poller hardening: configurable interval, back-off on errors, counters, cursor inspect and repair (audited)",
+    "location": "integration/event-bus/bus.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-FLW-08"
+    ],
+    "tests": [
+      "INT-136 VTL poller",
+      "FLW-08: poller status"
+    ]
+  },
+  {
+    "code": "INT-137",
+    "name": "Portal simulator: signed events, portal sign-in assertions, units, cohorts, timetable, official grades, lifecycle; library + CLI",
+    "location": "tools/portal-simulator/",
+    "requirements": [
+      "PRD-PRT-01",
+      "PRD-PRT-05"
+    ],
+    "tests": [
+      "PRT-01: the portal simulator"
+    ]
+  },
+  {
+    "code": "INT-138",
+    "name": "Portal contract test kit: shipped valid/invalid examples for every event type, offline validator CLI, signature and assertion checks",
+    "location": "tools/contract-kit/",
+    "requirements": [
+      "PRD-PRT-04"
+    ],
+    "tests": [
+      "INT-138 contract kit"
+    ]
+  },
+  {
+    "code": "INT-139",
+    "name": "Official unit-list rule: with MAU_REQUIRE_UNIT_REF=1 portal results must name a unit from the loaded unit.reference list",
+    "location": "integration/data-exchange/exchange.mjs; integration/configuration/config.mjs",
+    "requirements": [
+      "PRD-PRT-05"
+    ],
+    "tests": [
+      "PRT-05: with MAU_REQUIRE_UNIT_REF=1"
+    ]
+  },
+  {
+    "code": "INT-140",
+    "name": "Hardening: Permissions-Policy, COOP and CORP headers on gateway-owned responses; production refuses demo stand-in and unsafe new settings",
+    "location": "integration/gateway/gateway.mjs; integration/configuration/config.mjs",
+    "requirements": [
+      "PRD-SEC-05",
+      "PRD-DAT-05"
+    ],
+    "tests": [
+      "SEC-05: gateway pages",
+      "config: new switches"
+    ]
+  },
+  {
+    "code": "INT-141",
+    "name": "Friendly outage page for browsers when a lab is down; API clients keep the JSON 503",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-OPS-07"
+    ],
+    "tests": [
+      "OPS-07: browsers get a friendly outage page"
+    ]
+  },
+  {
+    "code": "INT-142",
+    "name": "Session hand-off to a new tab: one-time, short-lived, in-memory code; tokens never placed in a URL",
+    "location": "integration/gateway/gateway.mjs; integration/gateway/public/platform.js",
+    "requirements": [
+      "PRD-UXA-03"
+    ],
+    "tests": [
+      "UXA-03: one-time hand-off",
+      "UXA-03: \"open in a new tab\""
+    ],
+    "partial": "in-memory per gateway process: a second gateway replica would not see the code"
+  },
+  {
+    "code": "INT-143",
+    "name": "Results view: official (portal) and lab/practice results returned apart and labelled; shown on the platform home",
+    "location": "integration/gateway/gateway.mjs; integration/gateway/public/platform.js",
+    "requirements": [
+      "PRD-PRT-06"
+    ],
+    "tests": [
+      "PRT-06: official grades",
+      "platform home: sign-in"
+    ]
+  },
+  {
+    "code": "INT-144",
+    "name": "Competency lookup: lab code to portal code (portal mapping wins, provisional lab code flagged unofficial)",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-FLW-07"
+    ],
+    "tests": [
+      "FLW-07"
+    ]
+  },
+  {
+    "code": "INT-145",
+    "name": "Status feed for staff: JSON and RSS reflecting real health and incidents",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-OPS-12"
+    ],
+    "tests": [
+      "OPS-12"
+    ]
+  },
+  {
+    "code": "INT-146",
+    "name": "Session-expiry warning and one-click renew in the injected shell; /auth/session reports expiry",
+    "location": "integration/gateway/public/shell.js; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-UXA-04"
+    ],
+    "tests": [
+      "UXA-04: /auth/session",
+      "UXA-04: the shell warns"
+    ]
+  },
+  {
+    "code": "INT-147",
+    "name": "Platform administration console (health, audit verify, subscriptions, dead letters, publisher, poller, secrets, identities)",
+    "location": "integration/gateway/public/admin.html; admin.js",
+    "requirements": [
+      "PRD-UXA-08"
+    ],
+    "tests": [
+      "admin console"
+    ]
+  },
+  {
+    "code": "INT-148",
+    "name": "Docker Compose and .env pass-through for every new setting (all optional, off by default)",
+    "location": "docker-compose.yml; .env.example",
+    "requirements": [
+      "PRD-PRT-09"
+    ],
+    "tests": [],
+    "black": "compose file validated with `docker compose config` only; no Docker daemon here, so images were not built or started"
+  },
+  {
+    "code": "INT-149",
+    "name": "Unified learner dashboard",
+    "location": "integration/dashboard/dashboard.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "One call returns official vs lab results, competencies, evidence by decision, attendance rate, notifications and next sessions, scoped to the caller."
+  },
+  {
+    "code": "INT-150",
+    "name": "Unified activity timeline",
+    "location": "integration/dashboard/dashboard.mjs",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "Results, evidence, attendance, notifications and timetable merged newest first with kind filter and paging."
+  },
+  {
+    "code": "INT-151",
+    "name": "Unified search",
+    "location": "integration/dashboard/dashboard.mjs",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "Searches units, competencies, timetable, notifications and own results; ranked; terms are data never SQL; access-scoped."
+  },
+  {
+    "code": "INT-152",
+    "name": "Timetable calendar feed (.ics)",
+    "location": "integration/dashboard/dashboard.mjs",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "Standards-conforming iCalendar: CRLF, 75-octet folding, escaping, UTC, cohort filter, cancelled status.",
+    "not_proven": "Opening the file in real calendar apps (Google, Outlook, Apple) was not done."
+  },
+  {
+    "code": "INT-153",
+    "name": "Staff worklist",
+    "location": "integration/dashboard/dashboard.mjs",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "Evidence awaiting a decision (latest version only), stale ones flagged, resubmissions, per-unit counts, recent decisions; staff only."
+  },
+  {
+    "code": "INT-154",
+    "name": "Contextual lab switching (deep links)",
+    "location": "integration/links/links.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-UXA-06"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs",
+      "tests/security/batch2-fuzz.test.mjs"
+    ],
+    "status": "green",
+    "description": "Unit, VTL service or VBL page becomes a relative deep link; /platform/go redirects; only /app and /vtl targets can be produced.",
+    "not_proven": "Does not open a specific item inside a VBL page beyond its hash route."
+  },
+  {
+    "code": "INT-155",
+    "name": "Platform home v2",
+    "location": "integration/gateway/public/index.html; integration/gateway/public/platform.js; integration/gateway/public/platform.css",
+    "requirements": [
+      "(new)"
+    ],
+    "tests": [
+      "tests/browser/batch2-ui.test.mjs",
+      "tests/browser/a11y-perf.test.mjs"
+    ],
+    "status": "green",
+    "description": "Progress cards, next sessions, timeline, search, calendar download, staff worklist, language switcher on the home page."
+  },
+  {
+    "code": "INT-156",
+    "name": "English and Kiswahili",
+    "location": "integration/gateway/public/i18n.js; integration/gateway/public/help.html",
+    "requirements": [
+      "PRD-UXA-05"
+    ],
+    "tests": [
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "All platform strings externalised; switcher; remembered; browser language decides by default; completeness and placeholders checked.",
+    "not_proven": "The Kiswahili wording has not been reviewed by a native speaker (a decision item: translations review)."
+  },
+  {
+    "code": "INT-157",
+    "name": "Help and onboarding pages",
+    "location": "integration/gateway/public/help.html; integration/gateway/public/help.js; integration/gateway/public/shell.js",
+    "requirements": [
+      "PRD-UXA-07"
+    ],
+    "tests": [
+      "tests/browser/batch2-ui.test.mjs",
+      "tests/browser/a11y-perf.test.mjs"
+    ],
+    "status": "green",
+    "description": "Learner, trainer and administrator guides in both languages, linked from the platform home and from the lab menu."
+  },
+  {
+    "code": "INT-158",
+    "name": "Privacy notice before sign-in",
+    "location": "integration/gateway/gateway.mjs; integration/gateway/public/platform.js",
+    "requirements": [
+      "PRD-DAT-04"
+    ],
+    "tests": [
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "Configurable notice shown before sign-in; optional enforcement (428 without the version); acceptance recorded in the audit log.",
+    "not_proven": "The wording is the institution's decision; no text ships by default."
+  },
+  {
+    "code": "INT-159",
+    "name": "VBL webhook enrichment",
+    "location": "integration/publishers/webhook-enrich.mjs; integration/publishers/vbl-publisher.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-FLW-03"
+    ],
+    "tests": [
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "A verified VBL webhook about assessments/evidence triggers an immediate fetch through the service accounts and publishes contract events; raw webhook kept; coalesced per institution.",
+    "not_proven": "Service-account policy (read-only scope) is a decision item; real VBL webhook delivery worker to the gateway was simulated with a signed request."
+  },
+  {
+    "code": "INT-160",
+    "name": "VBL notification bridge",
+    "location": "integration/publishers/vbl-notifications.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-FLW-06"
+    ],
+    "tests": [
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Reads a signed-in person's VBL notifications with their own token and relays each once as notification.created (dedupe); token never stored.",
+    "not_proven": "The demo VBL has no notifications to read, so the field mapping (title/subject/message, severity, created_at) is inferred and tested with canned items, not with real VBL notification data."
+  },
+  {
+    "code": "INT-161",
+    "name": "VTL evidence bridge (contract-ready)",
+    "location": "integration/event-bus/bus.mjs",
+    "requirements": [
+      "PRD-FLW-04"
+    ],
+    "tests": [],
+    "status": "black",
+    "description": "When VTL emits the FULL 64-hex hash with task and version, relays it as evidence.reference owned by the learner.",
+    "not_proven": "Real VTL emits only a 12-character prefix today, so nothing flows. Needs approval of an original-file change (PRD-ORG-01).",
+    "black": "Cannot be tested against real VTL: it depends on an original VTL file change that has not been approved. Logic exists in bus.mjs (mapEvidence) and was exercised only through the poller path with synthetic events earlier in the build."
+  },
+  {
+    "code": "INT-162",
+    "name": "Admin step-up",
+    "location": "integration/security/stepup.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-SEC-10"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "MAU_STEPUP=1: dangerous admin actions need a recent password (and MFA code) re-confirmation; signed stateless grant bound to one administrator."
+  },
+  {
+    "code": "INT-163",
+    "name": "Abuse protection",
+    "location": "integration/security/abuse.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-SEC-11"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-protect.test.mjs"
+    ],
+    "status": "green",
+    "description": "Size classes, slow-body deadline (408), source address allow-lists, per-institution ingest quota."
+  },
+  {
+    "code": "INT-164",
+    "name": "Replay and clock-skew policy",
+    "location": "integration/event-bus/bus.mjs; integration/health/health.mjs",
+    "requirements": [
+      "PRD-SEC-09"
+    ],
+    "tests": [
+      "tests/integration/batch2-protect.test.mjs",
+      "tests/integration/batch2-monitoring.test.mjs"
+    ],
+    "status": "green",
+    "description": "Nonce store hard cap (fails closed, 503), sender clock-skew hint on stale timestamps, reject-reason metrics, clock-skew gauge per lab.",
+    "not_proven": "NTP-failure behaviour on a real host was not exercised (skew is simulated)."
+  },
+  {
+    "code": "INT-165",
+    "name": "Shared rate limiter",
+    "location": "integration/security/ratestore.mjs; integration/identity-mapping/store.mjs",
+    "requirements": [
+      "PRD-SEC-02"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-protect.test.mjs"
+    ],
+    "status": "green",
+    "description": "MAU_RATE_STORE=sqlite: gateways sharing one database share rate limits (atomic fixed window).",
+    "not_proven": "Two gateways on two HOSTS sharing a network database file were not tested (two on one machine were)."
+  },
+  {
+    "code": "INT-166",
+    "name": "Session administration and instant revocation",
+    "location": "integration/sso/sso.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-SEC-03"
+    ],
+    "tests": [
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "List and end a person's sessions; an ended token is refused on every replica at once (read from the shared table, not a cache).",
+    "not_proven": "Short-lived tokens with silent refresh were not added."
+  },
+  {
+    "code": "INT-167",
+    "name": "Live configuration and secret reload",
+    "location": "integration/ops/reload.mjs; integration/ops/envfile.mjs; integration/gateway/main.mjs",
+    "requirements": [
+      "PRD-OPS-08",
+      "PRD-SEC-13"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-protect.test.mjs",
+      "tests/integration/batch2-monitoring.test.mjs"
+    ],
+    "status": "green",
+    "description": "SIGHUP, POST /admin/reload or MAU_ENV_FILE swap secrets and limits in a running gateway without dropping a connection; refuses invalid configuration.",
+    "not_proven": "SIGHUP delivery under systemd was not exercised (no systemd running here); the same code path is exercised by the endpoint and the API."
+  },
+  {
+    "code": "INT-168",
+    "name": "Request ids, scrubbed JSON logs, rotation",
+    "location": "shared/utilities/scrub.mjs; shared/utilities/logsink.mjs; shared/utilities/log.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-OPS-03"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-protect.test.mjs",
+      "tests/unit/batch2-ops.test.mjs"
+    ],
+    "status": "green",
+    "description": "X-Request-Id on every response and to the labs; e-mail/token scrubbing; size-rotated log file; hashed addresses in access logs.",
+    "not_proven": "VBL and VTL do not write the request id in their own logs (originals), so a single id is traceable gateway and lab request headers, not through the labs' log files."
+  },
+  {
+    "code": "INT-169",
+    "name": "SQLite tuning and index review",
+    "location": "integration/identity-mapping/store.mjs; integration/data-exchange/exchange.mjs",
+    "requirements": [
+      "PRD-PRF-03"
+    ],
+    "tests": [
+      "tests/unit/batch2-ops.test.mjs"
+    ],
+    "status": "green",
+    "description": "busy_timeout, WAL settings, 10 new indexes, range query instead of LIKE; query-plan guard fails on any full scan of a hot query; old databases upgrade in place."
+  },
+  {
+    "code": "INT-170",
+    "name": "Proxy keep-alive pooling",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-PRF-02"
+    ],
+    "tests": [
+      "tests/integration/batch2-protect.test.mjs"
+    ],
+    "status": "green",
+    "description": "Pooled connections gateway to labs; request id carried; one safe retry for GET/HEAD when a pooled socket was just closed.",
+    "not_proven": "The latency gain on a real campus network was not measured (loopback only)."
+  },
+  {
+    "code": "INT-171",
+    "name": "Backup and restore of all three stores",
+    "location": "tools/ops/backup.mjs",
+    "requirements": [
+      "PRD-OPS-04"
+    ],
+    "tests": [
+      "tests/unit/batch2-ops.test.mjs"
+    ],
+    "status": "green",
+    "description": "Consistent snapshots (VACUUM INTO, VTL copy-until-stable), manifest with SHA-256, optional HMAC signature, verify, restore with checks.",
+    "not_proven": "Sealed (encrypted) VBL databases are copied as is, not opened; cross-store atomicity needs the labs' write path paused (the manifest reports the window)."
+  },
+  {
+    "code": "INT-172",
+    "name": "Signed audit export with offline verifier",
+    "location": "integration/governance/auditexport.mjs; tools/ops/audit-export.mjs",
+    "requirements": [
+      "PRD-DAT-06"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "Ed25519-signed, filterable export of the audit chain; verify with only the file and the public key; per-row hashes catch an already-tampered log."
+  },
+  {
+    "code": "INT-173",
+    "name": "Audit archive segments",
+    "location": "integration/governance/auditexport.mjs",
+    "requirements": [
+      "PRD-OPS-10"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Contiguous signed segments written to disk and registered append-only; verification checks files, signatures, continuity and agreement with the live chain.",
+    "not_proven": "The live log is never pruned (append-only triggers); retention pruning after archival is not provided and is a policy decision."
+  },
+  {
+    "code": "INT-174",
+    "name": "Data-subject export",
+    "location": "integration/governance/subject.mjs; tools/ops/subject-export.mjs",
+    "requirements": [
+      "PRD-DAT-03"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "One person's identity, records, events, audit lines and pointers to what each lab holds, with an integrity hash."
+  },
+  {
+    "code": "INT-175",
+    "name": "Erasure by pseudonymisation",
+    "location": "integration/governance/subject.mjs",
+    "requirements": [
+      "PRD-DAT-02"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Removes direct identifiers, closes the account, ends sessions, redacts notification text and lab-event copies, records the erasure; the audit chain still verifies.",
+    "not_proven": "Notification text inside the append-only event log is retained (events cannot be rewritten); retention policy is a decision item."
+  },
+  {
+    "code": "INT-176",
+    "name": "Personal-data inventory",
+    "location": "integration/governance/inventory.mjs; tools/compliance/inventory.mjs",
+    "requirements": [
+      "PRD-DAT-01"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs"
+    ],
+    "status": "green",
+    "description": "Declared classification of every table and column, checked against the live schema; generated Markdown and JSON.",
+    "evidence": [
+      "documentation/compliance/PERSONAL_DATA_INVENTORY.md"
+    ],
+    "not_proven": "Legal review and lawful basis are the controller's decisions."
+  },
+  {
+    "code": "INT-177",
+    "name": "Alert rules, dashboard and examples",
+    "location": "tools/ops/alerts.mjs; deployment/monitoring/prometheus-alerts.yml; deployment/monitoring/grafana-dashboard.json",
+    "requirements": [
+      "PRD-OPS-02"
+    ],
+    "tests": [
+      "tests/integration/batch2-monitoring.test.mjs",
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "14 Prometheus rules, a 14-panel Grafana dashboard, scrape and Alertmanager examples generated from one list.",
+    "not_proven": "Verified: YAML parses, every referenced metric exists in a live /metrics, and in simulated incidents the watched metric crosses the threshold. NOT verified: Prometheus loading the rules and actually firing/notifying, Grafana importing the dashboard."
+  },
+  {
+    "code": "INT-178",
+    "name": "Metrics v2",
+    "location": "integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-OPS-01"
+    ],
+    "tests": [
+      "tests/integration/batch2-protect.test.mjs",
+      "tests/integration/batch2-monitoring.test.mjs",
+      "tests/integration/batch2-api.test.mjs"
+    ],
+    "status": "green",
+    "description": "Reject reasons, rate-limited, abuse refusals, step-up, OIDC, reloads, clock skew, audit-chain-ok, replay store size, sign-in queue; no personal data in labels."
+  },
+  {
+    "code": "INT-179",
+    "name": "systemd units",
+    "location": "tools/ops/systemd.mjs; deployment/systemd/mau-gateway.service",
+    "requirements": [
+      "PRD-OPS-06"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Gateway, VBL, VTL, VBL webhook worker and a target: ordering, restart policy, limits, sandboxing, reload; verified with systemd-analyze.",
+    "not_proven": "Verified by systemd-analyze (found and fixed a misplaced StartLimit setting). NOT verified: installing the units, surviving a reboot, resource limits enforced on a real host."
+  },
+  {
+    "code": "INT-180",
+    "name": "VBL worker supervision",
+    "location": "launcher/workers.mjs; launcher/platform.mjs",
+    "requirements": [
+      "PRD-OPS-11"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "MAU_VBL_WORKERS selects webhooks/email/sync/sis; each starts only when its prerequisites are set; every skipped worker says why; default unchanged.",
+    "not_proven": "Each worker was started once against a real VBL database (--once) and exited cleanly. Real SMTP delivery, a real portal sync target and a real roster drop folder were not exercised."
+  },
+  {
+    "code": "INT-181",
+    "name": "Load test suite with budgets",
+    "location": "tools/load/load.mjs; tools/load/run-local.mjs; tools/load/budgets.json",
+    "requirements": [
+      "PRD-PRF-01"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Login storm, event ingest, mixed lab traffic and WebSocket collaboration against real VBL/VTL with pass/fail budgets.",
+    "evidence": [
+      "tests/results/load-report-300-signins.json",
+      "documentation/operations/LOAD_AND_SOAK_RESULTS.md"
+    ],
+    "not_proven": "Run on the build machine only. The target host and real user count were not tested."
+  },
+  {
+    "code": "INT-182",
+    "name": "Soak harness",
+    "location": "tools/load/soak.mjs",
+    "requirements": [
+      "PRD-PRF-05"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Steady traffic with sampling of memory, heap, descriptors and event-loop delay; trend fit; fails on a climb.",
+    "evidence": [
+      "tests/results/soak-report.json"
+    ],
+    "not_proven": "A 3-minute run: 294,443 requests, 0 errors, flat memory. The 24-hour soak required for production has NOT been executed."
+  },
+  {
+    "code": "INT-183",
+    "name": "Capacity measurement",
+    "location": "tools/load/capacity.mjs",
+    "requirements": [
+      "PRD-OPS-09"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Seeds N learners through the real bus and reports ingest rate, database size per 1,000 learners, memory and read-view latency.",
+    "evidence": [
+      "documentation/operations/CAPACITY_PLAN.md"
+    ],
+    "not_proven": "Measured on the build machine; re-run on the target host."
+  },
+  {
+    "code": "INT-184",
+    "name": "Static security scan",
+    "location": "tools/quality/static-scan.mjs",
+    "requirements": [
+      "PRD-SEC-07"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Eleven security rules and a syntax check over everything the project owns; zero high findings; scan-ok for accepted lines.",
+    "not_proven": "Not a substitute for a commercial SAST tool or code review."
+  },
+  {
+    "code": "INT-185",
+    "name": "SBOM and supply-chain audit",
+    "location": "tools/quality/sbom.mjs; deployment/vbl-requirements.lock.txt",
+    "requirements": [
+      "PRD-SEC-06"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "CycloneDX SBOM; proves zero third-party packages in the gateway; reports VBL optional Python packages and that they are unpinned; pinned lock file provided.",
+    "evidence": [
+      "documentation/security/SBOM.cdx.json",
+      "documentation/security/SUPPLY_CHAIN_AUDIT.md"
+    ],
+    "not_proven": "No vulnerability database lookup (no internet): versions are listed, not checked against advisories."
+  },
+  {
+    "code": "INT-186",
+    "name": "Fuzz and property tests",
+    "location": "tests/security/batch2-fuzz.test.mjs",
+    "requirements": [
+      "PRD-SEC-08"
+    ],
+    "tests": [
+      "tests/security/batch2-fuzz.test.mjs"
+    ],
+    "status": "green",
+    "description": "Seeded: validator, JWT, HMAC, ID-token, CIDR, scrubber, role table, deep links, calendar writer and the router (thousands of cases each).",
+    "not_proven": "Thousands of cases per target, not millions; no coverage-guided fuzzer."
+  },
+  {
+    "code": "INT-187",
+    "name": "Mutation testing of security rules",
+    "location": "tools/quality/mutate.mjs; tests/security/batch2-rules.test.mjs",
+    "requirements": [
+      "PRD-VER-10"
+    ],
+    "tests": [
+      "tests/security/batch2-rules.test.mjs"
+    ],
+    "status": "green",
+    "description": "Breaks 30 security rules one at a time in a scratch copy and requires a test to fail for each; found and closed 3 gaps in the tests.",
+    "evidence": [
+      "tests/results/mutation-report.json"
+    ],
+    "not_proven": "30 hand-chosen mutations of the new and exchange rules; not every gateway rule (for example the proxy and the original suites)."
+  },
+  {
+    "code": "INT-188",
+    "name": "Kill -9 durability test",
+    "location": "tests/integration/batch2-resilience.test.mjs",
+    "requirements": [
+      "PRD-VER-08"
+    ],
+    "tests": [
+      "tests/integration/batch2-resilience.test.mjs"
+    ],
+    "status": "green",
+    "description": "Gateway killed mid-load three times: nothing lost or duplicated, audit chain intact, delivery resumes, only in-flight events can be delivered twice (at-least-once).",
+    "not_proven": "Gateway only. VBL and VTL data durability under kill -9 depends on their own stores; the demo VBL is in memory."
+  },
+  {
+    "code": "INT-189",
+    "name": "Chaos journey",
+    "location": "tests/integration/batch2-resilience.test.mjs",
+    "requirements": [
+      "PRD-QLT-05"
+    ],
+    "tests": [
+      "tests/integration/batch2-resilience.test.mjs"
+    ],
+    "status": "green",
+    "description": "Random kills/restarts of VBL and VTL during a scripted journey: no 500s, only the affected lab degrades, event ingest unaffected, full recovery, chain intact.",
+    "not_proven": "Seeded, 14 rounds, not in CI; network partitions and disk-full were not simulated."
+  },
+  {
+    "code": "INT-190",
+    "name": "OpenID Connect sign-in",
+    "location": "integration/portal/oidc.mjs; tools/portal-simulator/oidc-provider.mjs; integration/gateway/gateway.mjs",
+    "requirements": [
+      "PRD-PRT-03"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs",
+      "tests/security/batch2-fuzz.test.mjs"
+    ],
+    "status": "green",
+    "description": "Authorisation code + PKCE, ID-token validation (RS256/ES256 only, issuer, audience, expiry, nonce, signature, key rollover), mapped into the portal assertion.",
+    "not_proven": "Tested against the in-repo test provider and in a real browser. NOT tested against a real provider (Keycloak, Entra ID, Google): the portal's identity provider is a decision item."
+  },
+  {
+    "code": "INT-191",
+    "name": "Per-lab host names",
+    "location": "integration/gateway/gateway.mjs; integration/gateway/public/platform.js; deployment/reverse-proxy/nginx-lab-hosts.conf.example",
+    "requirements": [
+      "PRD-PRT-08"
+    ],
+    "tests": [
+      "tests/integration/batch2-api.test.mjs",
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "vbl.* and vtl.* host names: \"/\" goes to the lab, session handed over with a one-time code between hosts; behind a switch.",
+    "not_proven": "Browser-tested with *.localhost names only. Real DNS, TLS certificates and the nginx example were not tested."
+  },
+  {
+    "code": "INT-192",
+    "name": "Role-name reconciliation table",
+    "location": "integration/authentication/role-table.mjs; integration/authentication/roles.mjs",
+    "requirements": [
+      "PRD-PRT-10"
+    ],
+    "tests": [
+      "tests/unit/batch2-units.test.mjs",
+      "tests/integration/batch2-api.test.mjs",
+      "tests/security/batch2-fuzz.test.mjs"
+    ],
+    "status": "green",
+    "description": "One table for portal, VBL, neutral and VTL roles; override by environment; default-deny; both directions tested.",
+    "not_proven": "The real portal's role names are not known (decision item); the table is the current best guess."
+  },
+  {
+    "code": "INT-193",
+    "name": "Mono-repo merge kit",
+    "location": "tools/release/monorepo-merge.mjs",
+    "requirements": [
+      "PRD-PRT-09"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Dry-run merge into a skeleton portal repo: workspace entry, namespaced scripts, CI workflow, checklist; proves preservation and that all variables are MAU_ namespaced.",
+    "not_proven": "Merged into a skeleton, not the real portal repository (its structure is a decision item)."
+  },
+  {
+    "code": "INT-194",
+    "name": "Contract compatibility and versioning",
+    "location": "shared/schemas/compat.mjs; shared/schemas/versions.mjs; tools/quality/contracts.mjs; shared/contracts/frozen-v1",
+    "requirements": [
+      "PRD-QLT-03"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Frozen v1 contracts with a breaking-change checker, a migration registry and compatibility tests that keep v1 clients working when a v2 exists."
+  },
+  {
+    "code": "INT-195",
+    "name": "Pre-merge preservation gate",
+    "location": "tools/quality/preservation-gate.mjs; tools/quality/preservation-lib.mjs",
+    "requirements": [
+      "PRD-QLT-02"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Blocks a change to vbl/ or vtl/ unless approved, and independently re-checks the tree against the original manifests."
+  },
+  {
+    "code": "INT-196",
+    "name": "Upstream-update procedure",
+    "location": "tools/release/upstream-diff.mjs; tools/release/touchpoints.json",
+    "requirements": [
+      "PRD-QLT-07"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Given a newer VBL/VTL archive: exactly what changed against the preserved manifests and whether any of 14 integration touchpoints disappeared."
+  },
+  {
+    "code": "INT-197",
+    "name": "Release builder",
+    "location": "tools/release/build-release.mjs",
+    "requirements": [
+      "PRD-QLT-06"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs",
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Version stamp, SHA-256 manifest, Ed25519 signature, changelog from the register, reproducible zip (two builds identical); verify command."
+  },
+  {
+    "code": "INT-198",
+    "name": "CI pipeline definitions",
+    "location": ".github/workflows/ci.yml; .gitlab-ci.yml; tools/quality/ci-check.mjs",
+    "requirements": [
+      "PRD-QLT-01"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "black",
+    "description": "GitHub Actions and GitLab CI files running the gates, tests, coverage and release; a checker proves every command referenced exists.",
+    "not_proven": "The pipelines have never run on a CI service.",
+    "black": "There is no CI service in the build environment. Only the references (files, npm scripts, required steps) are checked, not that the pipeline runs green."
+  },
+  {
+    "code": "INT-199",
+    "name": "Coverage floor",
+    "location": "tools/quality/coverage.mjs; tools/quality/coverage-floor.json",
+    "requirements": [
+      "PRD-QLT-04"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Node built-in coverage of integration/ and shared/ over the in-process suites with an enforced floor.",
+    "not_proven": "Measured 89.5% average line coverage over the in-process suites; the proxy and lab-process paths are covered by the integration suites but not counted."
+  },
+  {
+    "code": "INT-200",
+    "name": "Documentation completeness checks",
+    "location": "tools/quality/docs-check.mjs; tools/quality/env-descriptions.json",
+    "requirements": [
+      "PRD-QLT-08"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Generated environment and endpoint references (stale = failure), every variable described, links resolve, ```sh doc-test examples executed.",
+    "evidence": [
+      "documentation/deployment/ENVIRONMENT_REFERENCE.md",
+      "documentation/api/INTEGRATION_ENDPOINTS.md"
+    ],
+    "not_proven": "Architecture diagrams as images were not added."
+  },
+  {
+    "code": "INT-201",
+    "name": "Type check of the new modules",
+    "location": "tools/quality/typecheck.mjs; tsconfig.check.json",
+    "requirements": [
+      "PRD-QLT-09"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "TypeScript checkJs over 34 batch-2 modules (opt-in per file, nothing compiled): zero errors.",
+    "not_proven": "Only the new modules are type-checked; the gateway file was not split or typed (a large refactor with regression risk)."
+  },
+  {
+    "code": "INT-202",
+    "name": "Measured attack-surface map and pen-test kit",
+    "location": "tools/quality/attack-surface.mjs; documentation/security/PENTEST_CHECKLIST.md; documentation/security/PENTEST_REPORT_TEMPLATE.md",
+    "requirements": [
+      "PRD-SEC-12"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Every endpoint probed without credentials (GET and POST), the result published; external-tester checklist and report template.",
+    "evidence": [
+      "documentation/security/ATTACK_SURFACE_MAP.md"
+    ],
+    "not_proven": "An external penetration test has not been performed (needs a third party)."
+  },
+  {
+    "code": "INT-203",
+    "name": "Secret rotation runbook and checker",
+    "location": "tools/ops/rotation.mjs",
+    "requirements": [
+      "PRD-SEC-13"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs",
+      "tests/integration/batch2-monitoring.test.mjs"
+    ],
+    "status": "green",
+    "description": "16 secrets with sharing, method, impact and verification; strength, uniqueness and must-be-equal checks that never print a value; hot rotation exercised on a running gateway.",
+    "evidence": [
+      "documentation/security/SECRET_ROTATION_RUNBOOK.md"
+    ],
+    "not_proven": "Coordinated rotations that also need VBL/VTL restarts were not exercised end to end."
+  },
+  {
+    "code": "INT-204",
+    "name": "Accessibility audit",
+    "location": "tests/browser/a11y-perf.test.mjs; integration/gateway/public/platform.css",
+    "requirements": [
+      "PRD-UXA-01",
+      "PRD-UXA-02"
+    ],
+    "tests": [
+      "tests/browser/a11y-perf.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Automated structure, names, labels, contrast in light and dark, focus rings, keyboard order and 44 px touch targets on every page; defects found and fixed.",
+    "not_proven": "Automated only. A screen-reader pass with a person (NVDA/VoiceOver) and a manual WCAG 2.2 AA review have NOT been done."
+  },
+  {
+    "code": "INT-205",
+    "name": "Weight and speed budget",
+    "location": "tests/browser/a11y-perf.test.mjs; tools/quality/budgets.json",
+    "requirements": [
+      "PRD-PRF-04"
+    ],
+    "tests": [
+      "tests/browser/a11y-perf.test.mjs"
+    ],
+    "status": "green",
+    "description": "Home page: 5 requests, 36 KB, interactive in about 1.2 s on a throttled phone profile (CPU x4, 1.6 Mbps, 150 ms RTT); shell under 10 KB; enforced.",
+    "not_proven": "Emulated throttling in headless Chromium, not a physical low-end phone."
+  },
+  {
+    "code": "INT-206",
+    "name": "Browser suite v2",
+    "location": "tests/browser/batch2-ui.test.mjs",
+    "requirements": [
+      "PRD-VER-01",
+      "PRD-VER-02",
+      "PRD-VER-03"
+    ],
+    "tests": [
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Home v2, Kiswahili, notice, OIDC click-through, per-lab hand-over, deep links, admin step-up and the staff worklist in real Chromium.",
+    "not_proven": "Chromium only (not Firefox/Safari); not wired into a CI job; screenshots are not stored."
+  },
+  {
+    "code": "INT-207",
+    "name": "Docker Compose and nginx pass-through",
+    "location": "docker-compose.yml; .env.example; deployment/reverse-proxy/nginx-lab-hosts.conf.example",
+    "requirements": [
+      "PRD-VER-05",
+      "PRD-VER-06"
+    ],
+    "tests": [],
+    "status": "black",
+    "description": "Every new setting passed through docker-compose.yml and .env.example; nginx example for per-lab host names, request id and metrics restriction.",
+    "not_proven": "Compose file parses as YAML; images were never built; nginx -t was never run.",
+    "black": "No Docker daemon and no nginx in the build environment. The compose file was only parsed as YAML and the nginx file was never loaded."
+  },
+  {
+    "code": "INT-208",
+    "name": "Administration console v2",
+    "location": "integration/gateway/public/admin.html; integration/gateway/public/admin.js",
+    "requirements": [
+      "PRD-UXA-08"
+    ],
+    "tests": [
+      "tests/browser/batch2-ui.test.mjs"
+    ],
+    "status": "green",
+    "description": "Step-up prompt, sessions list and end, live reload, audit export/archive/verify, subject export and erasure from the console."
+  },
+  {
+    "code": "INT-209",
+    "name": "Sign-in admission control",
+    "location": "integration/security/gate.mjs; integration/sso/sso.mjs; integration/portal/portal-sso.mjs",
+    "requirements": [
+      "PRD-PRF-01"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "green",
+    "description": "Queues sign-in calls to VBL (8 at a time, 2000 waiting) so a burst is served in order; found by the 300-user load test (84% failed before, 0% after).",
+    "evidence": [
+      "tests/results/load-report-300-signins.json"
+    ],
+    "not_proven": "VBL's own speed (about 19 sign-ins/s here) is unchanged, so the last of 300 simultaneous sign-ins still waits about 15 s; VBL's per-address limit (VBL_LOGIN_IP_RATE) must be raised for a campus behind one NAT."
+  },
+  {
+    "code": "INT-210",
+    "name": "MFA through the unified sign-in",
+    "location": "tests/integration/batch2-resilience.test.mjs",
+    "requirements": [
+      "PRD-VER-04"
+    ],
+    "tests": [
+      "tests/integration/batch2-resilience.test.mjs"
+    ],
+    "status": "green",
+    "description": "Enrolled user needs the code; a role under an MFA policy gets a LIMITED session (no VTL, no platform data) until enrolled; after enrolment the sign-in is complete."
+  },
+  {
+    "code": "INT-211",
+    "name": "Timed disaster-recovery drill",
+    "location": "tools/ops/dr-drill.mjs",
+    "requirements": [
+      "PRD-OPS-05"
+    ],
+    "tests": [
+      "tests/unit/batch2-tools.test.mjs"
+    ],
+    "status": "yellow",
+    "description": "Scripted: build and verify a release, back up three stores, destroy, restore, start, check; steps timed; runbook with proposed RPO/RTO.",
+    "evidence": [
+      "documentation/operations/DISASTER_RECOVERY.md"
+    ],
+    "not_proven": "Rebuilding a whole HOST (OS, Docker, TLS, DNS) and a drill by the people who will do it were not done."
+  }
+]

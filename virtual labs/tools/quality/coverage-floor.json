@@ -1,0 +1,5 @@
+{
+  "_note": "Floor for the average line coverage of integration/ and shared/ over the in-process suites (tools/quality/coverage.mjs). Raise it when coverage rises; never lower it to make a build pass.",
+  "line_avg_floor": 86,
+  "measured": 89.52
+}

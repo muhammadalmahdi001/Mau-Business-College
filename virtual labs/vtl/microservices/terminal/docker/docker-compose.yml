@@ -1,0 +1,35 @@
+# Terminal service next to the VTL core.  docker compose -f terminal/docker/docker-compose.yml up --build   (run from vtl/microservices)
+# Required: VTL_SECRET (same value as the core). Optional: TERM_SERVICE_KEY, TERM_CA_BUNDLE.
+services:
+  vtl-terminal:
+    build: { context: ../.., dockerfile: terminal/docker/Dockerfile }
+    environment:
+      VTL_SECRET: ${VTL_SECRET:?set VTL_SECRET to the same value the VTL core uses}
+      TERM_VTL_API: ${TERM_VTL_API:-http://vtl-core:4100/api/v1}
+      TERM_EGRESS: proxy
+      TERM_DISK_QUOTA_MB: ${TERM_DISK_QUOTA_MB:-2048}
+      TERM_MEM_LIMIT_MB: ${TERM_MEM_LIMIT_MB:-2048}
+    volumes: [ "terminal-data:/var/lib/vtl-terminal" ]
+    ports: [ "127.0.0.1:4200:4200" ]
+    # Shells run in their own user namespaces. Docker's default seccomp profile blocks that, so either use a custom profile that
+    # allows unshare/clone with CLONE_NEWUSER (preferred) or, on a host you control, relax it for this one container.
+    security_opt: [ "seccomp=${TERM_SECCOMP_PROFILE:-unconfined}", "apparmor=unconfined" ]
+    cap_drop: [ ALL ]
+    pids_limit: 4096
+    mem_limit: ${TERM_CONTAINER_MEM:-8g}
+    cpus: ${TERM_CONTAINER_CPUS:-4}
+    restart: unless-stopped
+    # The egress proxy covers package managers only. Add a network policy / firewall that limits this container's outbound
+    # traffic to the package registries (see docs/TERMINAL.md, "Network policy").
+  vtl-core:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: node core/server.mjs
+    volumes: [ "../../..:/app:ro" ]
+    environment:
+      VTL_SECRET: ${VTL_SECRET}
+      VTL_TERMINAL_URL: http://vtl-terminal:4200
+      PORT: 4100
+    ports: [ "4100:4100" ]
+volumes:
+  terminal-data: {}

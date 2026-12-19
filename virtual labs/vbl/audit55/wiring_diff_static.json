@@ -1,0 +1,6273 @@
+{
+ "routes": 804,
+ "static_calls": 907,
+ "static_unresolved": [
+  "api.js:49 request(method, path, { body, query, auth = true",
+  "qr.js:40 put(0b0100",
+  "qr.js:40 put(bytes.length",
+  "qr.js:40 put(b",
+  "qr.js:42 put(0",
+  "view-batch42.js:71 listAll(${PC(c)}${path}",
+  "view-batch43.js:244 post(${base}/periods",
+  "view-batch46.js:51 del(/security/devices/${enc(d.device)}${d.uid ? `?user_id=${enc(",
+  "view-batch46.js:85 put(root",
+  "view-batch46.js:102 put(root",
+  "view-batch51c.js:249 listAll(${Pp}/workplace_evidence",
+  "view-batch51c.js:249 listAll(${Pp}/placement_competency",
+  "view-batch51c.js:268 post(${Pp}/extend",
+  "view-batch51c.js:269 post(${Pp}/records/workplace_evidence",
+  "view-batch54.js:66 get(${P}${p}",
+  "view-batch54.js:77 get(${P}${req.path}",
+  "view-batch54.js:77 post(${P}${req.path}",
+  "view-batch55.js:93 get(${url}",
+  "view-batch55.js:94 put(${url}",
+  "view-batch55.js:94 post(${url}",
+  "view-batch55.js:119 get(${P}${p}",
+  "view-registers.js:27 listAll(p",
+  "view-registers.js:53 get(inst ? \"/institution-records/kinds\" : \"/records/kinds\"",
+  "view-registers.js:58 get(api0(c",
+  "view-registers.js:81 get(${api0(c)}/${enc(params.rid)}",
+  "view-registers.js:83 get(${api0(c)}/${enc(r.id)}/comments",
+  "view-registers.js:83 get(${api0(c)}/${enc(r.id)}/history",
+  "view-registers.js:98 post(${P}/transition",
+  "view-registers.js:100 put(${P}",
+  "view-registers.js:101 post(${P}/comments",
+  "view-team.js:24 get(tpath(c",
+  "view-team.js:48 get(tpath(c",
+  "view-team.js:90 get(tpath(c"
+ ],
+ "static_no_route": [],
+ "static_wrong_method": [],
+ "backend": {
+  "public, no screen": 8,
+  "frontend path literal only": 57,
+  "frontend call site, not exercised": 671,
+  "external-api (key/portal-signed; not a screen's job)": 2,
+  "NO FRONTEND REFERENCE": 66
+ },
+ "unreferenced": [
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/sales/documents",
+   "tag": "Sales API",
+   "summary": "Quotations, sales orders or delivery notes",
+   "auth": "any"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/requests/{request_id}",
+   "tag": "Team company",
+   "summary": "One request with its history",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journals/{journal_id}/reverse",
+   "tag": "Accounting writes",
+   "summary": "Reverse a posted journal",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journal-drafts/{draft_id}",
+   "tag": "Accounting writes",
+   "summary": "One draft with its lines",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/prepayments/{schedule_id}",
+   "tag": "Accounting writes",
+   "summary": "A prepayment schedule",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/requisitions/reorder",
+   "tag": "Purchasing",
+   "summary": "Raise a requisition for every product at or below its reorder level",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}/quotes",
+   "tag": "Purchasing",
+   "summary": "Record a supplier's quote",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}/award",
+   "tag": "Purchasing",
+   "summary": "Award the RFQ to one supplier: creates the purchase order",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/exceptions/{exception_id}/resolve",
+   "tag": "Purchasing",
+   "summary": "Resolve a procurement exception",
+   "auth": "user"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/suppliers/{supplier_id}",
+   "tag": "Company master data",
+   "summary": "Edit a supplier",
+   "auth": "user"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/products/{product_id}",
+   "tag": "Company master data",
+   "summary": "Edit a product",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payroll/runs/{run_id}/approve",
+   "tag": "Payroll",
+   "summary": "Approve a run: books the payroll expense and liabilities",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/statements/generate",
+   "tag": "Bank reconciliation",
+   "summary": "Generate a practice bank statement from the cashbook",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations",
+   "tag": "Bank reconciliation",
+   "summary": "Start a reconciliation of a statement",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}/match",
+   "tag": "Bank reconciliation",
+   "summary": "Match bank lines with cashbook lines",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}/unmatch",
+   "tag": "Bank reconciliation",
+   "summary": "Undo one match group",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}/submit",
+   "tag": "Bank reconciliation",
+   "summary": "Submit the reconciliation (books the adjustments)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}/check",
+   "tag": "Bank reconciliation",
+   "summary": "Check a submitted reconciliation against the answer key (staff)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/disputes/{dispute_id}/followups",
+   "tag": "Bank reconciliation",
+   "summary": "Add a follow-up note",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/disputes/{dispute_id}/resolve",
+   "tag": "Bank reconciliation",
+   "summary": "Resolve a dispute",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats",
+   "tag": "Petty cash",
+   "summary": "Open an imprest float",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/vouchers",
+   "tag": "Petty cash",
+   "summary": "Record a petty cash voucher",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/replenish",
+   "tag": "Petty cash",
+   "summary": "Replenish the float from the bank",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/counts",
+   "tag": "Petty cash",
+   "summary": "Count the cash in the box",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/depreciation",
+   "tag": "Fixed assets",
+   "summary": "Run depreciation up to a month end",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/{asset_id}",
+   "tag": "Fixed assets",
+   "summary": "One asset",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/{asset_id}/dispose",
+   "tag": "Fixed assets",
+   "summary": "Dispose of an asset (gain or loss on disposal)",
+   "auth": "user"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/budgets/{budget_id}/lines",
+   "tag": "Budgets",
+   "summary": "Change one line while the budget is a draft",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/budgets/{budget_id}/approve",
+   "tag": "Budgets",
+   "summary": "Approve a budget",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/tax/codes",
+   "tag": "Tax",
+   "summary": "Create a tax code",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/codes/{tax_code}/rates",
+   "tag": "Tax",
+   "summary": "Rates of a tax code",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/tax/codes/{tax_code}/rates",
+   "tag": "Tax",
+   "summary": "Set a rate from a date (basis points: 1600 = 16%)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/tax/compute",
+   "tag": "Tax",
+   "summary": "Compute tax on an amount (does not post)",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/transactions",
+   "tag": "Tax",
+   "summary": "Tax transactions",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/comments",
+   "tag": "Registers",
+   "summary": "Comments on a record",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/comments",
+   "tag": "Registers",
+   "summary": "Comment on a record",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/allocate-cost",
+   "tag": "Management accounting",
+   "summary": "Allocate a cost across bases in proportion to their weights (exact to the minor unit)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/abc-costing",
+   "tag": "Management accounting",
+   "summary": "Activity-based costing simulation",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/relevant-costs",
+   "tag": "Management accounting",
+   "summary": "Split a list of costs into relevant and irrelevant for a decision",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/make-or-buy",
+   "tag": "Management accounting",
+   "summary": "Make-or-buy scenario",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/pricing",
+   "tag": "Management accounting",
+   "summary": "Pricing scenario: COST_PLUS (markup_bp) or TARGET_MARGIN (target_margin_bp)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/capacity",
+   "tag": "Management accounting",
+   "summary": "Constrained-resource product mix (body: capacity_units, a positive number, and products)",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/risks",
+   "tag": "Audit and assurance",
+   "summary": "Risk assessments, highest score first",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/evidence",
+   "tag": "Audit and assurance",
+   "summary": "Audit evidence obtained",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/working-papers",
+   "tag": "Audit and assurance",
+   "summary": "Working papers",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/findings",
+   "tag": "Audit and assurance",
+   "summary": "Findings",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/control-tests",
+   "tag": "Audit and assurance",
+   "summary": "Control tests",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/substantive-tests",
+   "tag": "Audit and assurance",
+   "summary": "Substantive tests",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/trail-reviews",
+   "tag": "Audit and assurance",
+   "summary": "Audit trail reviews",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/{schedule_id}",
+   "tag": "Treasury",
+   "summary": "One scheduled item",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/{schedule_id}/cancel",
+   "tag": "Treasury",
+   "summary": "Cancel a scheduled item",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/{schedule_id}/execute",
+   "tag": "Treasury",
+   "summary": "Run an approved item: posts the journal",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org/profit-centres/{pc_id}/report",
+   "tag": "Company structure",
+   "summary": "Won business against target for a profit centre in a month",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org/business-units/{unit_id}/report",
+   "tag": "Company structure",
+   "summary": "A business unit's cost and profit centres rolled up",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org/branches/{branch_id}/report",
+   "tag": "Company structure",
+   "summary": "A branch and what is attached to it",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/documents/search",
+   "tag": "Projects, documents and people",
+   "summary": "Search documents by title, content and tags",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/records/{kind}",
+   "tag": "Attachment",
+   "summary": "Add a record to a placement (attendance_log, logbook_entry, placement_task, workplace_evidence, supervisor_assessment, placement_incident, employer_feedback, placement_competency)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/attendance/{record_id}/verify",
+   "tag": "Attachment",
+   "summary": "Verify a logged day (the placement's supervisor or staff)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/logbook/{record_id}/submit",
+   "tag": "Attachment",
+   "summary": "Submit a logbook entry for sign-off",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/logbook/{record_id}/sign-off",
+   "tag": "Attachment",
+   "summary": "Sign a submitted logbook entry off (the placement's supervisor or staff)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/logbook/{record_id}/return",
+   "tag": "Attachment",
+   "summary": "Return a logbook entry to the student for changes",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/tasks/{record_id}/submit",
+   "tag": "Attachment",
+   "summary": "Submit a task as done",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/tasks/{record_id}/verify",
+   "tag": "Attachment",
+   "summary": "Verify a submitted task",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/tasks/{record_id}/reject",
+   "tag": "Attachment",
+   "summary": "Reject a submitted task (reason required)",
+   "auth": "user"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/incidents/{record_id}/resolve",
+   "tag": "Attachment",
+   "summary": "Resolve an incident (reason required)",
+   "auth": "user"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journal-templates/{template_id}",
+   "tag": "Journals",
+   "summary": "One journal template with its lines",
+   "auth": "user"
+  }
+ ],
+ "not_exercised": [
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/login",
+   "tag": "Authentication",
+   "where": [
+    "session.js:25"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/refresh",
+   "tag": "Authentication",
+   "where": [
+    "session.js:41"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/logout",
+   "tag": "Authentication",
+   "where": [
+    "session.js:32"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/auth/me",
+   "tag": "Authentication",
+   "where": [
+    "session.js:21",
+    "view-account.js:20"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/mfa/enroll",
+   "tag": "Authentication",
+   "where": [
+    "view-account.js:42"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/mfa/confirm",
+   "tag": "Authentication",
+   "where": [
+    "view-account.js:49"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/mfa/disable",
+   "tag": "Authentication",
+   "where": [
+    "view-account.js:53"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/mfa-policy",
+   "tag": "Security",
+   "where": [
+    "view-system.js:77"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/security/mfa-policy",
+   "tag": "Security",
+   "where": [
+    "view-system.js:99"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/security/mfa/{user_id}/reset",
+   "tag": "Security",
+   "where": [
+    "view-system.js:104"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/devices",
+   "tag": "Security",
+   "where": [
+    "view-account.js:20",
+    "view-manage.js:70"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/events",
+   "tag": "Security",
+   "where": [
+    "view-system.js:77",
+    "view-system.js:79"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/roles",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:113"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/permissions",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:113"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/roles/overrides",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:113"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/roles/history",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:113"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/roles/{role}/permissions/{permission}",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:131"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/roles/{role}/permissions/{permission}",
+   "tag": "Roles & permissions",
+   "where": [
+    "view-system.js:134"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/generate",
+   "tag": "Companies",
+   "where": [
+    "view-home.js:123"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/evidence",
+   "tag": "Evidence",
+   "where": [
+    "view-learn.js:115"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assessments/submit/{evidence_id}",
+   "tag": "Assessment",
+   "where": [
+    "view-assess.js:102",
+    "view-assess.js:53"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/pending",
+   "tag": "Assessment",
+   "where": [
+    "view-assess.js:62",
+    "view-assess.js:73"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/portfolio/{student_id}",
+   "tag": "Evidence",
+   "where": [
+    "view-learn.js:189"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/accounting-errors/catalogue",
+   "tag": "Accounting errors",
+   "where": [
+    "view-batch44.js:267",
+    "view-ops.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/accounting-errors/diagnose",
+   "tag": "Accounting errors",
+   "where": [
+    "view-ops.js:53"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/errors",
+   "tag": "Accounting errors",
+   "where": [
+    "view-ops.js:48",
+    "view-sales.js:94"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/errors",
+   "tag": "Accounting errors",
+   "where": [
+    "view-batch44.js:267",
+    "view-ops.js:29"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/errors/summary",
+   "tag": "Accounting errors",
+   "where": [
+    "view-ops.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/errors/{error_id}/suggestion",
+   "tag": "Accounting errors",
+   "where": [
+    "view-batch44.js:293"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/errors/{error_id}/correct",
+   "tag": "Accounting errors",
+   "where": [
+    "view-batch44.js:302"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/errors/{error_id}/write-off",
+   "tag": "Accounting errors",
+   "where": [
+    "view-batch44.js:308"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/trial-balance/check",
+   "tag": "Accounting errors",
+   "where": [
+    "view-ops.js:58"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/print/catalogue",
+   "tag": "Printing",
+   "where": [
+    "view-account.js:59",
+    "view-batch42.js:89"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/print/{doc_type}",
+   "tag": "Printing",
+   "where": [
+    "view-account.js:75"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/print/verify/{code}",
+   "tag": "Printing",
+   "where": [
+    "view-ops.js:119"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/integration/v1/outbox",
+   "tag": "Integration",
+   "where": [
+    "view-system.js:173"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/integration/v1/dashboard",
+   "tag": "Integration",
+   "where": [
+    "view-system.js:173",
+    "view-system.js:55"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/integration/v1/resync/decisions",
+   "tag": "Integration",
+   "where": [
+    "view-batch43.js:209"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/integration/v1/outbox/dead-letter",
+   "tag": "Integration",
+   "where": [
+    "view-system.js:173"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/integration/v1/outbox/{event_id}/requeue",
+   "tag": "Integration",
+   "where": [
+    "view-system.js:189"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/integration/v1/courses",
+   "tag": "Integration",
+   "where": [
+    "view-batch55.js:80"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/integration/v1/credentials",
+   "tag": "Integration",
+   "where": [
+    "view-batch43.js:204"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/integration/v1/credentials",
+   "tag": "Integration",
+   "where": [
+    "view-system.js:173"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/integration/v1/credentials/{credential_id}/revoke",
+   "tag": "Integration",
+   "where": [
+    "view-batch43.js:212"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students",
+   "tag": "Student API",
+   "where": [
+    "view-analytics.js:100",
+    "view-batch43.js:161"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/cohorts",
+   "tag": "Student API",
+   "where": [
+    "view-analytics.js:63",
+    "view-batch43.js:161"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies",
+   "tag": "Company API",
+   "where": [
+    "session.js:46",
+    "view-assist.js:92"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}",
+   "tag": "Company API",
+   "where": [
+    "session.js:50",
+    "view-home.js:134"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org",
+   "tag": "Company API",
+   "where": [
+    "view-batch42.js:171",
+    "view-books.js:109"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/accounts",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:148",
+    "view-accounting.js:16"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/periods",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:16",
+    "view-accounting.js:60"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journals",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:46"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journals/{journal_id}",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:60",
+    "view-ops.js:72"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/trial-balance",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:83",
+    "view-batch47.js:336"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/profit-and-loss",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:110"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/balance-sheet",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:133"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/ledger/{account_code}",
+   "tag": "Accounting API",
+   "where": [
+    "view-accounting.js:148"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/customers",
+   "tag": "Sales API",
+   "where": [
+    "view-batch42.js:203",
+    "view-batch52.js:374"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/receivables",
+   "tag": "Sales API",
+   "where": [
+    "view-batch52.js:159",
+    "view-trade.js:45"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/receivables/ageing",
+   "tag": "Sales API",
+   "where": [
+    "view-trade.js:45"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/suppliers",
+   "tag": "Procurement API",
+   "where": [
+    "view-more.js:132",
+    "view-more.js:153"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/procurement/documents",
+   "tag": "Procurement API",
+   "where": [
+    "view-sales.js:47"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/payables",
+   "tag": "Procurement API",
+   "where": [
+    "view-trade.js:77",
+    "view-trade.js:80"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/procurement/exceptions",
+   "tag": "Procurement API",
+   "where": [
+    "view-trade.js:78"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/suppliers/{supplier_id}/scorecard",
+   "tag": "Procurement API",
+   "where": [
+    "view-ops.js:99"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/purchase-orders/{po_id}/accounting",
+   "tag": "Procurement API",
+   "where": [
+    "view-batch55.js:20"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/commitments",
+   "tag": "Procurement API",
+   "where": [
+    "view-ops.js:107"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/products",
+   "tag": "Inventory API",
+   "where": [
+    "view-batch42.js:203",
+    "view-batch46.js:315"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/inventory/valuation",
+   "tag": "Inventory API",
+   "where": [
+    "view-batch44.js:140",
+    "view-trade.js:112"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/inventory/reorder",
+   "tag": "Inventory API",
+   "where": [
+    "view-batch44.js:140",
+    "view-ops.js:91"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/products/{product_id}/stock-card",
+   "tag": "Inventory API",
+   "where": [
+    "view-ops.js:81"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/employees",
+   "tag": "HR API",
+   "where": [
+    "view-batch42.js:171",
+    "view-batch47.js:246"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/payroll/runs",
+   "tag": "HR API",
+   "where": [
+    "view-trade.js:137"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/payroll/runs/{run_id}",
+   "tag": "HR API",
+   "where": [
+    "view-trade.js:145"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/programmes",
+   "tag": "Competency API",
+   "where": [
+    "view-analytics.js:63",
+    "view-batch42.js:285"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/programmes/{programme_id}/units",
+   "tag": "Competency API",
+   "where": [
+    "view-batch42.js:286",
+    "view-batch43.js:183"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies",
+   "tag": "Competency API",
+   "where": [
+    "view-batch47.js:35",
+    "view-batch47.js:80"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies/{competency_id}/mappings",
+   "tag": "Competency API",
+   "where": [
+    "view-batch47.js:148",
+    "view-batch47.js:158"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}/competencies/{competency_id}/status",
+   "tag": "Competency API",
+   "where": [
+    "view-batch47.js:42",
+    "view-learn.js:44"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}/portfolio",
+   "tag": "Evidence API",
+   "where": [
+    "view-assess.js:15",
+    "view-assist.js:147"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/evidence/{evidence_id}",
+   "tag": "Evidence API",
+   "where": [
+    "view-assess.js:31",
+    "view-assess.js:76"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/evidence/{evidence_id}/verify",
+   "tag": "Evidence API",
+   "where": [
+    "view-assess.js:33",
+    "view-assess.js:76"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies/{competency_id}/rubric",
+   "tag": "Assessment API",
+   "where": [
+    "view-assess.js:76",
+    "view-learn.js:61"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/decisions",
+   "tag": "Assessment API",
+   "where": [
+    "view-learn.js:171"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/attempts",
+   "tag": "Assessment API",
+   "where": [
+    "view-learn.js:171"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/attachments/placements",
+   "tag": "Attachment API",
+   "where": [
+    "view-batch46.js:364"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/attachments/placements/{placement_id}/{kind}",
+   "tag": "Attachment API",
+   "where": [
+    "view-batch46.js:408"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/attachments/employers",
+   "tag": "Attachment API",
+   "where": [
+    "view-batch46.js:364",
+    "view-batch46.js:408"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/templates",
+   "tag": "Scenario API",
+   "where": [
+    "view-batch44.js:37",
+    "view-batch51c.js:101"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/runs",
+   "tag": "Scenario API",
+   "where": [
+    "view-assist.js:147",
+    "view-batch54.js:86"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/runs/{run_id}",
+   "tag": "Scenario API",
+   "where": [
+    "view-practice.js:126",
+    "view-practice.js:136"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/runs/{run_id}/replay",
+   "tag": "Scenario API",
+   "where": [
+    "view-practice.js:126"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/evidence",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:61"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/assessments",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:61"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/coverage",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:121",
+    "view-analytics.js:135"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/cohorts/{cohort_id}",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:99"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/attachment",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:61"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/scenarios",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:62"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/simulation-performance",
+   "tag": "Analytics API",
+   "where": [
+    "view-analytics.js:62"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/analytics/kpis",
+   "tag": "Analytics API",
+   "where": [
+    "view-accounting.js:111"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/webhooks/events",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:196"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/webhooks/health",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:196",
+    "view-system.js:54"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/webhooks/run",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-batch51c.js:218"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/webhooks/deliveries",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:196"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/webhooks/deliveries/{delivery_id}/redeliver",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:220"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/webhooks",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:196"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/webhooks",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:213"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/webhooks/{subscription_id}",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:216",
+    "view-system.js:217"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/webhooks/{subscription_id}",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:219"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/webhooks/{subscription_id}/rotate-secret",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:218"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/webhooks/{subscription_id}/test",
+   "tag": "Webhook Engine",
+   "where": [
+    "view-system.js:215"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/authoring/analyse",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-batch44.js:71"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/templates/{template_id}/preview",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-scenarios.js:49"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/library/catalogue",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-batch44.js:83",
+    "view-system.js:276"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/library/{key}/import",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-system.js:287"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/templates/{template_id}/transition",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-batch44.js:88"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/templates/{template_id}/start",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-scenarios.js:63"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/runs/{run_id}/submit",
+   "tag": "Scenario library & authoring",
+   "where": [
+    "view-scenarios.js:122"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/platform/scenarios",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:36"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/platform/scenarios/overview",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch51c.js:199"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/scenarios",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:79"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/scenarios/install-standard",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:87"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/scenarios/{key}/{version_no}/publish",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:84"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/scenarios/{key}/new-version",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:85"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/scenarios/{key}/{version_no}/retire",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch44.js:86"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/platform/integration/overview",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch51c.js:199",
+    "view-system.js:55"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/integration/requeue-dead-letter",
+   "tag": "Platform administration",
+   "where": [
+    "view-batch51c.js:217"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/team/{company_id}/members/{student_id}",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:37"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/team/{company_id}/members/{student_id}",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:41"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/messages",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:48"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/team/{company_id}/messages",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:63",
+    "view-team.js:81"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/messages/threads/{thread_id}",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:71"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/team/{company_id}/messages/{message_id}/read",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:74"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/requests",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:90"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/team/{company_id}/requests",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:111"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/requests/report",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:119",
+    "view-team.js:24"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/team/{company_id}/requests/{request_id}/transition",
+   "tag": "Team company",
+   "where": [
+    "view-team.js:131"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/actors",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:92",
+    "view-batch51b.js:285"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/ai/actors/{key}",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:130"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/chat",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:124"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/conversations/{conversation_id}",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:94"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/turns/{turn_id}/transparency",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:135"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/reviews",
+   "tag": "AI",
+   "where": [
+    "view-system.js:230"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/reviews/{review_id}/decision",
+   "tag": "AI",
+   "where": [
+    "view-system.js:247",
+    "view-system.js:248"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/proposals",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:92",
+    "view-system.js:229"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/proposals/{proposal_id}/decision",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:137",
+    "view-assist.js:138"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/usage",
+   "tag": "AI",
+   "where": [
+    "view-system.js:230",
+    "view-system.js:54"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/ai/budget",
+   "tag": "AI",
+   "where": [
+    "view-batch44.js:258",
+    "view-batch44.js:259"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/import/templates",
+   "tag": "Import / export",
+   "where": [
+    "view-admin.js:28",
+    "view-batch44.js:173"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/import/{company_id}/{target}/validate",
+   "tag": "Import / export",
+   "where": [
+    "view-admin.js:53",
+    "view-batch44.js:204"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/import/jobs/{job_id}/commit",
+   "tag": "Import / export",
+   "where": [
+    "view-admin.js:61",
+    "view-batch44.js:213"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/import/{company_id}/jobs",
+   "tag": "Import / export",
+   "where": [
+    "view-admin.js:28",
+    "view-batch44.js:173"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/{company_id}/journals.csv",
+   "tag": "Import / export",
+   "where": [
+    "view-account.js:74",
+    "view-batch42.js:108"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}/calendar.ics",
+   "tag": "Import / export",
+   "where": [
+    "view-team.js:106"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/{company_id}/payroll/{run_id}.csv",
+   "tag": "Import / export",
+   "where": [
+    "view-batch42.js:117",
+    "view-system.js:269"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/email/settings",
+   "tag": "Email",
+   "where": [
+    "view-system.js:142"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/email/settings",
+   "tag": "Email",
+   "where": [
+    "view-system.js:160"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/email/outbox",
+   "tag": "Email",
+   "where": [
+    "view-system.js:142"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/email/outbox/{email_id}/preview",
+   "tag": "Email",
+   "where": [
+    "view-batch55.js:78"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/email/outbox/{email_id}/cancel",
+   "tag": "Email",
+   "where": [
+    "view-system.js:163"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/email/outbox/{email_id}/requeue",
+   "tag": "Email",
+   "where": [
+    "view-system.js:164"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/email/stats",
+   "tag": "Email",
+   "where": [
+    "view-system.js:142",
+    "view-system.js:54"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/email/suppressions",
+   "tag": "Email",
+   "where": [
+    "view-system.js:142"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/email/suppressions",
+   "tag": "Email",
+   "where": [
+    "view-system.js:161"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/email/suppressions/{address}",
+   "tag": "Email",
+   "where": [
+    "view-system.js:165"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sim/{company_id}/worlds",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:199"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/{company_id}/worlds",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:186",
+    "view-practice.js:207"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sim/worlds/{world_id}/advance",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:252"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sim/worlds/{world_id}/close",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:259"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/sim/worlds/{world_id}/stance",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:248"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/economy",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:208"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sim/worlds/{world_id}/crises",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:254"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sim/crises/{crisis_id}/respond",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:244"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/report",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:209"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/verify",
+   "tag": "Simulated world",
+   "where": [
+    "view-practice.js:258"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/coach/runs/{run_id}/hint",
+   "tag": "Coaching",
+   "where": [
+    "view-scenarios.js:112",
+    "view-scenarios.js:115"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/coach/runs/{run_id}/hints",
+   "tag": "Coaching",
+   "where": [
+    "view-scenarios.js:79"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/coach/students/{student_id}/difficulty",
+   "tag": "Coaching",
+   "where": [
+    "view-practice.js:157"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/coach/students/{student_id}/difficulty/recommendation",
+   "tag": "Coaching",
+   "where": [
+    "view-batch47.js:36",
+    "view-practice.js:157"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/coach/students/{student_id}/difficulty",
+   "tag": "Coaching",
+   "where": [
+    "view-practice.js:173"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sis/validate",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:330"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sis/syncs/{sync_id}/apply",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:334"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sis/records",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:305"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sis/records/{admission_no}/link",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:336"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sis/reconcile",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:305"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sis/results.csv",
+   "tag": "Student information system",
+   "where": [
+    "view-system.js:337"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/storage/files",
+   "tag": "Storage",
+   "where": [
+    "view-learn.js:127"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/storage/files",
+   "tag": "Storage",
+   "where": [
+    "view-learn.js:132"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/storage/files/{file_id}/content",
+   "tag": "Storage",
+   "where": [
+    "view-learn.js:149"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/storage/files/{file_id}",
+   "tag": "Storage",
+   "where": [
+    "view-learn.js:150"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/storage/usage",
+   "tag": "Storage",
+   "where": [
+    "view-system.js:54"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/storage/quota/{institution_id}",
+   "tag": "Storage",
+   "where": [
+    "view-batch51c.js:223"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/videos",
+   "tag": "Video",
+   "where": [
+    "view-study.js:76"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/status",
+   "tag": "Video",
+   "where": [
+    "view-batch55.js:76"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/progress",
+   "tag": "Video",
+   "where": [
+    "view-study.js:116"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/videos/{video_id}/report",
+   "tag": "Video",
+   "where": [
+    "view-batch55.js:77"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/video-progress",
+   "tag": "Video",
+   "where": [
+    "view-study.js:76"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/items",
+   "tag": "Library",
+   "where": [
+    "view-batch51b.js:78",
+    "view-batch51c.js:159"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/import",
+   "tag": "Library",
+   "where": [
+    "view-batch51c.js:182"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/units/{unit_id}/reading",
+   "tag": "Library",
+   "where": [
+    "view-batch42.js:301",
+    "view-batch51c.js:161"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/units/{unit_id}/reading/{item_id}",
+   "tag": "Library",
+   "where": [
+    "view-batch51c.js:188",
+    "view-batch51c.js:191"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/units/{unit_id}/reading/{item_id}",
+   "tag": "Library",
+   "where": [
+    "view-batch51c.js:189"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/shelf",
+   "tag": "Library",
+   "where": [
+    "view-study.js:35"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/me/shelf/{item_id}",
+   "tag": "Library",
+   "where": [
+    "view-study.js:64"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/me/shelf/{item_id}",
+   "tag": "Library",
+   "where": [
+    "view-study.js:65"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/classify",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:167"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/evidence/{evidence_id}/summary",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:169"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/evidence/{evidence_id}/rubric-check",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:170"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/evidence/{evidence_id}/feedback-draft",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:171",
+    "view-batch51c.js:375"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/conversations/{conversation_id}/score",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:136"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/runs/{run_id}/decisions",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:173"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/runs/{run_id}/questions",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:172"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assist/outputs",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:147",
+    "view-batch51c.js:356"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/outputs/{output_id}/decision",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-assist.js:174",
+    "view-assist.js:175"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/negotiations",
+   "tag": "Negotiation practice",
+   "where": [
+    "view-practice.js:83"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/negotiations",
+   "tag": "Negotiation practice",
+   "where": [
+    "view-practice.js:63"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/negotiations/{negotiation_id}",
+   "tag": "Negotiation practice",
+   "where": [
+    "view-practice.js:91"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/negotiations/{negotiation_id}/offer",
+   "tag": "Negotiation practice",
+   "where": [
+    "view-practice.js:110"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/negotiations/{negotiation_id}/abandon",
+   "tag": "Negotiation practice",
+   "where": [
+    "view-practice.js:117"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/lms/units/{unit_id}/link",
+   "tag": "LMS exchange",
+   "where": [
+    "view-batch43.js:188"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/lms/links",
+   "tag": "LMS exchange",
+   "where": [
+    "view-batch51b.js:187",
+    "view-system.js:259"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/lms/units/{unit_id}/link",
+   "tag": "LMS exchange",
+   "where": [
+    "view-batch43.js:189"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/accounts",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:222"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/accounts/seed-default",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:232"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/accounts/{account_id}/active",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:233"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/opening-balances",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:33"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/opening-balances",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:69"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/monthly",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:226"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/{period_id}/close",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch46.js:301",
+    "view-post.js:234"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/{period_id}/reopen",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch46.js:302",
+    "view-post.js:235"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:125"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/adjusting-journals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch42.js:160"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/adjusting-journals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch42.js:130"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-drafts",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:126"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journal-drafts",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:141"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-drafts/{draft_id}/approve",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:163"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-drafts/{draft_id}/reject",
+   "tag": "Accounting writes",
+   "where": [
+    "view-post.js:165"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journal-templates",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:80",
+    "view-post.js:76"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-templates",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:107"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-templates/{template_id}/apply",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:112"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journal-templates/{template_id}/deactivate",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:125"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/recurring-journals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:80"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/recurring-journals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:118"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/recurring-journals/{recurring_id}/stop",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:126"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/recurring-journals/generate",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch43.js:121"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/scheduled-reversals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:33"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/journals/{journal_id}/schedule-reversal",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:78"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/scheduled-reversals/{schedule_id}/cancel",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:77"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/scheduled-reversals/execute",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch51c.js:79"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/accruals",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch42.js:155"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/prepayments",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch42.js:156"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/prepayments/{schedule_id}/release",
+   "tag": "Accounting writes",
+   "where": [
+    "view-batch42.js:157"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/quotations",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:66"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/quotations/{quotation_id}/convert",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:95"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/orders",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:67"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/orders/{order_id}/cancel",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:121"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/orders/{order_id}/deliver",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:96"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/deliveries/{delivery_id}/invoice",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:97"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/trade/documents/{doc_id}",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:89"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/trade/documents/{doc_id}/trace",
+   "tag": "Sales documents",
+   "where": [
+    "view-sales.js:89"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/receivables/invoices",
+   "tag": "Receivables",
+   "where": [
+    "view-sales.js:134"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/receivables/receipts",
+   "tag": "Receivables",
+   "where": [
+    "view-sales.js:132"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/receivables/refunds",
+   "tag": "Receivables",
+   "where": [
+    "view-more.js:58"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/receivables/credit-notes",
+   "tag": "Receivables",
+   "where": [
+    "view-sales.js:136"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/receivables/{doc_id}/allocate",
+   "tag": "Receivables",
+   "where": [
+    "view-more.js:47"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payables/invoices",
+   "tag": "Payables",
+   "where": [
+    "view-sales.js:147"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payables/payments",
+   "tag": "Payables",
+   "where": [
+    "view-sales.js:145"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payables/debit-notes",
+   "tag": "Payables",
+   "where": [
+    "view-batch54.js:21"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payables/{doc_id}/allocate",
+   "tag": "Payables",
+   "where": [
+    "view-batch55.js:58"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/payables/ageing",
+   "tag": "Payables",
+   "where": [
+    "view-trade.js:78"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/payables/statement",
+   "tag": "Payables",
+   "where": [
+    "view-batch55.js:21"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/requisitions",
+   "tag": "Purchasing",
+   "where": [
+    "view-sales.js:68"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/requisitions/{requisition_id}/decide",
+   "tag": "Purchasing",
+   "where": [
+    "view-sales.js:100",
+    "view-sales.js:99"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/orders",
+   "tag": "Purchasing",
+   "where": [
+    "view-sales.js:69"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/orders/{po_id}/receive",
+   "tag": "Purchasing",
+   "where": [
+    "view-sales.js:102"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/orders/{po_id}/match",
+   "tag": "Purchasing",
+   "where": [
+    "view-batch55.js:60"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/orders/{po_id}/invoice",
+   "tag": "Purchasing",
+   "where": [
+    "view-sales.js:106"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/orders/{po_id}/ratify",
+   "tag": "Purchasing",
+   "where": [
+    "view-batch54.js:23"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs",
+   "tag": "Purchasing",
+   "where": [
+    "view-more.js:145"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}",
+   "tag": "Purchasing",
+   "where": [
+    "view-more.js:153"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}/compare",
+   "tag": "Purchasing",
+   "where": [
+    "view-more.js:153"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}/cancel",
+   "tag": "Purchasing",
+   "where": [
+    "view-more.js:172"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/suppliers/{supplier_id}/evaluations",
+   "tag": "Purchasing",
+   "where": [
+    "view-batch55.js:22"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchasing/duplicate-scan",
+   "tag": "Purchasing",
+   "where": [
+    "view-batch54.js:25"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/customers/{customer_id}/credit-limit-requests",
+   "tag": "Sales documents",
+   "where": [
+    "view-batch54.js:27"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/credit-limit-requests/{request_id}/decide",
+   "tag": "Sales documents",
+   "where": [
+    "view-batch54.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/customers",
+   "tag": "Company master data",
+   "where": [
+    "view-books.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/suppliers",
+   "tag": "Company master data",
+   "where": [
+    "view-books.js:32"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/products",
+   "tag": "Company master data",
+   "where": [
+    "view-books.js:37"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/employees",
+   "tag": "Company master data",
+   "where": [
+    "view-books.js:46"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/employees/{employee_id}",
+   "tag": "Company master data",
+   "where": [
+    "view-batch42.js:189"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/employees/{employee_id}/status",
+   "tag": "Company master data",
+   "where": [
+    "view-batch42.js:192"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/departments",
+   "tag": "Company master data",
+   "where": [
+    "view-batch44.js:116"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/positions",
+   "tag": "Company master data",
+   "where": [
+    "view-batch44.js:117"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org-structure",
+   "tag": "Company master data",
+   "where": [
+    "view-batch44.js:101"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/counts",
+   "tag": "Inventory",
+   "where": [
+    "view-books.js:40"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/products/{product_id}/reorder",
+   "tag": "Inventory",
+   "where": [
+    "view-books.js:43"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/opening-stock",
+   "tag": "Inventory",
+   "where": [
+    "view-batch44.js:151"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/inventory/integrity",
+   "tag": "Inventory",
+   "where": [
+    "view-batch44.js:140"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payroll/runs",
+   "tag": "Payroll",
+   "where": [
+    "view-books.js:49"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payroll/runs/{run_id}/adjust",
+   "tag": "Payroll",
+   "where": [
+    "view-more.js:80"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payroll/runs/{run_id}/pay",
+   "tag": "Payroll",
+   "where": [
+    "view-batch55.js:31"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/bank/cashbook",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-batch55.js:33"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/statements/import",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-batch55.js:62"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/bank/statements/{statement_id}",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-batch55.js:34"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-books.js:211"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bank/reconciliations/{recon_id}/disputes",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-more.js:113"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/bank/disputes",
+   "tag": "Bank reconciliation",
+   "where": [
+    "view-more.js:118"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats",
+   "tag": "Petty cash",
+   "where": [
+    "view-books.js:68"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}",
+   "tag": "Petty cash",
+   "where": [
+    "view-books.js:79"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/imprest",
+   "tag": "Petty cash",
+   "where": [
+    "view-batch55.js:35"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/close",
+   "tag": "Petty cash",
+   "where": [
+    "view-batch55.js:64"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/petty-cash/floats/{float_id}/vouchers",
+   "tag": "Petty cash",
+   "where": [
+    "view-books.js:79"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fixed-assets",
+   "tag": "Fixed assets",
+   "where": [
+    "view-books.js:95"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/reconcile",
+   "tag": "Fixed assets",
+   "where": [
+    "view-books.js:109"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/{asset_id}/schedule",
+   "tag": "Fixed assets",
+   "where": [
+    "view-books.js:109"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fixed-assets/{asset_id}/transfer",
+   "tag": "Fixed assets",
+   "where": [
+    "view-more.js:87"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/budgets",
+   "tag": "Budgets",
+   "where": [
+    "view-batch47.js:302",
+    "view-books.js:135"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/budgets",
+   "tag": "Budgets",
+   "where": [
+    "view-batch47.js:342"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/budgets/{budget_id}",
+   "tag": "Budgets",
+   "where": [
+    "view-books.js:148"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/budgets/{budget_id}/variance",
+   "tag": "Budgets",
+   "where": [
+    "view-books.js:148"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/codes",
+   "tag": "Tax",
+   "where": [
+    "view-batch44.js:157",
+    "view-books.js:168"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/tax/codes/{tax_code}/active",
+   "tag": "Tax",
+   "where": [
+    "view-batch55.js:65"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/tax/transactions",
+   "tag": "Tax",
+   "where": [
+    "view-more.js:99"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/tax/adjustments",
+   "tag": "Tax",
+   "where": [
+    "view-more.js:103"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/codes/{tax_code}/reconcile",
+   "tag": "Tax",
+   "where": [
+    "view-batch44.js:158"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/liability",
+   "tag": "Tax",
+   "where": [
+    "view-books.js:170"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/calendar",
+   "tag": "Tax",
+   "where": [
+    "view-batch55.js:43"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/records/kinds",
+   "tag": "Registers",
+   "where": [
+    "view-batch47.js:207"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/records",
+   "tag": "Registers",
+   "where": [
+    "view-batch41.js:235",
+    "view-batch41.js:280"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records",
+   "tag": "Registers",
+   "where": [
+    "view-batch47.js:411",
+    "view-batch47.js:416"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}",
+   "tag": "Registers",
+   "where": [
+    "view-batch47.js:366"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}",
+   "tag": "Registers",
+   "where": [
+    "view-batch47.js:410"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/transition",
+   "tag": "Registers",
+   "where": [
+    "view-batch42.js:273"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/history",
+   "tag": "Registers",
+   "where": [
+    "view-batch55.js:68"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/institution-records",
+   "tag": "Registers",
+   "where": [
+    "view-batch46.js:365",
+    "view-batch46.js:366"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/institution-records",
+   "tag": "Registers",
+   "where": [
+    "view-batch51c.js:342"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/institution-records/{record_id}/transition",
+   "tag": "Registers",
+   "where": [
+    "view-batch46.js:455",
+    "view-batch51c.js:275"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/change-password",
+   "tag": "Authentication",
+   "where": [
+    "view-manage.js:28"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/users",
+   "tag": "Administration",
+   "where": [
+    "view-analytics.js:136",
+    "view-batch47.js:104"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:82"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/{user_id}/active",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:84"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/{user_id}/reset-password",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:85"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/users/{user_id}/revoke-sessions",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:86"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/programmes",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:98"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/programmes/{programme_id}",
+   "tag": "Administration",
+   "where": [
+    "view-batch44.js:233"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/programmes/{programme_id}/units",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:99"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/units/{unit_id}",
+   "tag": "Administration",
+   "where": [
+    "view-batch44.js:234"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/programmes/{programme_id}/cohorts",
+   "tag": "Administration",
+   "where": [
+    "view-batch43.js:174",
+    "view-manage.js:100"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/cohorts/{cohort_id}/members",
+   "tag": "Administration",
+   "where": [
+    "view-batch43.js:175"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/units/{unit_id}/competencies",
+   "tag": "Administration",
+   "where": [
+    "view-manage.js:102"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/competencies/{competency_id}",
+   "tag": "Administration",
+   "where": [
+    "view-batch47.js:137"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies/{competency_id}/versions",
+   "tag": "Administration",
+   "where": [
+    "view-batch47.js:102"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/competencies/{competency_id}/mappings",
+   "tag": "Administration",
+   "where": [
+    "view-batch47.js:198"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/competencies/{competency_id}/rubric",
+   "tag": "Administration",
+   "where": [
+    "view-more.js:195"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies/{competency_id}/rubric/versions",
+   "tag": "Administration",
+   "where": [
+    "view-batch47.js:103",
+    "view-batch52.js:286"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/evidence/{evidence_id}/versions",
+   "tag": "Administration",
+   "where": [
+    "view-assess.js:47"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies",
+   "tag": "Company",
+   "where": [
+    "view-manage.js:62"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}",
+   "tag": "Company",
+   "where": [
+    "view-manage.js:44"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/suspend",
+   "tag": "Company",
+   "where": [
+    "view-manage.js:47"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/reactivate",
+   "tag": "Company",
+   "where": [
+    "view-manage.js:48"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/archive",
+   "tag": "Company",
+   "where": [
+    "view-manage.js:49"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/classifications",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:182"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/management/classifications",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:213"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/fixed-costs",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:183"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/variable-costs",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:183"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/contribution",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:183"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/break-even",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:185"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/margins",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:183"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/product-profitability",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:184"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/management/department-profitability",
+   "tag": "Management accounting",
+   "where": [
+    "view-mgmt.js:225"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/management/report",
+   "tag": "Management accounting",
+   "where": [
+    "view-batch55.js:47"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:36"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:48"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:63"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/start-fieldwork",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:142"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/close",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:143"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/objectives",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:61"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/objectives",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:75"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/risks",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:78"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/fraud-risks",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:81"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/materiality",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:63"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/materiality",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:86"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/evidence",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:89"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/samples",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:94"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/samples/{sample_id}",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-batch55.js:51"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/working-papers",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:96"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/findings",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:98"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/findings/{finding_id}/recommendations",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:54"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/findings/{finding_id}/recommendations",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:101"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/recommendations/{recommendation_id}/followups",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:55"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/recommendations/{recommendation_id}/followups",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:105"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/control-tests",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:108"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/substantive-tests",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:111"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/audit/engagements/{engagement_id}/trail-reviews",
+   "tag": "Audit and assurance",
+   "where": [
+    "view-audit.js:144"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/controls/suspense",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:40"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/controls/suspense/designate",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:75"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/controls/suspense/items",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:77"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/controls/suspense/items/{item_id}/clear",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:78"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/controls/backdated",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:40"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/controls/unauthorized",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:40"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/controls/corrections",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:41"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/controls/corrections",
+   "tag": "Ledger controls",
+   "where": [
+    "view-controls.js:81"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/comparison/periods",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-controls.js:93"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fiscal-years",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-controls.js:124",
+    "view-controls.js:89"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fiscal-years",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-controls.js:117"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fiscal-years/compare",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-controls.js:93"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fiscal-years/current",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-batch55.js:44"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/fiscal-years/{fiscal_year_id}/summary",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-batch55.js:46"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/fiscal-years/{fiscal_year_id}/current",
+   "tag": "Period and year comparison",
+   "where": [
+    "view-batch55.js:45"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/closing/checklist",
+   "tag": "Year-end closing",
+   "where": [
+    "view-controls.js:124"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/closing",
+   "tag": "Year-end closing",
+   "where": [
+    "view-controls.js:124"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/closing",
+   "tag": "Year-end closing",
+   "where": [
+    "view-controls.js:142"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fiscal-years/{fiscal_year_id}/rollover",
+   "tag": "Year-end closing",
+   "where": [
+    "view-controls.js:147"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/accounts",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:157"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/accounts",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:199"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/treasury/accounts/{account_id}/status",
+   "tag": "Treasury",
+   "where": [
+    "view-batch55.js:36"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/position",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:157"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/daily",
+   "tag": "Treasury",
+   "where": [
+    "view-batch54.js:38"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/transfers",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:200"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:157"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/payments",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:201"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/receipts",
+   "tag": "Treasury",
+   "where": [
+    "view-batch55.js:38"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/treasury/schedules/{schedule_id}/approve",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:204",
+    "view-controls.js:205"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/forecast",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:158"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/treasury/liquidity",
+   "tag": "Treasury",
+   "where": [
+    "view-controls.js:158"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/trainer-dashboard",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-batch51c.js:149"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/trainers",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:99"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/programmes/{programme_id}",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:121"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/cohorts/{cohort_id}/heatmap",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:99"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/consistency",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:135"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/analytics/assessors",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:135"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/analytics/trend",
+   "tag": "Analytics dashboards",
+   "where": [
+    "view-analytics.js:164"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/config",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:112"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/config/{namespace}/{key}",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:144"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/flags",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:112"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/admin/flags/{name}",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:145"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/flags/{name}",
+   "tag": "System configuration",
+   "where": [
+    "view-batch55.js:79"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/api-keys",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:112"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/api-keys",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:149"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/api-keys/{key_id}/revoke",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:155"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/errors",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:112"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/admin/errors/{error_id}/resolve",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:156"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/admin/rate-limits",
+   "tag": "System configuration",
+   "where": [
+    "view-batch41.js:112"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/audit/events",
+   "tag": "Audit explorer",
+   "where": [
+    "view-batch41.js:167",
+    "view-batch44.js:125"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/audit/verify",
+   "tag": "Audit explorer",
+   "where": [
+    "view-batch41.js:186"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/quality/samples",
+   "tag": "Assessment quality",
+   "where": [
+    "view-batch41.js:207"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/calendar",
+   "tag": "Company structure",
+   "where": [
+    "view-batch41.js:217"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/calendar/sync-tasks",
+   "tag": "Company structure",
+   "where": [
+    "view-batch41.js:225"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/org/cost-centres/{cc_id}/report",
+   "tag": "Company structure",
+   "where": [
+    "view-batch41.js:241"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/deadlines",
+   "tag": "Company structure",
+   "where": [
+    "view-batch41.js:257"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/my/deadlines",
+   "tag": "Student",
+   "where": [
+    "view-batch41.js:269"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/reports/dashboards/{name}",
+   "tag": "Reports",
+   "where": [
+    "view-batch41.js:285",
+    "view-batch47.js:369"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/reports/saved/{report_id}/run",
+   "tag": "Reports",
+   "where": [
+    "view-batch41.js:284"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/reports/schedules/run-due",
+   "tag": "Reports",
+   "where": [
+    "view-batch41.js:307"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/reports/supporting-schedules",
+   "tag": "Reports",
+   "where": [
+    "view-batch41.js:286"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/reports/statement-review",
+   "tag": "Reports",
+   "where": [
+    "view-batch41.js:288"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/sales/pipeline",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch41.js:315",
+    "view-batch47.js:245"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/sales/targets",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch41.js:315",
+    "view-batch47.js:246"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/commission-simulation",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch41.js:333"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/sales/price",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch42.js:234"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/contracts/{contract_id}/renew",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch42.js:237"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/purchase-returns/{rid}/ship-back",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch42.js:231"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/dispatches/{rid}/dispatch",
+   "tag": "Sales and procurement",
+   "where": [
+    "view-batch42.js:230"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/warehouses/stock",
+   "tag": "Warehouse",
+   "where": [
+    "view-batch41.js:315",
+    "view-batch42.js:203"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/bins/{bin_id}/contents",
+   "tag": "Warehouse",
+   "where": [
+    "view-batch42.js:206"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bins/{bin_id}/put",
+   "tag": "Warehouse",
+   "where": [
+    "view-batch42.js:233"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/bins/{bin_id}/take",
+   "tag": "Warehouse",
+   "where": [
+    "view-batch55.js:53"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/notifications/mine",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:247"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/meetings/{meeting_id}/minutes",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:271"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/actions/open",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:247"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/actions/overdue",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:248"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/approvals/approver",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:274"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/workflows/{instance_id}/advance",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:272"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/escalations/run",
+   "tag": "Collaboration",
+   "where": [
+    "view-batch42.js:276"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/projects/{project_id}/status",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch43.js:135"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/projects/{project_id}/status-reports",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch43.js:152"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/search",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch41.js:317"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/vacancies/{vacancy_id}/pipeline",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch55.js:50"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/employees/{employee_id}/file",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch42.js:171"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/onboarding/{onboarding_id}/steps",
+   "tag": "Projects, documents and people",
+   "where": [
+    "view-batch42.js:194"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/units/{unit_id}/objective-coverage",
+   "tag": "Learning",
+   "where": [
+    "view-batch42.js:301"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}/learning-progress/{unit_id}",
+   "tag": "Learning",
+   "where": [
+    "view-batch42.js:301"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/learning/search",
+   "tag": "Learning",
+   "where": [
+    "view-batch42.js:288"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}/workload",
+   "tag": "Learning",
+   "where": [
+    "view-batch43.js:234"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/security/devices/{device}/trust",
+   "tag": "Security",
+   "where": [
+    "view-batch46.js:48"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/api-keys",
+   "tag": "System configuration",
+   "where": [
+    "view-batch46.js:68",
+    "view-batch46.js:88"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/api-keys",
+   "tag": "System configuration",
+   "where": [
+    "view-batch46.js:93"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/api-keys/{key_id}",
+   "tag": "System configuration",
+   "where": [
+    "view-batch46.js:100"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/api-keys/{key_id}/rotate",
+   "tag": "System configuration",
+   "where": [
+    "view-batch46.js:98"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/v1/me/shelf/{item_id}",
+   "tag": "Library",
+   "where": [
+    "view-batch46.js:115"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/damaged/{record_id}/write-off",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:352"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/inventory/obsolete",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:316"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/inventory/transfers",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:315"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/transfers",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:346"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/transfers/{record_id}/send",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:348"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/inventory/transfers/{record_id}/receive",
+   "tag": "Inventory",
+   "where": [
+    "view-batch46.js:349"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/accounts/{account_id}",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:135"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/{period_id}/lock",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:303"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/{period_id}/unlock",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:304"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods/lock-through",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:305"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/periods/lock-history",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:275"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/reports/statement-review/signoff",
+   "tag": "Accounting",
+   "where": [
+    "view-batch46.js:267"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/reports/statement-review/signoffs",
+   "tag": "Accounting",
+   "where": [
+    "view-batch41.js:290"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/departments/{department_id}",
+   "tag": "Company",
+   "where": [
+    "view-batch46.js:190"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/companies/{company_id}/departments/{department_id}",
+   "tag": "Company",
+   "where": [
+    "view-batch46.js:206"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/positions/{position_id}",
+   "tag": "Company",
+   "where": [
+    "view-batch46.js:199"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/companies/{company_id}/positions/{position_id}",
+   "tag": "Company",
+   "where": [
+    "view-batch46.js:212"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/{user_id}/role",
+   "tag": "Administration",
+   "where": [
+    "view-batch46.js:154"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/turns/{turn_id}/flag",
+   "tag": "AI",
+   "where": [
+    "view-batch46.js:223"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/enabled",
+   "tag": "AI",
+   "where": [
+    "view-assist.js:92",
+    "view-system.js:230"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/ai/enabled",
+   "tag": "AI",
+   "where": [
+    "view-batch46.js:241",
+    "view-batch46.js:243"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:388",
+    "view-batch46.js:453"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/approve",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:441",
+    "view-batch46.js:447"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/activate",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:448"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/cancel",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:450"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/complete",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:449"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/employer/inbox",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:463"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/supervisors/{record_id}/account",
+   "tag": "Attachment",
+   "where": [
+    "view-batch46.js:391"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/warehouses/{warehouse_id}/place-stock",
+   "tag": "Warehouse",
+   "where": [
+    "view-batch54.js:39"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/restructure",
+   "tag": "Company",
+   "where": [
+    "view-batch51c.js:92"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assessments/attempts/{attempt_id}/annotations",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:242"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/attempts/{attempt_id}/annotations",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:229"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/complete-step",
+   "tag": "Company records",
+   "where": [
+    "view-batch54.js:46"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/submit-evidence",
+   "tag": "Company records",
+   "where": [
+    "view-batch54.js:47"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/documents",
+   "tag": "Company records",
+   "where": [
+    "view-batch55.js:69"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/crm/follow-ups-due",
+   "tag": "Company records",
+   "where": [
+    "view-batch54.js:34"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/projects/expenses/{record_id}/pay",
+   "tag": "Company records",
+   "where": [
+    "view-batch55.js:29"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/ledgers/{ledger}/parties/{party_id}/balance",
+   "tag": "Ledgers",
+   "where": [
+    "view-batch55.js:40"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/tax/transactions/{tax_transaction_id}",
+   "tag": "Tax",
+   "where": [
+    "view-batch55.js:42"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/competencies/{competency_id}/mappings/{mapping_id}",
+   "tag": "Competency",
+   "where": [
+    "view-batch47.js:194"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/competencies/{competency_id}/mappings/{mapping_id}",
+   "tag": "Competency",
+   "where": [
+    "view-batch47.js:188"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/personas",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:125"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/persona-sessions",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:147"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/persona-sessions",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:125"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/persona-sessions/{session_id}",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:156"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/persona-sessions/{session_id}/say",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:182"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/persona-sessions/{session_id}/close",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:189"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/persona-sessions/{session_id}/observation",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:161"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenario-director/plan",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:214"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/calendar.ics",
+   "tag": "Calendar",
+   "where": [
+    "view-batch51.js:114"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/consents",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:85",
+    "view-batch51.js:86"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/privacy/consents",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/exports",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:103"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/decided",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:389"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/privacy/exports",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/exports/{request_id}/decision",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:87",
+    "view-batch51.js:88"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/exports/{request_id}/fulfil",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:91"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/privacy/retention/{subject}",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:110"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/privacy/retention",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:30"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/retention/apply",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51.js:100"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/uploads",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:254"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/security/secrets",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:277"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/secrets/due",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:254"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/security/suspicious-logins/scan",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:276"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/backups",
+   "tag": "Platform",
+   "where": [
+    "view-batch51b.js:247"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/platform/backups",
+   "tag": "Platform",
+   "where": [
+    "view-batch51b.js:227"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/backups/{backup_id}/verify",
+   "tag": "Platform",
+   "where": [
+    "view-batch51b.js:243"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/prompts",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:325"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/prompts",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:285"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/prompts/{prompt_id}/approve",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:317"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/prompts/{prompt_id}/activate",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:318"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/memory",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:327"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/evals/cases",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:326"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/evals/run",
+   "tag": "AI governance",
+   "where": [
+    "view-batch51b.js:320"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}/next-steps",
+   "tag": "Students",
+   "where": [
+    "view-batch51c.js:282"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/students/{student_id}/placement-suggestions",
+   "tag": "Attachment",
+   "where": [
+    "view-batch51c.js:298"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assessments/events/{event_id}/allocate",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:345"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assessments/attempts/{attempt_id}/start-review",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:244"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/workplace-evidence/{record_id}/promote",
+   "tag": "Assessment",
+   "where": [
+    "view-batch51c.js:272"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/overdue-runs",
+   "tag": "Scenarios",
+   "where": [
+    "view-batch51c.js:104"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/random-run",
+   "tag": "Scenarios",
+   "where": [
+    "view-batch51c.js:133"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/templates/{template_id}/revise",
+   "tag": "Scenarios",
+   "where": [
+    "view-batch51c.js:137"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/templates/{template_id}/calibration",
+   "tag": "Scenarios",
+   "where": [
+    "view-batch51c.js:141"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/apply-template/{template_id}",
+   "tag": "Company",
+   "where": [
+    "view-batch51c.js:94"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/adjustments/simulate",
+   "tag": "Ledgers",
+   "where": [
+    "view-batch51c.js:72"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/export/financial-data",
+   "tag": "Ledgers",
+   "where": [
+    "view-batch51c.js:84",
+    "view-batch51c.js:85"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/journals/{journal_id}/source-document",
+   "tag": "Ledgers",
+   "where": [
+    "view-batch51c.js:88"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/security/alerts/{alert_id}/acknowledge",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:275"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/security/alerts",
+   "tag": "Privacy and security controls",
+   "where": [
+    "view-batch51b.js:254"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/delegations/active",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:49"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/approvals/check",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:48"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payroll/runs/{run_id}/apply-hr-inputs",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:41"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/payroll-approve",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:49"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/approve-write-off",
+   "tag": "Business flows",
+   "where": [
+    "view-batch52.js:395"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/pay-refund",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:50"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/receive-return",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:51"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/records/{record_id}/resolve-complaint",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:53"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/crm/leads/{lead_id}/assign",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:54"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/crm/leads/{lead_id}/auto-assign",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:35"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/crm/leads/{lead_id}/qualify",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:36"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/crm/segments/{segment_id}/refresh",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:55"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/marketing/campaigns/{campaign_id}/simulate",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:56"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/purchasing/rfqs/{rfq_id}/evaluation",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:24"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/procurement/fraud-cases/raise",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:26"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/documents/{doc_id}/dispose",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:67"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/audit/documentation-check",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:44"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/skus/find",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:52"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/sales/invoices/from-prices",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:31"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/expense-claims/{claim_id}/pay",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:27"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/billing/subscriptions/run",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:32"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/hr/position-fit",
+   "tag": "Business flows",
+   "where": [
+    "view-batch54.js:42"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/processes/{process_id}/start",
+   "tag": "Business flows",
+   "where": [
+    "view-batch55.js:57"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/erasures",
+   "tag": "Privacy",
+   "where": [
+    "view-batch51.js:104"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/privacy/erasures",
+   "tag": "Privacy",
+   "where": [
+    "view-batch51.js:29"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/erasures/{request_id}/decision",
+   "tag": "Privacy",
+   "where": [
+    "view-batch51.js:95",
+    "view-batch51.js:96"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/privacy/erasures/{request_id}/execute",
+   "tag": "Privacy",
+   "where": [
+    "view-batch51.js:97"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/privacy/erasures/blockers",
+   "tag": "Privacy",
+   "where": [
+    "view-batch51.js:107"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/outputs/{output_id}/release-feedback",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-batch51c.js:372"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/assessments/attempts/{attempt_id}/released-feedback",
+   "tag": "Assistants (rule-based)",
+   "where": [
+    "view-batch51c.js:356"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/persona-sessions/{session_id}/endorse",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:186"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/persona-sessions/{session_id}/endorsement",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:159"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/persona-sessions/{session_id}/promote",
+   "tag": "Role-play personas (rule-based)",
+   "where": [
+    "view-batch51.js:190"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/attendance/check-in",
+   "tag": "Live attendance",
+   "where": [
+    "view-study.js:110"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/attendance/mark",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch51b.js:60",
+    "view-batch51b.js:65"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/videos/{video_id}/attendance",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch51b.js:35"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/videos/{video_id}/attendance.csv",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch51b.js:59"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/attendance",
+   "tag": "Live attendance",
+   "where": [
+    "view-study.js:77"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/items/{item_id}/copies",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:116"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/items/{item_id}/availability",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:126",
+    "view-batch51b.js:87"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/items/{item_id}/checkout",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:114"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/loans/{loan_id}/return",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:109"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/loans/{loan_id}/renew",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:110",
+    "view-batch51b.js:145"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/loans",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:83"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/items/{item_id}/holds",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:147"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/library/holds/{hold_id}",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:146"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/library",
+   "tag": "Library lending",
+   "where": [
+    "view-batch51b.js:123"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/sis/schedule",
+   "tag": "Roster schedule",
+   "where": [
+    "view-batch51b.js:172"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sis/schedule",
+   "tag": "Roster schedule",
+   "where": [
+    "view-batch51b.js:155"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/sis/schedule/run",
+   "tag": "Roster schedule",
+   "where": [
+    "view-batch51b.js:175"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/lms/units/{unit_id}/grades/import",
+   "tag": "LMS grades",
+   "where": [
+    "view-batch51b.js:217"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/lms/units/{unit_id}/grades/reconcile",
+   "tag": "LMS grades",
+   "where": [
+    "view-batch51b.js:189"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/storage/encrypt-existing",
+   "tag": "Storage",
+   "where": [
+    "view-batch51b.js:245"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/platform/backups/{backup_id}/restore-copy",
+   "tag": "Platform",
+   "where": [
+    "view-batch51b.js:244"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenario-director/apply",
+   "tag": "Scenario director",
+   "where": [
+    "view-batch51.js:221"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/connectors",
+   "tag": "Connections",
+   "where": [
+    "view-batch52.js:103",
+    "view-batch52.js:128"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/connectors/{kind}",
+   "tag": "Connections",
+   "where": [
+    "view-batch52.js:79"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/connectors/{kind}",
+   "tag": "Connections",
+   "where": [
+    "view-batch52.js:61"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/connectors/{kind}",
+   "tag": "Connections",
+   "where": [
+    "view-batch52.js:84"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/ai/model/test",
+   "tag": "Connections",
+   "where": [
+    "view-batch52.js:86"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/oidc/callback",
+   "tag": "Identity provider",
+   "where": [
+    "view-batch52.js:362"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/me/identities/link",
+   "tag": "Identity provider",
+   "where": [
+    "view-batch52.js:349"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/me/identities",
+   "tag": "Identity provider",
+   "where": [
+    "view-batch52.js:341"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/me/identities",
+   "tag": "Identity provider",
+   "where": [
+    "view-batch52.js:350"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/lti/key",
+   "tag": "LTI",
+   "where": [
+    "view-batch52.js:92"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/lti/launches/{launch_id}/score",
+   "tag": "LTI",
+   "where": [
+    "view-batch52.js:150"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/lti/passbacks",
+   "tag": "LTI",
+   "where": [
+    "view-batch52.js:128"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/payments",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:181"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/payments",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:159"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/payments/{request_id}",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:185"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/payments/{request_id}/sandbox-answer",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:186"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/payments/{request_id}/refresh",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:187"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/payments/{request_id}/retry-receipt",
+   "tag": "Payments",
+   "where": [
+    "view-batch52.js:188"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/oneroster/sync",
+   "tag": "OneRoster",
+   "where": [
+    "view-batch52.js:117"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/oneroster/runs",
+   "tag": "OneRoster",
+   "where": [
+    "view-batch52.js:103"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/attendance/import",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch52.js:327"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos/{video_id}/attendance/pull-zoom",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch52.js:332"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/videos/{video_id}/attendance/imports",
+   "tag": "Live attendance",
+   "where": [
+    "view-batch52.js:309"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/fine-policy",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:197"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/library/fine-policy",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:218"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/fines",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:197"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/fines/{fine_id}/settle",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:220",
+    "view-batch52.js:221"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/library/isbn/{isbn}",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:239"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/items/{item_id}/enrich",
+   "tag": "Library lending",
+   "where": [
+    "view-batch52.js:241"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/competencies/mappings/{mapping_id}/references",
+   "tag": "Curriculum",
+   "where": [
+    "view-batch52.js:269"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/curriculum/references/coverage",
+   "tag": "Curriculum",
+   "where": [
+    "view-batch52.js:249"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/curriculum/references",
+   "tag": "Curriculum",
+   "where": [
+    "view-batch52.js:249"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/curriculum/references/{ref_id}/verify",
+   "tag": "Curriculum",
+   "where": [
+    "view-batch52.js:274"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/competencies/{competency_id}/portal-rubric-map",
+   "tag": "Integration",
+   "where": [
+    "view-batch52.js:302"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/competencies/{competency_id}/portal-rubric-map",
+   "tag": "Integration",
+   "where": [
+    "view-batch52.js:289"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assist/runs/{run_id}/socratic-reply",
+   "tag": "AI assistants",
+   "where": [
+    "view-batch54.js:93"
+   ]
+  }
+ ],
+ "literal_only": [
+  {
+   "method": "GET",
+   "path": "/api/v1/versions",
+   "tag": "Meta"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/assessments/{attempt_id}/decision",
+   "tag": "Assessment"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/print/log/list",
+   "tag": "Printing"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/students/{student_id}",
+   "tag": "Student API"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/library",
+   "tag": "Scenario API"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/webhooks/{subscription_id}",
+   "tag": "Webhook Engine"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/scenarios/library/{key}",
+   "tag": "Scenario library & authoring"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team",
+   "tag": "Team company"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/team/{company_id}",
+   "tag": "Team company"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/team/{company_id}/members",
+   "tag": "Team company"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/ai/conversations/{conversation_id}/verify",
+   "tag": "AI"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/{company_id}/chart.csv",
+   "tag": "Import / export"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/{company_id}/hr-roster.csv",
+   "tag": "Import / export"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/{company_id}/hr-absence.csv",
+   "tag": "Import / export"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/email/outbox",
+   "tag": "Email"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}",
+   "tag": "Simulated world"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/market",
+   "tag": "Simulated world"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/competitors",
+   "tag": "Simulated world"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/news",
+   "tag": "Simulated world"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/sim/worlds/{world_id}/crises",
+   "tag": "Simulated world"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/storage/files/{file_id}",
+   "tag": "Storage"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/videos",
+   "tag": "Video"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/library/items",
+   "tag": "Library"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/library/items/{item_id}",
+   "tag": "Library"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/export/lms/{unit_id}/gradebook.csv",
+   "tag": "LMS exchange"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/periods",
+   "tag": "Accounting writes"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/receivables/statement",
+   "tag": "Receivables"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/companies/{company_id}/customers/{customer_id}",
+   "tag": "Company master data"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/companies/{company_id}/fixed-assets",
+   "tag": "Fixed assets"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/institution-records/kinds",
+   "tag": "Registers"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/institution-records/{record_id}",
+   "tag": "Registers"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/institution-records/{record_id}",
+   "tag": "Registers"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/institution-records/{record_id}/history",
+   "tag": "Registers"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/users/{user_id}",
+   "tag": "Administration"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/evidence/{evidence_id}/history",
+   "tag": "Administration"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/lifecycle",
+   "tag": "Company"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/forgot-password",
+   "tag": "Authentication"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/reset-password",
+   "tag": "Authentication"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/v1/security/devices/{device}",
+   "tag": "Security"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/attachments/placements/{placement_id}/summary",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/attendance",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/logbook",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/feedback",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/assessment",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/incidents",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/tasks",
+   "tag": "Attachment"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/v1/platform/scenarios/{key}/{version_no}",
+   "tag": "Platform"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/attachments/placements/{placement_id}/extend",
+   "tag": "Attachment"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/scenarios/runs/{run_id}/reset",
+   "tag": "Scenarios"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/companies/{company_id}/receivables/expected-credit-loss",
+   "tag": "Business flows"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/auth/oidc/start",
+   "tag": "Identity provider"
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/lti/{institution_code}/jwks",
+   "tag": "LTI"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/lti/{institution_code}/login",
+   "tag": "LTI"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/lti/{institution_code}/launch",
+   "tag": "LTI"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/payments/callback/{institution_code}/{token}",
+   "tag": "Payments"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/curriculum/references/{ref_id}/reject",
+   "tag": "Curriculum"
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/curriculum/references/{ref_id}/retire",
+   "tag": "Curriculum"
+  }
+ ]
+}

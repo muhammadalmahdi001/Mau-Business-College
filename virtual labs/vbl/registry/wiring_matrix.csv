@@ -1,0 +1,637 @@
+code,title,registry_status,backing,methods,kinds,behaviour,tested,printable,printable_via
+VB001,Virtual Company Generator,built,DEDICATED,company.generate_company trade.generate_transaction_history,,,2,YES,company_profile
+VB002,Company Profile,built,DEDICATED,company.create_company company.update_profile,,,2,YES,company_profile
+VB003,Organization Structure,built,DEDICATED,company.add_department company.add_position company.org_structure,,,3,YES,company_profile
+VB004,Employee Directory,built,DEDICATED,company.add_employee company.update_employee company.set_employee_status,,,3,YES,employee_directory
+VB005,Customer Database,built,DEDICATED,company.add_customer company.update_customer subledger.statement,,,3,YES,customer_list customer_statement
+VB006,Supplier Database,built,DEDICATED,company.add_supplier company.update_supplier subledger.statement,,,3,YES,supplier_list supplier_statement
+VB007,Product & Service Catalogue,built,DEDICATED,company.add_product company.update_product inventory.stock_card,,,3,YES,product_catalogue
+BM001,Business Planning Laboratory,built,REGISTER,,business_plan,WIRED,1,YES,record_sheet register_report
+BM002,Business Model Canvas,built,REGISTER,,bmc,WIRED,1,YES,record_sheet register_report
+BM003,Market Research Laboratory,built,REGISTER,,market_research,WIRED,1,YES,record_sheet register_report
+BM004,SWOT Analysis,built,REGISTER,,swot,WIRED,1,YES,record_sheet register_report
+BM005,PESTEL Analysis,built,REGISTER,,pestel,WIRED,1,YES,record_sheet register_report
+BM010,CRM,built,REGISTER,,crm_interaction,WIRED,1,YES,customer_360 record_sheet register_report
+BM011,Sales Quotation,built,DEDICATED,trade.create_quotation trade.convert_quotation,,,2,YES,trade_quotation
+BM012,Sales Order,built,DEDICATED,trade.create_sales_order trade.deliver trade.cancel_order,,,3,YES,trade_sales_order
+BM013,Invoice,built,DEDICATED,trade.invoice_delivery,,,1,YES,document_trace sl_document
+BM014,Customer Complaints,built,DEDICATED,enterprise.resolve_complaint,complaint,WIRED,2,YES,record_sheet register_report
+BM020,Purchase Requisition,built,DEDICATED,trade.create_requisition trade.decide_requisition,,,2,YES,trade_requisition
+BM021,Request for Quotation,built,DEDICATED,procurement.create_rfq procurement.compare_quotes procurement.award_quote,rfq_quote,WIRED,4,YES,record_sheet register_report rfq_comparison
+BM022,Supplier Evaluation,built,DEDICATED,procurement.evaluate_supplier procurement.supplier_scorecard,,,2,YES,scorecard
+BM023,Purchase Order,built,DEDICATED,trade.create_purchase_order,,,1,YES,trade_purchase_order
+BM024,Goods Received,built,DEDICATED,trade.receive_goods,,,1,YES,trade_goods_receipt
+BM025,Procurement Exceptions,built,DEDICATED,procurement.list_procurement_exceptions procurement.resolve_exception,,,2,YES,procurement_exceptions
+BM030,Inventory Management,built,DEDICATED,inventory.stock_card inventory.valuation inventory.integrity,,,3,YES,stock_card stock_valuation
+BM031,Reorder System,built,DEDICATED,inventory.set_reorder inventory.reorder_report trade.raise_reorder_requisition,,,3,YES,reorder_report
+BM032,Stock Reconciliation,built,DEDICATED,inventory.count_stock,,,1,YES,stock_count_sheet
+BM040,Marketing Campaign Builder,built,DEDICATED,enterprise.campaign_results,campaign,WIRED,2,YES,campaign_results marketing_report record_sheet register_report
+BM041,Campaign Simulator,built,DEDICATED,enterprise.simulate_campaign,,,1,YES,marketing_report
+BM042,Marketing Report,built,DEDICATED,enterprise.marketing_report,,,1,YES,marketing_report
+BM050,Recruitment,built,REGISTER,,vacancy,WIRED,1,YES,record_sheet register_report vacancy_pipeline
+BM051,Employee Onboarding,built,DEDICATED,enterprise.complete_onboarding_step,onboarding,WIRED,2,YES,record_sheet register_report
+BM052,Leave Management,built,REGISTER,,leave_request,WIRED,1,YES,record_sheet register_report
+BM053,Performance Management,built,REGISTER,,performance_review,WIRED,1,YES,employee_file record_sheet register_report
+BM054,HR Scenario Engine,built,DEDICATED,scenario_library.install_standard scenario_library.import_entry,,,2,YES,scenario_library_catalogue
+BM060,Business Email,built,REGISTER,,business_email,WIRED,1,YES,record_sheet register_report
+BM061,Business Letter,built,REGISTER,,business_letter,WIRED,1,YES,record_sheet register_report
+BM062,Memo,built,REGISTER,,memo,WIRED,1,YES,record_sheet register_report
+BM063,Report Writing,built,REGISTER,,report_doc,WIRED,1,YES,record_sheet register_report
+BM064,Meeting Management,built,DEDICATED,enterprise.record_minutes enterprise.open_actions,,,2,YES,open_actions
+BM065,Presentation,built,REGISTER,,presentation,WIRED,1,YES,record_sheet register_report
+BM070,Management Dashboard,built,DEDICATED,enterprise.management_dashboard,,,1,YES,management_dashboard
+BM071,Management Problem,built,REGISTER,,management_problem,WIRED,1,YES,record_sheet register_report
+BM072,Decision Submission,built,REGISTER,,decision,WIRED,1,YES,record_sheet register_report
+BM073,Decision Consequence Engine,built,REGISTER,,decision,WIRED,1,YES,record_sheet register_report
+AC001,Accounting Company Setup,built,DEDICATED,accounting.post_opening_balances ledger_controls.set_current_fiscal_year,,,2,YES,company_profile
+AC010,Invoice Processing,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt subledger.customer_credit_note subledger.supplier_debit_note subledger.supplier_invoice,,,5,YES,sl_document
+AC011,Receipt Processing,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt subledger.customer_credit_note subledger.supplier_debit_note subledger.supplier_invoice,,,5,YES,sl_document
+AC012,Credit Note,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt subledger.customer_credit_note subledger.supplier_debit_note subledger.supplier_invoice,,,5,YES,sl_document
+AC013,Debit Note,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt subledger.customer_credit_note subledger.supplier_debit_note subledger.supplier_invoice,,,5,YES,sl_document
+AC014,Purchase Order (Accounting),built,DEDICATED,trade.create_purchase_order trade.po_accounting trade.commitments_report trade.receive_goods,,,4,YES,po_commitments trade_purchase_order
+AC015,Delivery Note,built,DEDICATED,trade.deliver trade.receive_goods,,,2,YES,trade_delivery_note
+AC016,Expense Claim,built,DEDICATED,enterprise.pay_expense_claim,expense_claim,WIRED,2,YES,record_sheet register_report
+AC017,Bank Statement,built,DEDICATED,banking.generate_statement banking.import_statement,,,2,YES,bank_reconciliation
+AC020,Chart of Accounts,built,DEDICATED,accounting.create_account accounting.seed_default_chart,,,2,YES,chart_of_accounts
+AC021,Journal Entry,built,DEDICATED,accounting.post_journal accounting.reverse_journal,,,2,YES,journal_register journal_voucher
+AC022,General Ledger,built,DEDICATED,accounting.ledger accounting.post_journal,,,2,YES,general_ledger
+AC023,Trial Balance,built,DEDICATED,accounting.trial_balance,,,1,YES,trial_balance
+AC024,Accounting Errors,built,DEDICATED,errors.error_catalogue errors.log_error errors.suggest_correction errors.correct_error errors.write_off_error errors.compare_prepared_trial_balance errors.diagnose_difference,,,7,YES,accounting_errors_register
+AC030,Customer Invoice,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt,,,2,YES,sl_document
+AC031,Customer Payment,built,DEDICATED,subledger.customer_invoice subledger.customer_receipt,,,2,YES,sl_document
+AC032,Customer Statement,built,DEDICATED,subledger.statement subledger.ageing,,,2,YES,customer_statement
+AC033,Receivables Ageing,built,DEDICATED,subledger.statement subledger.ageing,,,2,YES,receivables_ageing
+AC034,Bad Debt Scenario,built,DEDICATED,enterprise.approve_write_off enterprise.expected_credit_loss,bad_debt_writeoff,WIRED,3,YES,record_sheet register_report
+AC040,Supplier Invoice,built,DEDICATED,subledger.supplier_invoice trade.post_supplier_invoice subledger.supplier_payment,,,3,YES,sl_document
+AC041,Supplier Payment,built,DEDICATED,subledger.supplier_invoice trade.post_supplier_invoice subledger.supplier_payment,,,3,YES,sl_document
+AC042,Supplier Statement,built,DEDICATED,subledger.statement subledger.ageing,,,2,YES,supplier_statement
+AC043,Payables Ageing,built,DEDICATED,subledger.statement subledger.ageing,,,2,YES,payables_ageing
+AC044,Supplier Reconciliation,built,REGISTER,,supplier_recon,WIRED,1,YES,record_sheet register_report supplier_statement
+AC050,Cashbook,built,DEDICATED,banking.cashbook,,,1,YES,cashbook general_ledger
+AC051,Bank Transactions,built,DEDICATED,banking.cashbook banking.import_statement,,,2,YES,bank_reconciliation cashbook
+AC052,Bank Reconciliation,built,DEDICATED,banking.match banking.submit_reconciliation banking.check_against_key,,,3,YES,bank_reconciliation
+AC053,Bank Error Scenario,built,DEDICATED,banking.generate_statement banking.raise_dispute banking.resolve_dispute,,,3,YES,bank_reconciliation
+AC060,Petty Cash Transactions,built,DEDICATED,pettycash.open_float pettycash.record_voucher pettycash.replenish pettycash.count_cash pettycash.change_imprest,,,5,YES,petty_cash_report petty_cash_voucher
+AC061,Imprest Management,built,DEDICATED,pettycash.open_float pettycash.record_voucher pettycash.replenish pettycash.count_cash pettycash.change_imprest,,,5,YES,petty_cash_report petty_cash_voucher
+AC062,Petty Cash Reconciliation,built,DEDICATED,pettycash.open_float pettycash.record_voucher pettycash.replenish pettycash.count_cash pettycash.change_imprest,,,5,YES,petty_cash_report
+AC063,Petty Cash Exception,built,DEDICATED,pettycash.open_float pettycash.record_voucher pettycash.replenish pettycash.count_cash pettycash.change_imprest,,,5,YES,petty_cash_report
+AC070,Employee Payroll Database,built,DEDICATED,payroll.process_payroll payroll.adjust_line payroll.approve_payroll payroll.pay_payroll,,,4,YES,employee_directory payroll_register payslip
+AC071,Payroll Processing,built,DEDICATED,payroll.process_payroll payroll.adjust_line payroll.approve_payroll payroll.pay_payroll,,,4,YES,payroll_register payslip
+AC072,Payroll Adjustments,built,DEDICATED,payroll.process_payroll payroll.adjust_line payroll.approve_payroll payroll.pay_payroll,,,4,YES,payroll_register payslip
+AC073,Payroll Accounting,built,DEDICATED,payroll.process_payroll payroll.adjust_line payroll.approve_payroll payroll.pay_payroll,,,4,YES,payroll_register
+AC080,Asset Register,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,asset_register
+AC081,Asset Acquisition,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,asset_register
+AC082,Depreciation,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,depreciation_schedule
+AC083,Asset Transfer,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,depreciation_schedule
+AC084,Asset Disposal,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,depreciation_schedule
+AC085,Asset Reconciliation,built,DEDICATED,assets.acquire_asset assets.run_depreciation assets.transfer_asset assets.dispose_asset assets.reconcile assets.list_assets,,,5,YES,asset_register
+AC090,Inventory Transactions,built,DEDICATED,inventory.stock_card inventory.count_stock inventory.valuation,,,3,YES,stock_card stock_valuation
+AC091,Inventory Reconciliation,built,DEDICATED,inventory.stock_card inventory.count_stock inventory.valuation,,,3,YES,stock_count_sheet stock_valuation
+AC092,Inventory Valuation,built,DEDICATED,inventory.stock_card inventory.count_stock inventory.valuation,,,3,YES,stock_valuation
+AC093,Inventory Adjustment,built,DEDICATED,inventory.stock_card inventory.count_stock inventory.valuation,,,3,YES,stock_card
+AC100,Statement of Profit/Loss,built,DEDICATED,accounting.profit_and_loss,,,1,YES,income_statement
+AC101,Statement of Financial Position,built,DEDICATED,accounting.balance_sheet,,,1,YES,balance_sheet
+AC102,Supporting Schedules,built,DEDICATED,enterprise.supporting_schedules,,,1,YES,balance_sheet income_statement supporting_schedules
+AC103,Financial Statement Review,built,DEDICATED,enterprise.run_fs_review_checks,fs_review,WIRED,2,YES,balance_sheet income_statement record_sheet register_report supporting_schedules
+AC110,Sales Budget,built,DEDICATED,budget.create_budget budget.approve_budget budget.variance,,,3,YES,budget_variance
+AC111,Purchases Budget,built,DEDICATED,budget.create_budget budget.approve_budget budget.variance,,,3,YES,budget_variance
+AC112,Expense Budget,built,DEDICATED,budget.create_budget budget.approve_budget budget.variance,,,3,YES,budget_variance
+AC113,Cash Budget,built,DEDICATED,budget.create_budget budget.approve_budget budget.variance,,,3,YES,budget_variance cash_forecast
+AC114,Budget Variance,built,DEDICATED,budget.create_budget budget.approve_budget budget.variance,,,3,YES,budget_variance
+AC120,Ratio Analysis,built,DEDICATED,analytics.ratio_analysis analytics.trend_analysis analytics.profitability_analysis analytics.liquidity_analysis analytics.efficiency_analysis,,,5,YES,ratio_analysis
+AC121,Trend Analysis,built,DEDICATED,analytics.ratio_analysis analytics.trend_analysis analytics.profitability_analysis analytics.liquidity_analysis analytics.efficiency_analysis,,,5,YES,trend_analysis
+AC122,Profitability Analysis,built,DEDICATED,analytics.ratio_analysis analytics.trend_analysis analytics.profitability_analysis analytics.liquidity_analysis analytics.efficiency_analysis,,,5,YES,profitability_analysis ratio_analysis
+AC123,Liquidity Analysis,built,DEDICATED,analytics.ratio_analysis analytics.trend_analysis analytics.profitability_analysis analytics.liquidity_analysis analytics.efficiency_analysis,,,5,YES,liquidity_analysis ratio_analysis
+AC124,Efficiency Analysis,built,DEDICATED,analytics.ratio_analysis analytics.trend_analysis analytics.profitability_analysis analytics.liquidity_analysis analytics.efficiency_analysis,,,5,YES,efficiency_analysis ratio_analysis
+AC125,Management Report,built,DEDICATED,analytics.management_report management.management_report,,,2,YES,management_accounting_report
+AC130,Control Environment,built,DEDICATED,enterprise.control_summary enterprise.check_authorization enterprise.documentation_check,internal_control,WIRED,4,YES,control_summary record_sheet register_report
+AC131,Segregation of Duties,built,DEDICATED,enterprise.control_summary enterprise.check_authorization enterprise.documentation_check,internal_control,WIRED,4,YES,control_summary record_sheet register_report
+AC132,Authorization Controls,built,DEDICATED,enterprise.control_summary enterprise.check_authorization enterprise.documentation_check,internal_control,WIRED,4,YES,control_summary record_sheet register_report
+AC133,Documentation Controls,built,DEDICATED,enterprise.control_summary enterprise.check_authorization enterprise.documentation_check,internal_control,WIRED,4,YES,control_summary record_sheet register_report
+AC134,Exception Detection,built,DEDICATED,analytics.exception_detection ledger_controls.detect_backdated_transactions,,,2,YES,exception_detection
+AC135,Internal Control Scenario,built,REGISTER,,control_scenario control_scenario_response control_test,WIRED,3,YES,control_summary record_sheet register_report
+SC001,Scenario Builder,built,DEDICATED,registers.validate_template registers.random_run registers.calibrate_difficulty,,,3,YES,scenario_library scenario_template_pack
+SC002,Random Scenario Generator,built,DEDICATED,registers.validate_template registers.random_run registers.calibrate_difficulty,,,3,YES,scenario_template_pack
+SC003,Difficulty Levels,built,DEDICATED,registers.validate_template registers.random_run registers.calibrate_difficulty,,,3,YES,scenario_template_pack
+SC004,Deadline Engine,built,DEDICATED,registers.overdue_runs registers.student_workload registers.submit_stage registers.start_run,,,4,YES,scenario_template_pack
+SC005,Competing Tasks,built,DEDICATED,registers.overdue_runs registers.student_workload registers.submit_stage registers.start_run,,,4,YES,scenario_template_pack
+SC006,Unexpected Events,built,DEDICATED,registers.overdue_runs registers.student_workload registers.submit_stage registers.start_run,,,4,YES,scenario_template_pack
+SC007,Consequence Engine,built,DEDICATED,registers.overdue_runs registers.student_workload registers.submit_stage registers.start_run,,,4,YES,scenario_run_report
+CE001,Competency Registry,built,DEDICATED,competency.create_competency competency.update_competency competency.add_mapping,,,3,YES,programme_structure
+CE002,Competency Mapping,built,DEDICATED,competency.create_competency competency.update_competency competency.add_mapping,,,3,YES,programme_structure
+CE003,Competency Status,built,DEDICATED,competency.status,,,1,YES,portfolio
+CE010,Evidence Capture,built,DEDICATED,competency.capture_evidence competency.verify_evidence,,,2,YES,portfolio
+CE011,Evidence Authenticity,built,DEDICATED,competency.capture_evidence competency.verify_evidence,,,2,YES,portfolio
+CE012,Evidence Portfolio,built,DEDICATED,competency.portfolio competency.export_portfolio,,,2,YES,portfolio
+CE013,Evidence Export,built,DEDICATED,competency.portfolio competency.export_portfolio,,,2,YES,portfolio
+AS001,Assessment Rubric Engine,built,DEDICATED,assessment.create_rubric assessment.list_rubric_versions,,,2,YES,rubric_sheet
+AS002,Assessor Dashboard,built,DEDICATED,assessment.pending analytics.assessor_performance,,,2,YES,assessor_performance
+AS003,Assessment Review,built,DEDICATED,assessment.start_review assessment.decide assessment.submit,,,3,YES,assessment_history rubric_sheet
+AS004,Resubmission,built,DEDICATED,assessment.start_review assessment.decide assessment.submit,,,3,YES,assessment_history
+AS005,Assessment Audit Trail,built,DEDICATED,assessment.history registers.decision_trail,,,2,YES,assessment_history decision_trail
+AT001,Attachment Placement,built,DEDICATED,registers.suggest_placements registers.placement_monitoring registers.complete_placement,placement,WIRED,4,YES,placement_monitoring record_sheet register_report
+AT002,Digital Logbook,built,DEDICATED,registers.suggest_placements registers.placement_monitoring registers.complete_placement,logbook_entry,WIRED,4,YES,placement_monitoring record_sheet register_report
+AT003,Employer Portal,built,DEDICATED,registers.suggest_placements registers.placement_monitoring registers.complete_placement,employer,WIRED,4,YES,record_sheet register_report
+AT004,Attachment Competency Mapping,built,DEDICATED,registers.suggest_placements registers.placement_monitoring registers.complete_placement,placement_competency,WIRED,4,YES,record_sheet register_report
+VB100,Team Company,built,DEDICATED,team.add_member team.assign_member team.remove_member team.list_members team.team_overview,,,4,YES,team_roster
+VB101,Department Communication,built,DEDICATED,team.send_message team.inbox team.thread team.mark_read,,,4,YES,team_messages
+VB102,Interdepartmental Workflow,built,DEDICATED,team.create_request team.transition_request team.get_request team.list_requests team.workflow_report,,,5,YES,team_workflow
+AD001,Student Dashboard,built,DEDICATED,analytics.student_dashboard analytics.trainer_dashboard analytics.programme_dashboard analytics.practical_skills_analytics,,,4,YES,student_dashboard
+AD002,Trainer Dashboard,built,DEDICATED,analytics.student_dashboard analytics.trainer_dashboard analytics.programme_dashboard analytics.practical_skills_analytics,,,4,YES,trainer_dashboard
+AD003,Programme Dashboard,built,DEDICATED,analytics.student_dashboard analytics.trainer_dashboard analytics.programme_dashboard analytics.practical_skills_analytics,,,4,YES,programme_dashboard
+AD004,Practical Skills Analytics,built,DEDICATED,analytics.student_dashboard analytics.trainer_dashboard analytics.programme_dashboard analytics.practical_skills_analytics,,,4,YES,practical_skills_analytics
+AD010,Programme Manager,partial,DEDICATED,platform.create_programme platform.create_unit platform.list_programmes,,,3,YES,programme_dashboard programme_structure
+AD011,Scenario Library,built,DEDICATED,registers.scenario_library,,,1,YES,scenario_library
+AD012,Curriculum Mapping,partial,DEDICATED,competency.add_mapping competency.list_mappings,,,2,YES,coverage_analysis programme_structure
+SEC001,Role-Based Access,built,DEDICATED,platform.list_roles platform.actor_from_token,,,2,YES,user_register
+SEC002,Audit Logs,built,DEDICATED,audit.list_events audit.verify_chain,,,2,YES,audit_explorer security_report
+SEC003,Assessment Locking,built,DEDICATED,assessment.decide,,,1,YES,assessment_history
+SEC004,Evidence Versioning,built,DEDICATED,competency.add_version competency.get_evidence,,,2,YES,assessment_history record_sheet
+SEC005,Data Isolation,built,DEDICATED,platform.actor_from_token,,,1,YES,security_report
+EO001,Company Lifecycle,built,DEDICATED,company.suspend_company company.reactivate_company company.archive_company company.lifecycle_status,,,4,YES,company_profile
+EO002,Business Calendar,built,DEDICATED,enterprise.calendar,,,1,YES,calendar
+EO003,Fiscal Period Management,built,DEDICATED,accounting.create_period accounting.close_period accounting.reopen_period,,,3,YES,close_checklist period_register
+EO004,Branch Management,built,DEDICATED,enterprise.branch_report enterprise.cost_centre_report enterprise.profit_centre_report enterprise.business_unit_report,branch,WIRED,5,YES,branch_report record_sheet register_report
+EO005,Department Budget Ownership,built,DEDICATED,enterprise.branch_report enterprise.cost_centre_report enterprise.profit_centre_report enterprise.business_unit_report,dept_budget_owner,WIRED,5,YES,cost_centre_report record_sheet register_report
+EO006,Cost Centre Management,built,DEDICATED,enterprise.branch_report enterprise.cost_centre_report enterprise.profit_centre_report enterprise.business_unit_report,cost_centre,WIRED,5,YES,cost_centre_report record_sheet register_report
+EO007,Profit Centre Management,built,DEDICATED,enterprise.branch_report enterprise.cost_centre_report enterprise.profit_centre_report enterprise.business_unit_report,profit_centre,WIRED,5,YES,profit_centre_report record_sheet register_report
+EO008,Business Unit Management,built,DEDICATED,enterprise.branch_report enterprise.cost_centre_report enterprise.profit_centre_report enterprise.business_unit_report,business_unit,WIRED,5,YES,business_unit_report record_sheet register_report
+EO009,Company Policies,built,DEDICATED,enterprise.policy_compliance,policy policy_ack,WIRED,3,YES,policy_compliance record_sheet register_report
+EO010,Approval Matrix,built,DEDICATED,enterprise.approver_for,approval_rule,WIRED,2,YES,record_sheet register_report
+EO011,Delegation of Authority,built,DEDICATED,enterprise.active_delegate,delegation,WIRED,2,YES,record_sheet register_report
+EO012,Business Process Configuration,built,DEDICATED,enterprise.start_process,business_process damaged_goods,WIRED,3,YES,record_sheet register_report
+EO013,Business Rules Engine,built,DEDICATED,enterprise.evaluate_rules,business_rule,WIRED,2,YES,record_sheet register_report
+EO014,Workflow Engine,built,DEDICATED,enterprise.advance_workflow,business_rule workflow_definition workflow_instance,WIRED,4,YES,record_sheet register_report
+EO015,Escalation Engine,built,DEDICATED,enterprise.run_escalations,escalation_rule,WIRED,2,YES,overdue_actions record_sheet register_report service_request_sla
+EO016,Internal Task Management,built,REGISTER,,task,WIRED,1,YES,record_sheet register_report
+EO017,Internal Service Requests,built,REGISTER,,service_request,WIRED,1,YES,record_sheet register_report service_request_sla
+EO018,Business Calendar Events,built,REGISTER,,calendar_event,WIRED,1,YES,calendar record_sheet register_report
+EO019,Company Risk Register,built,REGISTER,,risk,WIRED,1,YES,record_sheet register_report
+EO020,Business Continuity Simulation,built,REGISTER,,continuity_drill continuity_plan escalation,WIRED,2,YES,continuity_readiness record_sheet register_report
+SL001,Lead Capture,built,REGISTER,,lead,WIRED,1,YES,record_sheet register_report
+SL002,Lead Qualification,built,DEDICATED,enterprise.qualify_lead,lead,WIRED,2,YES,record_sheet register_report
+SL003,Lead Assignment,built,DEDICATED,enterprise.assign_lead enterprise.auto_assign_lead,lead,WIRED,3,YES,record_sheet register_report
+SL004,Opportunity Management,built,DEDICATED,enterprise.pipeline_forecast,opportunity,WIRED,2,YES,pipeline_forecast record_sheet register_report
+SL005,Sales Pipeline Forecast,built,DEDICATED,enterprise.pipeline_forecast,,,1,YES,pipeline_forecast
+SL006,Sales Territory Management,built,DEDICATED,enterprise.territory_performance,territory,WIRED,2,YES,record_sheet register_report
+SL007,Sales Representative Management,built,DEDICATED,enterprise.target_attainment enterprise.sales_dashboard,sales_rep,WIRED,3,YES,record_sheet register_report target_attainment
+SL008,Sales Targets,built,DEDICATED,enterprise.target_attainment enterprise.sales_dashboard,sales_target,WIRED,3,YES,record_sheet register_report sales_dashboard target_attainment
+SL009,Sales Commission Simulation,built,DEDICATED,enterprise.simulate_commission,,,1,YES,calculation_sheet
+SL010,Customer Segmentation,built,DEDICATED,enterprise.refresh_segment enterprise.segment_customers,customer_segment,WIRED,3,YES,customer_360 record_sheet register_report
+SL011,Customer Credit Assessment,built,REGISTER,,credit_assessment,WIRED,1,YES,credit_limit_requests record_sheet register_report
+SL012,Credit Limit Management,built,DEDICATED,procurement.request_credit_limit_change procurement.decide_credit_limit_change,,,2,YES,credit_limit_requests customer_list
+SL013,Customer Onboarding,built,REGISTER,,customer_onboarding,WIRED,1,YES,record_sheet register_report
+SL014,Customer Verification,built,REGISTER,,customer_verification,WIRED,1,YES,customer_360 record_sheet register_report
+SL015,Customer Contracts,built,DEDICATED,enterprise.renew_contract,customer_contract,WIRED,2,YES,record_sheet register_report
+SL016,Contract Renewal,built,DEDICATED,enterprise.renew_contract,customer_contract,WIRED,2,YES,record_sheet register_report
+SL017,Subscription Sales,built,DEDICATED,enterprise.run_recurring_billing,subscription,WIRED,2,YES,record_sheet register_report
+SL018,Recurring Billing,built,DEDICATED,enterprise.run_recurring_billing,subscription,WIRED,2,YES,record_sheet register_report
+SL019,Sales Returns,built,DEDICATED,enterprise.receive_return,sales_return,WIRED,2,YES,customer_360 record_sheet register_report
+SL020,Refund Processing,built,DEDICATED,enterprise.pay_refund subledger.customer_refund,refund,WIRED,2,YES,customer_360 record_sheet register_report sl_document
+SL021,Discount Approval,built,DEDICATED,enterprise.invoice_from_prices enterprise.price_for,discount_request,WIRED,3,YES,record_sheet register_report
+SL022,Price Lists,built,DEDICATED,enterprise.invoice_from_prices enterprise.price_for,price_list price_list_item,WIRED,4,YES,record_sheet register_report
+SL023,Promotional Pricing,built,DEDICATED,enterprise.invoice_from_prices enterprise.price_for,price_list_item promotion,WIRED,4,YES,record_sheet register_report
+SL024,Sales Forecasting,built,DEDICATED,enterprise.sales_forecast,,,1,YES,sales_forecast
+SL025,Sales Performance Dashboard,built,DEDICATED,enterprise.sales_dashboard,,,1,YES,sales_dashboard
+PR001,Procurement Plan,built,DEDICATED,enterprise.procurement_budget_check,procurement_plan,WIRED,2,YES,annual_schedule record_sheet register_report
+PR002,Annual Procurement Schedule,built,DEDICATED,enterprise.annual_schedule,,,1,YES,annual_schedule
+PR003,Supplier Prequalification,built,REGISTER,,supplier_prequal,WIRED,1,YES,record_sheet register_report
+PR004,Supplier Onboarding,built,REGISTER,,supplier_onboarding,WIRED,1,YES,record_sheet register_report supplier_list
+PR005,Supplier Risk Assessment,built,REGISTER,,supplier_risk,WIRED,1,YES,record_sheet register_report
+PR006,Supplier Contracts,built,REGISTER,,supplier_contract,WIRED,1,YES,record_sheet register_report
+PR007,Contract Expiry Alerts,built,REGISTER,,supplier_contract,WIRED,1,YES,annual_schedule record_sheet register_report
+PR008,Three-Way Matching,built,DEDICATED,trade.three_way_match,,,1,YES,document_trace
+PR009,Procurement Approval,built,DEDICATED,trade.decide_requisition,,,1,YES,trade_requisition
+PR010,Procurement Budget Check,built,DEDICATED,enterprise.procurement_budget_check,,,1,YES,calculation_sheet
+PR011,Emergency Procurement,built,DEDICATED,procurement.ratify_emergency_po,,,1,YES,procurement_exceptions
+PR012,Competitive Procurement Simulation,built,DEDICATED,enterprise.evaluate_rfq enterprise.award_rfq,rfq,WIRED,3,YES,record_sheet register_report rfq_comparison
+PR013,Supplier Negotiation Simulation,built,REGISTER,,negotiation,WIRED,1,YES,record_sheet register_report
+PR014,Supplier Performance Scorecard,built,DEDICATED,enterprise.scorecard,supplier_score,WIRED,2,YES,record_sheet register_report scorecard
+PR015,Supplier Dispute Management,built,REGISTER,,supplier_dispute,WIRED,1,YES,record_sheet register_report
+PR016,Purchase Returns,built,DEDICATED,enterprise.ship_back,purchase_return,WIRED,2,YES,record_sheet register_report
+PR017,Procurement Analytics,built,DEDICATED,enterprise.procurement_analytics,,,1,YES,procurement_analytics scorecard
+PR018,Procurement Fraud Scenario,built,DEDICATED,enterprise.procurement_red_flags enterprise.raise_fraud_cases,procurement_fraud_case,WIRED,3,YES,procurement_analytics record_sheet register_report
+PR019,Duplicate Purchase Detection,built,DEDICATED,procurement.scan_duplicate_purchase_orders,,,1,YES,exception_detection procurement_exceptions
+PR020,Unauthorized Procurement Detection,built,DEDICATED,enterprise.procurement_red_flags,,,1,YES,exception_detection procurement_exceptions
+WH001,Warehouse Management,built,DEDICATED,enterprise.warehouse_stock enterprise.bin_put enterprise.bin_take enterprise.bin_contents,warehouse,WIRED,5,YES,record_sheet register_report
+WH002,Warehouse Locations,built,DEDICATED,enterprise.warehouse_stock enterprise.bin_put enterprise.bin_take enterprise.bin_contents,wh_location,WIRED,5,YES,record_sheet register_report
+WH003,Bin Management,built,DEDICATED,enterprise.warehouse_stock enterprise.bin_put enterprise.bin_take enterprise.bin_contents,wh_bin,WIRED,5,YES,record_sheet register_report
+WH004,Stock Keeping Units,built,DEDICATED,enterprise.find_sku,sku,WIRED,2,YES,product_catalogue record_sheet register_report
+WH005,Batch Tracking,built,DEDICATED,enterprise.dispatch_goods,batch,WIRED,2,YES,record_sheet register_report stock_card
+WH006,Serial Number Tracking,built,DEDICATED,enterprise.dispatch_goods,batch serial_number,WIRED,3,YES,record_sheet register_report
+WH007,Expiry Date Tracking,built,DEDICATED,enterprise.dispatch_goods,batch,WIRED,2,YES,aged_stock_forecast record_sheet register_report
+WH008,Goods Transfer,built,DEDICATED,enterprise.send_transfer enterprise.receive_transfer,stock_transfer,WIRED,3,YES,record_sheet register_report
+WH009,Goods Dispatch,built,DEDICATED,enterprise.dispatch_goods,dispatch,WIRED,2,YES,record_sheet register_report trade_delivery_note warehouse_analytics
+WH010,Picking,built,REGISTER,,pick_list,WIRED,1,YES,record_sheet register_report
+WH011,Packing,built,REGISTER,,packing,WIRED,1,YES,record_sheet register_report
+WH012,Delivery Management,built,REGISTER,,delivery,WIRED,1,YES,record_sheet register_report warehouse_analytics
+WH013,Stock Reservation,built,DEDICATED,enterprise.available_qty,stock_reservation,WIRED,1,YES,record_sheet register_report
+WH014,Stock Allocation,built,DEDICATED,enterprise.available_qty,stock_allocation,WIRED,1,YES,record_sheet register_report
+WH015,Stock Forecasting,built,DEDICATED,enterprise.stock_forecast,,,1,YES,aged_stock_forecast
+WH016,Inventory Cycle Counts,built,REGISTER,,cycle_count,WIRED,1,YES,record_sheet register_report stock_count_sheet
+WH017,Inventory Variance Investigation,built,REGISTER,,cycle_count,WIRED,1,YES,aged_stock_forecast record_sheet register_report
+WH018,Damaged Goods Processing,built,DEDICATED,enterprise.write_off_damaged,damaged_goods,WIRED,2,YES,record_sheet register_report
+WH019,Obsolete Stock,built,DEDICATED,enterprise.obsolete_stock_report,,,1,YES,aged_stock_forecast
+WH020,Warehouse Performance Analytics,built,DEDICATED,enterprise.warehouse_analytics,,,1,YES,stock_valuation warehouse_analytics
+AX001,Accounting Period Opening,built,DEDICATED,accounting.create_monthly_periods,,,1,YES,period_register
+AX002,Accounting Period Closing,built,DEDICATED,accounting.close_checklist accounting.close_year_with_checklist,,,2,YES,close_checklist
+AX003,Period Locking,built,DEDICATED,accounting.close_period accounting.reopen_period,,,2,YES,period_register
+AX004,Journal Approval Workflow,built,DEDICATED,journal_workflow.draft_journal journal_workflow.approve_draft journal_workflow.reject_draft,,,3,YES,journal_voucher journal_workflow_report
+AX005,Journal Templates,built,DEDICATED,journal_workflow.create_template journal_workflow.apply_template,,,2,YES,journal_workflow_report
+AX006,Recurring Journals,built,DEDICATED,journal_workflow.create_recurring journal_workflow.generate_due,,,2,YES,journal_workflow_report
+AX007,Accrual Journals,built,DEDICATED,journal_workflow.create_accrual,,,1,YES,journal_workflow_report
+AX008,Prepayment Journals,built,DEDICATED,journal_workflow.create_prepayment journal_workflow.release_prepayment,,,2,YES,journal_workflow_report
+AX009,Reversing Journals,built,DEDICATED,journal_workflow.schedule_reversal journal_workflow.execute_due_reversals,,,2,YES,journal_voucher journal_workflow_report
+AX010,Adjusting Journals,built,DEDICATED,journal_workflow.post_adjusting_journal,,,1,YES,journal_workflow_report
+AX011,Suspense Account Management,built,DEDICATED,ledger_controls.open_suspense_item ledger_controls.clear_suspense_item ledger_controls.designate_suspense_account,,,3,YES,suspense_report
+AX012,Control Accounts,built,DEDICATED,subledger.reconcile_to_control,,,1,YES,chart_of_accounts gl_reconciliation
+AX013,Subledger Reconciliation,built,DEDICATED,subledger.reconcile_to_control,,,1,YES,gl_reconciliation payables_ageing receivables_ageing
+AX014,General Ledger Reconciliation,built,DEDICATED,enterprise.gl_reconciliation,,,1,YES,gl_reconciliation
+AX015,Ledger Drilldown,built,DEDICATED,accounting.ledger,,,1,YES,general_ledger journal_register
+AX016,Transaction Drilldown,built,DEDICATED,ledger_controls.journal_source_document trade.trace,,,2,YES,document_trace
+AX017,Accounting Source Traceability,built,DEDICATED,ledger_controls.journal_source_document trade.trace,,,2,YES,document_trace journal_voucher
+AX018,Period Comparison,built,DEDICATED,ledger_controls.compare_periods,,,1,YES,period_comparison trend_analysis
+AX019,Multi-Year Accounting,built,DEDICATED,ledger_controls.compare_fiscal_years,,,1,YES,period_comparison trend_analysis
+AX020,Closing Entries,built,DEDICATED,accounting.close_year,,,1,YES,close_checklist
+AX021,Opening Balance Carry Forward,built,DEDICATED,ledger_controls.rollover_fiscal_year,,,1,YES,close_checklist
+AX022,Accounting Integrity Checker,built,DEDICATED,accounting.integrity_check,,,1,YES,integrity_report trial_balance
+AX023,Unbalanced Journal Detection,built,DEDICATED,accounting.integrity_check,,,1,YES,audit_explorer exception_detection integrity_report journal_register
+AX024,Duplicate Journal Detection,built,DEDICATED,analytics.exception_detection,,,1,YES,exception_detection journal_register
+AX025,Backdated Transaction Detection,built,DEDICATED,ledger_controls.detect_backdated_transactions,,,1,YES,exception_detection
+AX026,Unauthorized Posting Detection,built,DEDICATED,ledger_controls.detect_unauthorized_postings,,,1,YES,exception_detection
+AX027,Reversal Management,built,DEDICATED,accounting.reverse_journal,,,1,YES,journal_voucher
+AX028,Accounting Error Correction,built,DEDICATED,ledger_controls.correct_journal,,,1,YES,corrections_and_adjustments
+AX029,Audit Adjustment Simulation,built,DEDICATED,ledger_controls.simulate_adjustment,,,1,YES,corrections_and_adjustments
+AX030,Financial Data Export,built,DEDICATED,ledger_controls.export_financial_data,,,1,YES,corrections_and_adjustments
+TX001,Tax Configuration,built,DEDICATED,tax.create_tax_code tax.set_active,,,2,YES,tax_codes
+TX002,Tax Rates,built,DEDICATED,tax.set_rate tax.create_tax_code,,,2,YES,tax_codes
+TX003,Tax Categories,built,DEDICATED,tax.set_rate tax.create_tax_code,,,2,YES,tax_codes
+TX004,Tax-Inclusive Pricing,built,DEDICATED,tax.compute_tax,,,1,YES,calculation_sheet tax_transactions
+TX005,Tax-Exclusive Pricing,built,DEDICATED,tax.compute_tax,,,1,YES,calculation_sheet tax_transactions
+TX006,Sales Tax Calculation,built,DEDICATED,tax.post_taxed_transaction,,,1,YES,tax_liability tax_transactions
+TX007,Purchase Tax Calculation,built,DEDICATED,tax.post_taxed_transaction,,,1,YES,tax_liability tax_transactions
+TX008,Tax Invoice Simulation,built,DEDICATED,tax.reclassify_from_document,,,1,YES,sl_document tax_transactions
+TX009,Tax Reconciliation,built,DEDICATED,tax.reconcile,,,1,YES,tax_liability tax_transactions
+TX010,Tax Liability Report,built,DEDICATED,tax.liability_report,,,1,YES,tax_liability
+TX011,Tax Adjustment,built,DEDICATED,tax.adjust_tax,,,1,YES,tax_liability tax_transactions
+TX012,Tax Exemption Handling,built,DEDICATED,tax.compute_tax,,,1,YES,calculation_sheet tax_transactions
+TX013,Tax Audit Scenario,built,DEDICATED,scenario_library.install_standard scenario_library.import_entry,,,2,YES,scenario_library_catalogue
+TX014,Statutory Calendar,built,DEDICATED,tax.statutory_calendar,,,1,YES,calendar tax_calendar
+TX015,Tax Rule Versioning,built,DEDICATED,tax.list_rates tax.set_rate,,,1,YES,tax_codes
+TR001,Cash Position,built,DEDICATED,treasury.cash_position,,,1,YES,cash_position
+TR002,Daily Cash Report,built,DEDICATED,treasury.daily_cash_report,,,1,YES,cash_position
+TR003,Bank Account Management,built,DEDICATED,treasury.register_account treasury.set_account_status,,,2,YES,cash_position cash_transfers
+TR004,Cash Transfer,built,DEDICATED,treasury.cash_transfer,,,1,YES,cash_transfers
+TR005,Cash Forecast,built,DEDICATED,treasury.cash_forecast,,,1,YES,cash_forecast
+TR006,Liquidity Forecast,built,DEDICATED,treasury.liquidity_forecast,,,1,YES,cash_forecast
+TR007,Payment Scheduling,built,DEDICATED,treasury.schedule_payment treasury.schedule_receipt treasury.approve_schedule treasury.execute_schedule,,,4,YES,cash_forecast cash_schedules
+TR008,Receipts Scheduling,built,DEDICATED,treasury.schedule_payment treasury.schedule_receipt treasury.approve_schedule treasury.execute_schedule,,,4,YES,cash_forecast cash_schedules
+TR009,Cash Approval,built,DEDICATED,treasury.schedule_payment treasury.schedule_receipt treasury.approve_schedule treasury.execute_schedule,,,4,YES,cash_schedules
+TR010,Treasury Scenario,built,DEDICATED,treasury.treasury_scenario,,,1,YES,calculation_sheet
+MA001,Cost Classification,built,DEDICATED,management.classify_account,,,1,YES,management_accounting_report
+MA002,Fixed Cost Analysis,built,DEDICATED,management.fixed_cost_analysis management.variable_cost_analysis management.contribution_analysis,,,3,YES,management_accounting_report
+MA003,Variable Cost Analysis,built,DEDICATED,management.fixed_cost_analysis management.variable_cost_analysis management.contribution_analysis,,,3,YES,management_accounting_report
+MA004,Contribution Analysis,built,DEDICATED,management.fixed_cost_analysis management.variable_cost_analysis management.contribution_analysis,,,3,YES,management_accounting_report
+MA005,Break-Even Analysis,built,DEDICATED,management.break_even_analysis,,,1,YES,break_even
+MA006,Margin Analysis,built,DEDICATED,management.margin_analysis,,,1,YES,management_accounting_report
+MA007,Product Profitability,built,DEDICATED,management.product_profitability management.department_profitability,,,2,YES,management_accounting_report
+MA008,Department Profitability,built,DEDICATED,management.product_profitability management.department_profitability,,,2,YES,profitability_analysis
+MA009,Cost Allocation,built,DEDICATED,management.allocate_cost management.abc_costing,,,2,YES,calculation_sheet
+MA010,Activity-Based Costing Simulation,built,DEDICATED,management.allocate_cost management.abc_costing,,,2,YES,calculation_sheet
+MA011,Relevant Cost Analysis,built,DEDICATED,management.relevant_cost_analysis management.make_or_buy management.pricing_decision management.capacity_decision,,,4,YES,calculation_sheet
+MA012,Make-or-Buy Scenario,built,DEDICATED,management.relevant_cost_analysis management.make_or_buy management.pricing_decision management.capacity_decision,,,4,YES,calculation_sheet
+MA013,Pricing Decision Scenario,built,DEDICATED,management.relevant_cost_analysis management.make_or_buy management.pricing_decision management.capacity_decision,,,4,YES,calculation_sheet
+MA014,Capacity Decision Scenario,built,DEDICATED,management.relevant_cost_analysis management.make_or_buy management.pricing_decision management.capacity_decision,,,4,YES,calculation_sheet
+MA015,Management Accounting Report,built,DEDICATED,management.management_report,,,1,YES,management_accounting_report
+AU001,Audit Planning,built,DEDICATED,assurance.create_engagement assurance.add_objective,,,2,YES,audit_report
+AU002,Audit Objectives,built,DEDICATED,assurance.create_engagement assurance.add_objective,,,2,YES,audit_report
+AU003,Audit Risk Assessment,built,DEDICATED,assurance.assess_risk,,,1,YES,audit_report
+AU004,Materiality Simulation,built,DEDICATED,assurance.compute_materiality,,,1,YES,audit_report
+AU005,Audit Evidence,built,DEDICATED,assurance.add_evidence,,,1,YES,audit_report
+AU006,Audit Sampling,built,DEDICATED,assurance.sample_transactions,,,1,YES,audit_report
+AU007,Audit Working Papers,built,DEDICATED,assurance.add_working_paper,,,1,YES,audit_report
+AU008,Audit Findings,built,DEDICATED,assurance.record_finding assurance.add_recommendation assurance.record_followup,,,3,YES,audit_report
+AU009,Audit Recommendations,built,DEDICATED,assurance.record_finding assurance.add_recommendation assurance.record_followup,,,3,YES,audit_report
+AU010,Audit Follow-Up,built,DEDICATED,assurance.record_finding assurance.add_recommendation assurance.record_followup,,,3,YES,audit_report
+AU011,Internal Audit Scenario,built,DEDICATED,assurance.create_engagement assurance.start_fieldwork assurance.close_engagement,,,3,YES,audit_report
+AU012,Fraud Risk Scenario,built,DEDICATED,assurance.assess_fraud_risk,,,1,YES,audit_report
+AU013,Control Testing,built,DEDICATED,assurance.test_control assurance.substantive_test assurance.review_audit_trail,,,3,YES,audit_report
+AU014,Substantive Testing,built,DEDICATED,assurance.test_control assurance.substantive_test assurance.review_audit_trail,,,3,YES,audit_report
+AU015,Audit Trail Review,built,DEDICATED,assurance.test_control assurance.substantive_test assurance.review_audit_trail,,,3,YES,audit_report
+HR001,Workforce Planning,built,DEDICATED,enterprise.workforce_gap,workforce_plan,WIRED,2,YES,record_sheet register_report workforce_report
+HR002,Job Analysis,built,REGISTER,,job_analysis,WIRED,1,YES,record_sheet register_report
+HR003,Recruitment Workflow,built,REGISTER,,vacancy,WIRED,1,YES,record_sheet register_report vacancy_pipeline
+HR004,Candidate Database,built,REGISTER,,candidate,WIRED,1,YES,record_sheet register_report vacancy_pipeline
+HR005,Interview Assessment,built,REGISTER,,interview,WIRED,1,YES,record_sheet register_report vacancy_pipeline
+HR006,Offer Management,built,REGISTER,,offer,WIRED,1,YES,record_sheet register_report vacancy_pipeline
+HR007,Contract Management,built,REGISTER,,employment_contract,WIRED,1,YES,hr_alerts record_sheet register_report
+HR008,Employee Records,built,REGISTER,,employee_record,WIRED,1,YES,employee_file record_sheet register_report
+HR009,Training Management,built,REGISTER,,training,WIRED,1,YES,employee_file record_sheet register_report
+HR010,Skills Matrix,built,DEDICATED,enterprise.position_fit,skill,WIRED,2,YES,employee_file record_sheet register_report
+HR011,Succession Planning,built,REGISTER,,succession_plan,WIRED,1,YES,record_sheet register_report
+HR012,Attendance Management,built,DEDICATED,enterprise.apply_hr_inputs,attendance,WIRED,2,YES,record_sheet register_report
+HR013,Overtime Management,built,DEDICATED,enterprise.apply_hr_inputs,overtime,WIRED,2,YES,record_sheet register_report
+HR014,Employee Expense Claims,built,DEDICATED,enterprise.pay_expense_claim,expense_claim,WIRED,2,YES,record_sheet register_report
+HR015,Disciplinary Scenario,built,REGISTER,,disciplinary,WIRED,1,YES,employee_file record_sheet register_report
+HR016,Grievance Workflow,built,REGISTER,,grievance,WIRED,1,YES,record_sheet register_report stale_grievances
+HR017,Employee Exit,built,REGISTER,,employee_exit,WIRED,1,YES,employee_file record_sheet register_report
+HR018,Workforce Analytics,built,DEDICATED,enterprise.workforce_analytics,,,1,YES,hr_alerts workforce_report
+HR019,Payroll Approval,built,DEDICATED,enterprise.approve_payroll_run,payroll_approval,WIRED,2,YES,payroll_register record_sheet register_report
+HR020,HR Document Management,built,REGISTER,,hr_document,WIRED,1,YES,hr_alerts record_sheet register_report
+PM001,Project Creation,built,REGISTER,,project,WIRED,1,YES,project_status record_sheet register_report
+PM002,Project Team,built,REGISTER,,project_member,WIRED,1,YES,project_status record_sheet register_report
+PM003,Project Tasks,built,REGISTER,,project_task,WIRED,1,YES,project_status record_sheet register_report
+PM004,Project Milestones,built,REGISTER,,milestone,WIRED,1,YES,project_status record_sheet register_report
+PM005,Project Dependencies,built,REGISTER,,project_task,WIRED,1,YES,record_sheet register_report
+PM006,Project Budget,built,REGISTER,,project,WIRED,1,YES,project_status record_sheet register_report
+PM007,Project Expenses,built,REGISTER,,project_expense,WIRED,1,YES,project_status record_sheet register_report
+PM008,Project Risk Register,built,REGISTER,,risk,WIRED,1,YES,project_status record_sheet register_report
+PM009,Project Status Reports,built,DEDICATED,enterprise.project_status_report enterprise.project_status,project_status_report,WIRED,3,YES,project_status record_sheet register_report
+PM010,Project Closure,built,REGISTER,,project,WIRED,1,YES,project_status record_sheet register_report
+DM001,Document Repository,built,REGISTER,,document,WIRED,1,YES,record_sheet register_report
+DM002,Document Categories,built,REGISTER,,doc_category,WIRED,1,YES,record_sheet register_report
+DM003,Document Versioning,built,REGISTER,,document,WIRED,1,YES,record_sheet register_report
+DM004,Document Approval,built,REGISTER,,document,WIRED,1,YES,record_sheet register_report
+DM005,Document Expiry,built,DEDICATED,enterprise.retention_due,,,1,YES,retention_due
+DM006,Document Search,built,DEDICATED,enterprise.search_documents enterprise.search_company,,,2,YES,search_company
+DM007,Document Metadata,built,REGISTER,,document,WIRED,1,YES,record_sheet register_report search_company
+DM008,Document Access Control,built,REGISTER,,document,WIRED,1,YES,record_sheet register_report
+DM009,Document Retention,built,DEDICATED,enterprise.dispose_document enterprise.disposal_due,,,2,YES,disposal_due retention_due
+DM010,Document Audit Trail,built,DEDICATED,enterprise.history,,,1,YES,record_sheet
+CO001,Internal Messaging,built,REGISTER,,channel_post message,WIRED,2,YES,record_sheet register_report
+CO002,Department Channels,built,REGISTER,,channel channel_post,WIRED,2,YES,record_sheet register_report
+CO003,Company Announcements,built,REGISTER,,announcement,WIRED,1,YES,record_sheet register_report
+CO004,Notifications,built,DEDICATED,enterprise.my_notifications,notification,WIRED,2,YES,record_sheet register_report
+CO005,Task Comments,built,DEDICATED,enterprise.add_comment enterprise.list_comments,,,2,YES,record_sheet
+CO006,Document Comments,built,DEDICATED,enterprise.add_comment enterprise.list_comments,,,2,YES,record_sheet
+CO007,Meeting Scheduler,built,DEDICATED,enterprise.sync_calendar_tasks,meeting,WIRED,2,YES,calendar record_sheet register_report
+CO008,Meeting Rooms,built,REGISTER,,meeting_room,WIRED,1,YES,record_sheet register_report
+CO009,Meeting Minutes,built,DEDICATED,enterprise.record_minutes enterprise.open_actions enterprise.overdue_actions,meeting,WIRED,4,YES,open_actions record_sheet register_report
+CO010,Action Tracking,built,DEDICATED,enterprise.record_minutes enterprise.open_actions enterprise.overdue_actions,action_item,WIRED,4,YES,open_actions overdue_actions record_sheet register_report
+SX001,Scenario Templates,built,DEDICATED,registers.validate_template registers.start_run registers.submit_stage,scenario_template,WIRED,4,YES,record_sheet register_report scenario_library scenario_template_pack
+SX002,Scenario Variables,built,DEDICATED,registers.validate_template registers.start_run registers.submit_stage,,,3,YES,scenario_template_pack
+SX003,Scenario Branching,built,DEDICATED,registers.validate_template registers.start_run registers.submit_stage,,,3,YES,scenario_template_pack
+SX004,Conditional Events,built,DEDICATED,registers.validate_template registers.start_run registers.submit_stage,,,3,YES,scenario_template_pack
+SX005,Multi-Stage Scenarios,built,DEDICATED,registers.submit_stage registers.reset_run,scenario_run,WIRED,3,YES,record_sheet register_report scenario_run_report scenario_template_pack
+SX006,Scenario State Machine,built,DEDICATED,registers.submit_stage registers.reset_run,,,2,YES,scenario_run_report scenario_template_pack
+SX007,Scenario Reset,built,DEDICATED,registers.submit_stage registers.reset_run,,,2,YES,scenario_run_report
+SX008,Scenario Replay,built,DEDICATED,registers.replay_run,,,1,YES,scenario_run_report
+SX009,Scenario Comparison,built,DEDICATED,registers.compare_runs,,,1,YES,scenario_comparison
+SX010,Scenario Difficulty Calibration,built,DEDICATED,registers.calibrate_difficulty,,,1,YES,scenario_template_pack
+SX011,Scenario Random Seed,built,DEDICATED,registers.start_run registers.random_run,,,2,YES,scenario_run_report
+SX012,Scenario Integrity Validation,built,DEDICATED,registers.validate_template,,,1,YES,scenario_template_pack
+SX013,Scenario Authoring Interface,built,DEDICATED,scenario_library.analyse_definition scenario_library.preview_template scenario_library.import_entry scenario_library.catalogue,,,3,YES,scenario_library_catalogue
+SX014,Scenario Publishing Workflow,built,REGISTER,,scenario_template,WIRED,1,YES,record_sheet register_report
+SX015,Scenario Versioning,built,DEDICATED,registers.revise_scenario,,,1,YES,scenario_template_pack
+SX016,Scenario Performance Analytics,built,DEDICATED,registers.scenario_analytics,,,1,YES,scenario_analytics
+SX017,Scenario Competency Mapping,built,REGISTER,,scenario_run scenario_template,WIRED,2,YES,record_sheet register_report
+SX018,Scenario Evidence Requirements,built,REGISTER,,scenario_run scenario_template,WIRED,2,YES,record_sheet register_report scenario_template_pack
+SX019,Scenario Time Pressure,built,DEDICATED,registers.overdue_runs,,,1,YES,scenario_run_report
+SX020,Scenario Team Mode,built,DEDICATED,registers.start_run,,,1,YES,scenario_run_report
+AI027,AI Difficulty Adaptation,built,DEDICATED,coach.recommend coach.set_difficulty coach.profile,,,2,N/A,
+AI028,AI Hint Engine,built,DEDICATED,coach.hint coach.hints_used,,,2,N/A,
+AI036,AI Business News Simulator,built,DEDICATED,sim.news,,,1,N/A,
+AI037,AI Market Simulation,built,DEDICATED,sim.market,,,1,N/A,
+AI038,AI Competitor Simulation,built,DEDICATED,sim.competitors sim.set_stance,,,2,N/A,
+AI039,AI Economic Scenario Engine,built,DEDICATED,sim.create_world sim.advance sim.economy sim.verify,,,4,N/A,
+AI040,AI Crisis Simulation,built,DEDICATED,sim.trigger_crisis sim.respond sim.crises sim.report,,,4,N/A,
+AI041,AI Role Memory,built,DEDICATED,ai.remember ai.recall ai.forget,,,3,N/A,
+AI042,AI Company Memory,built,DEDICATED,ai.remember ai.recall ai.forget,,,3,N/A,
+AI043,AI Actor Permissions,built,DEDICATED,ai.define_actor ai.list_actors ai.can_do,,,2,N/A,
+AI044,AI Prompt Governance,built,DEDICATED,ai.create_prompt ai.approve_prompt ai.activate_prompt ai.list_prompts ai.render_prompt,,,4,N/A,
+AI045,AI Output Validation,built,DEDICATED,ai.validate_output,,,1,N/A,
+AI046,AI Hallucination Guard,built,DEDICATED,ai.hallucination_check,,,1,N/A,
+AI047,AI Transaction Guard,built,DEDICATED,ai.can_do ai.list_proposals ai.decide_proposal ai.converse,,,4,N/A,
+AI048,AI Assessment Safety Layer,built,DEDICATED,ai.can_do ai.list_proposals ai.decide_proposal ai.converse,,,4,N/A,
+AI049,AI Conversation Audit,built,DEDICATED,ai.get_conversation ai.verify_conversation,,,2,N/A,
+AI050,AI Cost Monitoring,built,DEDICATED,ai.set_budget ai.budget_status ai.spend,,,2,N/A,
+AI051,AI Model Routing,built,DEDICATED,ai.set_route ai.route_for ai.converse,,,2,N/A,
+AI052,AI Fallback Model,built,DEDICATED,ai.set_route ai.route_for ai.converse,,,2,N/A,
+AI053,AI Rate Limiting,built,DEDICATED,ai.converse,,,1,N/A,
+AI054,AI Prompt Injection Protection,built,DEDICATED,ai.converse,,,1,N/A,
+AI055,AI Data Isolation,built,DEDICATED,ai.build_context,,,1,N/A,
+AI056,AI Evaluation Dataset,built,DEDICATED,ai.add_eval_case ai.run_evals,,,2,N/A,
+AI057,AI Regression Testing,built,DEDICATED,ai.add_eval_case ai.run_evals,,,2,N/A,
+AI058,AI Human Review Queue,built,DEDICATED,ai.list_reviews ai.decide_review,,,2,N/A,
+AI059,AI Transparency Log,built,DEDICATED,ai.transparency,,,1,N/A,
+AI060,AI Disable Switch,built,DEDICATED,settings.ai_enabled gateway.require_ai ai.converse,,,3,N/A,
+LM001,Course Workspace,built,REGISTER,,course_workspace,WIRED,1,YES,course_overview record_sheet register_report
+LM002,Unit Workspace,built,REGISTER,,unit_workspace,WIRED,1,YES,record_sheet register_report unit_pack
+LM003,Learning Materials,built,REGISTER,,learning_material,WIRED,1,YES,record_sheet register_report unit_pack
+LM004,Learning Objectives,built,REGISTER,,learning_objective,WIRED,1,YES,record_sheet register_report unit_pack
+LM005,Learning Activities,built,REGISTER,,learning_activity,WIRED,1,YES,record_sheet register_report unit_pack
+LM006,Practical Activities,built,REGISTER,,practical_activity,WIRED,1,YES,record_sheet register_report unit_pack
+LM007,Learning Progress,built,DEDICATED,registers.learning_progress registers.objective_coverage,progress_item,WIRED,3,YES,learning_progress record_sheet register_report study_pack
+LM008,Content Completion,built,DEDICATED,registers.learning_progress registers.objective_coverage,progress_item,WIRED,3,YES,learning_progress record_sheet register_report
+LM009,Learning Paths,built,REGISTER,,learning_path,WIRED,1,YES,record_sheet register_report
+LM010,Prerequisite Rules,built,DEDICATED,registers.can_start_unit,prerequisite_rule,WIRED,2,YES,record_sheet register_report
+LM011,Learning Recommendations,built,DEDICATED,registers.recommend_next,,,1,NO,
+LM012,Trainer Resources,built,REGISTER,,trainer_resource,WIRED,1,YES,record_sheet register_report
+LM013,Student Notes,built,REGISTER,,student_note,WIRED,1,YES,record_sheet register_report study_pack
+LM014,Bookmarks,built,REGISTER,,bookmark,WIRED,1,YES,record_sheet register_report study_pack
+LM015,Learning Search,built,DEDICATED,registers.search_learning,,,1,NO,
+AXA001,Formative Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA002,Summative Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA003,Practical Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA004,Observation Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA005,Oral Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA006,Portfolio Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,portfolio record_sheet register_report
+AXA007,Workplace Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA008,Group Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA009,Individual Assessment,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA010,Assessment Scheduling,built,REGISTER,,assessment_event,WIRED,1,YES,record_sheet register_report
+AXA011,Assessor Allocation,built,DEDICATED,registers.allocate_assessor,,,1,NO,
+AXA012,Moderation Workflow,built,REGISTER,,moderation,WIRED,1,YES,record_sheet register_report
+AXA013,Second Assessor Review,built,REGISTER,,second_review,WIRED,1,YES,record_sheet register_report
+AXA014,Assessment Sampling,built,DEDICATED,registers.draw_sample,sample_item,WIRED,1,YES,record_sheet register_report
+AXA015,Assessment Appeals,built,REGISTER,,appeal,WIRED,1,YES,record_sheet register_report
+AXA016,Assessment Evidence Checklist,built,DEDICATED,registers.evidence_completeness,evidence_checklist,WIRED,2,YES,evidence_completeness record_sheet register_report
+AXA017,Assessment Decision History,built,DEDICATED,registers.decision_trail,,,1,YES,decision_trail
+AXA018,Competency Reassessment,built,REGISTER,,reassessment,WIRED,1,YES,record_sheet register_report
+AXA019,Assessment Analytics,built,DEDICATED,analytics.assessment_analytics,,,1,YES,assessment_analytics
+AXA020,Assessment Quality Dashboard,built,DEDICATED,registers.quality_dashboard,,,1,YES,quality_dashboard
+QA001,Quality Assurance Dashboard,built,DEDICATED,registers.quality_dashboard,,,1,YES,quality_dashboard
+QA002,Assessment Moderation,built,REGISTER,,moderation,WIRED,1,YES,record_sheet register_report
+QA003,Evidence Sampling,built,DEDICATED,registers.draw_sample,sample_item,WIRED,1,YES,record_sheet register_report
+QA004,Assessor Performance Monitoring,built,DEDICATED,analytics.assessor_performance,,,1,YES,assessor_performance
+QA005,Assessment Consistency Analysis,built,DEDICATED,analytics.consistency_analysis,,,1,YES,consistency_analysis
+QA006,Competency Coverage Analysis,built,DEDICATED,analytics.coverage_analysis,,,1,YES,coverage_analysis
+QA007,Programme Quality Indicators,built,DEDICATED,registers.programme_quality_indicators,,,1,YES,programme_quality_indicators
+QA008,Evidence Completeness Check,built,DEDICATED,registers.evidence_completeness,,,1,YES,evidence_completeness
+QA009,Audit Readiness Report,built,DEDICATED,registers.audit_readiness,,,1,YES,audit_readiness
+QA010,Quality Review Workflow,built,REGISTER,,quality_review,WIRED,1,YES,record_sheet register_report
+ATX001,Employer Registration,built,REGISTER,,employer,WIRED,1,YES,employer_rating record_sheet register_report
+ATX002,Employer Verification,built,REGISTER,,employer,WIRED,1,YES,record_sheet register_report
+ATX003,Supervisor Account,built,REGISTER,,supervisor,WIRED,1,YES,record_sheet register_report
+ATX004,Student Placement Matching,built,DEDICATED,registers.suggest_placements,placement_opportunity,WIRED,2,YES,record_sheet register_report
+ATX005,Placement Approval,built,REGISTER,,placement,WIRED,1,YES,record_sheet register_report
+ATX006,Attendance Tracking,built,REGISTER,,attendance_log,WIRED,1,YES,placement_monitoring record_sheet register_report
+ATX007,Workplace Task Assignment,built,REGISTER,,placement_task,WIRED,1,YES,record_sheet register_report
+ATX008,Workplace Evidence Upload,built,DEDICATED,registers.promote_workplace_evidence,workplace_evidence,WIRED,2,YES,record_sheet register_report
+ATX009,Supervisor Verification,built,DEDICATED,registers.promote_workplace_evidence,workplace_evidence,WIRED,2,YES,record_sheet register_report
+ATX010,Supervisor Assessment,built,REGISTER,,supervisor_assessment,WIRED,1,YES,record_sheet register_report
+ATX011,Placement Monitoring,built,DEDICATED,registers.placement_monitoring,,,1,YES,placement_monitoring
+ATX012,Placement Incident Reporting,built,REGISTER,,placement_incident,WIRED,1,YES,record_sheet register_report
+ATX013,Placement Extension,built,DEDICATED,registers.extend_placement,,,1,NO,
+ATX014,Placement Completion,built,DEDICATED,registers.complete_placement,placement,WIRED,2,YES,placement_monitoring record_sheet register_report
+ATX015,Employer Feedback,built,DEDICATED,registers.employer_rating,employer_feedback,WIRED,2,YES,employer_rating record_sheet register_report
+BI001,Enterprise Dashboard,built,DEDICATED,enterprise.management_dashboard,,,1,YES,management_dashboard
+BI002,Financial Dashboard,built,DEDICATED,analytics.liquidity_analysis,,,1,YES,liquidity_analysis
+BI003,Sales Dashboard,built,DEDICATED,enterprise.sales_dashboard,,,1,YES,sales_dashboard
+BI004,Procurement Dashboard,built,DEDICATED,enterprise.procurement_analytics,,,1,YES,procurement_analytics scorecard
+BI005,Inventory Dashboard,built,DEDICATED,enterprise.warehouse_analytics,,,1,YES,warehouse_analytics
+BI006,HR Dashboard,built,DEDICATED,enterprise.workforce_analytics,,,1,YES,hr_alerts workforce_report
+BI007,Student Skills Dashboard,built,DEDICATED,analytics.student_skills_dashboard,,,1,YES,student_dashboard student_skills_dashboard
+BI008,Competency Heatmap,built,DEDICATED,analytics.competency_heatmap,,,1,YES,competency_heatmap
+BI009,Evidence Analytics,built,DEDICATED,analytics.evidence_analytics,,,1,YES,evidence_analytics
+BI010,Assessment Analytics,built,DEDICATED,analytics.assessment_analytics,,,1,YES,assessment_analytics
+BI011,Cohort Analytics,built,DEDICATED,analytics.cohort_analytics,,,1,YES,cohort_analytics
+BI012,Trainer Analytics,built,DEDICATED,analytics.trainer_analytics,,,1,YES,trainer_analytics trainer_dashboard
+BI013,Assessor Analytics,built,DEDICATED,analytics.assessor_performance,,,1,YES,assessor_performance
+BI014,Attachment Analytics,built,DEDICATED,analytics.attachment_analytics,,,1,YES,attachment_analytics
+BI015,Scenario Analytics,built,DEDICATED,analytics.scenario_analytics,,,1,YES,scenario_analytics scenario_usage
+BI016,AI Usage Analytics,built,DEDICATED,ai.usage_analytics,,,1,YES,ai_usage
+BI017,Simulation Performance Analytics,built,DEDICATED,analytics.simulation_performance,,,1,YES,scenario_analytics simulation_performance
+BI018,Business KPI Analytics,built,DEDICATED,analytics.business_kpis,,,1,YES,business_kpis management_dashboard
+BI019,Custom Report Builder,built,DEDICATED,enterprise.run_saved_report,saved_report,WIRED,1,YES,record_sheet register_report
+BI020,Scheduled Reports,built,DEDICATED,enterprise.run_due_reports,report_schedule,WIRED,2,YES,record_sheet register_report
+API001,Public API Gateway,built,DEDICATED,gateway.authenticate gateway.authenticate gateway.throttle_login gateway.require_ai gateway.record_exception,,,5,N/A,
+API002,Authentication API,built,DEDICATED,secctl.login platform.refresh_token platform.revoke_token platform.my_permissions,,,4,N/A,
+API003,Student API,built,DEDICATED,apiread.students apiread.student apiread.cohorts,,,3,N/A,
+API004,Company API,built,DEDICATED,apiread.companies apiread.company apiread.org,,,3,N/A,
+API005,Accounting API,built,DEDICATED,apiread.accounts apiread.periods apiread.journals apiread.journal apiread.trial_balance apiread.profit_and_loss apiread.balance_sheet apiread.ledger,,,8,N/A,
+API006,Sales API,built,DEDICATED,apiread.customers apiread.sales_documents apiread.receivables apiread.receivables_ageing,,,3,N/A,
+API007,Procurement API,built,DEDICATED,apiread.suppliers apiread.procurement_documents apiread.payables apiread.procurement_exceptions apiread.supplier_scorecard apiread.commitments,,,5,N/A,
+API008,Inventory API,built,DEDICATED,apiread.products apiread.stock_valuation apiread.stock_card apiread.reorder_report,,,4,N/A,
+API009,HR API,built,DEDICATED,apiread.employees apiread.payroll_runs apiread.payroll_run,,,2,N/A,
+API010,Competency API,built,DEDICATED,apiread.programmes apiread.units apiread.competencies apiread.competency_mappings apiread.competency_status,,,3,N/A,
+API011,Evidence API,built,DEDICATED,apiread.portfolio apiread.evidence apiread.evidence_verify,,,2,N/A,
+API012,Assessment API,built,DEDICATED,apiread.rubric apiread.decisions apiread.attempts,,,3,N/A,
+API013,Attachment API,built,DEDICATED,apiread.placements apiread.placement_records apiread.employers,,,2,N/A,
+API014,Scenario API,built,DEDICATED,apiread.scenario_templates apiread.scenario_runs apiread.scenario_library registers.start_run registers.submit_stage registers.replay_run,,,4,N/A,
+API015,AI API,partial,DEDICATED,ai.converse ai.list_actors ai.usage_analytics,,,2,N/A,
+API016,Analytics API,built,DEDICATED,apiread.analytics_evidence apiread.analytics_assessment apiread.analytics_coverage apiread.analytics_kpis apiread.analytics_cohort apiread.analytics_attachment apiread.analytics_scenarios apiread.analytics_simulation,,,7,N/A,
+API017,Webhook Engine,built,DEDICATED,webhooks.create_subscription webhooks.list_subscriptions webhooks.update_subscription webhooks.rotate_secret webhooks.dispatch webhooks.deliver_due webhooks.redeliver webhooks.list_deliveries webhooks.send_test webhooks.health,,,10,YES,webhook_deliveries
+API018,API Versioning,built,TESTSUITE,,,,1,N/A,
+API019,API Rate Limiting,partial,DEDICATED,settings.check_rate_limit gateway.authenticate,,,2,N/A,
+API020,API Documentation,built,TESTSUITE,,,,1,N/A,
+IN002,Student Information System Integration,partial,DEDICATED,sis.validate sis.apply sis.link sis.list_records sis.reconcile sis.export_results,,,6,N/A,
+IN004,Email Integration,partial,DEDICATED,email.configure email.send email.deliver_due email.suppress email.list_outbox email.requeue,,,6,N/A,
+IN005,Calendar Integration,partial,DEDICATED,team.calendar_ics,,,1,N/A,
+IN006,Storage Integration,partial,DEDICATED,storage.put storage.get storage.list storage.delete storage.usage storage.set_quota,,,6,N/A,
+IN007,Video Teaching Integration,partial,DEDICATED,links.add_video links.list_videos links.record_progress links.video_report,,,4,N/A,
+IN008,Digital Library Integration,partial,DEDICATED,links.add_item links.search links.import_catalog links.set_reading links.reading_list links.shelf_add,,,6,N/A,
+IN010,Accounting Export Integration,built,DEDICATED,exchange.export_journals exchange.export_chart ledger_controls.export_financial_data,,,3,N/A,
+IN011,HR Integration,partial,DEDICATED,exchange.export_hr_roster exchange.export_payroll_register,,,2,N/A,
+IN013,Webhook Integration,built,DEDICATED,webhooks.create_subscription webhooks.dispatch webhooks.deliver_due,,,3,N/A,
+IN014,SSO Integration,partial,DEDICATED,integration.sso_exchange,,,1,N/A,
+IN015,Data Import Framework,built,DEDICATED,exchange.validate exchange.commit exchange.list_jobs exchange.templates,,,4,N/A,
+SXSEC001,MFA,built,DEDICATED,secctl.mfa_enroll secctl.mfa_confirm secctl.mfa_disable secctl.mfa_admin_reset secctl.login,,,5,N/A,
+SXSEC002,Session Management,built,DEDICATED,platform.list_sessions platform.revoke_token platform.refresh_token,,,3,YES,security_report
+SXSEC003,Password Policy,built,DEDICATED,platform.create_user platform.reset_password,,,2,N/A,
+SXSEC004,Device Session Tracking,built,DEDICATED,secctl.list_devices secctl.trust_device secctl.revoke_device,,,3,N/A,
+SXSEC005,Suspicious Login Detection,built,DEDICATED,secctl.scan_suspicious_logins secctl.list_security_events,,,2,N/A,
+SXSEC006,API Authentication,partial,DEDICATED,settings.authenticate_api_key settings.authorize_api_key gateway.authenticate,,,3,N/A,
+SXSEC007,API Authorization,partial,DEDICATED,settings.authenticate_api_key settings.authorize_api_key gateway.authenticate,,,3,N/A,
+SXSEC008,Encryption At Rest,partial,DEDICATED,secctl.mfa_enroll integration.issue_credential webhooks.create_subscription,,,3,N/A,
+SXSEC009,Encryption In Transit,built,TESTSUITE,,,,1,N/A,
+SXSEC010,Secrets Management,partial,DEDICATED,secctl.register_secret secctl.rotate_secret secctl.secrets_due,,,3,N/A,
+SXSEC011,File Upload Security,built,DEDICATED,secctl.check_upload secctl.register_scanner secctl.list_uploads,,,3,N/A,
+SXSEC012,Malware Scanning Interface,built,DEDICATED,secctl.check_upload secctl.register_scanner secctl.list_uploads,,,3,N/A,
+SXSEC013,Rate Limiting,partial,DEDICATED,settings.check_rate_limit gateway.throttle_login,,,2,N/A,
+SXSEC014,Brute Force Protection,built,DEDICATED,platform.login,,,1,YES,security_report
+SXSEC015,Security Event Logging,built,DEDICATED,platform.list_security_alerts platform.acknowledge_alert,,,2,YES,security_report
+SXSEC016,Data Retention Rules,built,DEDICATED,secctl.set_retention_rule secctl.retention_report secctl.apply_retention,,,3,N/A,
+SXSEC017,Data Export Controls,built,DEDICATED,secctl.request_export secctl.decide_export secctl.fulfil_export,,,3,N/A,
+SXSEC018,Privacy Controls,partial,DEDICATED,secctl.record_consent secctl.consent_status,,,2,N/A,
+SXSEC019,Tenant Isolation,built,DEDICATED,platform.actor_from_token,,,1,YES,security_report
+SXSEC020,Backup Verification,built,DEDICATED,secctl.create_backup secctl.verify_backup secctl.list_backups,,,3,N/A,
+PA001,User Management,built,DEDICATED,platform.create_user platform.update_user platform.reset_password,,,3,YES,user_register
+PA002,Role Management,built,DEDICATED,platform.list_roles platform.list_roles platform.set_role_permission platform.clear_role_permission platform.list_role_overrides platform.role_override_history,,,6,YES,role_matrix user_register
+PA003,Permission Management,built,DEDICATED,platform.list_roles platform.permission_catalogue platform.set_role_permission platform.with_overrides platform.my_permissions,,,4,YES,role_matrix user_register
+PA004,Programme Management,built,DEDICATED,platform.create_programme platform.update_programme platform.create_unit platform.update_unit,,,4,YES,programme_structure
+PA005,Unit Management,built,DEDICATED,platform.create_programme platform.update_programme platform.create_unit platform.update_unit,,,4,YES,programme_structure
+PA006,Competency Management,built,DEDICATED,competency.create_competency competency.update_competency,,,2,YES,programme_structure
+PA007,Scenario Management,built,DEDICATED,scenario_library.create_entry scenario_library.publish scenario_library.new_version scenario_library.retire scenario_library.platform_list scenario_library.platform_overview scenario_library.install_standard,,,7,YES,scenario_library_catalogue
+PA008,Rubric Management,built,DEDICATED,assessment.create_rubric,,,1,YES,rubric_sheet
+PA009,Company Template Management,built,DEDICATED,registers.apply_company_template,company_template,WIRED,2,YES,record_sheet register_report
+PA010,AI Configuration,built,DEDICATED,settings.set_config settings.get_config settings.set_flag settings.list_flags,,,2,YES,system_health_report
+PA011,Notification Configuration,built,DEDICATED,settings.set_config settings.get_config settings.set_flag settings.list_flags,,,2,YES,system_health_report
+PA012,System Configuration,built,DEDICATED,settings.set_config settings.get_config settings.set_flag settings.list_flags,,,2,YES,system_health_report
+PA013,Feature Flags,built,DEDICATED,settings.set_config settings.get_config settings.set_flag settings.list_flags,,,2,YES,system_health_report
+PA014,Environment Configuration,built,DEDICATED,settings.set_config settings.get_config settings.set_flag settings.list_flags,,,2,YES,system_health_report
+PA015,Integration Management,built,DEDICATED,integration.platform_overview integration.requeue_all_dead_letter,,,2,NO,
+PA016,API Key Management,built,DEDICATED,settings.create_api_key settings.revoke_api_key,,,2,YES,system_health_report
+PA017,System Health Dashboard,built,DEDICATED,settings.health settings.job_monitor settings.list_errors,,,3,YES,system_health_report
+PA018,Background Job Monitor,built,DEDICATED,settings.health settings.job_monitor settings.list_errors,,,3,YES,system_health_report
+PA019,Error Monitoring,built,DEDICATED,settings.health settings.job_monitor settings.list_errors,,,3,YES,system_health_report
+PA020,Audit Explorer,built,DEDICATED,audit.list_events printing.render,,,2,YES,audit_explorer
+TE001,Unit Testing Framework,built,TESTSUITE,,,,56,N/A,
+TE002,Integration Testing Framework,partial,NONE,,,,0,N/A,
+TE003,API Testing,built,TESTSUITE,,,,1,N/A,
+TE005,End-to-End Testing,built,TESTSUITE,,,,1,N/A,
+TE006,Accounting Integrity Tests,built,TESTSUITE,,,,2,YES,integrity_report
+TE007,Authorization Tests,built,TESTSUITE,,,,1,N/A,
+TE008,Evidence Integrity Tests,built,TESTSUITE,,,,1,N/A,
+TE009,Assessment Integrity Tests,built,TESTSUITE,,,,1,N/A,
+TE010,Scenario Determinism Tests,built,TESTSUITE,,,,1,N/A,
+TE011,AI Regression Tests,built,TESTSUITE,,,,3,N/A,
+TE012,Data Isolation Tests,built,TESTSUITE,,,,1,N/A,
+TE013,Performance Tests,built,TESTSUITE,,,,1,N/A,
+TE014,Load Tests,built,TESTSUITE,,,,2,N/A,
+TE015,Security Tests,partial,NONE,,,,0,N/A,
+TE016,Database Migration Tests,built,TESTSUITE,,,,1,N/A,
+TE017,Backup Restore Tests,built,TESTSUITE,,,,1,N/A,
+TE018,API Contract Tests,built,TESTSUITE,,,,2,N/A,
+TE019,Accessibility Tests,partial,TESTSUITE,,,,1,N/A,
+TE020,Production Smoke Tests,built,TESTSUITE,,,,2,N/A,
+VBI001,Lab Identity Mapping,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI002,Lab Staff Mapping,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI003,Course Mapping,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI004,Enrollment Synchronization,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI005,Enrollment Cancellation Sync,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI006,Student Status Synchronization,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI007,Trainer Assignment Synchronization,built,DEDICATED,integration.handle_portal_event integration.create_course_mapping integration.portal_student_id_for,,,2,N/A,
+VBI008,SSO Integration,built,DEDICATED,integration.sso_exchange integration.issue_credential integration.verify_against_any_active_credential,,,3,N/A,
+VBI009,SSO Token Validation,built,DEDICATED,integration.sso_exchange integration.issue_credential integration.verify_against_any_active_credential,,,3,N/A,
+VBI010,Integration API Authentication,built,DEDICATED,integration.sso_exchange integration.issue_credential integration.verify_against_any_active_credential,,,3,N/A,
+VBI011,Portal-to-Lab Events,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI012,Lab-to-Portal Events,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI013,Event Signing,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI014,Event Idempotency,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI015,Event Retry,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI016,Failed Event Queue,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,N/A,
+VBI017,Integration Event Ledger,built,DEDICATED,integration.handle_portal_event integration.record_outbound_event integration.sign_outbound integration.requeue_dead_letter_event integration.dead_letter_events,,,5,YES,integration_dashboard
+VBI018,Grade Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI019,Competency Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI020,Evidence Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI021,Assessment Result Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI022,Grade Approval Workflow,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI023,Grade Amendment Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI024,Grade Reversal Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI025,Gradebook Mapping,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI026,Assessment Component Mapping,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI027,Rubric Mapping,partial,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI028,Learning Outcome Mapping,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI029,Competency Mapping,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI030,Simulation Completion Event,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI031,Evidence Submission Event,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI032,Trainer Assessment Event,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI033,Assessment Approval Event,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI034,Grade Posted Event,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI035,Student Progress Synchronization,built,DEDICATED,assessment.emit_decision_events assessment.resync_unsent_decisions integration.portal_confirmation_for,,,2,N/A,
+VBI036,Lab Activity Synchronization,partial,NONE,,,,0,N/A,
+VBI037,Integration Health Dashboard,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,integration_dashboard
+VBI038,Synchronization Dashboard,partial,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,integration_dashboard
+VBI039,Manual Resynchronization,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,integration_dashboard
+VBI040,Failed Event Recovery,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,integration_dashboard
+VBI041,Integration Audit Trail,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,audit_explorer integration_dashboard
+VBI042,Integration Permission Model,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,N/A,
+VBI043,Integration API Versioning,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,N/A,
+VBI044,Integration Rate Limiting,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,N/A,
+VBI045,Integration Credential Rotation,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,N/A,
+VBI046,Lab Health Check,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,YES,integration_dashboard
+VBI047,Portal Health Check,built,DEDICATED,integration.dashboard integration.mark_outbound_sent integration.revoke_credential,,,2,N/A,
+VBI048,Integration Contract Tests,built,TESTSUITE,,,,2,N/A,
+VBI049,Grade Synchronization E2E Tests,built,TESTSUITE,,,,1,N/A,
+VBI050,Integration Disaster Recovery,built,TESTSUITE,,,,1,N/A,

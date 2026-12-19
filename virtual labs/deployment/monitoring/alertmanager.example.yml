@@ -1,0 +1,14 @@
+# Example Alertmanager routing: critical to the on-call phone, the rest to e-mail.
+route:
+  receiver: ops-email
+  group_by: [alertname]
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: ops-pager
+receivers:
+  - name: ops-email
+    email_configs:
+      - to: ops@example.ac.ke
+  - name: ops-pager
+    webhook_configs:
+      - url: https://pager.example.ac.ke/hook

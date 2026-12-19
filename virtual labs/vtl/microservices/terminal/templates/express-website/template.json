@@ -1,0 +1,1 @@
+{ "title": "Express website + API", "summary": "A Node web app: a page in public/ that talks to a JSON API. npm install, npm start, press Preview.", "needs": ["web-node"], "run": "npm install && npm start", "tags": ["node", "web"] }

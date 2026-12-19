@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ],
+    "maxNodeModuleJsDepth": 0
+  },
+  "include": [
+    "shared/utilities/scrub.mjs",
+    "shared/utilities/logsink.mjs",
+    "shared/schemas/compat.mjs",
+    "shared/schemas/versions.mjs",
+    "integration/security/*.mjs",
+    "integration/ops/*.mjs",
+    "integration/governance/*.mjs",
+    "integration/dashboard/*.mjs",
+    "integration/links/*.mjs",
+    "integration/portal/oidc.mjs",
+    "integration/authentication/role-table.mjs",
+    "integration/publishers/vbl-notifications.mjs",
+    "integration/publishers/webhook-enrich.mjs",
+    "launcher/workers.mjs",
+    "tools/ops/backup.mjs",
+    "tools/ops/rotation.mjs",
+    "tools/ops/alerts.mjs",
+    "tools/ops/systemd.mjs",
+    "tools/quality/*.mjs",
+    "tools/release/*.mjs"
+  ]
+}

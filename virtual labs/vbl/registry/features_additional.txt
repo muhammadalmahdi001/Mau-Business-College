@@ -1,0 +1,519 @@
+EO001|Company Lifecycle
+EO002|Business Calendar
+EO003|Fiscal Period Management
+EO004|Branch Management
+EO005|Department Budget Ownership
+EO006|Cost Centre Management
+EO007|Profit Centre Management
+EO008|Business Unit Management
+EO009|Company Policies
+EO010|Approval Matrix
+EO011|Delegation of Authority
+EO012|Business Process Configuration
+EO013|Business Rules Engine
+EO014|Workflow Engine
+EO015|Escalation Engine
+EO016|Internal Task Management
+EO017|Internal Service Requests
+EO018|Business Calendar Events
+EO019|Company Risk Register
+EO020|Business Continuity Simulation
+SL001|Lead Capture
+SL002|Lead Qualification
+SL003|Lead Assignment
+SL004|Opportunity Management
+SL005|Sales Pipeline Forecast
+SL006|Sales Territory Management
+SL007|Sales Representative Management
+SL008|Sales Targets
+SL009|Sales Commission Simulation
+SL010|Customer Segmentation
+SL011|Customer Credit Assessment
+SL012|Credit Limit Management
+SL013|Customer Onboarding
+SL014|Customer Verification
+SL015|Customer Contracts
+SL016|Contract Renewal
+SL017|Subscription Sales
+SL018|Recurring Billing
+SL019|Sales Returns
+SL020|Refund Processing
+SL021|Discount Approval
+SL022|Price Lists
+SL023|Promotional Pricing
+SL024|Sales Forecasting
+SL025|Sales Performance Dashboard
+PR001|Procurement Plan
+PR002|Annual Procurement Schedule
+PR003|Supplier Prequalification
+PR004|Supplier Onboarding
+PR005|Supplier Risk Assessment
+PR006|Supplier Contracts
+PR007|Contract Expiry Alerts
+PR008|Three-Way Matching
+PR009|Procurement Approval
+PR010|Procurement Budget Check
+PR011|Emergency Procurement
+PR012|Competitive Procurement Simulation
+PR013|Supplier Negotiation Simulation
+PR014|Supplier Performance Scorecard
+PR015|Supplier Dispute Management
+PR016|Purchase Returns
+PR017|Procurement Analytics
+PR018|Procurement Fraud Scenario
+PR019|Duplicate Purchase Detection
+PR020|Unauthorized Procurement Detection
+WH001|Warehouse Management
+WH002|Warehouse Locations
+WH003|Bin Management
+WH004|Stock Keeping Units
+WH005|Batch Tracking
+WH006|Serial Number Tracking
+WH007|Expiry Date Tracking
+WH008|Goods Transfer
+WH009|Goods Dispatch
+WH010|Picking
+WH011|Packing
+WH012|Delivery Management
+WH013|Stock Reservation
+WH014|Stock Allocation
+WH015|Stock Forecasting
+WH016|Inventory Cycle Counts
+WH017|Inventory Variance Investigation
+WH018|Damaged Goods Processing
+WH019|Obsolete Stock
+WH020|Warehouse Performance Analytics
+AX001|Accounting Period Opening
+AX002|Accounting Period Closing
+AX003|Period Locking
+AX004|Journal Approval Workflow
+AX005|Journal Templates
+AX006|Recurring Journals
+AX007|Accrual Journals
+AX008|Prepayment Journals
+AX009|Reversing Journals
+AX010|Adjusting Journals
+AX011|Suspense Account Management
+AX012|Control Accounts
+AX013|Subledger Reconciliation
+AX014|General Ledger Reconciliation
+AX015|Ledger Drilldown
+AX016|Transaction Drilldown
+AX017|Accounting Source Traceability
+AX018|Period Comparison
+AX019|Multi-Year Accounting
+AX020|Closing Entries
+AX021|Opening Balance Carry Forward
+AX022|Accounting Integrity Checker
+AX023|Unbalanced Journal Detection
+AX024|Duplicate Journal Detection
+AX025|Backdated Transaction Detection
+AX026|Unauthorized Posting Detection
+AX027|Reversal Management
+AX028|Accounting Error Correction
+AX029|Audit Adjustment Simulation
+AX030|Financial Data Export
+TX001|Tax Configuration
+TX002|Tax Rates
+TX003|Tax Categories
+TX004|Tax-Inclusive Pricing
+TX005|Tax-Exclusive Pricing
+TX006|Sales Tax Calculation
+TX007|Purchase Tax Calculation
+TX008|Tax Invoice Simulation
+TX009|Tax Reconciliation
+TX010|Tax Liability Report
+TX011|Tax Adjustment
+TX012|Tax Exemption Handling
+TX013|Tax Audit Scenario
+TX014|Statutory Calendar
+TX015|Tax Rule Versioning
+TR001|Cash Position
+TR002|Daily Cash Report
+TR003|Bank Account Management
+TR004|Cash Transfer
+TR005|Cash Forecast
+TR006|Liquidity Forecast
+TR007|Payment Scheduling
+TR008|Receipts Scheduling
+TR009|Cash Approval
+TR010|Treasury Scenario
+MA001|Cost Classification
+MA002|Fixed Cost Analysis
+MA003|Variable Cost Analysis
+MA004|Contribution Analysis
+MA005|Break-Even Analysis
+MA006|Margin Analysis
+MA007|Product Profitability
+MA008|Department Profitability
+MA009|Cost Allocation
+MA010|Activity-Based Costing Simulation
+MA011|Relevant Cost Analysis
+MA012|Make-or-Buy Scenario
+MA013|Pricing Decision Scenario
+MA014|Capacity Decision Scenario
+MA015|Management Accounting Report
+AU001|Audit Planning
+AU002|Audit Objectives
+AU003|Audit Risk Assessment
+AU004|Materiality Simulation
+AU005|Audit Evidence
+AU006|Audit Sampling
+AU007|Audit Working Papers
+AU008|Audit Findings
+AU009|Audit Recommendations
+AU010|Audit Follow-Up
+AU011|Internal Audit Scenario
+AU012|Fraud Risk Scenario
+AU013|Control Testing
+AU014|Substantive Testing
+AU015|Audit Trail Review
+HR001|Workforce Planning
+HR002|Job Analysis
+HR003|Recruitment Workflow
+HR004|Candidate Database
+HR005|Interview Assessment
+HR006|Offer Management
+HR007|Contract Management
+HR008|Employee Records
+HR009|Training Management
+HR010|Skills Matrix
+HR011|Succession Planning
+HR012|Attendance Management
+HR013|Overtime Management
+HR014|Employee Expense Claims
+HR015|Disciplinary Scenario
+HR016|Grievance Workflow
+HR017|Employee Exit
+HR018|Workforce Analytics
+HR019|Payroll Approval
+HR020|HR Document Management
+PM001|Project Creation
+PM002|Project Team
+PM003|Project Tasks
+PM004|Project Milestones
+PM005|Project Dependencies
+PM006|Project Budget
+PM007|Project Expenses
+PM008|Project Risk Register
+PM009|Project Status Reports
+PM010|Project Closure
+DM001|Document Repository
+DM002|Document Categories
+DM003|Document Versioning
+DM004|Document Approval
+DM005|Document Expiry
+DM006|Document Search
+DM007|Document Metadata
+DM008|Document Access Control
+DM009|Document Retention
+DM010|Document Audit Trail
+CO001|Internal Messaging
+CO002|Department Channels
+CO003|Company Announcements
+CO004|Notifications
+CO005|Task Comments
+CO006|Document Comments
+CO007|Meeting Scheduler
+CO008|Meeting Rooms
+CO009|Meeting Minutes
+CO010|Action Tracking
+SX001|Scenario Templates
+SX002|Scenario Variables
+SX003|Scenario Branching
+SX004|Conditional Events
+SX005|Multi-Stage Scenarios
+SX006|Scenario State Machine
+SX007|Scenario Reset
+SX008|Scenario Replay
+SX009|Scenario Comparison
+SX010|Scenario Difficulty Calibration
+SX011|Scenario Random Seed
+SX012|Scenario Integrity Validation
+SX013|Scenario Authoring Interface
+SX014|Scenario Publishing Workflow
+SX015|Scenario Versioning
+SX016|Scenario Performance Analytics
+SX017|Scenario Competency Mapping
+SX018|Scenario Evidence Requirements
+SX019|Scenario Time Pressure
+SX020|Scenario Team Mode
+AI007|AI Company Manager
+AI008|AI Finance Manager
+AI009|AI Accountant
+AI010|AI HR Manager
+AI011|AI Sales Representative
+AI012|AI Procurement Officer
+AI013|AI Customer Service Officer
+AI014|AI Auditor
+AI015|AI Business Consultant
+AI016|AI Supplier Negotiator
+AI017|AI Customer Negotiator
+AI018|AI Employee Actor
+AI019|AI Client Actor
+AI020|AI Investor Actor
+AI021|AI Regulator Simulation
+AI022|AI Interviewer
+AI023|AI Meeting Participant
+AI024|AI Presentation Audience
+AI025|AI Customer Complaint Actor
+AI026|AI Scenario Director
+AI027|AI Difficulty Adaptation
+AI028|AI Hint Engine
+AI029|AI Socratic Tutor
+AI030|AI Feedback Assistant
+AI031|AI Evidence Classifier
+AI032|AI Evidence Summarizer
+AI033|AI Rubric Assistant
+AI034|AI Conversation Scoring Assistant
+AI035|AI Decision Analysis
+AI036|AI Business News Simulator
+AI037|AI Market Simulation
+AI038|AI Competitor Simulation
+AI039|AI Economic Scenario Engine
+AI040|AI Crisis Simulation
+AI041|AI Role Memory
+AI042|AI Company Memory
+AI043|AI Actor Permissions
+AI044|AI Prompt Governance
+AI045|AI Output Validation
+AI046|AI Hallucination Guard
+AI047|AI Transaction Guard
+AI048|AI Assessment Safety Layer
+AI049|AI Conversation Audit
+AI050|AI Cost Monitoring
+AI051|AI Model Routing
+AI052|AI Fallback Model
+AI053|AI Rate Limiting
+AI054|AI Prompt Injection Protection
+AI055|AI Data Isolation
+AI056|AI Evaluation Dataset
+AI057|AI Regression Testing
+AI058|AI Human Review Queue
+AI059|AI Transparency Log
+AI060|AI Disable Switch
+LM001|Course Workspace
+LM002|Unit Workspace
+LM003|Learning Materials
+LM004|Learning Objectives
+LM005|Learning Activities
+LM006|Practical Activities
+LM007|Learning Progress
+LM008|Content Completion
+LM009|Learning Paths
+LM010|Prerequisite Rules
+LM011|Learning Recommendations
+LM012|Trainer Resources
+LM013|Student Notes
+LM014|Bookmarks
+LM015|Learning Search
+AXA001|Formative Assessment
+AXA002|Summative Assessment
+AXA003|Practical Assessment
+AXA004|Observation Assessment
+AXA005|Oral Assessment
+AXA006|Portfolio Assessment
+AXA007|Workplace Assessment
+AXA008|Group Assessment
+AXA009|Individual Assessment
+AXA010|Assessment Scheduling
+AXA011|Assessor Allocation
+AXA012|Moderation Workflow
+AXA013|Second Assessor Review
+AXA014|Assessment Sampling
+AXA015|Assessment Appeals
+AXA016|Assessment Evidence Checklist
+AXA017|Assessment Decision History
+AXA018|Competency Reassessment
+AXA019|Assessment Analytics
+AXA020|Assessment Quality Dashboard
+QA001|Quality Assurance Dashboard
+QA002|Assessment Moderation
+QA003|Evidence Sampling
+QA004|Assessor Performance Monitoring
+QA005|Assessment Consistency Analysis
+QA006|Competency Coverage Analysis
+QA007|Programme Quality Indicators
+QA008|Evidence Completeness Check
+QA009|Audit Readiness Report
+QA010|Quality Review Workflow
+ATX001|Employer Registration
+ATX002|Employer Verification
+ATX003|Supervisor Account
+ATX004|Student Placement Matching
+ATX005|Placement Approval
+ATX006|Attendance Tracking
+ATX007|Workplace Task Assignment
+ATX008|Workplace Evidence Upload
+ATX009|Supervisor Verification
+ATX010|Supervisor Assessment
+ATX011|Placement Monitoring
+ATX012|Placement Incident Reporting
+ATX013|Placement Extension
+ATX014|Placement Completion
+ATX015|Employer Feedback
+BI001|Enterprise Dashboard
+BI002|Financial Dashboard
+BI003|Sales Dashboard
+BI004|Procurement Dashboard
+BI005|Inventory Dashboard
+BI006|HR Dashboard
+BI007|Student Skills Dashboard
+BI008|Competency Heatmap
+BI009|Evidence Analytics
+BI010|Assessment Analytics
+BI011|Cohort Analytics
+BI012|Trainer Analytics
+BI013|Assessor Analytics
+BI014|Attachment Analytics
+BI015|Scenario Analytics
+BI016|AI Usage Analytics
+BI017|Simulation Performance Analytics
+BI018|Business KPI Analytics
+BI019|Custom Report Builder
+BI020|Scheduled Reports
+API001|Public API Gateway
+API002|Authentication API
+API003|Student API
+API004|Company API
+API005|Accounting API
+API006|Sales API
+API007|Procurement API
+API008|Inventory API
+API009|HR API
+API010|Competency API
+API011|Evidence API
+API012|Assessment API
+API013|Attachment API
+API014|Scenario API
+API015|AI API
+API016|Analytics API
+API017|Webhook Engine
+API018|API Versioning
+API019|API Rate Limiting
+API020|API Documentation
+IN001|LMS Integration
+IN002|Student Information System Integration
+IN003|Identity Provider Integration
+IN004|Email Integration
+IN005|Calendar Integration
+IN006|Storage Integration
+IN007|Video Teaching Integration
+IN008|Digital Library Integration
+IN009|Payment System Integration
+IN010|Accounting Export Integration
+IN011|HR Integration
+IN012|Employer Portal Integration
+IN013|Webhook Integration
+IN014|SSO Integration
+IN015|Data Import Framework
+SXSEC001|MFA
+SXSEC002|Session Management
+SXSEC003|Password Policy
+SXSEC004|Device Session Tracking
+SXSEC005|Suspicious Login Detection
+SXSEC006|API Authentication
+SXSEC007|API Authorization
+SXSEC008|Encryption At Rest
+SXSEC009|Encryption In Transit
+SXSEC010|Secrets Management
+SXSEC011|File Upload Security
+SXSEC012|Malware Scanning Interface
+SXSEC013|Rate Limiting
+SXSEC014|Brute Force Protection
+SXSEC015|Security Event Logging
+SXSEC016|Data Retention Rules
+SXSEC017|Data Export Controls
+SXSEC018|Privacy Controls
+SXSEC019|Tenant Isolation
+SXSEC020|Backup Verification
+PA001|User Management
+PA002|Role Management
+PA003|Permission Management
+PA004|Programme Management
+PA005|Unit Management
+PA006|Competency Management
+PA007|Scenario Management
+PA008|Rubric Management
+PA009|Company Template Management
+PA010|AI Configuration
+PA011|Notification Configuration
+PA012|System Configuration
+PA013|Feature Flags
+PA014|Environment Configuration
+PA015|Integration Management
+PA016|API Key Management
+PA017|System Health Dashboard
+PA018|Background Job Monitor
+PA019|Error Monitoring
+PA020|Audit Explorer
+TE001|Unit Testing Framework
+TE002|Integration Testing Framework
+TE003|API Testing
+TE004|Frontend Component Testing
+TE005|End-to-End Testing
+TE006|Accounting Integrity Tests
+TE007|Authorization Tests
+TE008|Evidence Integrity Tests
+TE009|Assessment Integrity Tests
+TE010|Scenario Determinism Tests
+TE011|AI Regression Tests
+TE012|Data Isolation Tests
+TE013|Performance Tests
+TE014|Load Tests
+TE015|Security Tests
+TE016|Database Migration Tests
+TE017|Backup Restore Tests
+TE018|API Contract Tests
+TE019|Accessibility Tests
+TE020|Production Smoke Tests
+VBI001|Lab Identity Mapping
+VBI002|Lab Staff Mapping
+VBI003|Course Mapping
+VBI004|Enrollment Synchronization
+VBI005|Enrollment Cancellation Sync
+VBI006|Student Status Synchronization
+VBI007|Trainer Assignment Synchronization
+VBI008|SSO Integration
+VBI009|SSO Token Validation
+VBI010|Integration API Authentication
+VBI011|Portal-to-Lab Events
+VBI012|Lab-to-Portal Events
+VBI013|Event Signing
+VBI014|Event Idempotency
+VBI015|Event Retry
+VBI016|Failed Event Queue
+VBI017|Integration Event Ledger
+VBI018|Grade Synchronization
+VBI019|Competency Synchronization
+VBI020|Evidence Synchronization
+VBI021|Assessment Result Synchronization
+VBI022|Grade Approval Workflow
+VBI023|Grade Amendment Synchronization
+VBI024|Grade Reversal Synchronization
+VBI025|Gradebook Mapping
+VBI026|Assessment Component Mapping
+VBI027|Rubric Mapping
+VBI028|Learning Outcome Mapping
+VBI029|Competency Mapping
+VBI030|Simulation Completion Event
+VBI031|Evidence Submission Event
+VBI032|Trainer Assessment Event
+VBI033|Assessment Approval Event
+VBI034|Grade Posted Event
+VBI035|Student Progress Synchronization
+VBI036|Lab Activity Synchronization
+VBI037|Integration Health Dashboard
+VBI038|Synchronization Dashboard
+VBI039|Manual Resynchronization
+VBI040|Failed Event Recovery
+VBI041|Integration Audit Trail
+VBI042|Integration Permission Model
+VBI043|Integration API Versioning
+VBI044|Integration Rate Limiting
+VBI045|Integration Credential Rotation
+VBI046|Lab Health Check
+VBI047|Portal Health Check
+VBI048|Integration Contract Tests
+VBI049|Grade Synchronization E2E Tests
+VBI050|Integration Disaster Recovery

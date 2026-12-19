@@ -1,0 +1,53 @@
+# Integration API endpoints
+
+Generated from the gateway's own endpoint index (`GET /api/v1/integration`); `docs-check` fails if it is stale. All paths are under `/api/v1/integration/`. Authentication, roles and request/response shapes are in [API_CONTRACTS.md](API_CONTRACTS.md).
+
+- `auth/login`
+- `auth/refresh`
+- `auth/logout`
+- `auth/session`
+- `me`
+- `identities`
+- `provision/vtl`
+- `practice/environments`
+- `roles`
+- `contracts`
+- `events`
+- `events/ack`
+- `subscriptions`
+- `dead-letters`
+- `ingest/vbl`
+- `ingest/vbl-secret`
+- `data/{kind}`
+- `services`
+- `audit`
+- `audit/verify`
+- `auth/mode`
+- `auth/portal-sso`
+- `auth/handoff`
+- `auth/handoff/redeem`
+- `results/mine`
+- `competencies/lookup`
+- `publishers/vbl`
+- `poller/vtl`
+- `secrets/inspect`
+- `auth/step-up`
+- `auth/oidc/start`
+- `auth/oidc/callback`
+- `me/dashboard`
+- `me/timeline`
+- `me/timetable.ics`
+- `search`
+- `staff/worklist`
+- `links/resolve`
+- `links/unit/{code}`
+- `notifications/pull`
+- `sessions`
+- `sessions/revoke`
+- `admin/reload`
+- `subjects/{id}/export`
+- `subjects/{id}/erase`
+- `audit/export`
+- `audit/archive`
+- `audit/public-key`
+- `roles/table`
