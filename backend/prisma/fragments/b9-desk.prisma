@@ -1,0 +1,222 @@
+// B9 — service requests, staff notices and development needs, career events/outcomes, audit workflow, inspection scopes.
+model B9ServiceRequest {
+  id            String    @id @default(cuid())
+  refNo         String    @unique
+  kind          String
+  requesterId   String
+  requesterRole String
+  subject       String
+  details       Json
+  status        String    @default("open") // open | in_progress | needs_info | approved | rejected | completed | cancelled
+  handlerId     String?
+  decisionNote  String    @default("")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+  closedAt      DateTime?
+  @@index([requesterId, createdAt])
+  @@index([kind, status])
+}
+
+model B9ServiceRequestEvent {
+  id        String   @id @default(cuid())
+  requestId String
+  actorId   String
+  action    String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  @@index([requestId, createdAt])
+}
+
+model B9StaffNeed {
+  id           String    @id @default(cuid())
+  staffUserId  String
+  department   String
+  theme        String
+  detail       String
+  priority     String    @default("medium") // low | medium | high
+  status       String    @default("identified") // identified | planned | done | dropped
+  dueDate      DateTime?
+  raisedById   String
+  closeNote    String    @default("")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @default(now())
+  @@index([staffUserId])
+  @@index([department, status])
+}
+
+model B9Notice {
+  id         String    @id @default(cuid())
+  title      String
+  body       String
+  audience   String    // all_staff | department | role
+  department String?
+  role       String?
+  pinned     Boolean   @default(false)
+  authorId   String
+  expiresAt  DateTime?
+  createdAt  DateTime  @default(now())
+  @@index([audience, createdAt])
+}
+
+model B9NoticeRead {
+  noticeId String
+  userId   String
+  readAt   DateTime @default(now())
+  @@id([noticeId, userId])
+}
+
+model B9CareerEvent {
+  id          String   @id @default(cuid())
+  title       String
+  kind        String   // fair | workshop | employer_visit | talk
+  venue       String
+  startsAt    DateTime
+  capacity    Int?
+  description String   @default("")
+  status      String   @default("open") // open | held | cancelled
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([startsAt])
+}
+
+model B9CareerRsvp {
+  id       String   @id @default(cuid())
+  eventId  String
+  userId   String
+  attended Boolean  @default(false)
+  createdAt DateTime @default(now())
+  @@unique([eventId, userId])
+}
+
+model B9PlacementOutcome {
+  id           String    @id @default(cuid())
+  personId     String
+  outcome      String    // employed | self_employed | further_study | seeking | other
+  employer     String?
+  jobTitle     String?
+  startedOn    DateTime?
+  verified     Boolean   @default(false)
+  verifiedById String?
+  recordedById String
+  createdAt    DateTime  @default(now())
+  @@index([personId, createdAt])
+}
+
+model B9AuditControl {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  area        String
+  objective   String
+  procedure   String
+  frequency   String   @default("annual")
+  active      Boolean  @default(true)
+  createdById String
+  createdAt   DateTime @default(now())
+}
+
+model B9Audit {
+  id          String    @id @default(cuid())
+  title       String
+  scope       String
+  status      String    @default("planning") // planning | fieldwork | reporting | closed
+  leadId      String
+  closureNote String    @default("")
+  startedAt   DateTime  @default(now())
+  closedAt    DateTime?
+}
+
+model B9AuditEvidenceRequest {
+  id            String    @id @default(cuid())
+  auditId       String
+  controlId     String?
+  ownerId       String
+  requestedById String
+  description   String
+  dueDate       DateTime
+  status        String    @default("requested") // requested | provided | accepted | rejected
+  evidenceUrl   String?
+  response      String    @default("")
+  reviewNote    String    @default("")
+  reviewedById  String?
+  providedAt    DateTime?
+  reviewedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  @@index([auditId, status])
+  @@index([ownerId, status])
+}
+
+model B9AuditFinding {
+  id           String    @id @default(cuid())
+  auditId      String
+  controlId    String?
+  title        String
+  detail       String
+  severity     String    // low | medium | high
+  ownerId      String
+  status       String    @default("open") // open | addressed | verified | reopened
+  actionNote   String    @default("")
+  verifyNote   String    @default("")
+  verifiedById String?
+  verifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  @@index([auditId, status])
+  @@index([ownerId, status])
+}
+
+model B9AuditEvent {
+  id        String   @id @default(cuid())
+  auditId   String
+  actorId   String
+  action    String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+  @@index([auditId, createdAt])
+}
+
+model B9AuditReport {
+  id            String   @id @default(cuid())
+  auditId       String
+  version       Int
+  body          String
+  generatedById String
+  createdAt     DateTime @default(now())
+  @@unique([auditId, version])
+}
+
+model B9InspectionScope {
+  id          String    @id @default(cuid())
+  inspectorId String
+  title       String
+  purpose     String
+  areas       Json
+  startsOn    DateTime
+  endsOn      DateTime
+  status      String    @default("active") // active | revoked
+  createdById String
+  revokedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  @@index([inspectorId, status])
+}
+
+model B9InspectionEvidence {
+  id          String   @id @default(cuid())
+  scopeId     String
+  title       String
+  area        String
+  url         String
+  description String   @default("")
+  addedById   String
+  createdAt   DateTime @default(now())
+  @@index([scopeId])
+}
+
+model B9InspectionAccess {
+  id        String   @id @default(cuid())
+  scopeId   String?
+  userId    String
+  action    String   // viewed_index | opened_document | opened_evidence | refused
+  target    String   @default("")
+  createdAt DateTime @default(now())
+  @@index([scopeId, createdAt])
+}

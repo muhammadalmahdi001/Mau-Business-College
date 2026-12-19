@@ -1,0 +1,69 @@
+// B6 quality and compliance: QMS-002 quality objectives, TVC-007 regulatory deadline tracker, TVC-029 ODeL technology-service incidents.
+model B6QualityObjective {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  area        String   // teaching | assessment | student_support | facilities | governance | ict
+  statement   String
+  measure     String
+  unit        String
+  baseline    Float?
+  target      Float
+  direction   String   @default("up") // up | down
+  ownerId     String
+  reviewEvery String   @default("quarterly") // monthly | quarterly | annual
+  status      String   @default("active") // active | achieved | dropped
+  approvedById String?
+  startsAt    DateTime
+  endsAt      DateTime
+  createdAt   DateTime @default(now())
+  @@index([status, area])
+}
+
+model B6ObjectiveReading {
+  id          String   @id @default(cuid())
+  objectiveId String
+  value       Float
+  asAt        DateTime
+  source      String
+  recordedById String
+  note        String?
+  createdAt   DateTime @default(now())
+  @@index([objectiveId, asAt])
+}
+
+model B6RegDeadline {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  body        String   // TVETA | KNQA | ODPC | KRA | NITA | Ministry | Other
+  obligation  String
+  cadence     String   // once | monthly | quarterly | annual
+  dueAt       DateTime
+  ownerId     String
+  leadDays    Int      @default(30)
+  status      String   @default("upcoming") // upcoming | submitted | waived
+  submittedAt DateTime?
+  submittedRef String?
+  evidenceNote String?
+  repeatOf    String?
+  createdAt   DateTime @default(now())
+  @@index([status, dueAt])
+}
+
+model B6OdelIncident {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  service     String   // lms | video | portal | email | sms | payments | proctoring | network
+  severity    String   // minor | major | critical
+  startedAt   DateTime
+  resolvedAt  DateTime?
+  impact      String
+  learnersAffected Int  @default(0)
+  assessmentAffected Boolean @default(false)
+  rootCause   String?
+  mitigation  String?
+  reportedById String
+  status      String   @default("open") // open | mitigated | resolved
+  createdAt   DateTime @default(now())
+  @@index([status, startedAt])
+}

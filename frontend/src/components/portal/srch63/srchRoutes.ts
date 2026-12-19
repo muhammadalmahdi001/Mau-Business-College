@@ -1,0 +1,36 @@
+// A63 SRCH — every route of /registry-srch41 this desk uses, written out in full so each call is a plain path the register can see.
+const get = (path: string) => path;
+const send = (path: string, _method: "POST") => path;
+
+export const Q = {
+  filters: get("/registry-srch41/filters"),
+  facets: get("/registry-srch41/facets"),
+  sortOptions: get("/registry-srch41/sort-options"),
+  sorted: get("/registry-srch41/sorted"),
+  courses: get("/registry-srch41/courses"),
+  assignments: get("/registry-srch41/assignments"),
+  discussions: get("/registry-srch41/discussions"),
+  glossary: get("/registry-srch41/glossary"),
+  addGlossary: send("/registry-srch41/glossary", "POST"),
+  typoCorrect: get("/registry-srch41/typo/correct"),
+  typoSearch: get("/registry-srch41/typo/search"),
+  synonyms: get("/registry-srch41/synonyms"),
+  expand: get("/registry-srch41/synonyms/expand"),
+  addSynonyms: send("/registry-srch41/synonyms", "POST"),
+  indexStats: get("/registry-srch41/index/stats"),
+  rebuild: send("/registry-srch41/index/rebuild", "POST"),
+  reconcile: send("/registry-srch41/index/reconcile", "POST"),
+  touch: send("/registry-srch41/index/touch", "POST"),
+  drift: get("/registry-srch41/index/drift"),
+  relevance: get("/registry-srch41/relevance"),
+  setRelevance: send("/registry-srch41/relevance", "POST"),
+  resetRelevance: send("/registry-srch41/relevance/reset", "POST"),
+  previewRelevance: send("/registry-srch41/relevance/preview", "POST"),
+  analytics: get("/registry-srch41/analytics"),
+  zero: get("/registry-srch41/zero-results"),
+  selfTest: get("/registry-srch41/privacy/self-test"),
+  attribute: send("/registry-srch41/ai/attribute", "POST"),
+  probe: send("/registry-srch41/health/probe", "POST"),
+  health: get("/registry-srch41/health"),
+  retire: (id: string) => send(`/registry-srch41/synonyms/${id}/retire`, "POST"),
+};

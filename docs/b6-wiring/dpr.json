@@ -1,0 +1,31 @@
+{
+ "area": "dpr",
+ "backend": [
+  {
+   "file": "routes/registry-b6-dpr.ts",
+   "export": "registryB6DprRouter",
+   "mount": "/api/registry-b6-dpr"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B6DataProtectionDeskPage.tsx",
+   "component": "B6DataProtectionDeskPage",
+   "path": "/admin/data-protection-desk",
+   "portal": "admin",
+   "label": "Data protection desk",
+   "nav": true,
+   "roles": [
+    "ICT_ADMIN",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b6dpr/DataProtectionDeskScreen",
+   "screenComponent": "DataProtectionDeskScreen"
+  }
+ ]
+}

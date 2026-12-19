@@ -1,0 +1,32 @@
+{
+ "SCR-026": {
+  "ok": true,
+  "notes": [
+   "PASS the running application is connected as mau_app",
+   "PASS the endpoint reports least privilege in place, with no findings",
+   "PASS the screen shows it",
+   "PASS mau_app cannot create tables",
+   "PASS mau_app cannot drop tables",
+   "PASS mau_app cannot truncate the audit trail",
+   "PASS mau_app cannot create roles",
+   "PASS mau_app can read and write data (read check)",
+   "PASS mau_readonly can read ordinary tables",
+   "PASS mau_readonly cannot read sign-in records",
+   "PASS mau_readonly cannot read refresh tokens",
+   "PASS mau_readonly cannot write",
+   "PASS mau_app is not a superuser and cannot create databases or roles",
+   "PASS settings read under the restricted role",
+   "PASS settings written under the restricted role",
+   "PASS records created under the restricted role",
+   "PASS a new sign-in works (writes session and audit rows)"
+  ]
+ },
+ "DOC-003": {
+  "ok": true,
+  "notes": [
+   "PASS with CLAMAV_HOST set the screen shows the scanner as connected",
+   "PASS a real clamd catches the standard test file and passes a clean one",
+   "PASS with the scanner stopped, the test does not pass"
+  ]
+ }
+}

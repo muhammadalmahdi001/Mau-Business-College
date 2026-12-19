@@ -1,0 +1,167 @@
+{
+ "DOC-008": {
+  "ok": true,
+  "notes": [
+   "PASS a trainer cannot use the document register",
+   "PASS short title refused",
+   "PASS missing kind refused",
+   "PASS unknown owner refused",
+   "PASS bad date refused",
+   "PASS decade-old date refused",
+   "PASS registrar adds a document through the screen",
+   "PASS 25 days out: the owner gets the 30-day notice, once",
+   "PASS running the sweep again sends nothing more",
+   "PASS 5 days out: the 7-day notice goes to the owner and the registrar",
+   "PASS past expiry: one \"Expired\" notice, not repeated",
+   "PASS the register shows it as expired",
+   "PASS screen shows Expired",
+   "PASS a renewal date in the past is refused",
+   "PASS renewing through the screen creates the next period and marks the old one renewed",
+   "PASS renewing the same document twice is refused",
+   "PASS a renewed document is not reminded about again"
+  ]
+ },
+ "NTF-007": {
+  "ok": true,
+  "notes": [
+   "PASS locking an account raises exactly one critical alert",
+   "PASS in-app notices reach ICT and the super admin even though ICT switched every in-app setting off",
+   "PASS e-mail reaches ICT despite their e-mail opt-out",
+   "PASS SMS reaches ICT despite their SMS opt-out",
+   "PASS the alert records every delivery and its outcome",
+   "PASS a student cannot read alerts",
+   "PASS an auditor can read but not acknowledge",
+   "PASS repeat attempts on the same locked account do not raise a second alert within the hour",
+   "PASS screen shows the alert as waiting with its channels",
+   "PASS ICT confirms it on screen",
+   "PASS confirming twice is refused",
+   "PASS a second lock on a different account is a new alert",
+   "PASS too soon: nothing escalated",
+   "PASS after 15 minutes unanswered, the Principal is told by notice and e-mail",
+   "PASS and only once",
+   "PASS acknowledged alerts are never escalated",
+   "PASS with the mail server down the alert is still stored and still reaches the screen, and the failed e-mail is recorded"
+  ]
+ },
+ "NTF-002": {
+  "ok": true,
+  "notes": [
+   "PASS a trainer cannot send test mail",
+   "PASS screen shows the mail server in use",
+   "PASS the test message arrives at a real SMTP server, addressed to the signed-in admin",
+   "PASS the screen reports it as sent",
+   "PASS the message carries the configured sender and a reference",
+   "PASS a real flow (forgot password) sends through the same server and carries a working link",
+   "PASS with the server down the screen says it was not sent and why",
+   "PASS the failed attempt is in the audit trail"
+  ]
+ },
+ "CAR-002": {
+  "ok": true,
+  "notes": [
+   "PASS a student cannot offer times",
+   "PASS a trainer has no career appointments",
+   "PASS a time in the past is refused",
+   "PASS absurd length refused",
+   "PASS no place refused",
+   "PASS the adviser offers a time through the screen",
+   "PASS an overlapping time for the same adviser is refused",
+   "PASS the student sees the open time",
+   "PASS booking needs a topic first",
+   "PASS student books it through the screen",
+   "PASS the adviser and the student are both notified",
+   "PASS a second student cannot take the same time",
+   "PASS other students see it as taken and see no one's details",
+   "PASS the adviser sees who booked and why, and no outcome controls before the appointment starts",
+   "PASS an outcome cannot be recorded before the appointment starts",
+   "PASS another student cannot cancel someone else's booking",
+   "PASS the student cancels through the screen and the time reopens",
+   "PASS cancelling twice is refused",
+   "PASS after cancelling, another student can take it",
+   "PASS and the same student cannot book it again",
+   "PASS a student can hold only two upcoming appointments",
+   "PASS attended is disabled until the outcome is written",
+   "PASS the adviser records what was agreed and the student can read it",
+   "PASS an outcome cannot be recorded twice"
+  ]
+ },
+ "RIN-009": {
+  "ok": true,
+  "notes": [
+   "PASS an inspector with no access gets nothing and the refusal is logged",
+   "PASS a trainer cannot read it",
+   "PASS a student cannot read it",
+   "PASS the area catalogue lists assessment-process evidence as non-personal",
+   "PASS registrar opens access to assessment process evidence only",
+   "PASS with access the inspector gets the totals",
+   "PASS the totals match the records",
+   "PASS no person is named anywhere in the response",
+   "PASS the view is recorded in the inspection access log",
+   "PASS the inspector sees it on screen",
+   "PASS personal-data areas still cannot be opened through this desk",
+   "PASS revoking access closes it at once",
+   "PASS an expired window gives no access",
+   "PASS institutional leaders can view the same page"
+  ]
+ },
+ "TRO-022": {
+  "ok": true,
+  "notes": [
+   "PASS before the address is set the trainer is told, and the button is off",
+   "PASS the server also refuses a hand-off with no address",
+   "PASS a trainer cannot set the address",
+   "PASS address \"javascript:alert(1)\" refused",
+   "PASS address \"http://evil.example.com/\" refused",
+   "PASS address \"https://user:pw@lms.mau.test\" refused",
+   "PASS address \"not a url\" refused",
+   "PASS ICT sets the address through the screen (loopback http is allowed for local testing only)",
+   "PASS the button opens the LMS in a new tab with a hand-off ticket in the URL fragment (never sent to a server)",
+   "PASS the LMS redeems it, with no session, and learns who the trainer is",
+   "PASS a second use of the same ticket is refused",
+   "PASS a tampered ticket is refused",
+   "PASS garbage is refused",
+   "PASS a ticket signed with any other key is refused",
+   "PASS tickets live for 60 seconds",
+   "PASS only trainers can ask for a hand-off",
+   "PASS every hand-off is audited",
+   "PASS a ticket for a deactivated account is refused"
+  ]
+ },
+ "QMS-018": {
+  "ok": true,
+  "notes": [
+   "PASS the analysis screen lists the open corrective actions",
+   "PASS a trainer not assigned to the action cannot write the analysis",
+   "PASS a thin problem statement is refused",
+   "PASS the screen lists the action",
+   "PASS QA saves a draft analysis and gets a code",
+   "PASS blame wording is flagged as a warning",
+   "PASS the analyst submits",
+   "PASS the analyst cannot review their own work",
+   "PASS a review needs a real note",
+   "PASS the principal returns it with a note",
+   "PASS the analyst revises and resubmits",
+   "PASS the reviewer opens it on screen and sees the code, the five whys and the root cause",
+   "PASS the principal accepts it",
+   "PASS an accepted analysis is locked",
+   "PASS accepted analyses feed the recurring-cause patterns"
+  ]
+ },
+ "AUD-011": {
+  "ok": true,
+  "notes": [
+   "PASS the system reports the real population for the period",
+   "PASS a population that does not match the records is refused",
+   "PASS a sample below the minimum is refused",
+   "PASS only internal audit plans tests",
+   "PASS internal audit plans the test",
+   "PASS the system draws the sample from its own records",
+   "PASS the same seed draws the same sample (reproducible by a reviewer)",
+   "PASS the draw itself flags missing receipts and reversed payments from the records",
+   "PASS concluding without a proper note, or against the tally, is refused",
+   "PASS the screen data suggests a conclusion from the tally",
+   "PASS internal audit concludes",
+   "PASS the concluded test shows on the control-testing screen"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "area": "att",
+ "backend": [
+  {
+   "file": "routes/registry-b5-att.ts",
+   "export": "registryB5AttRouter",
+   "mount": "/api/registry-b5-att"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B5AttachmentDeskPage.tsx",
+   "component": "B5AttachmentDeskPage",
+   "path": "/admin/attachment-desk",
+   "portal": "admin",
+   "label": "Attachment desk",
+   "nav": true,
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "REGISTRAR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b5att/AttachmentDeskScreen",
+   "screenComponent": "AttachmentDeskScreen"
+  }
+ ]
+}

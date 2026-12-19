@@ -1,0 +1,386 @@
+{
+ "BRD-011": {
+  "ok": true,
+  "notes": [
+   "PASS UI draft saved",
+   "PASS draft in register",
+   "PASS submit",
+   "PASS principal approves",
+   "PASS author cannot decide",
+   "PASS board library lists it",
+   "PASS board library screen shows it",
+   "PASS register screen shows it"
+  ]
+ },
+ "BRD-021": {
+  "ok": true,
+  "notes": [
+   "PASS boundary flags personal data",
+   "PASS clean text passes",
+   "PASS scan log lists the saved report scan"
+  ]
+ },
+ "BRD-016": {
+  "ok": true,
+  "notes": [
+   "PASS UI schedules a review",
+   "PASS on the board",
+   "PASS overdue review created",
+   "PASS reminder job runs and sends",
+   "PASS owner got the overdue notice",
+   "PASS schedule screen lists it"
+  ]
+ },
+ "BRD-019": {
+  "ok": true,
+  "notes": [
+   "PASS UI files report",
+   "PASS file restricted-class report",
+   "PASS listed for principal",
+   "PASS board member sees none before grant",
+   "PASS open refused without grant",
+   "PASS grant",
+   "PASS visible after grant",
+   "PASS open after grant",
+   "PASS screen shows it",
+   "PASS readers log records the open"
+  ]
+ },
+ "BRD-020": {
+  "ok": true,
+  "notes": [
+   "PASS publish",
+   "PASS board member opens",
+   "PASS access summary lists the reader",
+   "PASS screen lists the pack"
+  ]
+ },
+ "DIR-016": {
+  "ok": true,
+  "notes": [
+   "PASS UI adds deadline",
+   "PASS on calendar",
+   "PASS escalate sweep",
+   "PASS band shows due-soon/overdue",
+   "PASS screen shows it",
+   "PASS close as filed",
+   "PASS history kept"
+  ]
+ },
+ "DIR-024": {
+  "ok": true,
+  "notes": [
+   "PASS metrics catalogue",
+   "PASS refresh live",
+   "PASS scorecard readable",
+   "PASS UI sets target",
+   "PASS scorecard shows the target"
+  ]
+ },
+ "DIR-002": {
+  "ok": true,
+  "notes": [
+   "PASS trends api",
+   "PASS has monthly series",
+   "PASS UI saves a target",
+   "PASS target stored",
+   "PASS series screen shows applications",
+   "PASS trainer refused"
+  ]
+ },
+ "DIR-003": {
+  "ok": true,
+  "notes": [
+   "PASS delivery screen with live programmes",
+   "PASS delivery api",
+   "PASS delivery has programme rows",
+   "PASS trainer refused"
+  ]
+ },
+ "DIR-004": {
+  "ok": true,
+  "notes": [
+   "PASS retention screen",
+   "PASS retention api",
+   "PASS retention rows by intake"
+  ]
+ },
+ "DIR-007": {
+  "ok": true,
+  "notes": [
+   "PASS budget created",
+   "PASS budget submitted",
+   "PASS principal approves",
+   "PASS expense recorded",
+   "PASS utilisation api",
+   "PASS utilisation shows the category",
+   "PASS utilisation screen shows it",
+   "PASS department board",
+   "PASS untagged list",
+   "PASS tag spending to department",
+   "PASS department spend reflects tagged expense",
+   "PASS department spend screen",
+   "PASS bad thresholds refused"
+  ]
+ },
+ "DIR-015": {
+  "ok": true,
+  "notes": [
+   "PASS UI adds risk",
+   "PASS register lists it",
+   "PASS score computed (16)",
+   "PASS rescore",
+   "PASS action added",
+   "PASS owner finishes action",
+   "PASS trainer reports incident in UI",
+   "PASS incident visible to principal",
+   "PASS resolve incident"
+  ]
+ },
+ "DIR-017": {
+  "ok": true,
+  "notes": [
+   "PASS staff performance",
+   "PASS training planned",
+   "PASS plan screen shows it",
+   "PASS trainer refused the department screen",
+   "PASS owner moves item",
+   "PASS non-owner refused",
+   "PASS staff sees own training"
+  ]
+ },
+ "HRM-023": {
+  "ok": true,
+  "notes": [
+   "PASS confidential doc added",
+   "PASS UI request submitted",
+   "PASS request listed",
+   "PASS HR cannot approve medical",
+   "PASS principal approves",
+   "PASS documents under grant",
+   "PASS open document",
+   "PASS access log records the open",
+   "PASS log screen shows it",
+   "PASS revoke",
+   "PASS open after revoke refused"
+  ]
+ },
+ "HRM-024": {
+  "ok": true,
+  "notes": [
+   "PASS catalogue",
+   "PASS UI runs a report",
+   "PASS every report and its CSV run",
+   "PASS run log has entries",
+   "PASS trainer refused"
+  ]
+ },
+ "HRM-025": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends correction",
+   "PASS listed for staff member",
+   "PASS in HR queue",
+   "PASS queue screen opens",
+   "PASS HR approves",
+   "PASS second request",
+   "PASS withdraw",
+   "PASS non-correctable field refused"
+  ]
+ },
+ "HRM-026": {
+  "ok": true,
+  "notes": [
+   "PASS schedule",
+   "PASS UI saves a period",
+   "PASS disposal proposed (or nothing due)",
+   "PASS certificates"
+  ]
+ },
+ "HRM-027": {
+  "ok": true,
+  "notes": [
+   "PASS UI shows the routing sends it to the Principal when HR is a party",
+   "PASS routing api: HR party goes to PRINCIPAL",
+   "PASS no HR conflict goes elsewhere",
+   "PASS grievance raised",
+   "PASS waiting to route",
+   "PASS principal routes it",
+   "PASS routing log entry"
+  ]
+ },
+ "HRM-028": {
+  "ok": true,
+  "notes": [
+   "PASS UI runs audit",
+   "PASS policy visible to staff",
+   "PASS summary",
+   "PASS trainer sees masked/limited view or is refused",
+   "PASS auditor sees field-level view"
+  ]
+ },
+ "ROOT-026": {
+  "ok": true,
+  "notes": [
+   "PASS gate coverage",
+   "PASS coverage lists gated routes",
+   "PASS refusals log",
+   "PASS system admin refused the personnel file",
+   "PASS coverage screen"
+  ]
+ },
+ "ADS-003": {
+  "ok": true,
+  "notes": [
+   "PASS screen opens",
+   "PASS officer cannot save",
+   "PASS registrar saves",
+   "PASS history kept",
+   "PASS applicant sees requirements",
+   "PASS wrong format refused before upload",
+   "PASS applicant screen lists it"
+  ]
+ },
+ "ADS-005": {
+  "ok": true,
+  "notes": [
+   "PASS rule added",
+   "PASS facts recorded",
+   "PASS evaluated",
+   "PASS outcome returned",
+   "PASS staff screen",
+   "PASS registrar releases",
+   "PASS applicant sees released outcome",
+   "PASS applicant screen shows it"
+  ]
+ },
+ "ADS-013": {
+  "ok": true,
+  "notes": [
+   "PASS scan",
+   "PASS cases found among seeded duplicates",
+   "PASS screen opens",
+   "PASS officer decision refused or accepted per rule",
+   "PASS registrar decides",
+   "PASS summary"
+  ]
+ },
+ "ADS-014": {
+  "ok": true,
+  "notes": [
+   "PASS statistics",
+   "PASS figures present",
+   "PASS csv has header and rows",
+   "PASS screen shows live figures"
+  ]
+ },
+ "ADS-015": {
+  "ok": true,
+  "notes": [
+   "PASS sweep",
+   "PASS board",
+   "PASS thresholds set",
+   "PASS officer cannot change thresholds",
+   "PASS alerts",
+   "PASS screen opens"
+  ]
+ },
+ "ADS-017": {
+  "ok": true,
+  "notes": [
+   "PASS capacity set",
+   "PASS offers desk",
+   "PASS waitlist suggestions"
+  ]
+ },
+ "APP-003": {
+  "ok": true,
+  "notes": [
+   "PASS raised",
+   "PASS applicant sees the item",
+   "PASS applicant answers",
+   "PASS desk lists the answer",
+   "PASS applicant screen shows request"
+  ]
+ },
+ "APP-010": {
+  "ok": true,
+  "notes": [
+   "PASS privacy notice screen",
+   "PASS preferences",
+   "PASS messages",
+   "PASS staff messages",
+   "PASS applicant gets the message",
+   "PASS audit trail screen"
+  ]
+ },
+ "DIR-026": {
+  "ok": true,
+  "notes": [
+   "PASS deputy refused (capability not held)",
+   "PASS principal saves",
+   "PASS history records the change",
+   "PASS denial of deputy logged",
+   "PASS history screen shows the change"
+  ]
+ },
+ "DIR-027": {
+  "ok": true,
+  "notes": [
+   "PASS instance started",
+   "PASS finance approves",
+   "PASS deputy cannot reverse",
+   "PASS principal reverses",
+   "PASS override route is gated (not 2xx)"
+  ]
+ },
+ "WFL-013": {
+  "ok": true,
+  "notes": [
+   "PASS policy drafted",
+   "PASS policy submitted",
+   "PASS approved policy published",
+   "PASS policy is published before reversal",
+   "PASS principal reverses the approval",
+   "PASS policy no longer published after reversal",
+   "PASS follow-up queue",
+   "PASS follow-up screen opens",
+   "PASS summary",
+   "PASS case shows the reversal and the undo of the policy"
+  ]
+ },
+ "DIR-025": {
+  "ok": true,
+  "notes": [
+   "PASS screen opens",
+   "PASS default limit set",
+   "PASS delegation over a blocked category is refused",
+   "PASS breach logged",
+   "PASS holder sees own limit",
+   "PASS screen shows the cap"
+  ]
+ },
+ "DIR-018": {
+  "ok": true,
+  "notes": [
+   "PASS screen opens",
+   "PASS policy drafted",
+   "PASS policy drafted",
+   "PASS edit",
+   "PASS cannot publish before approval",
+   "PASS submit to approval workflow",
+   "PASS detail",
+   "PASS screen lists the policy"
+  ]
+ },
+ "ROOT-030": {
+  "ok": true,
+  "notes": [
+   "PASS integrity scan",
+   "PASS summary",
+   "PASS findings",
+   "PASS acting on a closed case refused",
+   "PASS screen opens"
+  ]
+ }
+}

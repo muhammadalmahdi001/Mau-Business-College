@@ -1,0 +1,69 @@
+// B6 employer portal: EMP-008 completion confirmation, EMP-010 organisation users, EMP-006 supervisor feedback.
+model B6EmployerOrgUser {
+  id          String   @id @default(cuid())
+  employerId  String
+  userId      String
+  orgRole     String   // owner | manager | supervisor | viewer
+  status      String   @default("active") // active | suspended | removed
+  addedById   String
+  addedAt     DateTime @default(now())
+  removedAt   DateTime?
+  @@unique([employerId, userId])
+  @@index([userId])
+}
+
+model B6EmployerInvite {
+  id          String   @id @default(cuid())
+  employerId  String
+  email       String
+  orgRole     String
+  tokenHash   String   @unique
+  invitedById String
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  acceptedById String?
+  cancelledAt DateTime?
+  createdAt   DateTime @default(now())
+  @@index([employerId, email])
+}
+
+model B6SupervisorAssignment {
+  id          String   @id @default(cuid())
+  placementId String
+  userId      String
+  assignedById String
+  assignedAt  DateTime @default(now())
+  endedAt     DateTime?
+  @@index([placementId])
+  @@index([userId])
+}
+
+model B6CompletionConfirmation {
+  id          String   @id @default(cuid())
+  placementId String   @unique
+  confirmedById String
+  hoursCompleted Int
+  daysAbsent  Int      @default(0)
+  competencies Json    @default("[]") // [{ name, level: observed|developing|competent }]
+  outcome     String   // completed | completed_with_concerns | not_completed
+  comment     String
+  status      String   @default("submitted") // submitted | accepted | queried
+  reviewedById String?
+  reviewedAt  DateTime?
+  reviewNote  String?
+  submittedAt DateTime @default(now())
+}
+
+model B6SupervisorFeedback {
+  id          String   @id @default(cuid())
+  placementId String
+  authorId    String
+  periodEnd   DateTime
+  ratings     Json     // { punctuality, initiative, technical, teamwork, communication, safety } 1..5
+  strengths   String
+  improvements String
+  submittedAt DateTime @default(now())
+  acknowledgedById String?
+  acknowledgedAt DateTime?
+  @@index([placementId, periodEnd])
+}

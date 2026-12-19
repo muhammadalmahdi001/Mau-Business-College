@@ -1,0 +1,37 @@
+// A63 AIT — every route of /registry-aitrust45 this desk uses, written out in full so each call is a plain path the register can see.
+const get = (path: string) => path;
+const send = (path: string, _method: "POST" | "PUT" | "DELETE") => path;
+
+export const T = {
+  access: get("/registry-aitrust45/ai-accessibility"),
+  setAccess: send("/registry-aitrust45/ai-accessibility", "PUT"),
+  adoption: get("/registry-aitrust45/ai-accessibility/adoption"),
+  preview: send("/registry-aitrust45/ai-accessibility/preview", "POST"),
+  cite: send("/registry-aitrust45/ai-citations/render", "POST"),
+  calibration: get("/registry-aitrust45/ai-confidence/calibration"),
+  score: send("/registry-aitrust45/ai-confidence/score", "POST"),
+  consentMine: get("/registry-aitrust45/ai-consent/mine"),
+  consentReport: get("/registry-aitrust45/ai-consent/report"),
+  setRequirement: send("/registry-aitrust45/ai-consent/requirements", "PUT"),
+  respond: send("/registry-aitrust45/ai-consent/respond", "POST"),
+  conversations: get("/registry-aitrust45/ai-history/conversations"),
+  deleteHistory: send("/registry-aitrust45/ai-history/delete", "POST"),
+  deletions: get("/registry-aitrust45/ai-history/deletions"),
+  deletionReport: get("/registry-aitrust45/ai-history/deletions/report"),
+  historySettings: get("/registry-aitrust45/ai-history/settings"),
+  setHistorySettings: send("/registry-aitrust45/ai-history/settings", "PUT"),
+  injectionEvents: get("/registry-aitrust45/ai-injection/events"),
+  injectionSummary: get("/registry-aitrust45/ai-injection/summary"),
+  injectionTest: send("/registry-aitrust45/ai-injection/test", "POST"),
+  report: send("/registry-aitrust45/ai-reports", "POST"),
+  myReports: get("/registry-aitrust45/ai-reports/mine"),
+  queue: get("/registry-aitrust45/ai-reports/queue"),
+  stats: get("/registry-aitrust45/ai-reports/stats"),
+  retention: get("/registry-aitrust45/ai-retention"),
+  setRetention: send("/registry-aitrust45/ai-retention", "PUT"),
+  sweep: send("/registry-aitrust45/ai-retention/sweep", "POST"),
+  confidenceOf: (id: string) => get(`/registry-aitrust45/ai-confidence/message/${id}`),
+  conversation: (id: string) => get(`/registry-aitrust45/ai-history/conversations/${id}`),
+  resolve: (id: string) => send(`/registry-aitrust45/ai-reports/${id}/resolve`, "POST"),
+  removeRetention: (id: string) => send(`/registry-aitrust45/ai-retention/${id}`, "DELETE"),
+};

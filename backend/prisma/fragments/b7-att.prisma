@@ -1,0 +1,82 @@
+// B7 industrial attachment: ATT-003 employer verification, ATT-010 feedback scheduling and chasing,
+// ATT-011/012 follow-up tracker for visits and incidents, ATT-014 workplace assessment coordination.
+
+model B7EmployerVerification {
+  id          String   @id @default(cuid())
+  employerId  String
+  status      String   @default("pending") // pending | in_review | verified | rejected | expired
+  checks      Json     // { key: { ok: boolean, note: string, at: string } }
+  insuranceUntil DateTime?
+  maxStudents Int      @default(3)
+  requestedById String
+  decidedById String?
+  decidedAt   DateTime?
+  validUntil  DateTime?
+  decisionNote String?
+  createdAt   DateTime @default(now())
+  @@index([employerId, status])
+}
+
+model B7EmployerContact {
+  id          String   @id @default(cuid())
+  employerId  String
+  contactedAt DateTime
+  channel     String   // phone | email | visit | video
+  spokeTo     String
+  spokeToRole String
+  independent Boolean  @default(true)
+  summary     String
+  recordedById String
+  createdAt   DateTime @default(now())
+  @@index([employerId, contactedAt])
+}
+
+model B7FeedbackChase {
+  id          String   @id @default(cuid())
+  placementId String
+  stage       String   // mid | final
+  sentById    String
+  sentAt      DateTime @default(now())
+  @@index([placementId, stage, sentAt])
+}
+
+model B7AttFollowUp {
+  id          String   @id @default(cuid())
+  sourceType  String   // visit | incident | assessment | verification
+  sourceId    String
+  placementId String
+  action      String
+  ownerId     String
+  dueAt       DateTime
+  status      String   @default("open") // open | done | waived
+  level       Int      @default(0) // escalation level reached: 0 owner, 1 attachment officer, 2 deputy principal, 3 principal
+  escalatedAt DateTime?
+  doneAt      DateTime?
+  doneNote    String?
+  createdById String
+  createdAt   DateTime @default(now())
+  @@unique([sourceType, sourceId, action])
+  @@index([status, dueAt])
+  @@index([placementId])
+}
+
+model B7AttAssessment {
+  id          String   @id @default(cuid())
+  placementId String
+  kind        String   // mid | final | observation
+  assessorUserId String
+  scheduledAt DateTime
+  durationMin Int      @default(60)
+  mode        String   // on_site | virtual
+  supervisorConfirmedAt DateTime?
+  status      String   @default("planned") // planned | confirmed | done | missed | cancelled
+  rescheduleCount Int  @default(0)
+  outcome     String?  // competent | not_yet
+  score       Float?
+  note        String?
+  recordedAt  DateTime?
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([placementId, kind])
+  @@index([assessorUserId, scheduledAt])
+}

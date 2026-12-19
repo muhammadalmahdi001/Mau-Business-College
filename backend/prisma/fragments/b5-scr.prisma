@@ -1,0 +1,28 @@
+// B5 SCR-010 command injection review: sinks found by a source scan, triaged by ICT.
+model SecSinkReview {
+  id          String   @id @default(cuid())
+  fingerprint String   @unique
+  file        String
+  line        Int
+  pattern     String   // child_process | exec | spawn | eval | new_function | vm
+  snippet     String
+  dynamicArg  Boolean  @default(false)
+  risk        String   // high | medium | low
+  status      String   @default("open") // open | accepted_safe | fix_required | fixed | gone
+  rationale   String?
+  reviewedById String?
+  reviewedAt  DateTime?
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  @@index([status, risk])
+}
+
+model SecSinkScan {
+  id        String   @id @default(cuid())
+  filesScanned Int
+  sinksFound Int
+  newSinks  Int
+  goneSinks Int
+  ranById   String
+  ranAt     DateTime @default(now())
+}

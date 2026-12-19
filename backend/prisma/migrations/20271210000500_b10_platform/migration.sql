@@ -1,0 +1,5 @@
+-- Batch B10 platform assurance (additive only).
+CREATE TABLE "B10AlertRule" ("id" TEXT NOT NULL,"name" TEXT NOT NULL,"actionPrefix" TEXT NOT NULL,"notifyRoles" TEXT[],"active" BOOLEAN NOT NULL DEFAULT true,"createdById" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10AlertRule_pkey" PRIMARY KEY ("id"));
+CREATE TABLE "B10AlertEvent" ("id" TEXT NOT NULL,"ruleId" TEXT NOT NULL,"auditId" TEXT NOT NULL,"action" TEXT NOT NULL,"actorId" TEXT,"notified" INTEGER NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10AlertEvent_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "B10AlertEvent_ruleId_auditId_key" ON "B10AlertEvent"("ruleId","auditId");
+CREATE TABLE "B10ConfigBaseline" ("id" TEXT NOT NULL,"snapshot" JSONB NOT NULL,"status" TEXT NOT NULL DEFAULT 'pending',"createdById" TEXT NOT NULL,"approvedById" TEXT,"approvedAt" TIMESTAMP(3),"note" TEXT NOT NULL DEFAULT '',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10ConfigBaseline_pkey" PRIMARY KEY ("id"));

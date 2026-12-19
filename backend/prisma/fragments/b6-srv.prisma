@@ -1,0 +1,46 @@
+// B6 survey engine (ALU-004 graduate surveys, CAR-005 graduate-outcome surveys, CAR-010 career-programme evaluations).
+// Plain String references to User.id / Programme.id. Anonymous surveys never store the respondent id on the response.
+model B6Survey {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  kind        String   // graduate_outcome | graduate_survey | career_programme_evaluation
+  title       String
+  intro       String
+  audience    String   // alumni | students
+  cohortYears Json     @default("[]") // graduation years included; [] = every year
+  programmeIds Json    @default("[]") // [] = every programme
+  questions   Json     @default("[]")
+  anonymous   Boolean  @default(false)
+  status      String   @default("draft") // draft | open | closed
+  opensAt     DateTime?
+  closesAt    DateTime?
+  createdById String
+  publishedAt DateTime?
+  closedAt    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([kind, status])
+}
+
+model B6SurveyInvite {
+  id        String   @id @default(cuid())
+  surveyId  String
+  userId    String
+  invitedAt DateTime @default(now())
+  remindedAt DateTime?
+  reminders Int      @default(0)
+  respondedAt DateTime?
+  @@unique([surveyId, userId])
+  @@index([userId])
+}
+
+model B6SurveyResponse {
+  id          String   @id @default(cuid())
+  surveyId    String
+  respondentId String? // null on anonymous surveys
+  cohortYear  Int?
+  programmeId String?
+  answers     Json
+  submittedAt DateTime @default(now())
+  @@index([surveyId])
+}

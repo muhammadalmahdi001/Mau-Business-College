@@ -1,0 +1,138 @@
+// B3 HR — new models (prefix Hr). Plain String references to User; no relations to older models.
+
+// HRM-023: a request to open confidential personnel documents of one category for one staff member.
+model HrDocAccessRequest {
+  id           String   @id @default(cuid())
+  ownerUserId  String   // whose file
+  category     String   // identity | academic | contract | medical | disciplinary | other
+  requesterId  String
+  reason       String
+  status       String   @default("pending") // pending | approved | declined | revoked | expired
+  decidedById  String?
+  decidedAt    DateTime?
+  decisionNote String?
+  expiresAt    DateTime?
+  revokedById  String?
+  revokedAt    DateTime?
+  revokeReason String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@index([status, createdAt])
+  @@index([requesterId, status])
+  @@index([ownerUserId, category])
+}
+
+model HrDocViewLog {
+  id          String   @id @default(cuid())
+  requestId   String
+  documentId  String
+  ownerUserId String
+  viewerId    String
+  createdAt   DateTime @default(now())
+  @@index([requestId])
+  @@index([ownerUserId, createdAt])
+  @@index([documentId, createdAt])
+}
+
+// HRM-025: a staff member's request to correct one field of their own staff profile.
+model HrCorrectionRequest {
+  id           String   @id @default(cuid())
+  userId       String
+  field        String   // fullName | title | department | hireDate | contractType | photoUrl
+  oldValue     String?
+  newValue     String
+  evidenceNote String
+  evidenceUrl  String?
+  status       String   @default("pending") // pending | approved | rejected | withdrawn
+  decidedById  String?
+  decidedAt    DateTime?
+  decisionNote String?
+  appliedAt    DateTime?
+  createdAt    DateTime @default(now())
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
+// HRM-026: retention schedule, disposal proposals and certificates.
+model HrRetentionPolicy {
+  id          String   @id @default(cuid())
+  recordClass String   @unique
+  retainMonths Int
+  basis       String
+  updatedById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model HrDisposalProposal {
+  id          String   @id @default(cuid())
+  recordClass String
+  recordIds   Json     // [id, ...] of the records proposed for disposal
+  recordCount Int
+  summary     String
+  status      String   @default("proposed") // proposed | approved | rejected | disposed
+  proposedById String
+  decidedById String?
+  decidedAt   DateTime?
+  decisionNote String?
+  disposedById String?
+  disposedAt  DateTime?
+  createdAt   DateTime @default(now())
+  @@index([status, createdAt])
+  @@index([recordClass])
+}
+
+model HrDisposalCertificate {
+  id          String   @id @default(cuid())
+  proposalId  String   @unique
+  certificateNo String @unique
+  recordClass String
+  recordCount Int
+  method      String   // redacted
+  digest      String
+  disposedById String
+  approvedById String
+  createdAt   DateTime @default(now())
+  @@index([createdAt])
+}
+
+// HRM-024: every report run and export.
+model HrReportRun {
+  id        String   @id @default(cuid())
+  reportKey String
+  filters   Json
+  rowCount  Int
+  exported  Boolean  @default(false)
+  runById   String
+  createdAt DateTime @default(now())
+  @@index([reportKey, createdAt])
+  @@index([runById])
+}
+
+// HRM-028: records found holding more than the minimisation policy allows.
+model HrMinimisationFinding {
+  id          String   @id @default(cuid())
+  fingerprint String   @unique
+  userId      String?
+  kind        String
+  detail      String
+  status      String   @default("open") // open | resolved | accepted
+  note        String?
+  resolvedById String?
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, kind])
+}
+
+// HRM-027: every time a route was worked out for a real grievance.
+model HrGrievanceRouteLog {
+  id          String   @id @default(cuid())
+  grievanceId String
+  handlerRoles Json
+  suggestedId String?
+  conflicts   Json
+  actorId     String
+  createdAt   DateTime @default(now())
+  @@index([grievanceId, createdAt])
+}

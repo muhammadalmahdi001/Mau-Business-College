@@ -1,0 +1,49 @@
+
+// B10 — employer desk (no relations, additive).
+model B10EmployerOrg {
+  id             String   @id @default(cuid())
+  employerId     String   @unique
+  registrationNo String   @default("")
+  website        String   @default("")
+  contactName    String   @default("")
+  contactPhone   String   @default("")
+  address        String   @default("")
+  about          String   @default("")
+  updatedById    String
+  updatedAt      DateTime @default(now())
+}
+
+model B10Supervisor {
+  id         String   @id @default(cuid())
+  employerId String
+  name       String
+  email      String
+  phone      String   @default("")
+  jobTitle   String   @default("")
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  @@index([employerId])
+}
+
+model B10SupervisorAssignment {
+  id           String    @id @default(cuid())
+  placementId  String
+  supervisorId String
+  assignedById String
+  assignedAt   DateTime  @default(now())
+  endedAt      DateTime?
+  @@index([placementId])
+}
+
+model B10AttachmentVerification {
+  id           String   @id @default(cuid())
+  placementId  String   @unique
+  employerId   String
+  verifiedById String
+  outcome      String
+  startConfirmed Boolean
+  endConfirmed   Boolean
+  weeksCompleted Int
+  comment      String   @default("")
+  createdAt    DateTime @default(now())
+}

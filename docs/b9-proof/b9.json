@@ -1,0 +1,345 @@
+{
+ "STD-016": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS request appears in My requests as Received",
+   "PASS listed as mine",
+   "PASS too-small instalments refused",
+   "PASS alumni-only kind refused for student",
+   "PASS registrar queue works",
+   "PASS registrar does not see fee requests",
+   "PASS finance sees it",
+   "PASS registrar cannot open it",
+   "PASS finance queue screen lists it",
+   "PASS decline needs a reason",
+   "PASS finance takes it",
+   "PASS approve",
+   "PASS complete",
+   "PASS student sees finished timeline",
+   "PASS student was notified"
+  ]
+ },
+ "STD-034": {
+  "ok": true,
+  "notes": [
+   "PASS create document request",
+   "PASS short question refused",
+   "PASS registrar asks",
+   "PASS tracker shows 'we need more'",
+   "PASS reply box appears",
+   "PASS status back to in progress",
+   "PASS another student cannot open it",
+   "PASS another student cannot cancel",
+   "PASS requester cancels",
+   "PASS cannot cancel twice"
+  ]
+ },
+ "STD-032": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS registry queue has it",
+   "PASS 9 copies refused",
+   "PASS registry approves",
+   "PASS registry completes",
+   "PASS third open of same kind refused"
+  ]
+ },
+ "STD-033": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS counsellor sees it",
+   "PASS career officer does not",
+   "PASS decline with reason",
+   "PASS student sees reason",
+   "PASS cannot complete a declined request"
+  ]
+ },
+ "ALU-002": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS registry queue has it",
+   "PASS bad e-mail refused",
+   "PASS students cannot ask",
+   "PASS take",
+   "PASS decide",
+   "PASS complete"
+  ]
+ },
+ "ALU-003": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS alumnus sees own only",
+   "PASS alumni catalogue excludes fee plan",
+   "PASS alumnus cannot open a queue"
+  ]
+ },
+ "CAR-001": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS career officer sees it",
+   "PASS finance does not",
+   "PASS take",
+   "PASS cannot complete before deciding",
+   "PASS approve slot",
+   "PASS complete"
+  ]
+ },
+ "CAR-008": {
+  "ok": true,
+  "notes": [
+   "PASS UI sends request",
+   "PASS career officer sees it",
+   "PASS queue screen shows it",
+   "PASS case view shows details",
+   "PASS second one allowed",
+   "PASS third refused"
+  ]
+ },
+ "HOD-013": {
+  "ok": true,
+  "notes": [
+   "PASS people picker finds staff",
+   "PASS UI records need",
+   "PASS listed for HOD",
+   "PASS other department refused",
+   "PASS trainer cannot record",
+   "PASS staff member sees own need only",
+   "PASS other staff see none",
+   "PASS cannot jump to done",
+   "PASS plan",
+   "PASS done needs a note",
+   "PASS done with note",
+   "PASS theme summary",
+   "PASS screen shows it done"
+  ]
+ },
+ "TRO-016": {
+  "ok": true,
+  "notes": [
+   "PASS HOD posts (UI)",
+   "PASS HOD notice is department-scoped",
+   "PASS HOD cannot post to all staff",
+   "PASS ICT registrar receives it",
+   "PASS Administration trainer does not",
+   "PASS trainer cannot post",
+   "PASS student cannot read staff notices",
+   "PASS registrar notified"
+  ]
+ },
+ "TRO-018": {
+  "ok": true,
+  "notes": [
+   "PASS principal posts to all",
+   "PASS trainer receives all-staff notice, pinned first",
+   "PASS trainer screen shows it",
+   "PASS marked read",
+   "PASS another staff reads",
+   "PASS author sees reach",
+   "PASS reader cannot see reach",
+   "PASS past expiry refused"
+  ]
+ },
+ "CAR-004": {
+  "ok": true,
+  "notes": [
+   "PASS UI schedules event",
+   "PASS event listed",
+   "PASS past start refused",
+   "PASS student cannot create",
+   "PASS student booked via UI",
+   "PASS double booking refused",
+   "PASS alumnus books",
+   "PASS full event refused",
+   "PASS attendance before start refused",
+   "PASS roster has two",
+   "PASS student cannot see roster",
+   "PASS two people on screen",
+   "PASS 1 attended, status held",
+   "PASS cannot cancel after event",
+   "PASS held event cannot be cancelled"
+  ]
+ },
+ "CAR-009": {
+  "ok": true,
+  "notes": [
+   "PASS employer required",
+   "PASS student reports outcome (UI)",
+   "PASS office sees it unverified",
+   "PASS student cannot verify",
+   "PASS verified by officer",
+   "PASS cannot verify twice",
+   "PASS student sees only own"
+  ]
+ },
+ "CAR-011": {
+  "ok": true,
+  "notes": [
+   "PASS small group suppressed",
+   "PASS student refused",
+   "PASS large group shown",
+   "PASS screen shows the rule",
+   "PASS screen shows a real count"
+  ]
+ },
+ "AUD-004": {
+  "ok": true,
+  "notes": [
+   "PASS UI adds control",
+   "PASS listed on screen",
+   "PASS duplicate code refused",
+   "PASS bad code refused",
+   "PASS finance cannot edit library",
+   "PASS trainer cannot read library",
+   "PASS search works",
+   "PASS two controls"
+  ]
+ },
+ "AUD-005": {
+  "ok": true,
+  "notes": [
+   "PASS no evidence requests during planning",
+   "PASS UI starts fieldwork",
+   "PASS UI requests evidence",
+   "PASS owner sees it",
+   "PASS cannot ask yourself",
+   "PASS past due date refused",
+   "PASS only the owner supplies",
+   "PASS owner screen lists request",
+   "PASS send disabled for a bad link",
+   "PASS owner supplies (UI)"
+  ]
+ },
+ "AUD-006": {
+  "ok": true,
+  "notes": [
+   "PASS rejection needs a reason",
+   "PASS reject",
+   "PASS owner sees why, can resubmit",
+   "PASS resubmit",
+   "PASS owner cannot review own evidence",
+   "PASS accepted via UI",
+   "PASS cannot review twice",
+   "PASS QA can read the audit",
+   "PASS trainer cannot"
+  ]
+ },
+ "AUD-010": {
+  "ok": true,
+  "notes": [
+   "PASS lead cannot own",
+   "PASS thin detail refused",
+   "PASS UI raises finding",
+   "PASS owner sees finding",
+   "PASS owner cannot verify own fix",
+   "PASS cannot verify before it is addressed",
+   "PASS thin action note refused",
+   "PASS owner marks fixed (UI)",
+   "PASS reopen needs a reason",
+   "PASS auditor reopens",
+   "PASS reopened for owner",
+   "PASS owner addresses again",
+   "PASS verified by auditor via UI",
+   "PASS cannot verify twice"
+  ]
+ },
+ "AUD-015": {
+  "ok": true,
+  "notes": [
+   "PASS cannot close from fieldwork",
+   "PASS report v1",
+   "PASS report v2 after more work",
+   "PASS v1 text on screen, one finding",
+   "PASS v2 text, two findings; v1 unchanged",
+   "PASS v1 still retrievable",
+   "PASS trainer refused",
+   "PASS missing version 404",
+   "PASS non-lead cannot generate"
+  ]
+ },
+ "AUD-016": {
+  "ok": true,
+  "notes": [
+   "PASS to reporting",
+   "PASS close refused: unverified finding",
+   "PASS evidence request in reporting",
+   "PASS owner addresses finding 2",
+   "PASS verify finding 2",
+   "PASS evidence outstanding listed",
+   "PASS close refused: evidence outstanding",
+   "PASS UI closes",
+   "PASS closed with history",
+   "PASS closed audit is frozen",
+   "PASS no report after close",
+   "PASS principal sees audit list",
+   "PASS trainer cannot list"
+  ]
+ },
+ "RIN-003": {
+  "ok": true,
+  "notes": [
+   "PASS UI opens scope",
+   "PASS scope listed active",
+   "PASS window over 30 days refused",
+   "PASS backwards dates refused",
+   "PASS only inspectors",
+   "PASS trainer cannot grant"
+  ]
+ },
+ "RIN-015": {
+  "ok": true,
+  "notes": [
+   "PASS student records refused",
+   "PASS staff_files refused",
+   "PASS payments refused",
+   "PASS screen warns about personal areas",
+   "PASS personal boxes are disabled",
+   "PASS catalogue marks personal areas"
+  ]
+ },
+ "RIN-004": {
+  "ok": true,
+  "notes": [
+   "PASS manager adds to the index (UI)",
+   "PASS personal area refused",
+   "PASS area outside scope refused",
+   "PASS bad link refused",
+   "PASS inspector sees only their scope",
+   "PASS inspector has no grant tab",
+   "PASS inspector sees the index entry",
+   "PASS inspector opens document",
+   "PASS index has no raw urls for inspectors"
+  ]
+ },
+ "RIN-005": {
+  "ok": true,
+  "notes": [
+   "PASS only published policies listed",
+   "PASS screen lists the approved policy",
+   "PASS opens approved policy",
+   "PASS draft policy refused",
+   "PASS unknown policy refused",
+   "PASS non-inspector refused"
+  ]
+ },
+ "RIN-013": {
+  "ok": true,
+  "notes": [
+   "PASS inspector cannot read the log",
+   "PASS log has viewed + opened",
+   "PASS log shown on screen with names of documents",
+   "PASS refused attempts recorded",
+   "PASS refused attempts screen",
+   "PASS access refused after revoke",
+   "PASS active scope works",
+   "PASS access refused after the end date",
+   "PASS someone else's scope is refused",
+   "PASS inspector list shows state"
+  ]
+ }
+}

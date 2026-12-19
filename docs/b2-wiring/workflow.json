@@ -1,0 +1,223 @@
+{
+ "area": "workflow",
+ "backend": [],
+ "schemaFragments": [
+  "prisma/fragments/b2-workflow.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b2-workflow-alter.sql",
+  "prisma/fragments/b2-workflow.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/WorkflowHubPage.tsx",
+   "component": "WorkflowHubPage",
+   "path": "/admin/workflow-desk",
+   "portal": "admin",
+   "label": "Workflow desk",
+   "nav": true,
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "BOARD_MEMBER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "HR_OFFICER",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowHubScreen",
+   "screenComponent": "WorkflowHubScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowApprovalsPage.tsx",
+   "component": "WorkflowApprovalsPage",
+   "path": "/admin/workflow-approvals",
+   "portal": "admin",
+   "label": "My approvals",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "BOARD_MEMBER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "HR_OFFICER",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowApprovalsScreen",
+   "screenComponent": "WorkflowApprovalsScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowReturnedPage.tsx",
+   "component": "WorkflowReturnedPage",
+   "path": "/admin/workflow-returned",
+   "portal": "admin",
+   "label": "Sent back to me",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "BOARD_MEMBER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "HR_OFFICER",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN",
+    "COUNSELLOR",
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowReturnedScreen",
+   "screenComponent": "WorkflowReturnedScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowDelegationsPage.tsx",
+   "component": "WorkflowDelegationsPage",
+   "path": "/admin/workflow-delegations",
+   "portal": "admin",
+   "label": "Delegations",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "BOARD_MEMBER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "HR_OFFICER",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowDelegationsScreen",
+   "screenComponent": "WorkflowDelegationsScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowDesignerPage.tsx",
+   "component": "WorkflowDesignerPage",
+   "path": "/admin/workflow-designer",
+   "portal": "admin",
+   "label": "Workflow designer",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowDesignerScreen",
+   "screenComponent": "WorkflowDesignerScreen"
+  },
+  {
+   "file": "pages/admin/ApprovalThresholdsPage.tsx",
+   "component": "ApprovalThresholdsPage",
+   "path": "/admin/approval-thresholds",
+   "portal": "admin",
+   "label": "Approval thresholds",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR",
+    "FINANCE_OFFICER"
+   ],
+   "screen": "components/portal/b2workflow/ApprovalThresholdsScreen",
+   "screenComponent": "ApprovalThresholdsScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowVersionsPage.tsx",
+   "component": "WorkflowVersionsPage",
+   "path": "/admin/workflow-versions",
+   "portal": "admin",
+   "label": "Workflow versions",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowVersionsScreen",
+   "screenComponent": "WorkflowVersionsScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowOverduePage.tsx",
+   "component": "WorkflowOverduePage",
+   "path": "/admin/workflow-overdue",
+   "portal": "admin",
+   "label": "Overdue approvals",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowOverdueScreen",
+   "screenComponent": "WorkflowOverdueScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowCasePage.tsx",
+   "component": "WorkflowCasePage",
+   "path": "/admin/workflow-case",
+   "portal": "admin",
+   "label": "Request cases",
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowCaseScreen",
+   "screenComponent": "WorkflowCaseScreen"
+  },
+  {
+   "file": "pages/admin/WorkflowPerformancePage.tsx",
+   "component": "WorkflowPerformancePage",
+   "path": "/admin/workflow-performance",
+   "portal": "admin",
+   "label": "Approval performance",
+   "nav": false,
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2workflow/WorkflowPerformanceScreen",
+   "screenComponent": "WorkflowPerformanceScreen"
+  }
+ ],
+ "tests": [
+  "tests/b2-analytics-rules.test.ts",
+  "tests/b2-workflow-rules.test.ts"
+ ]
+}

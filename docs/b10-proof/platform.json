@@ -1,0 +1,75 @@
+{
+ "ROOT-015": {
+  "ok": true,
+  "notes": [
+   "PASS API lists the eight controls with a score",
+   "PASS late request, unassessed incident and missed regulator deadline show as failing",
+   "PASS screen shows the same readings",
+   "PASS after repairs those controls are in order and the score rises",
+   "PASS an approved assessment past its review date fails the control",
+   "PASS student refused",
+   "PASS trainer refused"
+  ]
+ },
+ "ROOT-016": {
+  "ok": true,
+  "notes": [
+   "PASS screen lists separation-of-duties, no-read and contradictory-admin conflicts",
+   "PASS a clean role is not flagged",
+   "PASS same person holding grade and moderate on one assessment is flagged by email",
+   "PASS an expired grant that is still active is flagged",
+   "PASS severity: SoD is high, no-read is medium",
+   "PASS removing the approve right clears that conflict",
+   "PASS trainer refused"
+  ]
+ },
+ "ROOT-020": {
+  "ok": true,
+  "notes": [
+   "PASS rule stored with prefix and roles",
+   "PASS too-short name refused",
+   "PASS role nobody holds refused",
+   "PASS trainer cannot add a rule",
+   "PASS matching audit entry raised exactly one alert; unrelated one did not",
+   "PASS people in the chosen roles were notified",
+   "PASS the person who did the action was not told about their own action",
+   "PASS alert history shows rule, action and actor",
+   "PASS running the check again creates no duplicates",
+   "PASS a switched-off rule raises nothing",
+   "PASS switched back on it catches up on the missed action",
+   "PASS trainer cannot run the check"
+  ]
+ },
+ "ROOT-021": {
+  "ok": true,
+  "notes": [
+   "PASS with no baseline drift cannot be measured and the screen says so",
+   "PASS screen tells the officer to create a baseline",
+   "PASS baseline without a reason refused",
+   "PASS baseline captured as pending",
+   "PASS the person who captured it cannot approve it",
+   "PASS principal approval stored",
+   "PASS no drift right after approval",
+   "PASS changed, added and removed settings are all reported",
+   "PASS untouched settings are not reported",
+   "PASS secret values never appear in the response",
+   "PASS screen lists the drift",
+   "PASS screen never shows the secret",
+   "PASS trainer refused"
+  ]
+ },
+ "RPT-010": {
+  "ok": true,
+  "notes": [
+   "PASS every dataset reports newest record, age and a limit",
+   "PASS attendance older than its 48-hour limit is stale (counts match the DB)",
+   "PASS audit log with activity today is fresh",
+   "PASS one new record makes the dataset fresh again",
+   "PASS an empty dataset is shown as no data, not as fresh",
+   "PASS screen shows the indicator per dataset",
+   "PASS screen shows age in days for old data",
+   "PASS principal sees the same screen",
+   "PASS student refused"
+  ]
+ }
+}

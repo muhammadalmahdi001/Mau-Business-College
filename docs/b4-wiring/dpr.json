@@ -1,0 +1,10 @@
+{
+ "area": "dpr",
+ "backend": [{ "file": "routes/registry-b4-dpr.ts", "export": "registryB4DprRouter", "mount": "/api/registry-b4-dpr" }],
+ "schemaFragments": [],
+ "pages": [
+  { "file": "pages/admin/B4RetentionExceptionsPage.tsx", "component": "B4RetentionExceptionsPage", "path": "/admin/retention-exceptions", "portal": "admin", "label": "Retention exceptions", "nav": true, "roles": ["ICT_ADMIN", "QA_OFFICER", "REGISTRAR", "HR_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR"], "screen": "components/portal/b4dpr/RetentionExceptionsScreen", "screenComponent": "RetentionExceptionsScreen" },
+  { "file": "pages/admin/B4NotificationAssessmentPage.tsx", "component": "B4NotificationAssessmentPage", "path": "/admin/breach-notification-assessment", "portal": "admin", "label": "Breach notification assessment", "nav": true, "roles": ["ICT_ADMIN", "QA_OFFICER", "REGISTRAR", "HR_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR"], "screen": "components/portal/b4dpr/NotificationAssessmentScreen", "screenComponent": "NotificationAssessmentScreen" },
+  { "file": "pages/admin/B4ContractChecksPage.tsx", "component": "B4ContractChecksPage", "path": "/admin/processor-contract-checks", "portal": "admin", "label": "Processor contract checks", "nav": true, "roles": ["ICT_ADMIN", "QA_OFFICER", "REGISTRAR", "HR_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR"], "screen": "components/portal/b4dpr/ContractChecksScreen", "screenComponent": "ContractChecksScreen" }
+ ]
+}

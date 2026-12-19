@@ -1,0 +1,196 @@
+{
+ "area": "applicant",
+ "backend": [
+  {
+   "file": "routes/registry-b3-applicant.ts",
+   "export": "registryB3ApplicantRouter",
+   "mount": "/api/registry-b3-applicant"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b3-applicant.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b3-applicant.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B3NoticeAdminPage.tsx",
+   "component": "B3NoticeAdminPage",
+   "path": "/admin/applicant-notice",
+   "portal": "admin",
+   "label": "Applicant privacy notice",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/NoticeAdminScreen",
+   "screenComponent": "NoticeAdminScreen"
+  },
+  {
+   "file": "pages/admin/B3DocChecklistConfigPage.tsx",
+   "component": "B3DocChecklistConfigPage",
+   "path": "/admin/doc-checklist",
+   "portal": "admin",
+   "label": "Document checklist",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/DocChecklistConfigScreen",
+   "screenComponent": "DocChecklistConfigScreen"
+  },
+  {
+   "file": "pages/admin/B3EligibilityPage.tsx",
+   "component": "B3EligibilityPage",
+   "path": "/admin/eligibility-check",
+   "portal": "admin",
+   "label": "Eligibility check",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/EligibilityScreen",
+   "screenComponent": "EligibilityScreen"
+  },
+  {
+   "file": "pages/admin/B3DuplicatesPage.tsx",
+   "component": "B3DuplicatesPage",
+   "path": "/admin/applicant-duplicates",
+   "portal": "admin",
+   "label": "Duplicate applicants",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/DuplicatesScreen",
+   "screenComponent": "DuplicatesScreen"
+  },
+  {
+   "file": "pages/admin/B3AdmissionStatisticsPage.tsx",
+   "component": "B3AdmissionStatisticsPage",
+   "path": "/admin/admission-statistics",
+   "portal": "admin",
+   "label": "Admission statistics",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/AdmissionStatisticsScreen",
+   "screenComponent": "AdmissionStatisticsScreen"
+  },
+  {
+   "file": "pages/admin/B3CapacityWatchPage.tsx",
+   "component": "B3CapacityWatchPage",
+   "path": "/admin/capacity-watch",
+   "portal": "admin",
+   "label": "Programme capacity",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/CapacityWatchScreen",
+   "screenComponent": "CapacityWatchScreen"
+  },
+  {
+   "file": "pages/admin/B3AuditTrailPage.tsx",
+   "component": "B3AuditTrailPage",
+   "path": "/admin/applicant-audit-trail",
+   "portal": "admin",
+   "label": "Applicant audit trail",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/AuditTrailScreen",
+   "screenComponent": "AuditTrailScreen"
+  },
+  {
+   "file": "pages/admin/B3CommsComposerPage.tsx",
+   "component": "B3CommsComposerPage",
+   "path": "/admin/applicant-comms",
+   "portal": "admin",
+   "label": "Applicant messages",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3applicant/CommsComposerScreen",
+   "screenComponent": "CommsComposerScreen"
+  },
+  {
+   "file": "pages/applicant/B3ApplicantNoticePage.tsx",
+   "component": "B3ApplicantNoticePage",
+   "path": "/applicant/privacy",
+   "portal": "applicant",
+   "label": "Privacy notice",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b3applicant/ApplicantNoticeScreen",
+   "screenComponent": "ApplicantNoticeScreen"
+  },
+  {
+   "file": "pages/applicant/B3ApplicantRequirementsPage.tsx",
+   "component": "B3ApplicantRequirementsPage",
+   "path": "/applicant/requirements",
+   "portal": "applicant",
+   "label": "What to submit",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b3applicant/ApplicantRequirementsScreen",
+   "screenComponent": "ApplicantRequirementsScreen"
+  },
+  {
+   "file": "pages/applicant/B3ApplicantEligibilityPage.tsx",
+   "component": "B3ApplicantEligibilityPage",
+   "path": "/applicant/eligibility",
+   "portal": "applicant",
+   "label": "Am I eligible",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b3applicant/ApplicantEligibilityScreen",
+   "screenComponent": "ApplicantEligibilityScreen"
+  },
+  {
+   "file": "pages/applicant/B3ApplicantCorrespondencePage.tsx",
+   "component": "B3ApplicantCorrespondencePage",
+   "path": "/applicant/correspondence",
+   "portal": "applicant",
+   "label": "What we sent you",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b3applicant/ApplicantCorrespondenceScreen",
+   "screenComponent": "ApplicantCorrespondenceScreen"
+  }
+ ]
+}

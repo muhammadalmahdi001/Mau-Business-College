@@ -1,0 +1,809 @@
+{
+ "QUIZ005": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ006": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ007": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ008": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ009": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ011": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ012": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ014": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ015": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ020": [
+  "components/quiz/AnswerInput.tsx"
+ ],
+ "QUIZ026": [
+  "components/quiz/AnswerInput.tsx",
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QUIZ027": [
+  "components/quiz/AnswerInput.tsx",
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QUIZ028": [
+  "components/quiz/AnswerInput.tsx",
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QUIZ030": [
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QUIZ033": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QUIZ034": [
+  "components/quiz/QuestionEditor.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ035": [
+  "components/quiz/QuestionEditor.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ036": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ037": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ039": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ040": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QUIZ041": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QUIZ042": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QUIZ043": [
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QUIZ045": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ047": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ048": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ051": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ052": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ059": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ060": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QUIZ056": [
+  "pages/student/StudentCourses.tsx",
+  "pages/student/StudentExams.tsx"
+ ],
+ "QUIZ058": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/student/StudentExams.tsx"
+ ],
+ "EXM003": [
+  "pages/student/StudentExams.tsx"
+ ],
+ "EXM007": [
+  "pages/admin/AdminExams.tsx",
+  "pages/student/StudentExams.tsx"
+ ],
+ "EXM008": [
+  "pages/student/StudentExams.tsx"
+ ],
+ "EXM009": [
+  "pages/admin/AdminExamSecurity.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "EXM010": [
+  "pages/admin/AdminExamSecurity.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "EXM017": [
+  "pages/admin/AdminExamSecurity.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "EXM022": [
+  "pages/student/StudentExams.tsx"
+ ],
+ "ACC016": [
+  "pages/student/StudentExams.tsx"
+ ],
+ "EXM024": [
+  "pages/admin/AdminAppeals.tsx",
+  "pages/admin/AdminExamOps.tsx"
+ ],
+ "INT010": [
+  "pages/admin/AdminExamOps.tsx"
+ ],
+ "INT016": [
+  "pages/admin/AdminAppeals.tsx",
+  "pages/admin/AdminExamSecurity.tsx"
+ ],
+ "INT022": [
+  "pages/admin/AdminExams.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "QBN002": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/AnswerInput.tsx"
+ ],
+ "QBN004": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QBN005": [
+  "components/CurriculumTools.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "QBN006": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/AnswerInput.tsx"
+ ],
+ "QBN007": [
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QBN008": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/QuestionEditor.tsx"
+ ],
+ "QBN009": [
+  "components/quiz/QuestionEditor.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "QBN011": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "ADM009": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QBN012": [
+  "components/CurriculumTools.tsx",
+  "components/quiz/QuizManagePanels.tsx"
+ ],
+ "QBN032": [
+  "pages/admin/AdminExams.tsx",
+  "pages/trainer/TrainerLmsTools.tsx"
+ ],
+ "QBN033": [
+  "pages/admin/AdminExams.tsx",
+  "pages/trainer/TrainerLmsTools.tsx"
+ ],
+ "GRD006": [
+  "pages/admin/AdminSettings.tsx",
+  "pages/student/StudentGrades.tsx"
+ ],
+ "GRD009": [
+  "pages/admin/AdminSettings.tsx",
+  "pages/student/StudentGrades.tsx"
+ ],
+ "GRD012": [
+  "pages/admin/AdminSettings.tsx",
+  "pages/trainer/TrainerGradebook.tsx"
+ ],
+ "GRD016": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminGradeOps.tsx"
+ ],
+ "GRD018": [
+  "pages/student/StudentGrades.tsx"
+ ],
+ "GRD022": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminReports.tsx"
+ ],
+ "GRD028": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminGradeOps.tsx"
+ ],
+ "GRD030": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminEnrolmentOps.tsx"
+ ],
+ "GRD031": [
+  "pages/student/StudentGrades.tsx"
+ ],
+ "GRD043": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminResultsApproval.tsx"
+ ],
+ "CBA002": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA003": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA018": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA006": [
+  "pages/admin/AdminExams.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA012": [
+  "pages/admin/AdminExams.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA007": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA008": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA009": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA013": [
+  "pages/student/StudentAssignments.tsx",
+  "pages/student/StudentPassport.tsx"
+ ],
+ "CBA016": [
+  "pages/admin/AdminExams.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA026": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA027": [
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/student/StudentAssignments.tsx"
+ ],
+ "CBA031": [
+  "pages/admin/AdminExams.tsx",
+  "pages/student/StudentExams.tsx"
+ ],
+ "SIM003": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM006": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM007": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM014": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM008": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM024": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM025": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM026": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM010": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM011": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM018": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM019": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM022": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "SIM030": [
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminVirtualLab.tsx"
+ ],
+ "LIVE002": [
+  "components/portal/LiveSessionOpsPanel.tsx",
+  "pages/admin/AdminOperations.tsx"
+ ],
+ "LIVE003": [
+  "components/portal/LiveSessionOpsPanel.tsx",
+  "pages/admin/AdminOperations.tsx"
+ ],
+ "LIVE006": [
+  "components/portal/LiveSessionOpsPanel.tsx",
+  "pages/admin/AdminOperations.tsx"
+ ],
+ "LIVE005": [
+  "pages/trainer/TrainerLiveTeaching.tsx"
+ ],
+ "LIVE021": [
+  "pages/trainer/TrainerLiveTeaching.tsx"
+ ],
+ "LIVE017": [
+  "components/portal/LiveSessionOpsPanel.tsx",
+  "pages/admin/AdminOperations.tsx"
+ ],
+ "COM011": [
+  "components/portal/AppealTools.tsx",
+  "components/portal/CalendarTools.tsx"
+ ],
+ "COM021": [
+  "components/LessonView.tsx",
+  "components/portal/StudentDashboardWidgets.tsx"
+ ],
+ "COM033": [
+  "components/lesson/TrainerLessonExtras.tsx",
+  "components/portal/HeaderTools.tsx"
+ ],
+ "AI001": [
+  "components/portal/AiPracticePanel.tsx",
+  "pages/admin/AdminAiGovernance.tsx"
+ ],
+ "AI003": [
+  "components/portal/AiPracticePanel.tsx",
+  "pages/admin/AdminAiGovernance.tsx"
+ ],
+ "AI004": [
+  "components/portal/AiPracticePanel.tsx",
+  "pages/admin/AdminAiGovernance.tsx"
+ ],
+ "AI058": [
+  "components/portal/AiPracticePanel.tsx",
+  "pages/admin/AdminAiGovernance.tsx"
+ ],
+ "AI025": [
+  "pages/trainer/TrainerAiAssistant.tsx"
+ ],
+ "AI028": [
+  "components/portal/AiPracticePanel.tsx",
+  "pages/admin/AdminAiAssistant.tsx"
+ ],
+ "AI031": [
+  "components/portal/AiFeedback.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI032": [
+  "components/portal/AiFeedback.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI046": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI048": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI049": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI050": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI053": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI054": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI069": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "AI070": [
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/student/AiTutor.tsx"
+ ],
+ "ANA002": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminEnrolmentOps.tsx"
+ ],
+ "RPT003": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminEnrolmentOps.tsx"
+ ],
+ "ANA003": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminInsights.tsx"
+ ],
+ "RPT005": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminInsights.tsx"
+ ],
+ "ANA005": [
+  "pages/admin/AdminAcademicStatistics.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "RPT007": [
+  "pages/admin/AdminAcademicStatistics.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "ANA007": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminEnrolmentOps.tsx"
+ ],
+ "ANA016": [
+  "pages/admin/AdminExams.tsx"
+ ],
+ "ANA043": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminAcademicStatistics.tsx"
+ ],
+ "RPT001": [
+  "components/CourseReportsPanel.tsx",
+  "components/CurriculumCoverage.tsx"
+ ],
+ "RPT004": [
+  "pages/admin/AdminEnrolmentOps.tsx",
+  "pages/trainer/TrainerGradebook.tsx"
+ ],
+ "RPT008": [
+  "components/CourseReportsPanel.tsx",
+  "components/CurriculumCoverage.tsx"
+ ],
+ "RPT011": [
+  "components/CurriculumCoverage.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "RPT012": [
+  "components/CourseReportsPanel.tsx",
+  "pages/admin/AdminExams.tsx"
+ ],
+ "RPT014": [
+  "components/CourseReportsPanel.tsx"
+ ],
+ "RPT015": [
+  "pages/trainer/TrainerAtRisk.tsx"
+ ],
+ "RPT023": [
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminReports.tsx"
+ ],
+ "ACC018": [
+  "components/AccessibleVideo.tsx",
+  "components/PlatformChrome.tsx"
+ ],
+ "ACC023": [
+  "components/LessonView.tsx",
+  "components/portal/HeaderTools.tsx"
+ ],
+ "MOB013": [
+  "pages/Faqs.tsx",
+  "pages/admin/AdminA43Console.tsx"
+ ],
+ "CER021": [
+  "components/Footer.tsx",
+  "components/lesson/TrainerLessonExtras.tsx"
+ ],
+ "ENR001": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR004": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR009": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR010": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR011": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR026": [
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminDataExport.tsx"
+ ],
+ "ENR003": [
+  "components/CourseLifecyclePanel.tsx",
+  "pages/admin/AdminCourses.tsx"
+ ],
+ "ENR023": [
+  "components/CourseLifecyclePanel.tsx",
+  "pages/admin/AdminCourses.tsx"
+ ],
+ "TRN005": [
+  "pages/trainer/TrainerContent.tsx",
+  "pages/trainer/TrainerLessonBuilder.tsx"
+ ],
+ "TRN006": [
+  "pages/trainer/TrainerContent.tsx",
+  "pages/trainer/TrainerLessonBuilder.tsx"
+ ],
+ "TRN007": [
+  "pages/trainer/TrainerContent.tsx",
+  "pages/trainer/TrainerLessonBuilder.tsx"
+ ],
+ "TRN010": [
+  "pages/trainer/TrainerAssignments.tsx",
+  "pages/trainer/TrainerContent.tsx"
+ ],
+ "TRN011": [
+  "pages/trainer/TrainerContent.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "TRN013": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "TRN016": [
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "TRN020": [
+  "pages/trainer/TrainerAssignments.tsx",
+  "pages/trainer/TrainerGradebook.tsx"
+ ],
+ "TRN023": [
+  "pages/admin/AdminExaminers.tsx",
+  "pages/admin/AdminResultsApproval.tsx"
+ ],
+ "TRN035": [
+  "pages/admin/AdminExaminers.tsx",
+  "pages/admin/AdminResultsApproval.tsx"
+ ],
+ "TRN033": [
+  "pages/trainer/TrainerAssignments.tsx",
+  "pages/trainer/TrainerContent.tsx"
+ ],
+ "TRN034": [
+  "pages/trainer/TrainerAssignments.tsx",
+  "pages/trainer/TrainerContent.tsx"
+ ],
+ "CNT003": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "CNT007": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "CNT002": [
+  "components/quiz/QuizManagePanels.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx"
+ ],
+ "DATA003": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA004": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA006": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA014": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA015": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA016": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA017": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA018": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA013": [
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA023": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA024": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA026": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "DATA028": [
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataImport.tsx"
+ ],
+ "LIB004": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "LIB006": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "LIB007": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "LIB041": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "LIB043": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "SRCH022": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "SRCH021": [
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx"
+ ],
+ "SEC039": [
+  "components/CourseReportsPanel.tsx",
+  "components/Footer.tsx"
+ ],
+ "PRV015": [
+  "components/CourseReportsPanel.tsx",
+  "components/Footer.tsx"
+ ],
+ "GOV007": [
+  "components/portal/QrCode.tsx",
+  "components/portal/SecurityConfigPanels.tsx"
+ ],
+ "GOV009": [
+  "components/portal/QrCode.tsx",
+  "components/portal/SecurityConfigPanels.tsx"
+ ],
+ "ADM022": [
+  "components/portal/LmsAtAGlance.tsx",
+  "pages/admin/AdminA44Console.tsx"
+ ],
+ "EXT005": [
+  "components/portal/PeerReviewModeration.tsx",
+  "pages/Faqs.tsx"
+ ],
+ "EXT013": [
+  "components/portal/PeerReviewModeration.tsx",
+  "pages/Faqs.tsx"
+ ],
+ "INTG042": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG002": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG014": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG011": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG006": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG007": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG027": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG028": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG031": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG032": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG033": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG035": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG043": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "INTG049": [
+  "components/AccessibleVideo.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "CMP012": [
+  "components/CurriculumCoverage.tsx",
+  "components/CurriculumTools.tsx"
+ ],
+ "IAM001": [
+  "pages/Login.tsx"
+ ],
+ "IAM002": [
+  "pages/Login.tsx"
+ ],
+ "IAM003": [
+  "pages/Login.tsx"
+ ],
+ "IAM004": [
+  "pages/Login.tsx"
+ ],
+ "IAM006": [
+  "pages/Login.tsx"
+ ],
+ "IAM015": [
+  "pages/ChangePassword.tsx",
+  "pages/ForgotPassword.tsx"
+ ]
+}

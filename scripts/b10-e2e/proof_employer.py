@@ -1,0 +1,100 @@
+"""B10 proof: employer desk (EMP-001/002/004/005/007)."""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault('PROOF_NAME', 'employer')
+from b9 import *
+from dbq import one, q
+B = '/registry-b10-employer'
+def txt(pg): return pg.locator('main').inner_text()
+def pid(num, emp): return one(f"select p.id from \"AttachmentPlacement\" p join \"Student\" s on s.id=p.\"studentId\" join \"Employer\" e on e.id=p.\"employerId\" where s.\"studentNumber\"='{num}' and e.name='{emp}'")
+
+with sync_playwright() as p:
+    s = Sess(p)
+    em = s.ctx('EMPLOYER'); em2 = s.ctx('employer2@b4.test')
+    visit(em, '/employer/desk', 'emp1')
+    # ---------------------------------------------------------------- EMP-001
+    r = Row('EMP-001'); ok, miss, t = see(em, 'Organisation profile')
+    r.check('profile form is pre-filled from the employer record', em.get_by_label('Organisation name').input_value() == 'B6 Acme Ltd')
+    em.get_by_label('Contact person').fill('Wanjiru Kamau'); em.get_by_label('Contact phone').fill('+254 712 345 678'); em.get_by_label('Website').fill('not-a-url'); em.get_by_label('About the organisation').fill('Logistics and accounting services.')
+    em.get_by_role('button', name='Save profile').click(); em.wait_for_timeout(1200)
+    r.check('bad website is refused with a plain message', 'must start with http' in txt(em), txt(em)[-200:])
+    em.get_by_label('Website').fill('https://acme.example.co.ke'); em.get_by_label('Sector').fill('Logistics'); em.get_by_role('button', name='Save profile').click(); em.wait_for_timeout(1200)
+    r.check('valid profile saved', 'Profile saved' in txt(em))
+    r.check('stored on the Employer and the org profile', one("select sector from \"Employer\" where name='B6 Acme Ltd'") == 'Logistics' and one("select \"contactName\" from \"B10EmployerOrg\" o join \"Employer\" e on e.id=o.\"employerId\" where e.name='B6 Acme Ltd'") == 'Wanjiru Kamau')
+    visit(em, '/employer/desk'); r.check('values survive a reload', em.get_by_label('Contact person').input_value() == 'Wanjiru Kamau' and em.get_by_label('Website').input_value().startswith('https://acme'))
+    em.get_by_label('Contact email').fill('nope'); r.check('save disabled without a valid-looking email', em.get_by_role('button', name='Save profile').is_disabled())
+    st, _ = api(em, 'POST', f'{B}/org', {'name': 'B6 Acme Ltd', 'contactEmail': 'a@b'}); r.status('server rejects a malformed email', st, 400)
+    visit(em2, '/employer/desk'); r.check("other employer sees its own profile, not Acme's", em2.get_by_label('Organisation name').input_value() == 'B6 Other Co' and em2.get_by_label('Contact person').input_value() == '')
+    st, _ = api(s.ctx('TRAINER'), 'GET', f'{B}/org'); r.status('non-employer refused', st, 403)
+
+    # ---------------------------------------------------------------- EMP-005
+    tab(em, 'Trainee progress'); r = Row('EMP-005'); ok, miss, t = see(em, 'Student One', 'Student Two', 'Ict Learner Ten', 'Weeks logged')
+    r.check('Acme sees its three trainees with logbook progress', ok, miss)
+    r.check('completed placement shows 3 of 3 weeks signed off', '3 of 3' in t)
+    r.check('no grades or personal records are exposed', 'Score' not in t and 'ID number' not in t and 'National' not in t)
+    st, j = api(em, 'GET', f'{B}/trainees'); r.check('API returns exactly the placements in DB for Acme', st == 200 and len(j) == int(one("select count(*) from \"AttachmentPlacement\" p join \"Employer\" e on e.id=p.\"employerId\" where e.name='B6 Acme Ltd'")), str(len(j)))
+    st, j2 = api(em2, 'GET', f'{B}/trainees'); r.check("Other Co sees only its own trainee, not Acme's", st == 200 and len(j2) == 1 and j2[0]['student'] == 'Student One' and all(x['student'] != 'Student Two' for x in j2), str(j2)[:120])
+    un = one(f"select id from \"LogbookEntry\" where \"placementId\"='{pid('S-B5-002', 'B6 Acme Ltd')}' and \"weekNumber\"=1")
+    st, _ = api(em2, 'POST', f'{B}/logbook/{un}/sign-off'); r.status("other employer cannot sign Acme's entry (new route)", st, 404)
+    st, _ = api(em2, 'PATCH', f'/employers/logbook/{un}/sign-off'); r.status('old sign-off route now ownership-checked too', st, 404)
+    em.get_by_role('button', name='Sign off week 1').first.click(); em.wait_for_timeout(1300)
+    r.check('sign-off through the screen is stored', one(f"select \"supervisorSignOff\" from \"LogbookEntry\" where id='{un}'") == 't')
+
+    # ---------------------------------------------------------------- EMP-004
+    tab(em, 'Supervisors'); r = Row('EMP-004')
+    em.get_by_label('Full name').fill('Peter Otieno'); em.get_by_label('Email', exact=True).fill('peter@acme.example.co.ke'); em.get_by_label('Job title (optional)').fill('Operations lead')
+    em.get_by_role('button', name='Add supervisor').click(); em.wait_for_timeout(1300); r.check('supervisor added', 'Peter Otieno' in txt(em))
+    em.get_by_label('Full name').fill('Peter Again'); em.get_by_label('Email', exact=True).fill('peter@acme.example.co.ke'); em.get_by_role('button', name='Add supervisor').click(); em.wait_for_timeout(1000)
+    r.check('duplicate email refused', 'already exists' in txt(em))
+    em.get_by_label('Assign a supervisor for Ict Learner Ten').select_option(label='Peter Otieno')
+    box = em.locator('main div.border').filter(has_text='Ict Learner Ten').last
+    box.get_by_role('button', name='Assign').click(); em.wait_for_timeout(1400)
+    r.check('assignment shows on the trainee', 'Supervisor: Peter Otieno' in txt(em))
+    r.check('assignment row + placement supervisor name updated', one("select count(*) from \"B10SupervisorAssignment\" where \"endedAt\" is null")=='1' and one(f"select \"supervisorName\" from \"AttachmentPlacement\" where id='{pid('S-B10-010','B6 Acme Ltd')}'") == 'Peter Otieno')
+    r.check('trainee was notified', int(one("select count(*) from \"Notification\" where title='Attachment supervisor assigned'")) == 1)
+    sup = one("select id from \"B10Supervisor\" where email='peter@acme.example.co.ke'")
+    done_pl = pid('S-B5-001', 'B6 Acme Ltd'); other_pl = pid('S-B5-001', 'B6 Other Co')
+    st, _ = api(em, 'POST', f'{B}/placements/{done_pl}/supervisor', {'supervisorId': sup}); r.status('completed placement cannot take a new supervisor', st, 409)
+    st, _ = api(em2, 'POST', f'{B}/placements/{pid("S-B5-002","B6 Acme Ltd")}/supervisor', {'supervisorId': sup}); r.status("other employer cannot assign on Acme's placement", st, 404)
+    st, _ = api(em2, 'POST', f'{B}/placements/{other_pl}/supervisor', {'supervisorId': sup}); r.status("other employer cannot use Acme's supervisor", st, 404)
+    st, _ = api(em, 'POST', f'{B}/placements/{pid("S-B10-010","B6 Acme Ltd")}/supervisor', {'supervisorId': sup}); r.status('same supervisor twice refused', st, 409)
+    st, _ = api(em, 'POST', f'{B}/supervisors/{sup}/retire'); r.status('cannot retire a supervisor who still has trainees', st, 409)
+    # coordinators see the supervisor name (cross-desk): registrar looks at the digital programme's attachments
+    reg = s.ctx('REGISTRAR'); prog = one("select id from \"Programme\" where slug='b4-cert-digital'")
+    st, j = api(reg, 'GET', f'/registry-b10-scope/prog/attachments?programmeId={prog}'); r.check('programme desk now shows the assigned supervisor', st == 200 and any(x['student'] == 'Ict Learner Ten' and x['supervisor'] == 'Peter Otieno' for x in j['rows']), str(j)[:160])
+
+    # ---------------------------------------------------------------- EMP-002
+    tab(em, 'Verify competencies'); r = Row('EMP-002'); ok, miss, t = see(em, 'B10 Prepare a cash-flow statement', 'B10 Serve a customer professionally', 'B10 Configure a small network')
+    r.check('trainees\' competency records listed', ok, miss)
+    r.check('a "developing" record is not offered for verification', 'Not yet signed off by the trainer' in t)
+    rec_dev = one("select r.id from \"CompetencyRecord\" r where r.level='developing'")
+    st, _ = api(em, 'POST', f'{B}/competencies/{rec_dev}/verify'); r.status('server refuses a developing record', st, 409)
+    st, _ = api(em2, 'POST', f'{B}/competencies/{rec_dev}/verify'); r.status('employer without that trainee refused', st, 403)
+    em.get_by_role('button', name='Verify B10 Prepare a cash-flow statement').click(); em.wait_for_timeout(1400)
+    r.check('verified on screen', 'Verified by you' in txt(em))
+    r.check('verification stored with the employer id', one("select count(*) from \"CompetencyRecord\" r join \"Employer\" e on e.id=r.\"industryVerifiedByEmployerId\" where e.name='B6 Acme Ltd'") == '1')
+    r.check('audit trail written', int(one("select count(*) from \"AuditLog\" where action='COMPETENCY_INDUSTRY_VERIFIED'")) == 1)
+
+    # ---------------------------------------------------------------- EMP-007
+    tab(em, 'Verify attachments'); r = Row('EMP-007')
+    box = lambda name: em.locator('main li').filter(has_text=name).first
+    ten = box('Ict Learner Ten'); ten.get_by_label('The start date is correct').check(); ten.get_by_label('The end date is correct').check()
+    ten.get_by_role('button', name='Submit verification for Ict Learner Ten').click(); em.wait_for_timeout(1300)
+    r.check('placement with no logbook cannot be verified', 'no logbook entries' in txt(em))
+    two = box('Student Two'); two.get_by_label('The start date is correct').check(); two.get_by_label('The end date is correct').check()
+    two.get_by_role('button', name='Submit verification for Student Two').click(); em.wait_for_timeout(1300)
+    r.check('placement with unsigned weeks cannot be verified', 'Sign off every logbook week' in txt(em))
+    for e in q(f"select id from \"LogbookEntry\" where \"placementId\"='{pid('S-B5-002','B6 Acme Ltd')}' and not \"supervisorSignOff\""):
+        api(em, 'POST', f'{B}/logbook/{e}/sign-off')
+    done = box('Student One'); done.get_by_label('The start date is correct').check(); done.get_by_label('The end date is correct').check()
+    done.get_by_role('button', name='Submit verification for Student One').click(); em.wait_for_timeout(1400)
+    r.check('completed, fully signed-off placement verified', 'Verified' in box('Student One').inner_text() and one(f"select outcome from \"B10AttachmentVerification\" where \"placementId\"='{done_pl}'") == 'verified')
+    r.check('attachment officer notified', int(one("select count(*) from \"Notification\" where title='Attachment verified by employer'")) == 1)
+    st, _ = api(em, 'POST', f'{B}/placements/{done_pl}/verify', {'outcome': 'verified', 'startConfirmed': True, 'endConfirmed': True}); r.status('cannot verify twice', st, 409)
+    st, _ = api(em2, 'POST', f'{B}/placements/{pid("S-B5-002","B6 Acme Ltd")}/verify', {'outcome': 'verified', 'startConfirmed': True, 'endConfirmed': True}); r.status("other employer cannot verify Acme's placement", st, 404)
+    visit(em, '/employer/desk'); tab(em, 'Verify attachments')
+    two = box('Student Two'); two.get_by_label('Outcome for Student Two').select_option(label='Disputed: something is wrong')
+    b = two.get_by_role('button', name='Submit verification for Student Two'); r.check('dispute needs a comment (button blocked)', b.is_disabled())
+    two.get_by_label('Comment').fill('Start date is two weeks later than recorded.'); b.click(); em.wait_for_timeout(1400)
+    r.check('dispute stored and shown', one(f"select outcome from \"B10AttachmentVerification\" where \"placementId\"='{pid('S-B5-002','B6 Acme Ltd')}'") == 'disputed' and 'Disputed' in box('Student Two').inner_text())
+    st, _ = api(s.ctx('STUDENT'), 'POST', f'{B}/placements/{done_pl}/verify', {'outcome': 'verified', 'startConfirmed': True, 'endConfirmed': True}); r.status('student refused', st, 403)
+sys.exit(finish())

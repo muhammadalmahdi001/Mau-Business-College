@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/home/claude/e2e')
+from h import *
+with sync_playwright() as p:
+    s=Sess(p); pg=s.ctx("COUNSELLOR"); visit(pg,"/admin/retention-desk")
+    pg.get_by_role("tab",name="Past retention").click(); pg.wait_for_timeout(1200)
+    pg.locator("main input[type=checkbox]:visible").first.check()
+    pg.locator("main textarea:visible").first.fill("Closed more than 84 months ago and no complaint or claim is open; the retention period has ended.")
+    print("btns:",[(b.inner_text()[:26],b.is_disabled()) for b in pg.locator("main").get_by_role("button").all() if b.is_visible()])
+    calls=[]; pg.on("response",lambda r: calls.append(f"{r.status} {r.request.method} {r.url.split('/api')[-1][:60]}") if r.request.method!="GET" and "/api/" in r.url else None)
+    pg.locator("main").get_by_role("button",name=re.compile("Send .* for approval")).click(); pg.wait_for_timeout(2500); print("calls:",calls)
+    pg.get_by_role("tab",name="Proposals").click(); pg.wait_for_timeout(1000); print("  proposals:",pg.locator("main").inner_text()[200:560].replace("\n"," | "))
+    print("  btns:",[b.inner_text()[:24] for b in pg.locator("main").get_by_role("button").all() if b.is_visible()][:8])
+    pa=s.ctx("PRINCIPAL"); pa=s.ctx("PRINCIPAL"); visit(pa,"/admin/retention-desk"); pa.get_by_role("tab",name="Counselling proposals").click(); pa.wait_for_timeout(1200)
+    print("principal sees:",pa.locator("main").inner_text()[200:620].replace("\n"," | "))
+    print("  btns:",[b.inner_text()[:26] for b in pa.locator("main").get_by_role("button").all() if b.is_visible()][:8])

@@ -1,0 +1,28 @@
+{
+ "area": "scr",
+ "backend": [
+  {
+   "file": "routes/registry-b5-scr.ts",
+   "export": "registryB5ScrRouter",
+   "mount": "/api/registry-b5-scr"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B5CommandInjectionPage.tsx",
+   "component": "B5CommandInjectionPage",
+   "path": "/admin/command-injection-review",
+   "portal": "admin",
+   "label": "Command injection review",
+   "nav": true,
+   "roles": [
+    "ICT_ADMIN",
+    "AUDITOR",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b5scr/CommandInjectionScreen",
+   "screenComponent": "CommandInjectionScreen"
+  }
+ ]
+}

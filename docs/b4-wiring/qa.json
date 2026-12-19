@@ -1,0 +1,31 @@
+{
+ "area": "qa",
+ "backend": [
+  {
+   "file": "routes/registry-b4-qa.ts",
+   "export": "registryB4QaRouter",
+   "mount": "/api/registry-b4-qa"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B4RootCausePage.tsx",
+   "component": "B4RootCausePage",
+   "path": "/admin/root-cause-analysis",
+   "portal": "admin",
+   "label": "Root-cause analysis",
+   "nav": true,
+   "roles": [
+    "QA_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b4qa/RootCauseScreen",
+   "screenComponent": "RootCauseScreen"
+  }
+ ]
+}

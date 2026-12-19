@@ -1,0 +1,111 @@
+[
+  {
+    "id": "UAT-STU-01",
+    "role": "STUDENT",
+    "title": "Study with approved flashcards",
+    "steps": ["Sign in as a student", "Open a course", "Open Study cards", "Flip five cards"],
+    "expected": "Only trainer-approved cards appear and each card shows the AI label.",
+    "route": "/student",
+    "feature": "AI008"
+  },
+  {
+    "id": "UAT-STU-02",
+    "role": "STUDENT",
+    "title": "Accept the proctoring notice and start an exam",
+    "steps": [
+      "Open an exam that uses proctoring",
+      "Read the notice",
+      "Accept it",
+      "Start the exam"
+    ],
+    "expected": "The exam does not open until the notice is accepted, then it opens.",
+    "route": "/student",
+    "feature": "INT027"
+  },
+  {
+    "id": "UAT-STU-03",
+    "role": "STUDENT",
+    "title": "Ask for an alternative to proctoring",
+    "steps": ["Open the exam page", "Choose Ask for an alternative", "Give a reason", "Submit"],
+    "expected": "The request shows as waiting and the office is notified of it.",
+    "route": "/student",
+    "feature": "INT028"
+  },
+  {
+    "id": "UAT-TRN-01",
+    "role": "TRAINER",
+    "title": "Review an AI draft",
+    "steps": [
+      "Sign in as a trainer",
+      "Open AI drafts",
+      "Open a flashcard draft",
+      "Edit a card and approve it"
+    ],
+    "expected": "After approval the cards appear for students; a rejected draft does not.",
+    "route": "/trainer",
+    "feature": "AI095"
+  },
+  {
+    "id": "UAT-TRN-02",
+    "role": "TRAINER",
+    "title": "Import a QTI package",
+    "steps": ["Open the question bank", "Choose Import QTI", "Upload a package", "Read the result"],
+    "expected": "Valid questions are added and duplicates and bad items are listed.",
+    "route": "/trainer",
+    "feature": "INTG032"
+  },
+  {
+    "id": "UAT-REG-01",
+    "role": "REGISTRAR",
+    "title": "Approve external assessment results",
+    "steps": ["Open External results", "Open a received batch", "Approve one result", "Reject one"],
+    "expected": "Approved and rejected results change status and nothing is posted twice.",
+    "route": "/admin",
+    "feature": "INTG027"
+  },
+  {
+    "id": "UAT-EXO-01",
+    "role": "EXAMINATION_OFFICER",
+    "title": "Set a proctoring policy and publish the notice",
+    "steps": ["Open an assessment", "Turn on proctoring", "Set retention", "Publish the notice"],
+    "expected": "The notice lists exactly what the policy collects and learners must accept the new version.",
+    "route": "/admin",
+    "feature": "INT026"
+  },
+  {
+    "id": "UAT-EXO-02",
+    "role": "EXAMINATION_OFFICER",
+    "title": "Approve an AI-drafted question set",
+    "steps": ["Open Assessment drafts", "Open a draft someone else made", "Approve it"],
+    "expected": "The questions enter the bank as approved; you cannot approve your own draft.",
+    "route": "/admin",
+    "feature": "AI096"
+  },
+  {
+    "id": "UAT-ADM-01",
+    "role": "ICT_ADMIN",
+    "title": "Register an LTI tool",
+    "steps": ["Open Integrations", "Register an LTI 1.3 tool", "Copy the platform details"],
+    "expected": "The tool gets a client id and the platform key set address.",
+    "route": "/admin",
+    "feature": "INTG031"
+  },
+  {
+    "id": "UAT-QA-01",
+    "role": "QA_OFFICER",
+    "title": "Read a fairness report",
+    "steps": ["Open AI fairness", "Choose group by programme", "Run it"],
+    "expected": "Small groups are hidden and the verdict explains that a gap is a reason to look, not a conclusion.",
+    "route": "/admin",
+    "feature": "AI088"
+  },
+  {
+    "id": "UAT-PRN-01",
+    "role": "PRINCIPAL",
+    "title": "See the test-pack status",
+    "steps": ["Open Test packs", "Open the A46 packs", "Read the state of each"],
+    "expected": "Each pack shows its tests and the last run; browser and load packs are marked untested.",
+    "route": "/admin",
+    "feature": "TST004"
+  }
+]

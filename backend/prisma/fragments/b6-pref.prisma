@@ -1,0 +1,60 @@
+// B6 consent and preference engine (ALU-008 contact preferences, EMP-011 data-sharing notices and authorisation).
+model B6ContactPref {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  email     Boolean  @default(true)
+  sms       Boolean  @default(false)
+  inApp     Boolean  @default(true)
+  topics    Json     @default("{}") // { newsletter, event, opportunity, survey, fundraising } -> boolean
+  frequency String   @default("immediate") // immediate | weekly | monthly
+  pausedUntil DateTime?
+  updatedAt DateTime @updatedAt
+}
+
+model B6PrefHistory {
+  id        String   @id @default(cuid())
+  userId    String
+  changedById String
+  before    Json
+  after     Json
+  at        DateTime @default(now())
+  @@index([userId, at])
+}
+
+model B6SharingNotice {
+  id          String   @id @default(cuid())
+  version     Int      @unique
+  title       String
+  body        String
+  categories  Json     // [{ id, label, why }] what the college may show an employer
+  status      String   @default("draft") // draft | published | retired
+  createdById String
+  approvedById String?
+  publishedAt DateTime?
+  retiredAt   DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model B6NoticeAck {
+  id         String   @id @default(cuid())
+  noticeId   String
+  employerId String
+  userId     String
+  at         DateTime @default(now())
+  @@unique([noticeId, employerId])
+}
+
+model B6SharingAuth {
+  id          String   @id @default(cuid())
+  employerId  String
+  placementId String
+  noticeId    String
+  categories  Json     // category ids the employer may see for this placement
+  grantedById String
+  grantedAt   DateTime @default(now())
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  revokedById String?
+  revokeReason String?
+  @@index([employerId, placementId])
+}

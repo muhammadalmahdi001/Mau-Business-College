@@ -1,0 +1,132 @@
+// B3 workflow engine — new models (prefix Wf). Plain String references to User, WorkflowInstance and WorkflowDefinition.
+
+// DIR-026: one row per saved change to approval thresholds (who, what changed, why).
+model WfThresholdChange {
+  id             String   @id @default(cuid())
+  definitionId   String
+  definitionName String
+  fromVersion    Int
+  toVersion      Int
+  valueUnit      String?
+  changedById    String
+  changeNote     String
+  before         Json
+  after          Json
+  createdAt      DateTime @default(now())
+  @@index([definitionId])
+  @@index([createdAt])
+}
+
+// WFL-013: one row per downstream undo after a reversal, so a failed undo can be retried and explained.
+model WfCompensationRetry {
+  id            String    @id @default(cuid())
+  instanceId    String
+  kind          String    // leave_request | admission_offer | hr_renewal | security_exception | board_pack | policy
+  entityType    String
+  entityId      String
+  status        String    @default("pending") // pending | applied | failed | not_required | handled_manually
+  attempts      Int       @default(0)
+  explanation   String?
+  lastError     String?
+  detail        Json?
+  requestedById String
+  lastAttemptAt DateTime?
+  resolvedAt    DateTime?
+  resolvedById  String?
+  resolvedNote  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  @@unique([instanceId, kind])
+  @@index([status])
+}
+
+// DIR-025: limits on what a person (or a role, or everyone) may delegate. The most specific active row wins.
+model WfDelegationLimit {
+  id                String    @id @default(cuid())
+  scope             String    // default | role | user
+  role              String?
+  userId            String?
+  maxAmount         Float?    // delegate may decide requests up to this amount only
+  maxDays           Int?      // longest single delegation
+  blockedCategories Json      // workflow categories that cannot be delegated
+  reason            String
+  setById           String
+  active            Boolean   @default(true)
+  supersededAt      DateTime?
+  createdAt         DateTime  @default(now())
+  @@index([scope, role])
+  @@index([userId])
+}
+
+// DIR-025: every delegation attempt or approval that broke a limit.
+model WfDelegationBreach {
+  id          String   @id @default(cuid())
+  delegatorId String
+  delegateId  String?
+  definitionId String?
+  instanceId  String?
+  rule        String   // max_days | blocked_category | all_workflows_blocked | max_amount
+  detail      String
+  blocked     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  @@index([delegatorId])
+  @@index([createdAt])
+}
+
+// DIR-018: an institutional policy moving through the approval workflow.
+model WfPolicy {
+  id               String    @id @default(cuid())
+  title            String
+  category         String    // academic | financial | hr | it | safeguarding | quality | other
+  summary          String
+  documentUrl      String
+  ownerId          String
+  status           String    @default("draft") // draft | in_review | approved | rejected | published | retired
+  version          Int       @default(1)
+  reviewEveryMonths Int      @default(12)
+  nextReviewAt     DateTime?
+  workflowInstanceId String?
+  submittedAt      DateTime?
+  approvedAt       DateTime?
+  publishedAt      DateTime?
+  publishedById    String?
+  retiredAt        DateTime?
+  retireReason     String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  @@index([status])
+  @@index([nextReviewAt])
+  @@index([workflowInstanceId])
+}
+
+model WfPolicyEvent {
+  id        String   @id @default(cuid())
+  policyId  String
+  action    String   // created | edited | submitted | approved | rejected | published | retired | reopened | reversed
+  note      String?
+  actorId   String
+  createdAt DateTime @default(now())
+  @@index([policyId])
+}
+
+// ROOT-030: an approval that happened outside the chain, or an attempt that was blocked.
+model WfBypassFinding {
+  id           String    @id @default(cuid())
+  fingerprint  String    @unique
+  instanceId   String
+  instanceTitle String
+  kind         String    // unauthorised_actor | self_approval | skipped_stage | repeat_approver | action_after_close | approved_without_actions | blocked_attempt
+  severity     String    // critical | high | medium
+  detail       String
+  actionId     String?
+  actorId      String?
+  status       String    @default("open") // open | acknowledged | resolved | dismissed
+  detectedAt   DateTime  @default(now())
+  acknowledgedById String?
+  acknowledgedAt DateTime?
+  resolvedById String?
+  resolvedAt   DateTime?
+  resolvedNote String?
+  @@index([status, severity])
+  @@index([instanceId])
+}

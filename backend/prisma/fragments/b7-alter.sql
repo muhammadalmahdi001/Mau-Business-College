@@ -1,0 +1,7 @@
+-- The prisma-to-sql converter skips scalar list fields, so they are added here.
+ALTER TABLE "B7SupportPlan" ADD COLUMN IF NOT EXISTS "consentRoles" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "B7WellbeingReport" ADD COLUMN IF NOT EXISTS "recipients" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "B7PolicyReview" ADD COLUMN IF NOT EXISTS "consulted" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "B7EvidenceRecord" ADD COLUMN IF NOT EXISTS "standardRefs" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "B7AssessorRecord" ADD COLUMN IF NOT EXISTS "units" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
+ALTER TABLE "B7AccessPolicy" ADD COLUMN IF NOT EXISTS "activities" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

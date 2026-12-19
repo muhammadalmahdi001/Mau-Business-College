@@ -1,0 +1,35 @@
+// B4 QMS-018 root-cause analysis for corrective actions. Plain String reference to CorrectiveAction.id.
+model QaRootCause {
+  id                 String   @id @default(cuid())
+  code               String   @unique
+  correctiveActionId String   @unique
+  problem            String
+  method             String   // five_whys | fishbone | both
+  whys               Json     // [{ question, answer }]
+  causes             Json     // [{ category, cause, evidence, isRoot }]
+  rootCause          String   @default("")
+  rootCategory       String?
+  verification       String   @default("")
+  recurrenceRisk     String   @default("medium") // low | medium | high
+  status             String   @default("draft")  // draft | submitted | accepted | returned
+  analystId          String
+  reviewerId         String?
+  reviewNote         String?
+  submittedAt        DateTime?
+  reviewedAt         DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  events             QaRootCauseEvent[]
+  @@index([status])
+}
+
+model QaRootCauseEvent {
+  id        String   @id @default(cuid())
+  analysisId String
+  analysis  QaRootCause @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  action    String
+  note      String?
+  actorId   String?
+  at        DateTime @default(now())
+  @@index([analysisId, at])
+}

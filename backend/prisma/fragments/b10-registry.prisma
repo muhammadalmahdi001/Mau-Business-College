@@ -1,0 +1,45 @@
+
+// B10 — registry change control (maker-checker, immutable versions, reconciliation). No relations, additive.
+model B10RecordChangeRequest {
+  id            String    @id @default(cuid())
+  studentId     String
+  type          String
+  detail        String
+  effectiveDate DateTime
+  reasonCode    String
+  reasonNote    String    @default("")
+  field         String?
+  newValue      String?
+  status        String    @default("pending")
+  requestedById String
+  decidedById   String?
+  decidedAt     DateTime?
+  decisionNote  String    @default("")
+  changeId      String?
+  createdAt     DateTime  @default(now())
+  @@index([status])
+  @@index([studentId])
+}
+
+model B10RecordVersion {
+  id            String   @id @default(cuid())
+  studentId     String
+  version       Int
+  snapshot      Json
+  reasonCode    String
+  requestId     String?
+  createdById   String
+  createdAt     DateTime @default(now())
+  @@unique([studentId, version])
+}
+
+model B10Reconciliation {
+  id           String   @id @default(cuid())
+  key          String   @unique
+  kind         String
+  studentId    String
+  resolution   String
+  note         String   @default("")
+  resolvedById String
+  createdAt    DateTime @default(now())
+}

@@ -1,0 +1,15 @@
+data_category,purpose,lawful_basis,data_source,access_roles,storage_models,retention_period,deletion_or_archival,cross_border_risk
+Students and applicants,"Admission, registration, academic administration",To be confirmed by institution,Applicant/student/registry,"REGISTRAR,ADMISSIONS_OFFICER, student (own)","Application, Student, Transcript, Document",Institution policy required,Archive vs delete per records policy,Cloud hosting location to confirm
+Staff and trainers,"HR administration, trainer qualification evidence",To be confirmed,HR/staff,"HR_OFFICER, PRINCIPAL","StaffProfile, Trainer, CpdActivity",Institution policy required,Per HR retention policy,Confirm
+Employers,Attachment placement and verification,To be confirmed,Employer,"ATTACHMENT_OFFICER, CAREER_OFFICER","Employer, EmployerProfile, AttachmentPlacement",Institution policy required,Per policy,Confirm
+Alumni,"Verification, engagement",To be confirmed,Graduate,"REGISTRAR, CAREER_OFFICER","Certificate, Transcript",Institution policy required,Qualification register permanent (confirm),Confirm
+Financial records,"Fees, receipts, ledger",To be confirmed (legal obligation likely; confirm),Finance,"FINANCE_OFFICER, ACCOUNTANT, AUDITOR","Invoice, Payment, Receipt, JournalEntry",Statutory period to confirm,Archive,Payment providers to confirm
+Academic results,Assessment and certification,To be confirmed,Assessment,"EXAMINATION_OFFICER, REGISTRAR, trainer (assigned)","ResultsApprovalChain, Transcript",Permanent academic record (confirm),Never silently overwritten,CDACC sharing to confirm
+Competency evidence,Competency assessment,To be confirmed,Trainer/student,"TRAINER, QA_OFFICER",CompetencyEvidence,Per policy,Per policy,VBL integration
+Counselling and support records,Welfare support,To be confirmed,Counsellor,COUNSELLOR only (case-level),CounsellingRequest,Per policy,Closure workflow unbuilt,None expected
+Identity documents,Admission verification,To be confirmed,Applicant,"ADMISSIONS_OFFICER, REGISTRAR","Document, admission files",Per policy,Delete after verification period (confirm),None
+Authentication records,Security,To be confirmed,System,"ICT_ADMIN, AUDITOR","User, FailedLoginAttempt, PasswordResetToken",Per policy,Per policy,None
+Audit logs,Accountability,To be confirmed,System,"AUDITOR, SUPER_ADMIN (read)",AuditLog,Per policy,No deletion path in code,None
+Documents and attachments,Records,To be confirmed,Users,By document class,"Document, LessonAttachment",Per policy,Per policy,Storage location to confirm
+Integration data,LMS/VBL/payment integration,To be confirmed,Systems,ICT_ADMIN,Integration* models,Per policy,Per policy,Moodle/VBL/payment providers to confirm
+Analytics and AI-related data,"Analytics, AI tutoring",To be confirmed; DPIA candidate,System,Role-scoped,"AiConversation, AiMessage, AiUsageLog",Per policy,Per policy,AI provider data minimisation to verify (DPR-049)

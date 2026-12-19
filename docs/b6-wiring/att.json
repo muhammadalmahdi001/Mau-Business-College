@@ -1,0 +1,51 @@
+{
+ "area": "att",
+ "backend": [
+  {
+   "file": "routes/registry-b6-att.ts",
+   "export": "registryB6AttRouter",
+   "mount": "/api/registry-b6-att"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B6AttachmentDeskPage.tsx",
+   "component": "B6AttachmentDeskPage",
+   "path": "/admin/attachment-agreements-desk",
+   "portal": "admin",
+   "label": "Attachment desk",
+   "nav": true,
+   "screen": "components/portal/b6att/AttachmentDeskScreen",
+   "screenComponent": "AttachmentDeskScreen",
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "HOD",
+    "AUDITOR",
+    "QA_OFFICER"
+   ]
+  },
+  {
+   "file": "pages/student/B6StudentAgreementPage.tsx",
+   "component": "B6StudentAgreementPage",
+   "path": "/student/attachment-agreement",
+   "portal": "student",
+   "label": "Attachment agreement",
+   "nav": true,
+   "screen": "components/portal/b6att/AgreementSignScreen",
+   "screenComponent": "AgreementSignScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerAgreementPage.tsx",
+   "component": "B6EmployerAgreementPage",
+   "path": "/employer/attachment-agreements",
+   "portal": "employer",
+   "label": "Attachment agreements",
+   "nav": true,
+   "screen": "components/portal/b6att/AgreementSignScreen",
+   "screenComponent": "AgreementSignScreen"
+  }
+ ]
+}

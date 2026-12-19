@@ -1,0 +1,33 @@
+{
+ "area": "qms",
+ "backend": [
+  {
+   "file": "routes/registry-b6-qms.ts",
+   "export": "registryB6QmsRouter",
+   "mount": "/api/registry-b6-qms"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B6QualityComplianceDeskPage.tsx",
+   "component": "B6QualityComplianceDeskPage",
+   "path": "/admin/quality-compliance-desk",
+   "portal": "admin",
+   "label": "Quality and compliance desk",
+   "nav": true,
+   "roles": [
+    "QA_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "REGISTRAR",
+    "HOD",
+    "ICT_ADMIN",
+    "EXAMINATION_OFFICER",
+    "TRAINER"
+   ],
+   "screen": "components/portal/b6qms/QualityComplianceDeskScreen",
+   "screenComponent": "QualityComplianceDeskScreen"
+  }
+ ]
+}

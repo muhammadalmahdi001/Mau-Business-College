@@ -1,0 +1,180 @@
+// B3 governance A — board and regulatory (prefix Gov). Plain String references to User, PolicyDocument and GovBoardPackItem.
+
+// BRD-011 approved institutional reports. Versions of one report share rootId; only an approved version is visible to the board.
+model GovInstitutionalReport {
+  id           String   @id @default(cuid())
+  rootId       String
+  version      Int      @default(1)
+  title        String
+  category     String   // academic | finance_summary | hr_summary | quality | admissions | compliance | other
+  period       String
+  summary      String
+  fileUrl      String?
+  content      Json?    // aggregate figures: { metrics: {...}, tables: [{ name, columns, rows }] }
+  status       String   @default("draft") // draft | submitted | approved | rejected | withdrawn
+  submittedById String?
+  submittedAt  DateTime?
+  approvedById String?
+  approvedAt   DateTime?
+  decisionNote String?
+  withdrawnReason String?
+  createdById  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  @@unique([rootId, version])
+  @@index([status])
+  @@index([category])
+}
+
+// BRD-021 every scan of a report or pack against the aggregate-only boundary is kept.
+model GovBoundaryScan {
+  id         String   @id @default(cuid())
+  subjectKind String  // report | pack
+  subjectId  String
+  clean      Boolean
+  violations Json
+  scannedById String
+  createdAt  DateTime @default(now())
+  @@index([subjectKind, subjectId])
+}
+
+// BRD-019 restricted executive reports with named readers.
+model GovRestrictedReport {
+  id             String   @id @default(cuid())
+  title          String
+  classification String   // restricted | board_only
+  summary        String
+  fileUrl        String
+  ownerId        String
+  status         String   @default("active") // active | withdrawn
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  @@index([ownerId])
+  @@index([status])
+}
+
+model GovRestrictedGrant {
+  id          String   @id @default(cuid())
+  reportId    String
+  userId      String
+  reason      String
+  expiresAt   DateTime
+  grantedById String
+  revokedAt   DateTime?
+  revokedById String?
+  createdAt   DateTime @default(now())
+  @@index([reportId])
+  @@index([userId])
+}
+
+model GovRestrictedView {
+  id        String   @id @default(cuid())
+  reportId  String
+  userId    String
+  userRole  String
+  action    String   // view | denied
+  createdAt DateTime @default(now())
+  @@index([reportId])
+  @@index([userId])
+}
+
+// BRD-016 policy review schedule.
+model GovPolicyReview {
+  id             String   @id @default(cuid())
+  policyTitle    String
+  policyDocumentId String?
+  ownerId        String
+  cycleMonths    Int
+  lastReviewedAt DateTime?
+  nextReviewAt   DateTime
+  status         String   @default("active") // active | retired
+  lastReminderAt DateTime?
+  createdById    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  outcomes       GovPolicyReviewOutcome[]
+  @@index([status, nextReviewAt])
+  @@index([ownerId])
+}
+
+model GovPolicyReviewOutcome {
+  id          String   @id @default(cuid())
+  reviewId    String
+  review      GovPolicyReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  outcome     String   // reaffirmed | revised | retired
+  note        String
+  previousDue DateTime
+  newDue      DateTime?
+  reviewedById String
+  createdAt   DateTime @default(now())
+  @@index([reviewId])
+}
+
+// DIR-016 regulatory reporting deadlines.
+model GovRegulatoryObligation {
+  id          String   @id @default(cuid())
+  regulator   String
+  obligation  String
+  dueDate     DateTime
+  recurrence  String   @default("none") // none | monthly | quarterly | annual
+  ownerId     String
+  status      String   @default("open") // open | submitted | waived
+  evidenceNote String?
+  evidenceUrl String?
+  completedAt DateTime?
+  lastEscalatedAt DateTime?
+  nextOfObligationId String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  events      GovRegulatoryEvent[]
+  @@index([status, dueDate])
+  @@index([ownerId])
+}
+
+model GovRegulatoryEvent {
+  id           String   @id @default(cuid())
+  obligationId String
+  obligation   GovRegulatoryObligation @relation(fields: [obligationId], references: [id], onDelete: Cascade)
+  action       String   // created | submitted | waived | escalated | owner_changed | due_moved
+  note         String?
+  actorId      String
+  createdAt    DateTime @default(now())
+  @@index([obligationId])
+}
+
+// DIR-024 institutional performance against targets.
+model GovPerformanceTarget {
+  id          String   @id @default(cuid())
+  kpiKey      String
+  label       String
+  year        Int
+  targetValue Float
+  direction   String   // higher | lower
+  unit        String   // count | percent
+  amberBand   Int      @default(10)
+  sourceKey   String   // a live metric key or "manual"
+  ownerId     String
+  active      Boolean  @default(true)
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  snapshots   GovPerformanceSnapshot[]
+  @@unique([kpiKey, year])
+  @@index([year, active])
+}
+
+model GovPerformanceSnapshot {
+  id         String   @id @default(cuid())
+  targetId   String
+  target     GovPerformanceTarget @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  takenOn    DateTime
+  actual     Float
+  status     String   // green | amber | red
+  progress   Int
+  source     String   // live | manual
+  note       String?
+  recordedById String
+  createdAt  DateTime @default(now())
+  @@index([targetId, takenOn])
+}

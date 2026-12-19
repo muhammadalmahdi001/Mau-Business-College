@@ -1,0 +1,82 @@
+// B6 alumni portal: ALU-001 profile, ALU-005 career opportunities, ALU-009 data-correction requests, ALU-010 analytics access log.
+model B6AlumniProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  studentId   String?
+  displayName String
+  graduationYear Int?
+  programmeId String?
+  employmentStatus String @default("unknown") // employed | self_employed | further_study | seeking | not_seeking | unknown
+  employerName String?
+  jobTitle    String?
+  industry    String?
+  location    String?
+  firstJobAt  DateTime?
+  phone       String?
+  bio         String?
+  directoryOptIn Boolean @default(false)
+  mentorOptIn Boolean  @default(false)
+  employmentConfirmedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([graduationYear, programmeId])
+}
+
+model B6Opportunity {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  kind        String   // job | internship | apprenticeship | contract | volunteering
+  organisation String
+  employerId  String?
+  description String
+  location    String?
+  industry    String?
+  applyBy     DateTime
+  contactEmail String?
+  status      String   @default("pending") // pending | published | rejected | closed
+  postedById  String
+  reviewedById String?
+  reviewedAt  DateTime?
+  reviewNote  String?
+  createdAt   DateTime @default(now())
+  @@index([status, applyBy])
+}
+
+model B6OpportunityInterest {
+  id          String   @id @default(cuid())
+  opportunityId String
+  userId      String
+  note        String?
+  status      String   @default("interested") // interested | saved | withdrawn
+  createdAt   DateTime @default(now())
+  @@unique([opportunityId, userId])
+}
+
+model B6DataCorrection {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  userId      String
+  field       String   // fullName | graduationYear | programme | phone | employerName | jobTitle | location | bio
+  currentValue String?
+  requestedValue String
+  reason      String
+  status      String   @default("submitted") // submitted | in_review | approved | rejected | applied
+  dueBy       DateTime
+  reviewedById String?
+  reviewedAt  DateTime?
+  decisionNote String?
+  appliedAt   DateTime?
+  createdAt   DateTime @default(now())
+  @@index([status, dueBy])
+  @@index([userId])
+}
+
+model B6AnalyticsAccess {
+  id        String   @id @default(cuid())
+  userId    String
+  view      String
+  filters   Json     @default("{}")
+  at        DateTime @default(now())
+  @@index([userId, at])
+}

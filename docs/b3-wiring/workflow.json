@@ -1,0 +1,111 @@
+{
+ "area": "workflow",
+ "backend": [
+  {
+   "file": "routes/registry-b3-workflow.ts",
+   "export": "registryB3WorkflowRouter",
+   "mount": "/api/registry-b3-workflow"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b3-workflow.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b3-workflow.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B3ThresholdHistoryPage.tsx",
+   "component": "B3ThresholdHistoryPage",
+   "path": "/admin/threshold-history",
+   "portal": "admin",
+   "label": "Threshold history",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b3workflow/ThresholdHistoryScreen",
+   "screenComponent": "ThresholdHistoryScreen"
+  },
+  {
+   "file": "pages/admin/B3ReversalFollowUpPage.tsx",
+   "component": "B3ReversalFollowUpPage",
+   "path": "/admin/reversal-follow-up",
+   "portal": "admin",
+   "label": "Reversal follow-up",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b3workflow/ReversalFollowUpScreen",
+   "screenComponent": "ReversalFollowUpScreen"
+  },
+  {
+   "file": "pages/admin/B3DelegationLimitsPage.tsx",
+   "component": "B3DelegationLimitsPage",
+   "path": "/admin/delegation-limits",
+   "portal": "admin",
+   "label": "Delegation limits",
+   "nav": true,
+   "roles": [
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "AUDITOR",
+    "DEPARTMENT_HEAD",
+    "DEPUTY_PRINCIPAL",
+    "EXAMINATION_OFFICER",
+    "FINANCE_OFFICER",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "PRINCIPAL",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3workflow/DelegationLimitsScreen",
+   "screenComponent": "DelegationLimitsScreen"
+  },
+  {
+   "file": "pages/admin/B3PolicyApprovalsPage.tsx",
+   "component": "B3PolicyApprovalsPage",
+   "path": "/admin/policy-approvals",
+   "portal": "admin",
+   "label": "Policy approvals",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPARTMENT_HEAD",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3workflow/PolicyApprovalsScreen",
+   "screenComponent": "PolicyApprovalsScreen"
+  },
+  {
+   "file": "pages/admin/B3ChainIntegrityPage.tsx",
+   "component": "B3ChainIntegrityPage",
+   "path": "/admin/chain-integrity",
+   "portal": "admin",
+   "label": "Approval chain integrity",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b3workflow/ChainIntegrityScreen",
+   "screenComponent": "ChainIntegrityScreen"
+  }
+ ]
+}

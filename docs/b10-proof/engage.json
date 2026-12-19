@@ -1,0 +1,41 @@
+{
+ "STD-005": {
+  "ok": true,
+  "notes": [
+   "PASS nothing registered: issuing refused (409) with a plain reason",
+   "PASS screen shows the term and a disabled button with the reason",
+   "PASS slip issued: reference stored, v1 current, snapshot lists the unit",
+   "PASS screen shows the slip, its reference and a print button",
+   "PASS button is disabled again because the slip is up to date",
+   "PASS asking again does not create a duplicate",
+   "PASS after registering another unit the screen warns the slip is out of date",
+   "PASS new version v2 is current and v1 is superseded",
+   "PASS registrar check of v2: genuine and current, matches registration",
+   "PASS v1 is reported genuine but replaced",
+   "PASS an invented reference is not valid",
+   "PASS if the learner later withdraws a unit the check says the slip no longer matches",
+   "PASS student cannot use the verification route",
+   "PASS trainer has no slip",
+   "PASS another student cannot obtain this student's slip (their own registration is empty \u2192 409)",
+   "PASS another student's slip list does not include these slips"
+  ]
+ },
+ "ALU-007": {
+  "ok": true,
+  "notes": [
+   "PASS upcoming event listed; past event not offered for RSVP",
+   "PASS history counts the past event the alumnus went to, level Active",
+   "PASS RSVP stored for the alumnus",
+   "PASS screen shows 2 going and marks my own answer",
+   "PASS changing the answer updates the same row, count drops to 1",
+   "PASS RSVP to a past event refused",
+   "PASS invalid answer refused",
+   "PASS unknown event 404",
+   "PASS trainer cannot RSVP through the alumni route",
+   "PASS registrar sees who is coming (alumnus 2 going, alumnus 1 not)",
+   "PASS alumnus cannot see the attendee list",
+   "PASS engagement summary from the data: 1 attended, 12-month 1, level Active",
+   "PASS another alumnus's engagement is their own (0 attended, Getting started, 1 upcoming)"
+  ]
+ }
+}

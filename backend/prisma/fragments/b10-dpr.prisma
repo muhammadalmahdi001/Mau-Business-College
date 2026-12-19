@@ -1,0 +1,87 @@
+
+// B10 — data-protection governance desk (DPR-001/002/020/022/023/039/043). No relations, additive.
+model B10Applicability {
+  id          String    @id @default(cuid())
+  kind        String    // registration | dpo
+  answers     Json
+  outcome     String    // required | not_required
+  rationale   String
+  status      String    @default("draft") // draft | approved
+  assessedById String
+  approvedById String?
+  approvedAt  DateTime?
+  reviewDue   DateTime?
+  createdAt   DateTime  @default(now())
+  @@index([kind, status])
+}
+
+model B10DpoAppointment {
+  id           String    @id @default(cuid())
+  userId       String
+  appointedById String
+  startDate    DateTime
+  endDate      DateTime?
+  regulatorNotifiedAt DateTime?
+  note         String    @default("")
+  createdAt    DateTime  @default(now())
+  @@index([userId])
+}
+
+model B10RequestCheck {
+  id            String   @id @default(cuid())
+  requestId     String   @unique
+  onBehalf      Boolean
+  actingName    String   @default("")
+  relationship  String   @default("")
+  authorityKind String   @default("")
+  authorityRef  String   @default("")
+  outcome       String   // verified | failed
+  note          String   @default("")
+  verifiedById  String
+  createdAt     DateTime @default(now())
+}
+
+model B10RequestResponse {
+  id          String    @id @default(cuid())
+  requestId   String    @unique
+  summary     String
+  exemptionCode String?
+  exemptionNote String  @default("")
+  status      String    @default("drafted") // drafted | approved | released | withdrawn
+  draftedById String
+  approvedById String?
+  approvedAt  DateTime?
+  releasedAt  DateTime?
+  tokenHash   String?
+  tokenExpires DateTime?
+  openedAt    DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model B10HarmAssessment {
+  id            String   @id @default(cuid())
+  incidentId    String   @unique
+  likelihood    Int
+  severity      Int
+  subjects      Int
+  dataKinds     String[]
+  mitigations   String
+  score         Int
+  outcome       String   // notify_regulator | notify_subjects | internal_only
+  assessedById  String
+  createdAt     DateTime @default(now())
+}
+
+model B10IncidentReview {
+  id           String    @id @default(cuid())
+  incidentId   String    @unique
+  rootCause    String
+  whatWorked   String
+  whatFailed   String
+  actions      Json
+  status       String    @default("draft") // draft | signed_off
+  authorId     String
+  signedOffById String?
+  signedOffAt  DateTime?
+  createdAt    DateTime  @default(now())
+}

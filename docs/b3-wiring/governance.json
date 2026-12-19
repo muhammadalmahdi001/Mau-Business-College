@@ -1,0 +1,137 @@
+{
+ "area": "governance",
+ "backend": [
+  {
+   "file": "routes/registry-b3-governance.ts",
+   "export": "registryB3GovernanceRouter",
+   "mount": "/api/registry-b3-governance"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b3-governance.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b3-governance.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B3BoardReportsPage.tsx",
+   "component": "B3BoardReportsPage",
+   "path": "/admin/board-reports",
+   "portal": "admin",
+   "label": "Board reports",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "BOARD_MEMBER",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3governance/BoardReportsScreen",
+   "screenComponent": "BoardReportsScreen"
+  },
+  {
+   "file": "pages/admin/B3BoardLibraryPage.tsx",
+   "component": "B3BoardLibraryPage",
+   "path": "/admin/board-library",
+   "portal": "admin",
+   "label": "Board library",
+   "nav": true,
+   "roles": [
+    "BOARD_MEMBER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3governance/BoardLibraryScreen",
+   "screenComponent": "BoardLibraryScreen"
+  },
+  {
+   "file": "pages/admin/B3PolicyReviewsPage.tsx",
+   "component": "B3PolicyReviewsPage",
+   "path": "/admin/policy-reviews",
+   "portal": "admin",
+   "label": "Policy reviews",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "AUDITOR",
+    "BOARD_MEMBER",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3governance/PolicyReviewsScreen",
+   "screenComponent": "PolicyReviewsScreen"
+  },
+  {
+   "file": "pages/admin/B3RestrictedReportsPage.tsx",
+   "component": "B3RestrictedReportsPage",
+   "path": "/admin/restricted-reports",
+   "portal": "admin",
+   "label": "Restricted reports",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3governance/RestrictedReportsScreen",
+   "screenComponent": "RestrictedReportsScreen"
+  },
+  {
+   "file": "pages/admin/B3RegulatoryDeadlinesPage.tsx",
+   "component": "B3RegulatoryDeadlinesPage",
+   "path": "/admin/regulatory-deadlines",
+   "portal": "admin",
+   "label": "Regulatory deadlines",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "BOARD_MEMBER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b3governance/RegulatoryDeadlinesScreen",
+   "screenComponent": "RegulatoryDeadlinesScreen"
+  },
+  {
+   "file": "pages/admin/B3PerformanceTargetsPage.tsx",
+   "component": "B3PerformanceTargetsPage",
+   "path": "/admin/performance-targets",
+   "portal": "admin",
+   "label": "Performance targets",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "BOARD_MEMBER",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b3governance/PerformanceTargetsScreen",
+   "screenComponent": "PerformanceTargetsScreen"
+  },
+  {
+   "file": "pages/admin/B3BoardAccessPage.tsx",
+   "component": "B3BoardAccessPage",
+   "path": "/admin/board-access",
+   "portal": "admin",
+   "label": "Board access",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3governance/BoardAccessScreen",
+   "screenComponent": "BoardAccessScreen"
+  }
+ ]
+}

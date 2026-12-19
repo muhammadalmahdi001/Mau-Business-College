@@ -1,0 +1,71 @@
+{
+ "EMP-001": {
+  "ok": true,
+  "notes": [
+   "PASS profile form is pre-filled from the employer record",
+   "PASS bad website is refused with a plain message",
+   "PASS valid profile saved",
+   "PASS stored on the Employer and the org profile",
+   "PASS values survive a reload",
+   "PASS save disabled without a valid-looking email",
+   "PASS server rejects a malformed email",
+   "PASS other employer sees its own profile, not Acme's",
+   "PASS non-employer refused"
+  ]
+ },
+ "EMP-005": {
+  "ok": true,
+  "notes": [
+   "PASS Acme sees its three trainees with logbook progress",
+   "PASS completed placement shows 3 of 3 weeks signed off",
+   "PASS no grades or personal records are exposed",
+   "PASS API returns exactly the placements in DB for Acme",
+   "PASS Other Co sees only its own trainee, not Acme's",
+   "PASS other employer cannot sign Acme's entry (new route)",
+   "PASS old sign-off route now ownership-checked too",
+   "PASS sign-off through the screen is stored"
+  ]
+ },
+ "EMP-004": {
+  "ok": true,
+  "notes": [
+   "PASS supervisor added",
+   "PASS duplicate email refused",
+   "PASS assignment shows on the trainee",
+   "PASS assignment row + placement supervisor name updated",
+   "PASS trainee was notified",
+   "PASS completed placement cannot take a new supervisor",
+   "PASS other employer cannot assign on Acme's placement",
+   "PASS other employer cannot use Acme's supervisor",
+   "PASS same supervisor twice refused",
+   "PASS cannot retire a supervisor who still has trainees",
+   "PASS programme desk now shows the assigned supervisor"
+  ]
+ },
+ "EMP-002": {
+  "ok": true,
+  "notes": [
+   "PASS trainees' competency records listed",
+   "PASS a \"developing\" record is not offered for verification",
+   "PASS server refuses a developing record",
+   "PASS employer without that trainee refused",
+   "PASS verified on screen",
+   "PASS verification stored with the employer id",
+   "PASS audit trail written"
+  ]
+ },
+ "EMP-007": {
+  "ok": true,
+  "notes": [
+   "PASS placement with no logbook cannot be verified",
+   "PASS placement with unsigned weeks cannot be verified",
+   "PASS completed, fully signed-off placement verified",
+   "PASS attachment officer notified",
+   "PASS cannot verify twice",
+   "PASS other employer cannot verify Acme's placement",
+   "PASS dispute needs a comment (button blocked)",
+   "PASS dispute stored and shown",
+   "PASS student refused"
+  ]
+ }
+}

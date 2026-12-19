@@ -1,0 +1,227 @@
+// B2 applicant journey — new models (prefix Adm). Plain String references to Application, Document, Programme, User.
+
+model AdmApplicationEvent {
+  id                 String   @id @default(cuid())
+  applicationId      String
+  kind               String   // submitted | status_changed | info_requested | info_answered | offer_issued | offer_accepted | ... (free, see applicant-progress-rules)
+  title              String
+  detail             String?
+  actorId            String?
+  actorRole          String?
+  visibleToApplicant Boolean  @default(true)
+  createdAt          DateTime @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+model AdmDocumentReview {
+  id            String   @id @default(cuid())
+  documentId    String
+  applicationId String
+  status        String   // accepted | needs_replacement
+  reason        String?
+  reviewedById  String
+  createdAt     DateTime @default(now())
+
+  @@index([applicationId])
+  @@index([documentId])
+}
+
+model AdmInfoRequest {
+  id            String   @id @default(cuid())
+  applicationId String
+  raisedById    String
+  note          String?
+  dueAt         DateTime?
+  status        String   @default("open") // open | answered | closed | cancelled
+  closedAt      DateTime?
+  closedById    String?
+  lastReminderAt DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  items         AdmInfoRequestItem[]
+
+  @@index([applicationId, status])
+}
+
+model AdmInfoRequestItem {
+  id                 String   @id @default(cuid())
+  requestId          String
+  request            AdmInfoRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  kind               String   // document | field | clarification
+  label              String
+  detail             String?
+  status             String   @default("open") // open | answered | accepted | rejected
+  response           String?
+  responseDocumentId String?
+  answeredAt         DateTime?
+  reviewNote         String?
+  createdAt          DateTime @default(now())
+
+  @@index([requestId])
+}
+
+model AdmOffer {
+  id             String   @id @default(cuid())
+  applicationId  String
+  version        Int      @default(1)
+  status         String   @default("issued") // issued | accepted | declined | withdrawn | expired | superseded
+  programmeId    String
+  intakeKey      String
+  studyMode      String
+  conditions     Json?
+  letterText     String
+  issuedById     String
+  issuedAt       DateTime @default(now())
+  expiresAt      DateTime
+  respondedAt    DateTime?
+  responseNote   String?
+  withdrawnReason String?
+  overrideReason String?
+  createdAt      DateTime @default(now())
+
+  @@index([applicationId, status])
+  @@index([programmeId, intakeKey, status])
+}
+
+model AdmIntakeCapacity {
+  id          String   @id @default(cuid())
+  programmeId String
+  intakeKey   String   // e.g. 2027-JAN
+  capacity    Int
+  note        String?
+  updatedById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([programmeId, intakeKey])
+}
+
+model AdmAppeal {
+  id               String   @id @default(cuid())
+  applicationId    String
+  status           String   @default("filed") // filed | in_review | upheld | dismissed | referred | withdrawn
+  grounds          String
+  decisionStatus   String   // the application status that is being appealed (REJECTED | WAITLISTED)
+  decisionById     String?
+  filedById        String
+  reviewerId       String?
+  outcomeNote      String?
+  decidedAt        DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  events           AdmAppealEvent[]
+
+  @@index([applicationId])
+  @@index([status])
+}
+
+model AdmAppealEvent {
+  id        String   @id @default(cuid())
+  appealId  String
+  appeal    AdmAppeal @relation(fields: [appealId], references: [id], onDelete: Cascade)
+  action    String
+  note      String?
+  actorId   String
+  createdAt DateTime @default(now())
+
+  @@index([appealId])
+}
+
+model AdmCommPreference {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  emailEnabled Boolean  @default(true)
+  smsEnabled   Boolean  @default(false)
+  statusUpdates Boolean @default(true)
+  offers       Boolean  @default(true)
+  reminders    Boolean  @default(true)
+  consentAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AdmCommPreferenceChange {
+  id        String   @id @default(cuid())
+  userId    String
+  snapshot  Json
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model AdmMessage {
+  id            String   @id @default(cuid())
+  applicationId String
+  direction     String   // outbound | inbound | system
+  channel       String   @default("portal") // portal | email | sms
+  subject       String
+  body          String
+  templateKey   String?
+  sentById      String?
+  deliveredVia  String?  // channels actually used after preferences were applied, e.g. "portal,email"
+  readAt        DateTime?
+  createdAt     DateTime @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+model AdmCorrectionRequest {
+  id            String   @id @default(cuid())
+  applicationId String
+  field         String
+  oldValue      String?
+  newValue      String
+  reason        String
+  status        String   @default("pending") // pending | approved | rejected | withdrawn
+  requestedById String
+  decidedById   String?
+  decidedAt     DateTime?
+  decisionNote  String?
+  createdAt     DateTime @default(now())
+
+  @@index([applicationId, status])
+}
+
+model AdmSupportRequest {
+  id              String   @id @default(cuid())
+  applicationId   String?
+  userId          String
+  category        String
+  subject         String
+  status          String   @default("open") // open | in_progress | answered | closed
+  assignedToId    String?
+  firstResponseAt DateTime?
+  closedAt        DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  messages        AdmSupportMessage[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model AdmSupportMessage {
+  id         String   @id @default(cuid())
+  requestId  String
+  request    AdmSupportRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  authorId   String
+  authorRole String
+  body       String
+  createdAt  DateTime @default(now())
+
+  @@index([requestId])
+}
+
+model AdmClosure {
+  id                String   @id @default(cuid())
+  applicationId     String   @unique
+  kind              String   // withdrawn_by_applicant | closed_by_staff | offer_declined | offer_expired | enrolled
+  reason            String
+  closedById        String
+  retentionMonths   Int
+  retainUntil       DateTime
+  noticeSentAt      DateTime?
+  purgeReviewedAt   DateTime?
+  purgeReviewedById String?
+  closedAt          DateTime @default(now())
+}

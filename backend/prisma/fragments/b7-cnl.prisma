@@ -1,0 +1,78 @@
+// B7 counselling (RESTRICTED-COUNSELLING: no counselling content in audit logs or notifications).
+// CNL-006 support plans, CNL-008 case closure, CNL-009 restricted statistics, CNL-010 wellbeing reporting pack.
+
+model B7SupportPlan {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  studentId   String
+  counsellorId String
+  status      String   @default("draft") // draft | active | completed | ended
+  startsOn    DateTime
+  reviewOn    DateTime
+  goals       Json     // [{ id, goal, measure, targetDate, state }]
+  adjustments Json     // [{ id, area, arrangement, shareWith: ["TRAINER","DEPARTMENT_HEAD","EXAMINATION_OFFICER"] }]
+  studentAgreed Boolean @default(false)
+  offeredAt   DateTime?
+  agreedAt    DateTime?
+  consentRoles String[] @default([])
+  endedReason String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([studentId, status])
+  @@index([counsellorId, status])
+}
+
+model B7SupportPlanReview {
+  id          String   @id @default(cuid())
+  planId      String
+  reviewedById String
+  reviewedAt  DateTime @default(now())
+  progress    Json     // { goalId: "met" | "on_track" | "off_track" | "dropped" }
+  decision    String   // continue | adjust | complete | end
+  nextReviewOn DateTime?
+  @@index([planId])
+}
+
+model B7ContactAttempt {
+  id          String   @id @default(cuid())
+  requestId   String
+  attemptedAt DateTime
+  channel     String   // phone | sms | email | in_person
+  reachedStudent Boolean @default(false)
+  recordedById String
+  createdAt   DateTime @default(now())
+  @@index([requestId, attemptedAt])
+}
+
+model B7CaseClosure {
+  id          String   @id @default(cuid())
+  requestId   String   @unique
+  closedById  String
+  reason      String   // goals_met | referred_out | student_withdrew | no_contact | left_programme | other
+  checklist   Json     // { studentInformed, followUpOffered, planClosed, referralConfirmed, recordsSealed }
+  followUpOn  DateTime?
+  sampled     Boolean  @default(false)
+  reviewedById String?
+  reviewedAt  DateTime?
+  reviewOutcome String? // sound | query
+  closedAt    DateTime @default(now())
+  @@index([closedAt])
+}
+
+model B7WellbeingReport {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  period      String   // 2027-Q1 | 2027-03
+  periodStart DateTime
+  periodEnd   DateTime
+  generatedById String
+  figures     Json
+  narrative   String?
+  status      String   @default("draft") // draft | approved | issued
+  approvedById String?
+  approvedAt  DateTime?
+  recipients  String[] @default([])
+  issuedAt    DateTime?
+  createdAt   DateTime @default(now())
+  @@index([period])
+}

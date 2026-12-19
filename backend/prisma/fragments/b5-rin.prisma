@@ -1,0 +1,38 @@
+// B5 RIN-010 inspection findings and RIN-011 official responses. Separate from the internal AuditFinding.
+model InspectionFinding {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  inspectionRef String
+  area        String   // governance | training | assessment | facilities | safety | records | finance | staffing
+  standardRef String?
+  title       String
+  description String
+  severity    String   // observation | minor | major | critical
+  status      String   @default("issued") // issued | response_drafted | responded | accepted | returned | closed
+  responseDue DateTime
+  issuedById  String
+  issuedAt    DateTime @default(now())
+  closedAt    DateTime?
+  closeNote   String?
+  updatedAt   DateTime @updatedAt
+  responses   InspectionResponse[]
+  @@index([status, responseDue])
+}
+
+model InspectionResponse {
+  id        String   @id @default(cuid())
+  findingId String
+  finding   InspectionFinding @relation(fields: [findingId], references: [id], onDelete: Cascade)
+  round     Int      @default(1)
+  body      String
+  actionPlan Json    @default("[]") // [{ action, owner, due }]
+  state     String   @default("draft") // draft | submitted | accepted | returned
+  draftedById String
+  submittedById String?
+  submittedAt DateTime?
+  inspectorNote String?
+  decidedById String?
+  decidedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([findingId, round])
+}

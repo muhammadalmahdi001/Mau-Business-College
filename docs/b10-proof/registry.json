@@ -1,0 +1,62 @@
+{
+ "RGT-012": {
+  "ok": true,
+  "notes": [
+   "PASS send disabled until a reason is chosen",
+   "PASS request saved as pending with the registrar as maker",
+   "PASS learner record NOT changed by the request alone",
+   "PASS maker cannot approve own request (403)",
+   "PASS still pending and unchanged after the self-approval attempt",
+   "PASS second pending request for the same learner refused",
+   "PASS trainer cannot request a record change",
+   "PASS student cannot decide",
+   "PASS old one-person route no longer changes records",
+   "PASS principal sees the pending request with maker and reason",
+   "PASS rejection without a note is refused (still pending)",
+   "PASS approval applies the change: learner now ON_LEAVE",
+   "PASS request applied, checker is the principal",
+   "PASS academic record change row written with the checker as approver",
+   "PASS deciding an already-applied request refused",
+   "PASS audit trail written for approval",
+   "PASS rejecting with a too-short note refused",
+   "PASS rejection with note accepted",
+   "PASS rejected request leaves the learner untouched"
+  ]
+ },
+ "RGT-031": {
+  "ok": true,
+  "notes": [
+   "PASS reason code not in the catalogue for the type refused",
+   "PASS bad date refused",
+   "PASS deferring a learner already on leave refused",
+   "PASS correction approved",
+   "PASS name changed on the live record",
+   "PASS versions 1..3 are consecutive: baseline, deferment reason, correction reason",
+   "PASS version 1 snapshot keeps the original name and status ACTIVE",
+   "PASS version 3 snapshot has the new name",
+   "PASS database refuses to update a version row",
+   "PASS database refuses to delete a version row",
+   "PASS history screen lists v1-v3 with reasons, who and what changed",
+   "PASS student cannot read version history",
+   "PASS unknown learner history is 404"
+  ]
+ },
+ "RGT-030": {
+  "ok": true,
+  "notes": [
+   "PASS screen lists all three kinds of discrepancy",
+   "PASS unversioned edit names the differing field",
+   "PASS API open count matches the screen and DB-driven findings",
+   "PASS trainer refused",
+   "PASS accepting without a real reason refused",
+   "PASS baselining a non-edit refused",
+   "PASS unknown discrepancy is 404",
+   "PASS accepting stores who and why in the DB",
+   "PASS baselining the out-of-process edit adds version 4 with reason RECONCILED",
+   "PASS open count dropped by two and resolved items stay listed",
+   "PASS fix requested through change control",
+   "PASS fix approved by a second person",
+   "PASS the inactive-with-enrolments finding cleared after the approved fix"
+  ]
+ }
+}

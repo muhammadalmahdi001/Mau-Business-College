@@ -1,0 +1,153 @@
+// B7 quality assurance: QMS-007 delivery observations, QMS-013 results-quality checks, QMS-020 policy review cycles,
+// QMS-029 audit closure verification, QMS-033 evidence register.
+
+model B7DeliveryObservation {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  trainerUserId String
+  observerId    String
+  courseId      String?
+  unitLabel     String
+  mode          String   // in_person | live_online | recorded
+  observedAt    DateTime
+  durationMin   Int
+  scores        Json     // { criterionId: 1..4 }
+  comments      Json     // { criterionId: "text" }
+  strengths     String
+  improvements  String
+  overall       Float?
+  band          String?  // outstanding | good | requires_improvement | inadequate
+  status        String   @default("draft") // draft | shared | acknowledged | disputed | closed
+  sharedAt      DateTime?
+  acknowledgedAt DateTime?
+  trainerComment String?
+  reobserveBy   DateTime?
+  closedById    String?
+  closedAt      DateTime?
+  createdAt     DateTime @default(now())
+  @@index([trainerUserId, observedAt])
+  @@index([status])
+}
+
+model B7ObservationAction {
+  id            String   @id @default(cuid())
+  observationId String
+  action        String
+  dueAt         DateTime
+  doneAt        DateTime?
+  doneNote      String?
+  createdById   String
+  createdAt     DateTime @default(now())
+  @@index([observationId])
+}
+
+model B7ResultsCheckRun {
+  id           String   @id @default(cuid())
+  assessmentId String
+  ranById      String
+  ranAt        DateTime @default(now())
+  graded       Int
+  ungraded     Int
+  mean         Float?
+  sd           Float?
+  passRate     Float?
+  metrics      Json
+  flagCount    Int      @default(0)
+  status       String   @default("open") // open | cleared
+  @@index([assessmentId, ranAt])
+}
+
+model B7ResultsFlag {
+  id          String   @id @default(cuid())
+  runId       String
+  rule        String
+  severity    String   // info | warn | high
+  detail      String
+  status      String   @default("open") // open | explained | escalated
+  explanation String?
+  resolvedById String?
+  resolvedAt  DateTime?
+  @@index([runId, status])
+}
+
+model B7PolicyReviewCycle {
+  id          String   @id @default(cuid())
+  policyId    String   @unique
+  intervalMonths Int
+  ownerId     String
+  nextReviewAt DateTime
+  lastReviewedAt DateTime?
+  status      String   @default("active") // active | paused | retired
+  createdAt   DateTime @default(now())
+  @@index([nextReviewAt])
+}
+
+model B7PolicyReview {
+  id          String   @id @default(cuid())
+  cycleId     String
+  policyId    String
+  openedById  String
+  reviewerId  String
+  dueAt       DateTime
+  consulted   String[] @default([])
+  outcome     String?  // reaffirm | revise | retire
+  summary     String?
+  revisionPlan String?
+  revisionDue DateTime?
+  approvedById String?
+  approvedAt  DateTime?
+  completedAt DateTime?
+  status      String   @default("open") // open | awaiting_approval | complete
+  createdAt   DateTime @default(now())
+  @@index([policyId, status])
+}
+
+model B7ClosureVerification {
+  id          String   @id @default(cuid())
+  findingId   String
+  requestedById String
+  verifierId  String
+  method      String   // document_review | re_inspection | re_test | interview
+  checked     String?
+  verdict     String?  // verified | partly | not_effective
+  note        String?
+  status      String   @default("requested") // requested | done
+  requestedAt DateTime @default(now())
+  verifiedAt  DateTime?
+  @@index([findingId])
+  @@index([verifierId, status])
+}
+
+model B7EvidenceRecord {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  ownerId     String
+  source      String   // system | upload | link | external
+  sourceRef   String?
+  evidenceDate DateTime
+  version     Int      @default(1)
+  classification String @default("internal") // public | internal | confidential | restricted
+  approvalStatus String @default("draft") // draft | submitted | approved | rejected | superseded
+  approvedById String?
+  approvedAt  DateTime?
+  rejectNote  String?
+  sha256      String?
+  standardRefs String[] @default([])
+  retainUntil DateTime?
+  createdAt   DateTime @default(now())
+  @@index([approvalStatus, classification])
+}
+
+model B7EvidenceVersion {
+  id          String   @id @default(cuid())
+  recordId    String
+  version     Int
+  sha256      String?
+  sizeBytes   Int?
+  fileName    String?
+  note        String
+  addedById   String
+  createdAt   DateTime @default(now())
+  @@unique([recordId, version])
+}

@@ -1,0 +1,29 @@
+{
+ "area": "ict",
+ "backend": [
+  {
+   "file": "routes/registry-b6-ict.ts",
+   "export": "registryB6IctRouter",
+   "mount": "/api/registry-b6-ict"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B6IctSecurityDeskPage.tsx",
+   "component": "B6IctSecurityDeskPage",
+   "path": "/admin/ict-security-desk",
+   "portal": "admin",
+   "label": "ICT security desk",
+   "nav": true,
+   "roles": [
+    "ICT_ADMIN",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b6ict/IctSecurityDeskScreen",
+   "screenComponent": "IctSecurityDeskScreen"
+  }
+ ]
+}

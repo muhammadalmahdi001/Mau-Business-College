@@ -1,0 +1,5 @@
+-- Batch B11 backup-expiry coordination (additive only).
+CREATE TABLE "B11BackupSet" ("id" TEXT NOT NULL,"label" TEXT NOT NULL,"location" TEXT NOT NULL DEFAULT '',"takenAt" TIMESTAMP(3) NOT NULL,"retentionDays" INTEGER NOT NULL,"expiresAt" TIMESTAMP(3) NOT NULL,"destroyedAt" TIMESTAMP(3),"destroyedById" TEXT,"destroyNote" TEXT NOT NULL DEFAULT '',"createdById" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B11BackupSet_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "B11BackupSet_expiresAt_idx" ON "B11BackupSet"("expiresAt");
+CREATE TABLE "B11BackupHold" ("id" TEXT NOT NULL,"kind" TEXT NOT NULL,"subjectRef" TEXT NOT NULL,"requestId" TEXT,"erasedAt" TIMESTAMP(3) NOT NULL,"note" TEXT NOT NULL DEFAULT '',"status" TEXT NOT NULL DEFAULT 'flagged',"clearedAt" TIMESTAMP(3),"clearedNote" TEXT NOT NULL DEFAULT '',"createdById" TEXT NOT NULL,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B11BackupHold_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "B11BackupHold_status_idx" ON "B11BackupHold"("status");

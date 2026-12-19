@@ -1,0 +1,206 @@
+[
+ {
+  "code": "ROOT-026",
+  "status": "Partial",
+  "evidence": "lib/hr-gate-coverage-*, hr-doc-access-*, hr-minimisation-*; screens HR gate coverage and doc access. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Gate coverage is reported, not enforced on legacy personnel, finance and importStaff() (no actor). Nothing run against a live database or browser."
+ },
+ {
+  "code": "BRD-011",
+  "status": "Partial",
+  "evidence": "lib/gov-report-register-*; BoardReportsScreen: draft, submit, different-approver decision, versions; aggregate-only boundary scan. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "BRD-016",
+  "status": "Partial",
+  "evidence": "lib/gov-policy-review-*; PolicyReviewsScreen; reminder job policy-review-reminders. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Reminder job not scheduled or run. Nothing run against a live database or browser."
+ },
+ {
+  "code": "BRD-019",
+  "status": "Partial",
+  "evidence": "lib/gov-restricted-report-*; RestrictedReportsScreen: classes, time-limited grants, access check. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "BRD-020",
+  "status": "Partial",
+  "evidence": "lib/gov-board-access-*; BoardAccessScreen: per-reader coverage, not-opened list. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Access rules have no dedicated test yet. Nothing run against a live database or browser."
+ },
+ {
+  "code": "BRD-021",
+  "status": "Partial",
+  "evidence": "lib/gov-boundary-service with gov-aggregate-boundary-rules scan log. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-002",
+  "status": "Partial",
+  "evidence": "lib/exec-trends-*; ExecTrendsScreen: monthly series, year-on-year, targets. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Uses admOffer.issuedAt and respondedAt; verified by typecheck only. Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-003",
+  "status": "Partial",
+  "evidence": "lib/exec-delivery-*; ExecDeliveryScreen, cells under 5 hidden. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-004",
+  "status": "Partial",
+  "evidence": "lib/exec-delivery-*: retention by intake; same screen. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-007",
+  "status": "Partial",
+  "evidence": "lib/exec-budget-*; ExecBudgetScreen: read-only utilisation, flags. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Expense has no department, so utilisation is by category only. Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-015",
+  "status": "Partial",
+  "evidence": "lib/exec-risk-*; ExecRisksScreen: register, heat map, rescoring history, actions, legacy adoption, incidents with auto-escalation. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-016",
+  "status": "Partial",
+  "evidence": "lib/gov-regulatory-*; RegulatoryDeadlinesScreen: bands, recurrence, escalation. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-017",
+  "status": "Partial",
+  "evidence": "lib/exec-staff-performance-*; ExecStaffPerformanceScreen: department aggregates (small cells hidden), training plan. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-024",
+  "status": "Partial",
+  "evidence": "lib/gov-performance-*; PerformanceTargetsScreen with live metrics. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-026",
+  "status": "Partial",
+  "evidence": "lib/wf-threshold-history-*; ThresholdHistoryScreen (/admin/threshold-history): band diffs, widening flag, history. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "workflow.thresholds.edit capability is still not enforced on the older save route; only the history is new. Nothing run against a live database or browser."
+ },
+ {
+  "code": "DIR-027",
+  "status": "Partial",
+  "evidence": "assertCapability enforced in gov-strategy-service (create/update); delegation limits and policy approvals in wf-* services; capability keys recorded in B3 routes. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Still not enforced on every route that DIR-027 lists (e.g. thresholds save, admissions over-capacity). Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-023",
+  "status": "Partial",
+  "evidence": "lib/hr-doc-access-*; DocAccessScreen: request, approve, expiry, view, revoke. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-024",
+  "status": "Partial",
+  "evidence": "lib/hr-reporting-*: seven reports, CSV, run log; HrReportsScreen (/admin/hr-reports). Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Reports not reconciled against live HR data. Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-025",
+  "status": "Partial",
+  "evidence": "lib/hr-correction-*; staff RecordCorrectionScreen and HR CorrectionQueueScreen. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Only StaffProfile fields are correctable. Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-026",
+  "status": "Partial",
+  "evidence": "lib/hr-retention-*; RetentionScreen: two-person disposal by redaction, legal-hold check, sha256 certificate. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Classes cover recruitment and grievance records only; disposal never executed against real data. Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-027",
+  "status": "Partial",
+  "evidence": "lib/hr-grievance-routing-*; GrievanceRoutingScreen: rules, test case, least-loaded assignment. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "routeGrievance has no dedicated rule test. Nothing run against a live database or browser."
+ },
+ {
+  "code": "HRM-028",
+  "status": "Partial",
+  "evidence": "lib/hr-minimisation-*; MinimisationScreen: field policy, masking, audit. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Masking applied on org and data-export routes only. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-003",
+  "status": "Partial",
+  "evidence": "lib/adm-doc-checklist-*; /admin/doc-checklist per-programme items, diff and upload checks. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-005",
+  "status": "Partial",
+  "evidence": "lib/adm-eligibility-*: KCSE grade points, rule kinds, evaluateAll; /admin/eligibility-check and /applicant/eligibility. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Rule engine tested only for grade-point helpers; evaluateAll has no dedicated test. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-011",
+  "status": "Partial",
+  "evidence": "lib/adm-comms-*; CommsComposerScreen with templates, audience, preview, SMS segments, retry limit. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Provider delivery untested. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-013",
+  "status": "Partial",
+  "evidence": "lib/adm-duplicate-*; DuplicatesScreen (/admin/applicant-duplicates): scored pairs, decisions. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Merge is a recorded decision, not an automatic record merge. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-014",
+  "status": "Partial",
+  "evidence": "lib/adm-statistics-*; AdmissionStatisticsScreen with CSV export. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Not reconciled against live data. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-015",
+  "status": "Partial",
+  "evidence": "lib/adm-capacity-watch-*; CapacityWatchScreen (/admin/capacity-watch): utilisation levels, thresholds, waitlist seats, alert actions. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "admissions.over_capacity capability not enforced on the override route. Nothing run against a live database or browser."
+ },
+ {
+  "code": "ADS-017",
+  "status": "Partial",
+  "evidence": "lib/adm-audit-trail-*; AuditTrailScreen (/admin/applicant-audit-trail) merges sources, filters, CSV. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "APP-003",
+  "status": "Partial",
+  "evidence": "lib/adm-doc-checklist-*; applicant screen /applicant/requirements; staff screen /admin/doc-checklist. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "APP-008",
+  "status": "Partial",
+  "evidence": "Preference-aware comms composer (adm-comms-*) and /admin/applicant-comms. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Email and SMS delivery depends on notification-provider settings, untested with a real provider. Nothing run against a live database or browser."
+ },
+ {
+  "code": "APP-009",
+  "status": "Partial",
+  "evidence": "lib/adm-comms-service; applicant screen /applicant/correspondence lists messages and per-channel copy status. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Outbound email/SMS copies depend on provider settings, untested. Nothing run against a live database or browser."
+ },
+ {
+  "code": "APP-010",
+  "status": "Partial",
+  "evidence": "lib/adm-dp-notice-*; applicant /applicant/privacy and staff /admin/applicant-notice with acknowledgement and topic coverage. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Nothing run against a live database or browser."
+ },
+ {
+  "code": "WFL-013",
+  "status": "Partial",
+  "evidence": "lib/wf-compensation-dispatch-*; routes/registry-b3-workflow.ts; screen b3workflow/ReversalFollowUpScreen (/admin/reversal-follow-up). Compensation dispatch plans a downstream action per entity kind with retry limit and manual-note path. Backend typecheck clean (tsc, full schema); frontend tsc, vitest route test (144) and vite build pass; pure rules in tests/b3-rules.test.ts pass; migration 20270701090000_b3_portal_extension passes check-migrations. Not run through the live API or a real PostgreSQL, and not clicked through in a browser.",
+  "gap": "Downstream posting is a recorded dispatch with retry, not proven against each owning module; rule test covers none of the dispatch planner. Nothing run against a live database or browser."
+ }
+]

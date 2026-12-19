@@ -1,0 +1,60 @@
+// B6 messaging engine (ALU-006 alumni communications, EMP-009 employer communication).
+model B6Broadcast {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  audience    String   // alumni | employers
+  purpose     String   // newsletter | event | opportunity | survey | fundraising | service_notice
+  subject     String
+  body        String
+  segment     Json     @default("{}") // { graduationYears: number[], programmeIds: string[], sectors: string[] }
+  status      String   @default("draft") // draft | pending_approval | approved | sent | cancelled
+  createdById String
+  submittedAt DateTime?
+  approvedById String?
+  approvedAt  DateTime?
+  rejectedNote String?
+  sentAt      DateTime?
+  sentById    String?
+  recipientCount Int   @default(0)
+  skippedCount Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, audience])
+}
+
+model B6BroadcastDelivery {
+  id          String   @id @default(cuid())
+  broadcastId String
+  userId      String
+  status      String   // delivered | skipped
+  reason      String?  // opted_out | quiet_period | no_consent
+  createdAt   DateTime @default(now())
+  readAt      DateTime?
+  @@index([broadcastId])
+  @@index([userId, createdAt])
+}
+
+model B6Thread {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  subject     String
+  employerId  String
+  placementId String?
+  status      String   @default("open") // open | closed
+  createdById String
+  lastMessageAt DateTime @default(now())
+  closedAt    DateTime?
+  createdAt   DateTime @default(now())
+  @@index([employerId, status])
+}
+
+model B6ThreadMessage {
+  id          String   @id @default(cuid())
+  threadId    String
+  authorId    String
+  side        String   // college | employer
+  body        String
+  createdAt   DateTime @default(now())
+  readByOtherAt DateTime?
+  @@index([threadId, createdAt])
+}

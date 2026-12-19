@@ -1,0 +1,22 @@
+// B6 attachment: ATT-005 attachment agreements, ATT-016 placement outcome snapshots.
+model B6AttachmentAgreement {
+  id          String   @id @default(cuid())
+  placementId String   @unique
+  version     Int      @default(1)
+  duties      String
+  hoursPerWeek Int
+  stipendKes  Int      @default(0)
+  insuranceCover Boolean @default(false)
+  insuranceRef String?
+  confidentiality Boolean @default(false)
+  supervisorName String
+  status      String   @default("draft") // draft | sent | signed | withdrawn
+  studentSignedAt DateTime?
+  employerSignedAt DateTime?
+  employerSignedById String?
+  collegeSignedAt DateTime?
+  collegeSignedById String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

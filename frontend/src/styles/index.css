@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Batch 69 — KUX-012 dark mode. Tokens are space-separated RGB so Tailwind opacity modifiers keep working. */
+:root {
+  --c-ink: 20 24 27;
+  --c-paper: 247 245 239;
+  --c-navy: var(--brand-navy, 27 58 75);
+  --c-navy-dark: 18 39 51;
+  --c-navy-light: 46 84 104;
+  --c-line: 216 210 196;
+  --c-surface: 255 255 255;
+}
+.dark {
+  --c-ink: 232 230 224;
+  --c-paper: 18 22 25;
+  --c-navy: 143 184 207;
+  --c-navy-dark: 176 208 226;
+  --c-navy-light: 110 155 182;
+  --c-line: 52 60 66;
+  --c-surface: 27 33 37;
+  color-scheme: dark;
+}
+.dark .bg-white {
+  background-color: rgb(var(--c-surface));
+}
+/* Official logo: transparent artwork that sits directly on the light page; on the dark theme it sits on a soft cream chip so the green lettering stays legible. */
+.brand-logo {
+  object-fit: contain;
+}
+.dark .brand-logo {
+  background: #faf7f0;
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+.dark .bg-red-50 {
+  background-color: rgb(80 30 30 / 0.35);
+}
+.dark .bg-red-100 {
+  background-color: rgb(120 40 40 / 0.35);
+}
+.dark .text-red-700 {
+  color: rgb(252 165 165);
+}
+.dark .border-red-200 {
+  border-color: rgb(127 29 29);
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "ss01" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.navy.DEFAULT");
+    outline-offset: 2px;
+  }
+  /* A25 (STU042/MOB001/MOB004/UX013): one shared small-screen safety net, instead of per-page fixes. Media never outgrows its column;
+     long words, e-mails and URLs wrap inside main; a wide <pre> scrolls itself rather than widening the page. */
+  #main-content img,
+  #main-content video,
+  #main-content canvas,
+  #main-content iframe {
+    max-width: 100%;
+  }
+  #main-content img:not(.brand-logo),
+  #main-content video {
+    height: auto;
+  }
+  #main-content {
+    overflow-wrap: break-word;
+  }
+  #main-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* touch screens: buttons and inputs are at least 44px tall (WCAG 2.5.5 target size) */
+  @media (pointer: coarse) {
+    .btn-primary,
+    .btn-secondary,
+    .input {
+      min-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-sm bg-navy px-5 py-3 text-sm font-medium text-paper transition-colors hover:bg-navy-dark;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-sm border border-ink/20 bg-transparent px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/50;
+  }
+  /* Public website helpers */
+  .kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-navy;
+  }
+  .btn-light {
+    @apply inline-flex items-center gap-2 rounded-sm bg-white px-5 py-3 text-sm font-semibold text-navy-dark shadow-sm transition-colors hover:bg-gold-light;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center gap-2 rounded-sm border border-white/70 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/15;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-3 text-sm font-semibold text-navy-dark transition-colors hover:bg-gold-light;
+  }
+  .eyebrow {
+    @apply font-mono text-xs tracking-wide text-navy/70;
+  }
+  .input {
+    @apply w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-navy;
+  }
+}
+
+/* Printing / Save-as-PDF: drop the portal sidebar + top bar (a breakpoint utility like lg:block could otherwise win on wide paper) so the page prints as a clean document under the college letterhead. */
+@media print {
+  .portal-chrome {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ---- Printable transcript (pages/TranscriptView.tsx). Always a light "paper" sheet, even in dark mode. ---- */
+.transcript-page {
+  min-height: 100vh;
+  background: rgb(var(--c-paper));
+  padding: 16px;
+}
+.transcript-toolbar {
+  display: flex;
+  justify-content: space-between;
+  max-width: 820px;
+  margin: 0 auto 12px;
+}
+.transcript-notice {
+  max-width: 820px;
+  margin: 24px auto;
+  font-size: 14px;
+}
+.transcript-sheet {
+  max-width: 820px;
+  margin: 0 auto;
+  background: #fff;
+  color: #111;
+  padding: 40px 44px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.transcript-sheet h1,
+.transcript-sheet h2 {
+  color: #0b1d3a;
+  font-family: inherit;
+}
+.transcript-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid #0b3a8a;
+}
+.transcript-head img {
+  height: 84px;
+  width: auto;
+}
+.transcript-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.transcript-head p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #444;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.transcript-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 28px;
+  margin: 18px 0 8px;
+}
+.transcript-meta span {
+  display: block;
+  font-size: 10.5px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.transcript-meta strong {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.transcript-block {
+  margin-top: 18px;
+  break-inside: avoid;
+}
+.transcript-block h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.transcript-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.transcript-sheet th:first-child,
+.transcript-sheet td:first-child {
+  width: 20%;
+}
+.transcript-sheet th.right,
+.transcript-sheet td.right {
+  width: 22%;
+}
+.transcript-sheet th,
+.transcript-sheet td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #d5d5d5;
+}
+.transcript-sheet thead th {
+  background: #eef2f8;
+  border-bottom: 1px solid #9aa8c0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.transcript-sheet .right {
+  text-align: right;
+}
+.transcript-sheet .mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+.transcript-sheet .muted {
+  color: #666;
+}
+.transcript-summary {
+  margin: 18px 0 2px;
+  font-weight: 600;
+}
+.transcript-key {
+  margin: 0;
+  font-size: 11.5px;
+}
+.transcript-empty {
+  margin-top: 18px;
+  color: #666;
+}
+.transcript-alert {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 2px solid #a11;
+  color: #a11;
+  font-weight: 700;
+}
+.transcript-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid #bbb;
+  font-size: 11.5px;
+  color: #444;
+  break-inside: avoid;
+}
+.transcript-foot img {
+  flex: none;
+}
+.transcript-foot p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  .transcript-page {
+    background: #fff;
+    padding: 0;
+  }
+  .transcript-sheet {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+  }
+  .transcript-sheet,
+  .transcript-sheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media (max-width: 560px) {
+  .transcript-sheet {
+    padding: 24px 18px;
+  }
+  .transcript-meta {
+    grid-template-columns: 1fr;
+  }
+  .transcript-head img {
+    height: 64px;
+  }
+}
+
+/* A10 — saved accessibility preferences (lib/accessibility.ts). Text size is the root font size, so rem-based Tailwind scales with it. */
+body {
+  line-height: var(--a11y-line-height, 1.5);
+}
+html.a11y-dyslexia body,
+html.a11y-dyslexia input,
+html.a11y-dyslexia textarea,
+html.a11y-dyslexia button,
+html.a11y-dyslexia select {
+  font-family: "Atkinson Hyperlegible", "Lexend", "Comic Sans MS", Verdana, sans-serif !important;
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-contrast {
+  --a11y-fg: #000;
+  --a11y-bg: #fff;
+}
+html.a11y-contrast body {
+  color: #000;
+  background: #fff;
+}
+html.a11y-contrast .text-ink\/40,
+html.a11y-contrast .text-ink\/45,
+html.a11y-contrast .text-ink\/50,
+html.a11y-contrast .text-ink\/60,
+html.a11y-contrast .text-ink\/65,
+html.a11y-contrast .text-ink\/70 {
+  color: #000 !important;
+}
+html.a11y-contrast a {
+  text-decoration: underline;
+}
+html.a11y-contrast :focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+html.a11y-sr :focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.a11y-reduce-motion) * {
+    scroll-behavior: auto !important;
+  }
+}
+/* A38 LMS034: underline links on request; strong keyboard focus ring for everyone */
+html.a11y-underline a {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid #1a56db;
+  outline-offset: 2px;
+}
+
+/* A42 ACC007: muted text classes below 4.5:1 on the paper background (text-ink/20 … /55, ~880 uses) are raised to the lowest opacity that passes WCAG AA (text-ink/60 = 4.56:1). */
+.text-ink\/20,
+.text-ink\/30,
+.text-ink\/35,
+.text-ink\/40,
+.text-ink\/45,
+.text-ink\/50,
+.text-ink\/55 {
+  color: rgb(var(--c-ink) / 0.62) !important;
+}
+/* A42 ACC012: adjustable text presentation (lib/textPresentation.ts sets these on <html>). */
+html.a11y-text body,
+html.a11y-text p,
+html.a11y-text li,
+html.a11y-text td,
+html.a11y-text label {
+  letter-spacing: var(--a11y-letter-spacing, normal);
+  word-spacing: var(--a11y-word-spacing, normal);
+  text-align: var(--a11y-text-align, start);
+  line-height: var(--a11y-line-height, 1.5);
+}
+html.a11y-text p {
+  margin-bottom: var(--a11y-paragraph-spacing, 1em);
+}
+html.a11y-text #main-content p,
+html.a11y-text #main-content li {
+  max-width: var(--a11y-max-line, none);
+}
+html.a11y-text body,
+html.a11y-text input,
+html.a11y-text textarea,
+html.a11y-text button,
+html.a11y-text select {
+  font-family: var(--a11y-font, inherit);
+}

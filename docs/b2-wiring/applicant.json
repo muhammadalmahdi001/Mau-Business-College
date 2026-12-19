@@ -1,0 +1,273 @@
+{
+ "area": "applicant",
+ "backend": [
+  {
+   "file": "routes/registry-b2-applicant.ts",
+   "export": "registryB2ApplicantRouter",
+   "mount": "/api/registry-b2-applicant"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b2-applicant.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b2-applicant.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/applicant/ApplicantHomePage.tsx",
+   "component": "ApplicantHomePage",
+   "path": "/applicant/home",
+   "portal": "applicant",
+   "label": "My application",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantHomeScreen",
+   "screenComponent": "ApplicantHomeScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantDocumentsPage.tsx",
+   "component": "ApplicantDocumentsPage",
+   "path": "/applicant/documents",
+   "portal": "applicant",
+   "label": "My documents",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantDocumentsScreen",
+   "screenComponent": "ApplicantDocumentsScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantInfoRequestsPage.tsx",
+   "component": "ApplicantInfoRequestsPage",
+   "path": "/applicant/info-requests",
+   "portal": "applicant",
+   "label": "Information requested",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantInfoRequestsScreen",
+   "screenComponent": "ApplicantInfoRequestsScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantOfferPage.tsx",
+   "component": "ApplicantOfferPage",
+   "path": "/applicant/offer",
+   "portal": "applicant",
+   "label": "My offer",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantOfferScreen",
+   "screenComponent": "ApplicantOfferScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantAppealPage.tsx",
+   "component": "ApplicantAppealPage",
+   "path": "/applicant/appeal",
+   "portal": "applicant",
+   "label": "Decision and appeal",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantAppealScreen",
+   "screenComponent": "ApplicantAppealScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantMessagesPage.tsx",
+   "component": "ApplicantMessagesPage",
+   "path": "/applicant/messages",
+   "portal": "applicant",
+   "label": "Messages",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantMessagesScreen",
+   "screenComponent": "ApplicantMessagesScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantCorrectionsPage.tsx",
+   "component": "ApplicantCorrectionsPage",
+   "path": "/applicant/corrections",
+   "portal": "applicant",
+   "label": "Correct my details",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantCorrectionsScreen",
+   "screenComponent": "ApplicantCorrectionsScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantPreferencesPage.tsx",
+   "component": "ApplicantPreferencesPage",
+   "path": "/applicant/preferences",
+   "portal": "applicant",
+   "label": "How we contact me",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantPreferencesScreen",
+   "screenComponent": "ApplicantPreferencesScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantSupportPage.tsx",
+   "component": "ApplicantSupportPage",
+   "path": "/applicant/support",
+   "portal": "applicant",
+   "label": "Help",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantSupportScreen",
+   "screenComponent": "ApplicantSupportScreen"
+  },
+  {
+   "file": "pages/applicant/ApplicantWithdrawPage.tsx",
+   "component": "ApplicantWithdrawPage",
+   "path": "/applicant/withdraw",
+   "portal": "applicant",
+   "label": "Withdraw",
+   "nav": false,
+   "roles": [],
+   "screen": "components/portal/b2applicant/ApplicantWithdrawScreen",
+   "screenComponent": "ApplicantWithdrawScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsJourneyHubPage.tsx",
+   "component": "AdmissionsJourneyHubPage",
+   "path": "/admin/admissions-journey-desk",
+   "portal": "admin",
+   "label": "Admissions journey desk",
+   "nav": true,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsJourneyHubScreen",
+   "screenComponent": "AdmissionsJourneyHubScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsInfoRequestsPage.tsx",
+   "component": "AdmissionsInfoRequestsPage",
+   "path": "/admin/admissions-info-requests",
+   "portal": "admin",
+   "label": "Information requests",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsInfoRequestsScreen",
+   "screenComponent": "AdmissionsInfoRequestsScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsOffersPage.tsx",
+   "component": "AdmissionsOffersPage",
+   "path": "/admin/admissions-offers",
+   "portal": "admin",
+   "label": "Offers of admission",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsOffersScreen",
+   "screenComponent": "AdmissionsOffersScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsCapacityPage.tsx",
+   "component": "AdmissionsCapacityPage",
+   "path": "/admin/admissions-capacity",
+   "portal": "admin",
+   "label": "Intake capacity",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsCapacityScreen",
+   "screenComponent": "AdmissionsCapacityScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsAppealsPage.tsx",
+   "component": "AdmissionsAppealsPage",
+   "path": "/admin/admissions-appeals",
+   "portal": "admin",
+   "label": "Admission appeals",
+   "nav": false,
+   "roles": [
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsAppealsScreen",
+   "screenComponent": "AdmissionsAppealsScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsCorrectionsPage.tsx",
+   "component": "AdmissionsCorrectionsPage",
+   "path": "/admin/admissions-corrections",
+   "portal": "admin",
+   "label": "Correction requests",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsCorrectionsScreen",
+   "screenComponent": "AdmissionsCorrectionsScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsSupportDeskPage.tsx",
+   "component": "AdmissionsSupportDeskPage",
+   "path": "/admin/admissions-support",
+   "portal": "admin",
+   "label": "Applicant help desk",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsSupportDeskScreen",
+   "screenComponent": "AdmissionsSupportDeskScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsRetentionPage.tsx",
+   "component": "AdmissionsRetentionPage",
+   "path": "/admin/admissions-retention",
+   "portal": "admin",
+   "label": "Record retention",
+   "nav": false,
+   "roles": [
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsRetentionScreen",
+   "screenComponent": "AdmissionsRetentionScreen"
+  },
+  {
+   "file": "pages/admin/AdmissionsOverviewPage.tsx",
+   "component": "AdmissionsOverviewPage",
+   "path": "/admin/admissions-overview",
+   "portal": "admin",
+   "label": "Admissions overview",
+   "nav": false,
+   "roles": [
+    "ADMISSIONS_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2applicant/AdmissionsOverviewScreen",
+   "screenComponent": "AdmissionsOverviewScreen"
+  }
+ ],
+ "tests": [
+  "tests/b2-applicant-rules.test.ts"
+ ]
+}

@@ -1,0 +1,139 @@
+// B3 executive (Principal and Deputy) — new models, prefix Gov. Plain String references; no relations to older models.
+
+model GovIntakeTarget {
+  id          String   @id @default(cuid())
+  programmeKey String  @default("ALL") // a programme id, or ALL for the whole institution
+  year        Int
+  metric      String   // applications | offers | acceptances | enrolments
+  target      Int
+  note        String?
+  setById     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@unique([programmeKey, year, metric])
+  @@index([year])
+}
+
+model GovBudgetThreshold {
+  id          String   @id @default(cuid())
+  department  String   @default("ALL") // a department name, or ALL
+  warnPercent Int      @default(80)
+  criticalPercent Int  @default(100)
+  underPercent Int     @default(30)   // flagged as under-spent once the period is mostly gone
+  setById     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@unique([department])
+}
+
+model GovRiskRecord {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   // regulatory | financial | academic | operational | reputational | safety | technology
+  likelihood  Int      // 1..5
+  impact      Int      // 1..5
+  score       Int      // likelihood x impact
+  ownerId     String
+  mitigation  String?
+  status      String   @default("open") // open | treating | accepted | closed
+  reviewDate  DateTime
+  lastReviewedAt DateTime?
+  legacyRiskId String? // RiskRegisterEntry this record adopted
+  createdById String
+  closedAt    DateTime?
+  closeNote   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  changes     GovRiskScoreChange[]
+  actions     GovRiskAction[]
+  @@index([status])
+  @@index([ownerId])
+  @@index([reviewDate])
+}
+
+model GovRiskScoreChange {
+  id          String   @id @default(cuid())
+  riskId      String
+  risk        GovRiskRecord @relation(fields: [riskId], references: [id], onDelete: Cascade)
+  fromScore   Int?
+  toScore     Int
+  likelihood  Int
+  impact      Int
+  reason      String
+  byId        String
+  createdAt   DateTime @default(now())
+  @@index([riskId, createdAt])
+}
+
+model GovRiskAction {
+  id          String   @id @default(cuid())
+  riskId      String
+  risk        GovRiskRecord @relation(fields: [riskId], references: [id], onDelete: Cascade)
+  title       String
+  detail      String?
+  ownerId     String
+  dueDate     DateTime
+  status      String   @default("open") // open | done | cancelled
+  doneAt      DateTime?
+  outcome     String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, dueDate])
+  @@index([ownerId])
+}
+
+model GovIncidentRecord {
+  id          String   @id @default(cuid())
+  ref         String   @unique
+  title       String
+  description String
+  category    String   // academic | safety | security | data | conduct | facilities | other
+  severity    String   // low | medium | high | critical
+  status      String   @default("reported") // reported | escalated | investigating | resolved
+  occurredAt  DateTime
+  reportedById String
+  riskId      String?
+  escalatedAt DateTime?
+  escalatedById String?
+  resolvedAt  DateTime?
+  resolvedById String?
+  resolution  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  steps       GovIncidentStep[]
+  @@index([status, severity])
+  @@index([riskId])
+}
+
+model GovIncidentStep {
+  id          String   @id @default(cuid())
+  incidentId  String
+  incident    GovIncidentRecord @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  action      String   // reported | escalated | note | linked | resolved
+  note        String?
+  byId        String
+  createdAt   DateTime @default(now())
+  @@index([incidentId, createdAt])
+}
+
+model GovTrainingPlanItem {
+  id          String   @id @default(cuid())
+  staffUserId String
+  department  String?
+  title       String
+  theme       String   // leadership | pedagogy | assessment | digital | compliance | technical | wellbeing
+  source      String   @default("appraisal") // appraisal | cpd_gap | strategic | request
+  ownerId     String
+  status      String   @default("planned") // planned | in_progress | done | cancelled
+  dueDate     DateTime
+  completedAt DateTime?
+  note        String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([staffUserId])
+  @@index([status, dueDate])
+  @@index([theme])
+}

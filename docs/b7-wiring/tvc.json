@@ -1,0 +1,95 @@
+{
+ "area": "tvc",
+ "backend": [
+  {
+   "file": "routes/registry-b7-tvc.ts",
+   "export": "registryB7TvcRouter",
+   "mount": "/api/registry-b7-tvc"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B7AssessmentBodiesDeskPage.tsx",
+   "component": "B7AssessmentBodiesDeskPage",
+   "path": "/admin/assessment-bodies-desk",
+   "portal": "admin",
+   "label": "Candidates and assessors",
+   "nav": true,
+   "screen": "components/portal/b7tvc/AssessmentBodiesDeskScreen",
+   "screenComponent": "AssessmentBodiesDeskScreen",
+   "roles": [
+    "EXAMINATION_OFFICER",
+    "REGISTRAR",
+    "PROGRAMME_COORDINATOR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "DEPARTMENT_HEAD",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/admin/B7OdelStandardsDeskPage.tsx",
+   "component": "B7OdelStandardsDeskPage",
+   "path": "/admin/odel-standards-desk",
+   "portal": "admin",
+   "label": "ODeL monitoring and TVETS 05",
+   "nav": true,
+   "screen": "components/portal/b7tvc/OdelStandardsDeskScreen",
+   "screenComponent": "OdelStandardsDeskScreen",
+   "roles": [
+    "QA_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "REGISTRAR",
+    "REGULATORY_INSPECTOR",
+    "BOARD_MEMBER",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/admin/B7FinanceAccessDeskPage.tsx",
+   "component": "B7FinanceAccessDeskPage",
+   "path": "/admin/finance-access-desk",
+   "portal": "admin",
+   "label": "Fee-based access policy",
+   "nav": true,
+   "screen": "components/portal/b7tvc/FinanceAccessDeskScreen",
+   "screenComponent": "FinanceAccessDeskScreen",
+   "roles": [
+    "FINANCE_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/admin/B7OfficialTimetableDeskPage.tsx",
+   "component": "B7OfficialTimetableDeskPage",
+   "path": "/admin/official-timetable-desk",
+   "portal": "admin",
+   "label": "Official timetable",
+   "nav": true,
+   "screen": "components/portal/b7tvc/OfficialTimetableDeskScreen",
+   "screenComponent": "OfficialTimetableDeskScreen",
+   "roles": [
+    "REGISTRAR",
+    "PROGRAMME_COORDINATOR",
+    "DEPARTMENT_HEAD",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "SUPER_ADMIN"
+   ]
+  }
+ ]
+}

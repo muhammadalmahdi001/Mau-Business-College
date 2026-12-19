@@ -1,0 +1,14 @@
+// A66 — Support queue and feedback (admin).
+import PortalShell from "../../components/portal/PortalShell";
+import { SupportQueueDesk66 } from "../../components/portal/g66/Desks66";
+import { useCurrentUserName } from "../../lib/api";
+import { adminLinks as links } from "./adminLinks";
+
+export default function AdminSupportQueueDesk66Page() {
+  const userName = useCurrentUserName();
+  return (
+    <PortalShell role="Administration" links={links} userName={userName}>
+      <SupportQueueDesk66 />
+    </PortalShell>
+  );
+}

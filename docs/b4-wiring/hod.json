@@ -1,0 +1,33 @@
+{
+ "area": "hod",
+ "backend": [
+  {
+   "file": "routes/registry-b4-hod.ts",
+   "export": "registryB4HodRouter",
+   "mount": "/api/registry-b4-hod"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B4ResourceRequestsPage.tsx",
+   "component": "B4ResourceRequestsPage",
+   "path": "/admin/programme-resource-requests",
+   "portal": "admin",
+   "label": "Programme resource requests",
+   "nav": true,
+   "roles": [
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b4hod/ResourceRequestsScreen",
+   "screenComponent": "ResourceRequestsScreen"
+  }
+ ]
+}

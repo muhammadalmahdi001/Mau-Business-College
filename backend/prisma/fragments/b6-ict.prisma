@@ -1,0 +1,90 @@
+// B6 ICT: ICT-012 TLS/domain checks, ICT-017 patch tracking, ICT-021 secret rotation reminders, IAM-030 inactive accounts, IAM-032 compromised-account response.
+model B6Domain {
+  id          String   @id @default(cuid())
+  host        String   @unique
+  purpose     String
+  port        Int      @default(443)
+  ownerId     String
+  active      Boolean  @default(true)
+  warnDays    Int      @default(30)
+  createdAt   DateTime @default(now())
+}
+
+model B6TlsCheck {
+  id          String   @id @default(cuid())
+  domainId    String
+  checkedAt   DateTime @default(now())
+  ok          Boolean
+  protocol    String?
+  issuer      String?
+  subject     String?
+  validFrom   DateTime?
+  validTo     DateTime?
+  daysLeft    Int?
+  hostMatches Boolean?
+  error       String?
+  @@index([domainId, checkedAt])
+}
+
+model B6Patch {
+  id          String   @id @default(cuid())
+  component   String
+  kind        String   // npm | os | runtime | database | container | other
+  installed   String
+  fixedIn     String?
+  severity    String   // low | medium | high | critical
+  advisory    String?
+  found       DateTime @default(now())
+  dueAt       DateTime
+  status      String   @default("open") // open | scheduled | applied | accepted_risk | not_affected
+  ownerId     String?
+  note        String?
+  appliedAt   DateTime?
+  decidedById String?
+  createdAt   DateTime @default(now())
+  @@index([status, dueAt])
+}
+
+model B6SecretRecord {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  kind        String   // jwt_signing | database | smtp | sms_gateway | api_key | payment | other
+  location    String   // where it lives (never the value)
+  ownerId     String
+  rotateEveryDays Int
+  lastRotatedAt DateTime
+  rotationNote String?
+  status      String   @default("active") // active | retired
+  createdAt   DateTime @default(now())
+}
+
+model B6InactiveSweep {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  thresholdDays Int
+  candidates  Json     // [{ userId, email, role, lastSeen, daysIdle }]
+  status      String   @default("proposed") // proposed | approved | executed | cancelled
+  createdById String
+  decidedById String?
+  decidedAt   DateTime?
+  executedAt  DateTime?
+  disabledCount Int    @default(0)
+  skipped     Json     @default("[]")
+  createdAt   DateTime @default(now())
+}
+
+model B6CompromiseCase {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  userId      String
+  reason      String
+  suspectedBy String
+  status      String   @default("open") // open | contained | recovered | closed
+  steps       Json     @default("[]") // [{ id, doneAt, doneById, note }]
+  openedById  String
+  openedAt    DateTime @default(now())
+  closedAt    DateTime?
+  closedById  String?
+  lessons     String?
+  @@index([status])
+}

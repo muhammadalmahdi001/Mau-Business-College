@@ -1,0 +1,4477 @@
+{
+ "calls": 1171,
+ "unresolved": 77,
+ "reachable_files": 1432,
+ "wired": {
+  "GET /api/me/dashboard": [
+   "pages/student/StudentDashboard.tsx"
+  ],
+  "GET /api/scorm/lesson/:p": [
+   "components/ScormPlayer.tsx"
+  ],
+  "GET /api/scorm/attempts/:p": [
+   "components/ScormPlayer.tsx"
+  ],
+  "GET /api/course-reports/templates": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "GET /api/course-reports/catalogue": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "GET /api/course-reports/:p": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "POST /api/course-reports/templates": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "POST /api/reports/subscriptions": [
+   "components/CourseReportsPanel.tsx",
+   "pages/admin/AdminReports.tsx"
+  ],
+  "GET /api/course-reports/templates/:p/run": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "DELETE /api/course-reports/templates/:p": [
+   "components/CourseReportsPanel.tsx"
+  ],
+  "GET /api/courses/catalogue/browse": [
+   "pages/student/StudentCourseRegistration.tsx"
+  ],
+  "GET /api/registry-acc42/text-presentation": [
+   "components/TextPresentationPanel.tsx",
+   "lib/textPresentation.ts"
+  ],
+  "PUT /api/registry-acc42/text-presentation": [
+   "components/TextPresentationPanel.tsx"
+  ],
+  "GET /api/registry-acc42/text-presentation/preset/:p": [
+   "components/TextPresentationPanel.tsx"
+  ],
+  "DELETE /api/registry-acc42/text-presentation": [
+   "components/TextPresentationPanel.tsx"
+  ],
+  "GET /api/forums/course/:p": [
+   "components/CourseForum.tsx"
+  ],
+  "POST /api/forums": [
+   "components/CourseForum.tsx"
+  ],
+  "DELETE /api/forums/posts/:p": [
+   "components/CourseForum.tsx"
+  ],
+  "POST /api/lms/forums/:p/subscribe": [
+   "components/CourseForum.tsx"
+  ],
+  "POST /api/forums/posts": [
+   "components/CourseForum.tsx"
+  ],
+  "GET /api/courses/admin/manager-options": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "PATCH /api/courses/:p": [
+   "components/CourseLifecyclePanel.tsx",
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/courses/:p/history": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "GET /api/courses/:p/audit": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "PATCH /api/courses/:p/template": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "DELETE /api/courses/:p/co-trainers/:p": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "PATCH /api/courses/:p/manager": [
+   "components/CourseLifecyclePanel.tsx"
+  ],
+  "GET /api/registry-lms38/public-config": [
+   "components/PlatformChrome.tsx"
+  ],
+  "GET /api/registry-lms38/accessibility": [
+   "components/PlatformChrome.tsx"
+  ],
+  "GET /api/exams/calendar/mine": [
+   "components/ExamCalendarPanel.tsx"
+  ],
+  "GET /api/registry-acc42/lessons/:p/alternatives": [
+   "components/AccessibleVideo.tsx"
+  ],
+  "GET /api/registry-acc42/issues/mine": [
+   "components/ReportAccessibilityIssue.tsx"
+  ],
+  "POST /api/registry-acc42/issues": [
+   "components/ReportAccessibilityIssue.tsx"
+  ],
+  "GET /api/curriculum-reports/programmes/:p/coverage": [
+   "components/CurriculumCoverage.tsx"
+  ],
+  "GET /api/curriculum-reports/programmes/:p/competency-completion": [
+   "components/CurriculumCoverage.tsx"
+  ],
+  "GET /api/curriculum-reports/programmes/:p/evidence-sufficiency": [
+   "components/CurriculumCoverage.tsx"
+  ],
+  "GET /api/curriculum-reports/units/:p/outcome-attainment": [
+   "components/CurriculumCoverage.tsx"
+  ],
+  "PATCH /api/curriculum/units/:p": [
+   "components/CurriculumTools.tsx",
+   "pages/admin/AdminCurriculum.tsx"
+  ],
+  "GET /api/curriculum/units/:p/impact": [
+   "components/CurriculumTools.tsx"
+  ],
+  "GET /api/curriculum/programmes/:p/versions": [
+   "components/CurriculumTools.tsx"
+  ],
+  "GET /api/curriculum/programmes/:p/versions/diff": [
+   "components/CurriculumTools.tsx"
+  ],
+  "GET /api/workflows/instances": [
+   "components/CurriculumTools.tsx",
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "GET /api/workflows/definitions": [
+   "components/CurriculumTools.tsx",
+   "pages/admin/AdminDecisionCentre.tsx",
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "POST /api/curriculum/programmes/:p/route-for-approval": [
+   "components/CurriculumTools.tsx"
+  ],
+  "GET /api/library/bookmarks/mine": [
+   "components/SavedResourcesPanel.tsx",
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/library/bookmarks/:p": [
+   "components/SavedResourcesPanel.tsx",
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "DELETE /api/library/bookmarks/:p": [
+   "components/SavedResourcesPanel.tsx",
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/quality-reviews/subjects": [
+   "components/SubjectPicker.tsx"
+  ],
+  "GET /api/quizzes/:p/marking-queue": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "PUT /api/quizzes/:p/submissions/:p/marks": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/:p/attempts": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/:p/extensions": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/:p/eligible-students": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "PUT /api/quizzes/:p/extensions/:p": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "DELETE /api/quizzes/:p/extensions/:p": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/:p/reports": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "PATCH /api/quizzes/reports/:p": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "POST /api/quizzes/:p/results/publish": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "POST /api/quizzes/:p/results/unpublish": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "POST /api/quizzes/bank/:p/import": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/bank/:p/export.csv": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "POST /api/quizzes/:p/regrade": [
+   "components/quiz/QuizManagePanels.tsx",
+   "pages/trainer/TrainerQuizDesk.tsx"
+  ],
+  "GET /api/quizzes/:p/audit-log": [
+   "components/quiz/QuizManagePanels.tsx"
+  ],
+  "GET /api/quizzes/questions/:p/versions": [
+   "components/quiz/QuizManagePanels.tsx",
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes/questions/:p/restore-version": [
+   "components/quiz/QuizManagePanels.tsx",
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/registry-sup37/tickets/:p/attachments": [
+   "components/support/TicketAttachments.tsx"
+  ],
+  "POST /api/registry-sup37/tickets/:p/attachments": [
+   "components/support/TicketAttachments.tsx"
+  ],
+  "GET /api/registry-sup37/attachments/:p/download": [
+   "components/support/TicketAttachments.tsx"
+  ],
+  "DELETE /api/registry-sup37/attachments/:p": [
+   "components/support/TicketAttachments.tsx"
+  ],
+  "GET /api/registry-live43/sessions/:p/whiteboard": [
+   "components/live/WhiteboardCanvas.tsx"
+  ],
+  "POST /api/registry-live43/sessions/:p/whiteboard": [
+   "components/live/WhiteboardCanvas.tsx"
+  ],
+  "GET /api/lms/lessons/:p/meta": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "GET /api/lms/lessons/:p/attachments": [
+   "components/lesson/StudentLessonTools.tsx",
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "GET /api/lms/lessons/:p/reviews": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/lms/lessons/:p/attachments": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/lms/attachments/:p/replace": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "PATCH /api/lms/attachments/:p": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "DELETE /api/lms/attachments/:p": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "PATCH /api/lms/lessons/:p/meta": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "PATCH /api/lms/lessons/:p/schedule": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/lms/lessons/:p/notify-change": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/lms/templates": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/lms/lessons/:p/reviews": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "PATCH /api/lms/reviews/:p/resolve": [
+   "components/lesson/TrainerLessonExtras.tsx"
+  ],
+  "POST /api/content/course/:p/link-check": [
+   "components/lesson/LessonLinkCheck.tsx"
+  ],
+  "GET /api/content/courses/:p/sequencing": [
+   "components/lesson/LessonSequencingPanel.tsx"
+  ],
+  "PUT /api/content/courses/:p/sequencing": [
+   "components/lesson/LessonSequencingPanel.tsx"
+  ],
+  "GET /api/lms/lessons/:p/notes": [
+   "components/lesson/StudentLessonTools.tsx"
+  ],
+  "POST /api/lms/lessons/:p/view": [
+   "components/lesson/StudentLessonTools.tsx"
+  ],
+  "GET /api/lms/lessons/:p/state": [
+   "components/lesson/StudentLessonTools.tsx"
+  ],
+  "POST /api/lms/lessons/:p/bookmark": [
+   "components/lesson/StudentLessonTools.tsx",
+   "pages/student/StudentLearning.tsx"
+  ],
+  "POST /api/lms/lessons/:p/notes": [
+   "components/lesson/StudentLessonTools.tsx"
+  ],
+  "PATCH /api/lms/notes/:p": [
+   "components/lesson/StudentLessonTools.tsx",
+   "pages/student/StudentLearning.tsx"
+  ],
+  "DELETE /api/lms/notes/:p": [
+   "components/lesson/StudentLessonTools.tsx",
+   "pages/student/StudentLearning.tsx"
+  ],
+  "POST /api/lms/attachments/:p/download": [
+   "components/lesson/StudentLessonTools.tsx"
+  ],
+  "GET /api/me/whoami": [
+   "components/portal/ui62.tsx",
+   "lib/api.ts",
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/registry-live43/sessions/:p/breakouts/my-link": [
+   "components/portal/LiveClassRoom.tsx"
+  ],
+  "GET /api/registry-live43/session-files/:p": [
+   "components/portal/LiveClassRoom.tsx"
+  ],
+  "GET /api/media/:p/url": [
+   "components/portal/LiveClassRoom.tsx",
+   "pages/student/StudentLiveCompanion.tsx"
+  ],
+  "POST /api/registry-gam41/points/sync": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "GET /api/registry-gam41/points/summary": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "GET /api/registry-gam41/streak": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "GET /api/registry-gam41/challenges": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "GET /api/registry-gam41/celebrations": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "POST /api/registry-gam41/celebrations/seen": [
+   "components/portal/GrowthPanel.tsx"
+  ],
+  "GET /api/registry-ux40/tips": [
+   "components/portal/ProductTip.tsx"
+  ],
+  "POST /api/registry-ux40/tips/seen": [
+   "components/portal/ProductTip.tsx"
+  ],
+  "GET /api/notices/active": [
+   "components/portal/NoticeBanner.tsx"
+  ],
+  "GET /api/notifications/mine/unread-count": [
+   "components/portal/HeaderTools.tsx"
+  ],
+  "GET /api/notifications/mine": [
+   "components/portal/HeaderTools.tsx",
+   "pages/admin/AdminNotifications.tsx"
+  ],
+  "POST /api/notifications/mine/read-all": [
+   "components/portal/HeaderTools.tsx",
+   "pages/NotificationCentre.tsx"
+  ],
+  "GET /api/search": [
+   "components/portal/HeaderTools.tsx"
+  ],
+  "GET /api/search/suggest": [
+   "components/portal/HeaderTools.tsx"
+  ],
+  "GET /api/support-workflow/tickets/:p/referrals": [
+   "components/portal/TicketWorkflowActions.tsx"
+  ],
+  "GET /api/support-workflow/tickets/:p/audit": [
+   "components/portal/TicketWorkflowActions.tsx"
+  ],
+  "GET /api/quality-evidence": [
+   "components/portal/QualityEvidencePanel.tsx"
+  ],
+  "POST /api/quality-evidence": [
+   "components/portal/QualityEvidencePanel.tsx"
+  ],
+  "DELETE /api/quality-evidence/:p": [
+   "components/portal/QualityEvidencePanel.tsx"
+  ],
+  "GET /api/trainer-self/course-options": [
+   "components/portal/CourseFiles.tsx",
+   "components/portal/MessageStudio.tsx",
+   "components/portal/TrainerPickers.tsx"
+  ],
+  "GET /api/courses": [
+   "components/portal/CourseFiles.tsx",
+   "components/portal/MessageStudio.tsx"
+  ],
+  "GET /api/peer-review/moderation/queue": [
+   "components/portal/PeerReviewModeration.tsx"
+  ],
+  "POST /api/peer-review/:p/moderate": [
+   "components/portal/PeerReviewModeration.tsx"
+  ],
+  "GET /api/self/consents": [
+   "components/portal/ConsentPanel.tsx"
+  ],
+  "PUT /api/self/consents": [
+   "components/portal/ConsentPanel.tsx"
+  ],
+  "GET /api/registry-ana41/participation/:p": [
+   "components/portal/AnalyticsFeaturesPanel.tsx"
+  ],
+  "GET /api/registry-ana41/engagement/:p": [
+   "components/portal/AnalyticsFeaturesPanel.tsx"
+  ],
+  "GET /api/registry-ana41/interventions": [
+   "components/portal/AnalyticsFeaturesPanel.tsx"
+  ],
+  "GET /api/users": [
+   "components/portal/ui58.tsx",
+   "pages/admin/AdminUsers.tsx"
+  ],
+  "GET /api/dashboard-widgets": [
+   "components/portal/StudentDashboardWidgets.tsx"
+  ],
+  "PUT /api/dashboard-widgets/preferences": [
+   "components/portal/StudentDashboardWidgets.tsx"
+  ],
+  "POST /api/dashboard-widgets/announcements/:p/read": [
+   "components/portal/StudentDashboardWidgets.tsx"
+  ],
+  "GET /api/support-kb/bridge/status": [
+   "components/portal/SupportKbAdmin.tsx"
+  ],
+  "GET /api/support-kb/manage": [
+   "components/portal/SupportKbAdmin.tsx"
+  ],
+  "POST /api/support-kb/manage": [
+   "components/portal/SupportKbAdmin.tsx"
+  ],
+  "DELETE /api/support-kb/manage/:p": [
+   "components/portal/SupportKbAdmin.tsx"
+  ],
+  "GET /api/admin-overview": [
+   "components/portal/LmsAtAGlance.tsx",
+   "pages/admin/AdminDashboard.tsx"
+  ],
+  "POST /api/integration/v1/outbox/:p/requeue": [
+   "components/portal/LmsAtAGlance.tsx"
+  ],
+  "GET /api/support-kb/search": [
+   "components/portal/SupportKbSearch.tsx"
+  ],
+  "GET /api/support-kb/articles/:p": [
+   "components/portal/SupportKbSearch.tsx"
+  ],
+  "POST /api/support-kb/articles/:p/feedback": [
+   "components/portal/SupportKbSearch.tsx"
+  ],
+  "GET /api/registry-ux40/announcements": [
+   "components/portal/LiveAnnouncer.tsx"
+  ],
+  "GET /api/at-risk": [
+   "components/portal/AtRiskPanel.tsx"
+  ],
+  "POST /api/at-risk/notify": [
+   "components/portal/AtRiskPanel.tsx"
+  ],
+  "POST /api/self/ai-feedback": [
+   "components/portal/AiFeedback.tsx"
+  ],
+  "GET /api/ops/security-config": [
+   "components/portal/SecurityConfigPanels.tsx"
+  ],
+  "GET /api/ops/retention-schedule": [
+   "components/portal/SecurityConfigPanels.tsx"
+  ],
+  "POST /api/registry-ux40/feedback": [
+   "components/portal/FeedbackWidget.tsx"
+  ],
+  "GET /api/registry-ux40/onboarding-prompt": [
+   "components/portal/OnboardingPrompt.tsx"
+  ],
+  "POST /api/registry-ux40/onboarding-prompt/dismiss": [
+   "components/portal/OnboardingPrompt.tsx"
+  ],
+  "GET /api/trainer-self/roster/:p": [
+   "components/portal/TrainerPickers.tsx",
+   "pages/trainer/TrainerAttendance.tsx",
+   "pages/trainer/TrainerGradebook.tsx",
+   "pages/trainer/TrainerRoster.tsx"
+  ],
+  "GET /api/registry-wel41/difficulty/categories": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "GET /api/registry-wel41/guides": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "GET /api/registry-wel41/difficulty/mine": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "POST /api/registry-wel41/difficulty": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "GET /api/registry-wel41/guides/:p": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "POST /api/registry-wel41/guides/:p/step": [
+   "components/portal/SupportHubPanel.tsx"
+  ],
+  "POST /api/registry-port41/shares": [
+   "components/portal/PortfolioSharing.tsx"
+  ],
+  "GET /api/office-hours/mine": [
+   "components/portal/OfficeHourBookings.tsx"
+  ],
+  "GET /api/office-hours/availability/:p": [
+   "components/portal/OfficeHourBookings.tsx"
+  ],
+  "POST /api/office-hours/book": [
+   "components/portal/OfficeHourBookings.tsx"
+  ],
+  "POST /api/office-hours/:p/cancel": [
+   "components/portal/OfficeHourBookings.tsx"
+  ],
+  "GET /api/office-hours/trainer": [
+   "components/portal/OfficeHourBookings.tsx"
+  ],
+  "GET /api/registry-apl40/clarification/mine": [
+   "components/portal/AppealTools.tsx"
+  ],
+  "GET /api/exams/available/mine": [
+   "components/portal/AppealTools.tsx",
+   "pages/student/StudentAppeals.tsx",
+   "pages/student/StudentExams.tsx"
+  ],
+  "GET /api/registry-apl40/eligibility/assessment/:p": [
+   "components/portal/AppealTools.tsx"
+  ],
+  "POST /api/registry-apl40/clarification": [
+   "components/portal/AppealTools.tsx"
+  ],
+  "GET /api/support-workflow/notices": [
+   "components/portal/SupportNoticesBanner.tsx",
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "GET /api/registry-apl40/cases/:p/suggest": [
+   "components/portal/AppealCasePanel.tsx"
+  ],
+  "POST /api/ai/practice": [
+   "components/portal/AiPracticePanel.tsx"
+  ],
+  "GET /api/live-ops/:p/cohosts": [
+   "components/portal/LiveSessionOpsPanel.tsx"
+  ],
+  "GET /api/live-ops/:p/hands": [
+   "components/portal/LiveSessionOpsPanel.tsx"
+  ],
+  "GET /api/live-ops/:p/recording/policy": [
+   "components/portal/LiveSessionOpsPanel.tsx"
+  ],
+  "GET /api/live-ops/:p/changes": [
+   "components/portal/LiveSessionOpsPanel.tsx"
+  ],
+  "GET /api/registry-ux40/help": [
+   "components/portal/ContextualHelpDrawer.tsx"
+  ],
+  "GET /api/registry-ux40/keyboard-map": [
+   "components/portal/ContextualHelpDrawer.tsx"
+  ],
+  "GET /api/security-events/suspicious": [
+   "components/portal/SuspiciousLoginsPanel.tsx"
+  ],
+  "POST /api/security-events/user/:p/revoke-sessions": [
+   "components/portal/SuspiciousLoginsPanel.tsx"
+  ],
+  "GET /api/registry-cal40/agenda": [
+   "components/portal/CalendarTools.tsx"
+  ],
+  "GET /api/registry-cal40/deadline-conflicts": [
+   "components/portal/CalendarTools.tsx"
+  ],
+  "POST /api/registry-b6-ict/compromise/:p/steps/:p": [
+   "components/portal/b6ict/CompromisePanel.tsx"
+  ],
+  "POST /api/registry-b4-dpr/notification-assessments": [
+   "components/portal/b4dpr/NotificationAssessmentScreen.tsx"
+  ],
+  "POST /api/registry-b7-qa/evidence/:p/verify": [
+   "components/portal/b7qa/EvidencePanel.tsx"
+  ],
+  "POST /api/registry-b6-dpr/basis/check-purpose": [
+   "components/portal/b6dpr/LawfulBasisPanel.tsx"
+  ],
+  "POST /api/registry-b6-dpr/dpia/screen": [
+   "components/portal/b6dpr/DpiaPanel.tsx"
+  ],
+  "POST /api/registry-b6-msg/comms/preview": [
+   "components/portal/b6msg/CommsDeskScreen.tsx"
+  ],
+  "POST /api/registry-b6-msg/college/threads": [
+   "components/portal/b6msg/CommsDeskScreen.tsx"
+  ],
+  "POST /api/registry-b6-msg/employer/threads": [
+   "components/portal/b6msg/MessagesInbox.tsx"
+  ],
+  "GET /api/registry-b6-alu/opportunities/:p/interested": [
+   "components/portal/b6alu/AlumniStaffScreen.tsx"
+  ],
+  "GET /api/registry-cnt43/lessons/:p/export": [
+   "components/portal/authoring/ReviewPanels.tsx"
+  ],
+  "GET /api/registry-cnt43/lessons/:p/print": [
+   "components/portal/authoring/ReviewPanels.tsx"
+  ],
+  "GET /api/registry-cnt43/courses/:p/export": [
+   "components/portal/authoring/ReviewPanels.tsx"
+  ],
+  "POST /api/registry-b2-applicant/me/messages/:p/read": [
+   "components/portal/b2applicant/ApplicantMessagesScreen.tsx"
+  ],
+  "GET /api/registry-extn44/assessment-templates/:p": [
+   "components/portal/custom/AssessmentTemplatesPanel.tsx"
+  ],
+  "GET /api/assignments/files/:p/url": [
+   "components/portal/asn64/LearnerPanels.tsx",
+   "lib/api.ts",
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/assignments/:p/groups": [
+   "components/portal/asn64/LearnerPanels.tsx",
+   "pages/student/StudentAssignments.tsx",
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/registry-dev44/sandbox/data": [
+   "components/portal/dev62/EnvPanels.tsx"
+  ],
+  "GET /api/registry-dev44/test-data/table": [
+   "components/portal/dev62/EnvPanels.tsx"
+  ],
+  "GET /api/registry-dev44/config-docs/markdown": [
+   "components/portal/dev62/EnvPanels.tsx"
+  ],
+  "GET /api/registry-dev44/runbooks/markdown": [
+   "components/portal/dev62/EnvPanels.tsx"
+  ],
+  "GET /api/registry-dev44/dependencies/table": [
+   "components/portal/dev62/SupplyPanels.tsx"
+  ],
+  "GET /api/registry-dev44/sbom": [
+   "components/portal/dev62/SupplyPanels.tsx"
+  ],
+  "GET /api/registry-dev44/migrations/rollback-script": [
+   "components/portal/dev62/ReleasePanels.tsx"
+  ],
+  "POST /api/registry-b7-tvc/timetable/keys": [
+   "components/portal/b7tvc/OfficialTimetableDeskScreen.tsx"
+  ],
+  "POST /api/registry-b7-tvc/access-policy/simulate": [
+   "components/portal/b7tvc/FinanceAccessDeskScreen.tsx"
+  ],
+  "GET /api/registry-b7-tvc/assessment-bodies/export": [
+   "components/portal/b7tvc/AssessmentBodiesDeskScreen.tsx"
+  ],
+  "POST /api/registry-b6-emp/team/members": [
+   "components/portal/b6emp/EmployerTeamScreen.tsx"
+  ],
+  "POST /api/registry-b3-governance/restricted/:p/open": [
+   "components/portal/b3governance/RestrictedReportsScreen.tsx"
+  ],
+  "POST /api/registry-b3-governance/boundary/check": [
+   "components/portal/b3governance/BoardReportsScreen.tsx"
+  ],
+  "GET /api/registry-col44/courses/:p/export/:p": [
+   "components/portal/forum62/TeachPanels.tsx"
+  ],
+  "GET /api/assignments/:p/submissions": [
+   "components/portal/com65/ComPanels.tsx"
+  ],
+  "POST /api/registry-b3-applicant/staff/comms/preview": [
+   "components/portal/b3applicant/CommsComposerScreen.tsx"
+  ],
+  "POST /api/registry-b3-applicant/me/applications/:p/check-upload": [
+   "components/portal/b3applicant/ApplicantRequirementsScreen.tsx"
+  ],
+  "POST /api/registry-b3-applicant/staff/notice/preview": [
+   "components/portal/b3applicant/NoticeAdminScreen.tsx"
+  ],
+  "GET /api/registry-b3-applicant/staff/audit-trail/:p/export": [
+   "components/portal/b3applicant/AuditTrailScreen.tsx"
+  ],
+  "POST /api/registry-b3-hr/routing/test": [
+   "components/portal/b3hr/GrievanceRoutingScreen.tsx"
+  ],
+  "POST /api/registry-b3-hr/doc-access/requests/:p/open/:p": [
+   "components/portal/b3hr/DocAccessScreen.tsx"
+  ],
+  "GET /api/portfolio-review/files/:p/url": [
+   "lib/api.ts"
+  ],
+  "GET /api/competency/evidence/files/:p/url": [
+   "lib/api.ts"
+  ],
+  "POST /api/xapi/statements": [
+   "lib/lesson-engagement.ts"
+  ],
+  "POST /api/learning-analytics/heartbeat": [
+   "lib/lesson-engagement.ts"
+  ],
+  "PUT /api/scorm/attempts/:p": [
+   "lib/scorm-api.ts"
+  ],
+  "POST /api/integration/v1/sso/assertion": [
+   "lib/virtualLab.ts"
+  ],
+  "GET /api/settings/public": [
+   "lib/publicSettings.ts",
+   "pages/Privacy.tsx"
+  ],
+  "GET /api/registry-ux40/cache-policy": [
+   "lib/apiCache.ts"
+  ],
+  "GET /api/content/offline-bundle/:p": [
+   "lib/offline-sync.ts"
+  ],
+  "POST /api/content/progress/sync": [
+   "lib/offline-sync.ts"
+  ],
+  "GET /api/registry-iam37/sso/providers": [
+   "pages/Login.tsx"
+  ],
+  "POST /api/registry-iam37/sso/callback": [
+   "pages/SsoCallback.tsx"
+  ],
+  "GET /api/credentials/verify-student/:p": [
+   "pages/VerifyStudent.tsx"
+  ],
+  "GET /api/credentials/verify/:p": [
+   "pages/Verify.tsx"
+  ],
+  "GET /api/notifications/history": [
+   "pages/NotificationCentre.tsx"
+  ],
+  "PATCH /api/notifications/:p/read": [
+   "pages/NotificationCentre.tsx",
+   "pages/admin/AdminNotifications.tsx"
+  ],
+  "POST /api/applications": [
+   "pages/Admissions.tsx"
+  ],
+  "POST /api/applications/:p/files": [
+   "pages/Admissions.tsx"
+  ],
+  "POST /api/applications/:p/documents": [
+   "pages/Admissions.tsx"
+  ],
+  "GET /api/credentials/transcripts/doc/:p": [
+   "pages/TranscriptView.tsx"
+  ],
+  "POST /api/complaints": [
+   "pages/Complaints.tsx"
+  ],
+  "GET /api/security-events/mine": [
+   "pages/AccountSecurity.tsx"
+  ],
+  "POST /api/auth/logout-all": [
+   "pages/AccountSecurity.tsx"
+  ],
+  "GET /api/registry-certificates/share/:p": [
+   "pages/SharedCertificate.tsx"
+  ],
+  "POST /api/auth/change-password": [
+   "pages/ChangePassword.tsx"
+  ],
+  "POST /api/rpl/apply": [
+   "pages/Rpl.tsx"
+  ],
+  "POST /api/registry-iam37/invitations/accept": [
+   "pages/AcceptInvitation.tsx"
+  ],
+  "GET /api/registry-dash40/guardian-summary": [
+   "pages/shared/RoleDashboardPage.tsx"
+  ],
+  "GET /api/registry-dash40/layout": [
+   "pages/shared/RoleDashboardPage.tsx"
+  ],
+  "GET /api/registry-srch41/history": [
+   "pages/shared/Search.tsx"
+  ],
+  "GET /api/registry-srch41/autocomplete": [
+   "pages/shared/Search.tsx"
+  ],
+  "GET /api/registry-srch41/search": [
+   "pages/shared/Search.tsx"
+  ],
+  "POST /api/registry-srch41/history/pause": [
+   "pages/shared/Search.tsx"
+  ],
+  "POST /api/registry-srch41/history/clear": [
+   "pages/shared/Search.tsx"
+  ],
+  "POST /api/registry-srch41/history/:p/remove": [
+   "pages/shared/Search.tsx"
+  ],
+  "GET /api/grade-ops/overrides": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/considerations": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/reopenings": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/reconcile/assessment/:p": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/borderline/:p": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/missing/:p": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/grade-ops/locks/:p/report": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "POST /api/grade-ops/imports/preview": [
+   "pages/admin/AdminGradeOps.tsx"
+  ],
+  "GET /api/registry-acc42/report": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "GET /api/registry-acc42/at/coverage": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "GET /api/registry-acc42/media-gaps": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "GET /api/registry-acc42/wcag/latest": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "POST /api/registry-acc42/issues/:p/move": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "POST /api/registry-acc42/wcag/run": [
+   "pages/admin/AdminAccessibilityOps.tsx"
+  ],
+  "GET /api/certificate-ops/templates": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/issue-requests": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/policy": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/badge-criteria": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/rules/:p": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/eligibility/:p/:p": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/certificate-ops/trail": [
+   "pages/admin/AdminCertificateOps.tsx"
+  ],
+  "GET /api/registry-rel41/rollouts": [
+   "pages/admin/AdminReleaseOps.tsx"
+  ],
+  "GET /api/registry-rel41/maintenance": [
+   "pages/admin/AdminReleaseOps.tsx"
+  ],
+  "GET /api/registry-rel41/dependencies": [
+   "pages/admin/AdminReleaseOps.tsx"
+  ],
+  "GET /api/registry-rel41/incident-rollbacks": [
+   "pages/admin/AdminReleaseOps.tsx"
+  ],
+  "GET /api/registry-rel41/audit/verify": [
+   "pages/admin/AdminReleaseOps.tsx"
+  ],
+  "GET /api/workflows/instances/mine-to-act": [
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "POST /api/workflows/definitions": [
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "PATCH /api/workflows/definitions/:p/active": [
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "POST /api/workflows/instances": [
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "POST /api/workflows/instances/:p/act": [
+   "pages/admin/AdminDecisionCentre.tsx",
+   "pages/admin/AdminWorkflows.tsx"
+  ],
+  "GET /api/research/projects": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "PATCH /api/research/projects/:p/supervisor": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/research/ethics-submissions/pending": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "PATCH /api/research/ethics-submissions/:p/decision": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/research/incubation": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "POST /api/research/incubation": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "PATCH /api/research/incubation/:p/stage": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/research/mentorships/project/:p": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "POST /api/research/mentorships": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/research/conferences": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "POST /api/research/conferences": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/research/grants": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "PATCH /api/research/grants/:p/decide": [
+   "pages/admin/AdminResearch.tsx"
+  ],
+  "GET /api/audit-packs/allowed": [
+   "pages/admin/AdminAuditPacks.tsx"
+  ],
+  "GET /api/audit-packs": [
+   "pages/admin/AdminAuditPacks.tsx"
+  ],
+  "POST /api/audit-packs": [
+   "pages/admin/AdminAuditPacks.tsx"
+  ],
+  "GET /api/audit-packs/:p/download": [
+   "pages/admin/AdminAuditPacks.tsx"
+  ],
+  "POST /api/audit-packs/:p/verify": [
+   "pages/admin/AdminAuditPacks.tsx"
+  ],
+  "GET /api/library": [
+   "pages/admin/AdminLibraryAdmin.tsx",
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "PATCH /api/library/:p": [
+   "pages/admin/AdminLibraryAdmin.tsx"
+  ],
+  "DELETE /api/library/:p": [
+   "pages/admin/AdminLibraryAdmin.tsx"
+  ],
+  "POST /api/library": [
+   "pages/admin/AdminLibraryAdmin.tsx"
+  ],
+  "POST /api/library/:p/grant-access": [
+   "pages/admin/AdminLibraryAdmin.tsx"
+  ],
+  "GET /api/security/failed-logins": [
+   "pages/admin/AdminSecurity.tsx"
+  ],
+  "GET /api/security/mfa-status": [
+   "pages/admin/AdminSecurity.tsx"
+  ],
+  "GET /api/security/api-keys": [
+   "pages/admin/AdminSecurity.tsx"
+  ],
+  "POST /api/security/api-keys": [
+   "pages/admin/AdminSecurity.tsx"
+  ],
+  "PATCH /api/security/api-keys/:p/revoke": [
+   "pages/admin/AdminSecurity.tsx"
+  ],
+  "GET /api/enrolment-requests": [
+   "pages/admin/AdminEnrolmentRequests.tsx"
+  ],
+  "POST /api/enrolment-requests/:p/decision": [
+   "pages/admin/AdminEnrolmentRequests.tsx"
+  ],
+  "POST /api/enrolment-requests": [
+   "pages/admin/AdminEnrolmentRequests.tsx"
+  ],
+  "GET /api/ai/governance/providers": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "GET /api/ai/governance/model-config": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "PATCH /api/ai/governance/model-config": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "GET /api/ai/governance/usage": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "GET /api/ai/governance/feature-catalog": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "GET /api/ai/governance/safety-log": [
+   "pages/admin/AdminAiGovernance.tsx"
+  ],
+  "GET /api/admin-overview/audit/facets": [
+   "pages/admin/AdminAuditLog.tsx"
+  ],
+  "GET /api/examiner/appointments": [
+   "pages/admin/AdminExaminers.tsx",
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "GET /api/examiner/queue": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "GET /api/examiner/terms": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "POST /api/examiner/appointments/:p/respond": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "GET /api/examiner/assessments/:p/paper": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "POST /api/examiner/assessments/:p/feedback": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "PATCH /api/examiner/reviews/:p/outcome": [
+   "pages/admin/ExaminerWorkspace.tsx"
+  ],
+  "GET /api/quality-reviews/people": [
+   "pages/admin/AdminCorrectiveActions.tsx",
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/compliance/corrective-actions": [
+   "pages/admin/AdminCorrectiveActions.tsx"
+  ],
+  "POST /api/compliance/corrective-actions": [
+   "pages/admin/AdminCorrectiveActions.tsx"
+  ],
+  "PATCH /api/compliance/corrective-actions/:p": [
+   "pages/admin/AdminCorrectiveActions.tsx"
+  ],
+  "GET /api/knowledge-base": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "GET /api/knowledge-base/sources": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "POST /api/knowledge-base": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "PATCH /api/knowledge-base/:p/approve": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "DELETE /api/knowledge-base/:p": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "POST /api/knowledge-base/sources": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "POST /api/knowledge-base/sources/:p/reindex": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "DELETE /api/knowledge-base/sources/:p": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "POST /api/knowledge-base/sources/search": [
+   "pages/admin/AdminKnowledgeBase.tsx"
+  ],
+  "GET /api/courses/admin/form-options": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "PATCH /api/courses/:p/trainer": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "DELETE /api/courses/:p": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses/:p/moodle-sync": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses/:p/request-approval": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses/approvals/:p/decision": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/courses/approvals/pending": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/courses/:p/catalogue": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses/:p/catalogue": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/courses/certificates/all": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "PATCH /api/courses/certificates/:p/revoke": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/courses/admin/retirement-candidates": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "POST /api/courses/admin/retire-due": [
+   "pages/admin/AdminCourses.tsx"
+  ],
+  "GET /api/trainers": [
+   "pages/admin/AdminTrainers.tsx"
+  ],
+  "GET /api/trainers/unlinked-users": [
+   "pages/admin/AdminTrainers.tsx"
+  ],
+  "POST /api/trainers": [
+   "pages/admin/AdminTrainers.tsx"
+  ],
+  "PATCH /api/trainers/:p": [
+   "pages/admin/AdminTrainers.tsx"
+  ],
+  "PATCH /api/trainers/:p/verify-licence": [
+   "pages/admin/AdminTrainers.tsx"
+  ],
+  "GET /api/access-review": [
+   "pages/admin/AdminAccessReview.tsx"
+  ],
+  "POST /api/access-review/:p/decision": [
+   "pages/admin/AdminAccessReview.tsx"
+  ],
+  "GET /api/access-review/export.csv": [
+   "pages/admin/AdminAccessReview.tsx"
+  ],
+  "GET /api/wellbeing/accommodations": [
+   "pages/admin/CounsellorQueue.tsx"
+  ],
+  "GET /api/wellbeing/counselling": [
+   "pages/admin/CounsellorQueue.tsx"
+  ],
+  "GET /api/wellbeing/referral-services": [
+   "pages/admin/CounsellorQueue.tsx"
+  ],
+  "GET /api/examiner/examiners": [
+   "pages/admin/AdminExaminers.tsx"
+  ],
+  "POST /api/examiner/appointments": [
+   "pages/admin/AdminExaminers.tsx"
+  ],
+  "POST /api/examiner/appointments/:p/revoke": [
+   "pages/admin/AdminExaminers.tsx"
+  ],
+  "GET /api/exam-ops/incidents": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/time-requests": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/result-holds": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/exports": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/policy": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/audit-trail/:p": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/incidents/:p/trail": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/exam-ops/security-review": [
+   "pages/admin/AdminExamOps.tsx"
+  ],
+  "GET /api/ledger/accounts": [
+   "pages/admin/AdminLedger.tsx"
+  ],
+  "GET /api/ledger/trial-balance": [
+   "pages/admin/AdminLedger.tsx"
+  ],
+  "POST /api/ledger/entries": [
+   "pages/admin/AdminLedger.tsx"
+  ],
+  "GET /api/ledger/export.csv": [
+   "pages/admin/AdminLedger.tsx"
+  ],
+  "GET /api/curriculum/programmes": [
+   "pages/admin/AdminCurriculum.tsx",
+   "pages/admin/AdminDepartments.tsx",
+   "pages/admin/AdminLearningPaths.tsx",
+   "pages/admin/AdminSemesters.tsx"
+  ],
+  "GET /api/complaints": [
+   "pages/admin/AdminComplaints.tsx"
+  ],
+  "PATCH /api/complaints/:p": [
+   "pages/admin/AdminComplaints.tsx"
+  ],
+  "GET /api/assignments/moderation/queue": [
+   "pages/admin/AdminAssignmentModeration.tsx"
+  ],
+  "GET /api/assignments/:p/moderation": [
+   "pages/admin/AdminAssignmentModeration.tsx",
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/assignments/submissions/:p": [
+   "pages/admin/AdminAssignmentModeration.tsx",
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "POST /api/assignments/submissions/:p/moderate": [
+   "pages/admin/AdminAssignmentModeration.tsx"
+  ],
+  "POST /api/ai/admin-assistant": [
+   "pages/admin/AdminAiAssistant.tsx"
+  ],
+  "POST /api/ai/generate-report": [
+   "pages/admin/AdminAiAssistant.tsx"
+  ],
+  "GET /api/command-centre": [
+   "pages/admin/AdminCommandCentre.tsx",
+   "pages/admin/AdminDecisionCentre.tsx"
+  ],
+  "GET /api/decisions": [
+   "pages/admin/AdminDecisionCentre.tsx"
+  ],
+  "POST /api/decisions": [
+   "pages/admin/AdminDecisionCentre.tsx"
+  ],
+  "PATCH /api/decisions/:p": [
+   "pages/admin/AdminDecisionCentre.tsx"
+  ],
+  "GET /api/content-admin/courses": [
+   "pages/admin/AdminContentCatalogue.tsx"
+  ],
+  "GET /api/content-admin/courses/:p/lessons": [
+   "pages/admin/AdminContentCatalogue.tsx"
+  ],
+  "POST /api/content-admin/lessons/:p/unpublish": [
+   "pages/admin/AdminContentCatalogue.tsx"
+  ],
+  "GET /api/analytics-compare/options": [
+   "pages/admin/AdminAnalyticsCompare.tsx"
+  ],
+  "GET /api/analytics-compare/access-log": [
+   "pages/admin/AdminAnalyticsCompare.tsx"
+  ],
+  "PUT /api/analytics-compare/thresholds": [
+   "pages/admin/AdminAnalyticsCompare.tsx"
+  ],
+  "GET /api/finance/accounts-receivable": [
+   "pages/admin/AdminReceivablePayable.tsx"
+  ],
+  "GET /api/procurement/accounts-payable": [
+   "pages/admin/AdminReceivablePayable.tsx"
+  ],
+  "PATCH /api/procurement/expenses/:p/pay": [
+   "pages/admin/AdminProcurement.tsx",
+   "pages/admin/AdminReceivablePayable.tsx"
+  ],
+  "GET /api/appeals": [
+   "pages/admin/AdminAppeals.tsx"
+  ],
+  "PATCH /api/appeals/:p/exam-decision": [
+   "pages/admin/AdminAppeals.tsx"
+  ],
+  "PATCH /api/appeals/:p/decision": [
+   "pages/admin/AdminAppeals.tsx"
+  ],
+  "GET /api/kuccps/export/intake": [
+   "pages/admin/AdminKuccps.tsx"
+  ],
+  "POST /api/kuccps/import/placement-results": [
+   "pages/admin/AdminKuccps.tsx"
+  ],
+  "GET /api/procurement/summary": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/procurement/expenses": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/procurement/assets": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "POST /api/procurement/expenses": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/procurement/suppliers": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/procurement/purchase-orders": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "POST /api/procurement/suppliers": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "POST /api/procurement/purchase-orders": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "PATCH /api/procurement/purchase-orders/:p/status": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/procurement/revenue-trend": [
+   "pages/admin/AdminProcurement.tsx"
+  ],
+  "GET /api/registry/qualification-register": [
+   "pages/admin/AdminQualificationRegister.tsx"
+  ],
+  "GET /api/registry/awarding-bodies": [
+   "pages/admin/AdminQualificationRegister.tsx"
+  ],
+  "POST /api/registry/awarding-bodies": [
+   "pages/admin/AdminQualificationRegister.tsx"
+  ],
+  "GET /api/access-scope/grants": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "GET /api/access-scope/review": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "GET /api/access-scope/denials": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "POST /api/access-scope/grants": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "GET /api/access-scope/effective/:p": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "POST /api/access-scope/grants/:p/approve": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "POST /api/access-scope/grants/:p/reject": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "DELETE /api/access-scope/grants/:p": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "POST /api/access-scope/review/:p": [
+   "pages/admin/AdminAccessScope.tsx"
+  ],
+  "POST /api/registry/record-changes": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/registry/academic-standing/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/registry/progression-rules/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "PUT /api/registry/progression-rules/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/registry/academic-history/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/credentials/transcripts/:p/history": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "POST /api/credentials/transcripts/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "POST /api/credentials/letters/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "POST /api/ai/registrar-assistant": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/registry/enrollment-verification/:p": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "POST /api/registry/programme-registration": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/registry/enrolment-options": [
+   "pages/admin/AdminRegistry.tsx"
+  ],
+  "GET /api/competency-map/competencies": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "GET /api/competency-map/competencies/:p": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "GET /api/competency-map/programmes/:p/export.csv": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "GET /api/competency-map/history": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "DELETE /api/competency-map/elements/:p": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "DELETE /api/competency-map/criteria/:p/assessments/:p": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "DELETE /api/competency-map/criteria/:p": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "DELETE /api/competency-map/assessors/:p": [
+   "pages/admin/AdminCompetencyMap.tsx"
+  ],
+  "GET /api/compliance": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "GET /api/compliance/policy-documents": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "POST /api/compliance/policy-documents": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "GET /api/compliance/institutional-records": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "POST /api/ai/qa-assistant": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "GET /api/compliance/status-counts": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "POST /api/compliance": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "PATCH /api/compliance/:p": [
+   "pages/admin/AdminCompliance.tsx"
+  ],
+  "GET /api/budgets": [
+   "pages/admin/AdminBudgets.tsx"
+  ],
+  "POST /api/budgets": [
+   "pages/admin/AdminBudgets.tsx"
+  ],
+  "PATCH /api/budgets/:p/submit": [
+   "pages/admin/AdminBudgets.tsx"
+  ],
+  "PATCH /api/budgets/:p/decide": [
+   "pages/admin/AdminBudgets.tsx"
+  ],
+  "GET /api/quality-reviews/evidence": [
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/quality-reviews": [
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/quality-reviews/dashboard": [
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/quality-reviews/kinds": [
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/quality-reviews/:p": [
+   "pages/admin/AdminQualityReviews.tsx"
+  ],
+  "GET /api/students": [
+   "pages/admin/AdminDashboard.tsx"
+  ],
+  "POST /api/role-permissions": [
+   "pages/admin/AdminRolePermissions.tsx"
+  ],
+  "DELETE /api/role-permissions/:p": [
+   "pages/admin/AdminRolePermissions.tsx"
+  ],
+  "GET /api/access-ops/expiring": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/access-ops/denials": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/access-ops/delegations": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/access-ops/changes": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/access-ops/emergency": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/access-ops/explain": [
+   "pages/admin/AdminAccessOps.tsx"
+  ],
+  "GET /api/support-workflow/workload": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "GET /api/support-workflow/sla": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "GET /api/support-workflow/referrals/mine": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "PUT /api/support-workflow/sla": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "POST /api/support-workflow/referrals/:p/decide": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "POST /api/support-workflow/notices": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "POST /api/support-workflow/notices/:p/retract": [
+   "pages/admin/AdminSupportWorkflow.tsx"
+  ],
+  "GET /api/governance/meetings": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "GET /api/governance/examination-board/flagged-results": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "POST /api/results-approval/course/:p/finalize": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "POST /api/governance/examination-board/ratify": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "POST /api/governance/academic-board/ratify-graduation": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "PATCH /api/governance/meetings/:p/minutes": [
+   "pages/admin/AdminGovernance.tsx"
+  ],
+  "GET /api/data-export/kinds": [
+   "pages/admin/AdminDataExport.tsx"
+  ],
+  "GET /api/integrity/cases": [
+   "pages/admin/AdminIntegrity.tsx"
+  ],
+  "GET /api/integrity/assignees": [
+   "pages/admin/AdminIntegrity.tsx"
+  ],
+  "PATCH /api/integrity/cases/:p/assign": [
+   "pages/admin/AdminIntegrity.tsx"
+  ],
+  "PATCH /api/integrity/cases/:p/decision": [
+   "pages/admin/AdminIntegrity.tsx"
+  ],
+  "GET /api/integrity/cases/:p/timeline": [
+   "pages/admin/AdminIntegrity.tsx"
+  ],
+  "GET /api/integrations/status": [
+   "pages/admin/AdminIntegrations.tsx"
+  ],
+  "GET /api/graduation/:p/clearance-history": [
+   "pages/admin/AdminGraduation.tsx"
+  ],
+  "GET /api/graduation/audit/:p": [
+   "pages/admin/AdminGraduation.tsx"
+  ],
+  "POST /api/graduation/:p/issue-clearance": [
+   "pages/admin/AdminGraduation.tsx"
+  ],
+  "GET /api/graduation/list/:p": [
+   "pages/admin/AdminGraduation.tsx"
+  ],
+  "GET /api/results-approval/pending": [
+   "pages/admin/AdminResultsApproval.tsx"
+  ],
+  "PATCH /api/results-approval/:p/advance": [
+   "pages/admin/AdminResultsApproval.tsx"
+  ],
+  "GET /api/exams/amendments/pending": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "PATCH /api/exams/amendments/:p/decide": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/questions/:p": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "PATCH /api/exams/questions/:p/approve": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/exams/assessments": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/exams/questions": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/external-moderation/:p": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/moderation/flagged/:p": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/exams/moderation/:p/resolve": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/assessments/pending-approval": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "PATCH /api/exams/assessments/:p/approve-results": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "PATCH /api/exams/assessments/:p/publish": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/results-approval/:p/submit": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/calendar": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/assessments/:p/submissions": [
+   "pages/admin/AdminExams.tsx",
+   "pages/trainer/TrainerGradebook.tsx",
+   "pages/trainer/TrainerPracticalChecklist.tsx"
+  ],
+  "GET /api/exams/assessments/:p/analytics/export.csv": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/submissions/:p/results-slip": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/exams/blueprint-coverage/:p/unit/:p": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/exams/assessments/from-blueprint": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "POST /api/exams/assessments/:p/admit-cards/generate": [
+   "pages/admin/AdminExams.tsx"
+  ],
+  "GET /api/applications": [
+   "pages/admin/AdminAdmissions.tsx"
+  ],
+  "PATCH /api/applications/:p/decision": [
+   "pages/admin/AdminAdmissions.tsx"
+  ],
+  "PATCH /api/applications/:p/documents/:p/verify": [
+   "pages/admin/AdminAdmissions.tsx"
+  ],
+  "GET /api/learning-paths/programme/:p": [
+   "pages/admin/AdminLearningPaths.tsx"
+  ],
+  "PATCH /api/learning-paths/:p": [
+   "pages/admin/AdminLearningPaths.tsx"
+  ],
+  "POST /api/learning-paths": [
+   "pages/admin/AdminLearningPaths.tsx"
+  ],
+  "PATCH /api/learning-paths/:p/publish": [
+   "pages/admin/AdminLearningPaths.tsx"
+  ],
+  "DELETE /api/learning-paths/:p": [
+   "pages/admin/AdminLearningPaths.tsx"
+  ],
+  "GET /api/sync/history": [
+   "pages/admin/AdminSyncContract.tsx"
+  ],
+  "GET /api/sync/contract": [
+   "pages/admin/AdminSyncContract.tsx"
+  ],
+  "GET /api/sync/export/:p": [
+   "pages/admin/AdminSyncContract.tsx"
+  ],
+  "POST /api/sync/import/:p": [
+   "pages/admin/AdminSyncContract.tsx"
+  ],
+  "GET /api/compliance-mapping/gaps": [
+   "pages/admin/AdminComplianceMapping.tsx"
+  ],
+  "GET /api/compliance-mapping": [
+   "pages/admin/AdminComplianceMapping.tsx"
+  ],
+  "DELETE /api/compliance-mapping/mappings/:p": [
+   "pages/admin/AdminComplianceMapping.tsx"
+  ],
+  "POST /api/compliance-mapping/requirements/:p/mappings": [
+   "pages/admin/AdminComplianceMapping.tsx"
+  ],
+  "PATCH /api/compliance-mapping/requirements/:p/source": [
+   "pages/admin/AdminComplianceMapping.tsx"
+  ],
+  "GET /api/institution-config/workflows": [
+   "pages/admin/AdminInstitutionConfig.tsx"
+  ],
+  "GET /api/programmes": [
+   "pages/admin/AdminInstitutionConfig.tsx"
+  ],
+  "PUT /api/institution-config/workflows/:p/settings": [
+   "pages/admin/AdminInstitutionConfig.tsx"
+  ],
+  "POST /api/institution-config/programmes/:p/clone": [
+   "pages/admin/AdminInstitutionConfig.tsx"
+  ],
+  "PATCH /api/users/:p/status": [
+   "pages/admin/AdminUsers.tsx"
+  ],
+  "POST /api/users": [
+   "pages/admin/AdminUsers.tsx"
+  ],
+  "POST /api/registry-data37/sessions/:p/rollback": [
+   "pages/admin/AdminDataImport.tsx"
+  ],
+  "PUT /api/settings/:p": [
+   "pages/admin/AdminSettings.tsx"
+  ],
+  "GET /api/settings": [
+   "pages/admin/AdminSettings.tsx"
+  ],
+  "GET /api/enrolment-ops/holds": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/late": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/exceptions": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/sync/failures": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/audit-access": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/policy": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/hold-reasons": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/history/:p": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/enrolment-ops/reconciliation": [
+   "pages/admin/AdminEnrolmentOps.tsx"
+  ],
+  "GET /api/support/tickets/response-times": [
+   "pages/admin/AdminSupportTickets.tsx"
+  ],
+  "GET /api/support/staff": [
+   "pages/admin/AdminSupportTickets.tsx"
+  ],
+  "GET /api/support/tickets/:p": [
+   "pages/admin/AdminSupportTickets.tsx"
+  ],
+  "PATCH /api/support/tickets/:p": [
+   "pages/admin/AdminSupportTickets.tsx"
+  ],
+  "POST /api/support/tickets/:p/messages": [
+   "pages/admin/AdminSupportTickets.tsx"
+  ],
+  "GET /api/procurement/programme-economics": [
+   "pages/admin/AdminFinancialPlanning.tsx"
+  ],
+  "GET /api/procurement/cashflow-forecast": [
+   "pages/admin/AdminFinancialPlanning.tsx"
+  ],
+  "GET /api/insights/data-requests": [
+   "pages/admin/AdminInsights.tsx"
+  ],
+  "PATCH /api/insights/data-requests/:p": [
+   "pages/admin/AdminInsights.tsx"
+  ],
+  "GET /api/insights/data-requests/correctable-fields": [
+   "pages/admin/AdminInsights.tsx"
+  ],
+  "POST /api/insights/data-requests/:p/correction": [
+   "pages/admin/AdminInsights.tsx"
+  ],
+  "GET /api/reports/subscriptions/status": [
+   "pages/admin/AdminReports.tsx"
+  ],
+  "GET /api/reports": [
+   "pages/admin/AdminReports.tsx"
+  ],
+  "POST /api/reports": [
+   "pages/admin/AdminReports.tsx"
+  ],
+  "GET /api/reports/:p/run": [
+   "pages/admin/AdminReports.tsx"
+  ],
+  "GET /api/analytics/institutional": [
+   "pages/admin/AdminInstitutionalAnalytics.tsx"
+  ],
+  "PUT /api/integration/v1/lab-config": [
+   "pages/admin/AdminVirtualLab.tsx"
+  ],
+  "GET /api/finance/invoices": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "GET /api/finance/refunds/pending": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "PATCH /api/finance/refunds/:p/decide": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "PATCH /api/finance/payments/:p/reverse": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/finance/reminders/run": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/finance/payments": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/finance/receipts/:p": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "GET /api/finance/reconciliation": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/finance/holds": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "GET /api/finance/holds/:p": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "GET /api/finance/clearance/:p": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "PATCH /api/finance/holds/:p/release": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/ai/finance-assistant": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "POST /api/finance/invoices": [
+   "pages/admin/AdminFinance.tsx"
+  ],
+  "GET /api/rpl/applications/:p/evidence": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "POST /api/rpl/applications/:p/evidence": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "PATCH /api/rpl/evidence/:p/review": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "GET /api/rpl/applications": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "PATCH /api/rpl/applications/:p/stage": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "PATCH /api/rpl/applications/:p/decision": [
+   "pages/admin/AdminRpl.tsx"
+  ],
+  "GET /api/compliance/risks": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/gap-analysis": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/complaints-analytics": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/qms-overview": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/risks": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/expiry-alerts/preview": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/expiry-alerts/run": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/iqa-reviews": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/iqa-reviews": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/quality-standards": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/quality-standards": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/management-reviews": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/management-reviews": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/programme-reviews/:p": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/programme-reviews": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/requirements/:p/evidence/:p/file": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/requirements/:p/evidence-history": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/requirements/:p/evidence": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/institutional-accreditation": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/institutional-accreditation": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "PATCH /api/compliance/institutional-accreditation/:p": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/qa-committee/meetings": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/compliance/qa-committee/agenda-items/:p/create-corrective-action": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/trainer-compliance": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "PATCH /api/compliance/trainer-compliance/:p": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/compliance/inspection-pack": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/content/lessons/pending-review": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "GET /api/xapi/summary": [
+   "pages/admin/AdminQaGovernance.tsx"
+  ],
+  "POST /api/notices": [
+   "pages/admin/InsightPanels.tsx"
+  ],
+  "PATCH /api/notices/:p": [
+   "pages/admin/InsightPanels.tsx"
+  ],
+  "GET /api/registry/statistics": [
+   "pages/admin/AdminAcademicStatistics.tsx"
+  ],
+  "GET /api/registry/population-analytics": [
+   "pages/admin/AdminAcademicStatistics.tsx"
+  ],
+  "GET /api/notifications/broadcast/courses": [
+   "pages/admin/AdminNotifications.tsx"
+  ],
+  "POST /api/notifications/broadcast/preview": [
+   "pages/admin/AdminNotifications.tsx"
+  ],
+  "POST /api/notifications/broadcast": [
+   "pages/admin/AdminNotifications.tsx"
+  ],
+  "GET /api/library/repository-status": [
+   "pages/admin/AdminLibrary.tsx"
+  ],
+  "GET /api/attendance-ops/corrections": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "GET /api/attendance-ops/excuses": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "GET /api/attendance-ops/policy": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "GET /api/attendance-ops/history": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "GET /api/attendance-ops/participation/:p": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "POST /api/attendance-ops/imports/preview": [
+   "pages/admin/AdminAttendanceOps.tsx"
+  ],
+  "GET /api/feedback/course/:p/settings": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "PUT /api/feedback/course/:p/settings": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "GET /api/feedback/course/:p/actions": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "POST /api/feedback/course/:p/actions": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "PATCH /api/feedback/actions/:p": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "GET /api/feedback/courses": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "GET /api/feedback/course/:p/summary": [
+   "pages/admin/AdminCourseEvaluations.tsx"
+  ],
+  "GET /api/inventory/items": [
+   "pages/admin/AdminInventory.tsx"
+  ],
+  "POST /api/inventory/items": [
+   "pages/admin/AdminInventory.tsx"
+  ],
+  "POST /api/inventory/transactions": [
+   "pages/admin/AdminInventory.tsx"
+  ],
+  "GET /api/compliance/audits": [
+   "pages/admin/AdminInternalAudits.tsx"
+  ],
+  "POST /api/compliance/audits": [
+   "pages/admin/AdminInternalAudits.tsx"
+  ],
+  "PATCH /api/compliance/audits/:p": [
+   "pages/admin/AdminInternalAudits.tsx"
+  ],
+  "POST /api/compliance/audits/:p/findings": [
+   "pages/admin/AdminInternalAudits.tsx"
+  ],
+  "PATCH /api/compliance/audits/findings/:p": [
+   "pages/admin/AdminInternalAudits.tsx"
+  ],
+  "GET /api/finance/installment-plans/:p": [
+   "pages/admin/AdminInstallments.tsx"
+  ],
+  "POST /api/finance/installment-plans": [
+   "pages/admin/AdminInstallments.tsx"
+  ],
+  "PATCH /api/finance/installment-plans/items/:p/pay": [
+   "pages/admin/AdminInstallments.tsx"
+  ],
+  "GET /api/curriculum/programmes/:p/compliance-check": [
+   "pages/admin/AdminCurriculum.tsx"
+  ],
+  "POST /api/curriculum/programmes": [
+   "pages/admin/AdminCurriculum.tsx"
+  ],
+  "PATCH /api/curriculum/programmes/:p": [
+   "pages/admin/AdminCurriculum.tsx"
+  ],
+  "POST /api/curriculum/units": [
+   "pages/admin/AdminCurriculum.tsx"
+  ],
+  "GET /api/regulatory-reports/templates": [
+   "pages/admin/AdminRegulatoryReports.tsx"
+  ],
+  "GET /api/regulatory-reports/batches": [
+   "pages/admin/AdminRegulatoryReports.tsx"
+  ],
+  "GET /api/lms/gradebook/:p": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/change-requests": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/lms/gradebook/:p/change-request": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/weights": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "PUT /api/lms/gradebook/:p/weights": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/analysis": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/history": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/competency": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/courses/:p/engagement": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/courses/:p/completion-analytics": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/courses/:p/content-analytics": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/courses/:p/interventions": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/lms/courses/:p/interventions": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "PATCH /api/lms/interventions/:p": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/lms/courses/:p/notices": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/lms/courses/:p/notify": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/courses/:p/announcements": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "DELETE /api/lms/notices/:p": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/assignments/course/:p": [
+   "pages/student/StudentAssignments.tsx",
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/lms/gradebook/:p/import": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "POST /api/lms/courses/:p/import": [
+   "pages/trainer/TrainerLmsTools.tsx"
+  ],
+  "GET /api/trainer-self/cohort-analytics/:p": [
+   "pages/trainer/TrainerAnalytics.tsx"
+  ],
+  "GET /api/trainer-self/course-engagement/:p": [
+   "pages/trainer/TrainerAnalytics.tsx"
+  ],
+  "GET /api/learning-analytics/course/:p": [
+   "pages/trainer/TrainerAnalytics.tsx"
+  ],
+  "GET /api/trainer-self/dashboard": [
+   "pages/trainer/TrainerDashboard.tsx"
+  ],
+  "GET /api/rubrics/:p": [
+   "pages/trainer/TrainerGradebook.tsx",
+   "pages/trainer/TrainerRubrics.tsx"
+  ],
+  "PATCH /api/exams/submissions/:p/grade-rubric": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "POST /api/ai/marking-assistant": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "PATCH /api/ai/feedback-sessions/:p/apply": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "PATCH /api/exams/assessments/:p/submit-for-approval": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "PATCH /api/exams/submissions/:p/grade": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "GET /api/exams/oral-sessions/:p": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "POST /api/exams/oral-sessions": [
+   "pages/trainer/TrainerGradebook.tsx"
+  ],
+  "GET /api/trainer-self/courses": [
+   "pages/trainer/TrainerAiAssistant.tsx",
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "POST /api/ai/trainer-assist": [
+   "pages/trainer/TrainerAiAssistant.tsx"
+  ],
+  "POST /api/ai/trainer-assist/save-as-lesson": [
+   "pages/trainer/TrainerAiAssistant.tsx"
+  ],
+  "POST /api/ai/trainer-assist/generate-quiz-questions": [
+   "pages/trainer/TrainerAiAssistant.tsx"
+  ],
+  "POST /api/ai/trainer-assist/save-questions": [
+   "pages/trainer/TrainerAiAssistant.tsx"
+  ],
+  "GET /api/content/course/:p/outline": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "GET /api/media/mine": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "GET /api/lms/templates": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/lms/templates/:p/use": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "GET /api/content/lessons/:p/full": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "PUT /api/content/course/:p/structure": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/content/modules": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "PATCH /api/content/modules/:p": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "DELETE /api/content/modules/:p": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/content/lessons": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "PATCH /api/content/lessons/:p": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "DELETE /api/content/lessons/:p": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/content/lessons/:p/duplicate": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "GET /api/content/lessons/:p/versions": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/content/lessons/:p/versions/:p/restore": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "GET /api/content/courses/:p/completion-rule": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "PUT /api/content/courses/:p/completion-rule": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/courses/:p/certificates/:p": [
+   "pages/trainer/TrainerLessonBuilder.tsx"
+  ],
+  "POST /api/rubrics": [
+   "pages/trainer/TrainerRubrics.tsx"
+  ],
+  "GET /api/competency/evidence/pending": [
+   "pages/trainer/TrainerEvidenceReview.tsx"
+  ],
+  "PATCH /api/competency/evidence/:p/review": [
+   "pages/trainer/TrainerEvidenceReview.tsx"
+  ],
+  "GET /api/quizzes/course/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/quizzes/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/quizzes/bank/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "PATCH /api/quizzes/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "PUT /api/quizzes/:p/questions": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes/:p/questions/new": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "PATCH /api/quizzes/questions/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes/:p/publish": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes/:p/unpublish": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "POST /api/quizzes/:p/duplicate": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "DELETE /api/quizzes/:p": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/quizzes/:p/preview": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/quizzes/:p/analytics": [
+   "pages/trainer/TrainerQuizBuilder.tsx"
+  ],
+  "GET /api/trainer-self/messages/thread/:p": [
+   "pages/student/StudentMessages.tsx",
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "POST /api/trainer-self/messages": [
+   "pages/student/StudentMessages.tsx",
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "POST /api/trainer-self/announcements": [
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "GET /api/trainer-self/office-hours/mine": [
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "POST /api/trainer-self/office-hours": [
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "DELETE /api/trainer-self/office-hours/:p": [
+   "pages/trainer/TrainerCommunication.tsx"
+  ],
+  "GET /api/integration/v1/lab-results": [
+   "pages/trainer/TrainerVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/my-units": [
+   "pages/trainer/TrainerVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/units/:p/lab-report": [
+   "pages/trainer/TrainerVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/units/:p/lab-task": [
+   "pages/trainer/TrainerVirtualLab.tsx"
+  ],
+  "POST /api/integration/v1/units/:p/lab-task": [
+   "pages/trainer/TrainerVirtualLab.tsx"
+  ],
+  "GET /api/content/lms-summary": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "GET /api/content/lessons/overdue-review": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "PATCH /api/content/lessons/:p/mark-reviewed": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "GET /api/content/study-groups/course/:p": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "POST /api/content/study-groups": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "GET /api/competency/programme/:p/matrix": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "PUT /api/competency/:p/map-units": [
+   "pages/trainer/TrainerContent.tsx"
+  ],
+  "POST /api/exams/submissions/:p/check-similarity": [
+   "pages/trainer/TrainerExamTools.tsx"
+  ],
+  "GET /api/simulation/sessions/:p": [
+   "pages/trainer/TrainerSimulationReview.tsx"
+  ],
+  "PATCH /api/simulation/sessions/:p/score": [
+   "pages/trainer/TrainerSimulationReview.tsx"
+  ],
+  "GET /api/portfolio-review/pending": [
+   "pages/trainer/TrainerPortfolioReview.tsx"
+  ],
+  "POST /api/portfolio-review/items/:p/review": [
+   "pages/trainer/TrainerPortfolioReview.tsx"
+  ],
+  "POST /api/portfolio-review/items/:p/verify": [
+   "pages/trainer/TrainerPortfolioReview.tsx"
+  ],
+  "GET /api/trainer-self/performance-profile": [
+   "pages/trainer/TrainerPerformance.tsx"
+  ],
+  "POST /api/registry-cnt43/lessons/:p/further-reading/check-links": [
+   "pages/trainer/TrainerLessonQuality.tsx"
+  ],
+  "GET /api/courses/:p/announcements": [
+   "pages/student/StudentCourses.tsx",
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "DELETE /api/courses/:p/announcements/:p": [
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "GET /api/course-delivery/:p": [
+   "pages/student/StudentCourses.tsx",
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "POST /api/course-delivery/:p/generate": [
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "PATCH /api/course-delivery/:p/publish": [
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "PATCH /api/course-delivery/:p/items/:p": [
+   "pages/trainer/TrainerCourses.tsx"
+  ],
+  "GET /api/trainer-self/at-risk/:p": [
+   "pages/trainer/TrainerAtRisk.tsx"
+  ],
+  "GET /api/badges": [
+   "pages/trainer/TrainerAtRisk.tsx"
+  ],
+  "POST /api/badges/award": [
+   "pages/trainer/TrainerAtRisk.tsx"
+  ],
+  "POST /api/ai/remediation-generator": [
+   "pages/trainer/TrainerAtRisk.tsx"
+  ],
+  "GET /api/competency/programme/:p": [
+   "pages/trainer/TrainerCompetencyDesk.tsx",
+   "pages/trainer/TrainerPracticalChecklist.tsx"
+  ],
+  "GET /api/trainer-self/student-performance/:p/:p": [
+   "pages/trainer/TrainerRoster.tsx"
+  ],
+  "GET /api/trainer-self/roster/:p/export.csv": [
+   "pages/trainer/TrainerRoster.tsx"
+  ],
+  "GET /api/viva/sessions/:p": [
+   "pages/trainer/TrainerVivaReview.tsx"
+  ],
+  "PATCH /api/viva/sessions/:p/score": [
+   "pages/trainer/TrainerVivaReview.tsx"
+  ],
+  "GET /api/workplace-assignments/competencies": [
+   "pages/trainer/WorkplaceAssignmentsStaff.tsx"
+  ],
+  "GET /api/workplace-assignments": [
+   "pages/trainer/WorkplaceAssignmentsStaff.tsx"
+  ],
+  "POST /api/workplace-assignments": [
+   "pages/trainer/WorkplaceAssignmentsStaff.tsx"
+  ],
+  "GET /api/workplace-assignments/:p/submissions": [
+   "pages/trainer/WorkplaceAssignmentsStaff.tsx"
+  ],
+  "POST /api/workplace-assignments/submissions/:p/sign-off": [
+   "pages/trainer/WorkplaceAssignmentsStaff.tsx"
+  ],
+  "PATCH /api/assignments/:p": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "POST /api/assignments": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/assignments/:p/extensions": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "PUT /api/assignments/submissions/:p/grade": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/assignments/:p/analytics": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/assignments/:p/similarity": [
+   "pages/trainer/TrainerAssignments.tsx"
+  ],
+  "GET /api/employers/postings": [
+   "pages/employer/EmployerPostings.tsx"
+  ],
+  "GET /api/employers/postings/:p/applications": [
+   "pages/employer/EmployerPostings.tsx"
+  ],
+  "PATCH /api/employers/applications/:p/decide": [
+   "pages/employer/EmployerPostings.tsx"
+  ],
+  "POST /api/employers/postings": [
+   "pages/employer/EmployerPostings.tsx"
+  ],
+  "GET /api/employers/placements": [
+   "pages/employer/EmployerPlacements.tsx"
+  ],
+  "GET /api/me/attachment": [
+   "pages/student/StudentAttachment.tsx"
+  ],
+  "POST /api/me/attachment/logbook": [
+   "pages/student/StudentAttachment.tsx"
+  ],
+  "GET /api/support/tickets/mine": [
+   "pages/student/StudentSupport.tsx"
+  ],
+  "GET /api/me/courses": [
+   "pages/student/StudentAssignments.tsx",
+   "pages/student/StudentCourses.tsx",
+   "pages/student/StudentForums.tsx",
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/registry-sup37/duplicates/check": [
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/support/tickets": [
+   "pages/student/StudentAccount.tsx",
+   "pages/student/StudentGrades.tsx",
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/registry-sup37/tickets/:p/privacy": [
+   "pages/student/StudentSupport.tsx"
+  ],
+  "GET /api/support/tickets/mine/:p": [
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/support/tickets/mine/:p/messages": [
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/support/tickets/:p/rating": [
+   "pages/student/StudentAccount.tsx",
+   "pages/student/StudentSupport.tsx"
+  ],
+  "POST /api/ai/study-planner": [
+   "pages/student/StudentAiAdvisor.tsx"
+  ],
+  "POST /api/ai/revision-assistant": [
+   "pages/student/StudentAiAdvisor.tsx"
+  ],
+  "POST /api/ai/academic-advisor": [
+   "pages/student/StudentAiAdvisor.tsx"
+  ],
+  "GET /api/content/courses/:p/completion": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "POST /api/courses/:p/moodle-launch": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "GET /api/courses/:p": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "DELETE /api/content/lessons/:p/complete": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "POST /api/content/lessons/:p/complete": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "GET /api/feedback/course/:p/mine": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "POST /api/feedback": [
+   "pages/student/StudentCourses.tsx"
+  ],
+  "GET /api/me/alerts": [
+   "pages/student/StudentAlerts.tsx"
+  ],
+  "GET /api/employers/applications/mine": [
+   "pages/student/StudentJobMatches.tsx"
+  ],
+  "GET /api/employers/postings/matches/mine": [
+   "pages/student/StudentJobMatches.tsx"
+  ],
+  "POST /api/employers/postings/:p/apply": [
+   "pages/student/StudentJobMatches.tsx"
+  ],
+  "GET /api/trainer-self/my-trainers": [
+   "pages/student/StudentMessages.tsx"
+  ],
+  "GET /api/trainer-self/office-hours/:p": [
+   "pages/student/StudentMessages.tsx"
+  ],
+  "GET /api/me/roadmap": [
+   "pages/student/StudentRoadmap.tsx"
+  ],
+  "GET /api/learning-paths/mine": [
+   "pages/student/StudentMyPaths.tsx",
+   "pages/student/StudentRoadmap.tsx"
+  ],
+  "POST /api/student-hub/certificates/:p/share": [
+   "pages/student/StudentCertificates.tsx"
+  ],
+  "GET /api/student-hub/certificates/:p/document": [
+   "pages/student/StudentCertificates.tsx"
+  ],
+  "GET /api/credentials/letters/mine": [
+   "pages/student/StudentLetters.tsx"
+  ],
+  "POST /api/credentials/letters/mine": [
+   "pages/student/StudentLetters.tsx"
+  ],
+  "POST /api/registry-sup37/feedback": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/chat": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "GET /api/registry-sup37/guides": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "GET /api/registry-sup37/appointments/mine": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/chat/:p/say": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/chat/:p/human": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/guides/:p/start": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/guides/runs/:p/answer": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/appointments": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/faq/:p/rate": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/appointments/:p/respond": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/registry-sup37/appointments/:p/cancel": [
+   "pages/student/StudentHelpCentre.tsx"
+  ],
+  "POST /api/library/bibliography": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/facets": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/semantic-search": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/:p/citation": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/:p/view": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/:p/annotations/mine": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/library/:p/annotations": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "DELETE /api/library/annotations/:p": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/ai/literature-summary": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/ai/librarian": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/recommendations/mine": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/library/reading-lists/mine": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/library/reading-lists": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "DELETE /api/library/reading-lists/:p": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "DELETE /api/library/reading-lists/:p/items/:p": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "POST /api/library/reading-lists/:p/items": [
+   "pages/student/StudentLibrary.tsx"
+  ],
+  "GET /api/research/projects/mine": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/research/alerts/mine": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/research/projects": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/research/projects/:p/notes": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/research/projects/:p/bibliography": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/research/projects/:p/literature-matrix": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/research/projects/:p/milestones": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "PATCH /api/research/milestones/:p/done": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/research/projects/:p/notes": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/research/projects/:p/bibliography": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/research/projects/:p/ethics-submissions": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/research/projects/:p/ethics-submissions": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "POST /api/ai/research-assistant": [
+   "pages/student/StudentResearch.tsx"
+  ],
+  "GET /api/exams/assessments/:p/admit-card/mine": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "POST /api/exams/assessments/:p/admit-card/mine": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "POST /api/quiz-attempts/report": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "GET /api/quiz-attempts/:p/mine": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "GET /api/quiz-attempts/review/:p": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "GET /api/exams/assessments/:p/take": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "POST /api/quiz-attempts/:p/heartbeat": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "PUT /api/quiz-attempts/:p/draft": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "POST /api/exams/submissions/answers": [
+   "pages/student/StudentExams.tsx"
+  ],
+  "GET /api/me/learning-history": [
+   "pages/student/StudentLearningHistory.tsx"
+  ],
+  "GET /api/me/receipts": [
+   "pages/student/StudentFees.tsx"
+  ],
+  "GET /api/finance/invoices/mine": [
+   "pages/student/StudentFees.tsx"
+  ],
+  "GET /api/me/financial-clearance": [
+   "pages/student/StudentFees.tsx"
+  ],
+  "POST /api/finance/mpesa/stk-push": [
+   "pages/student/StudentFees.tsx"
+  ],
+  "POST /api/finance/card/checkout": [
+   "pages/student/StudentFees.tsx"
+  ],
+  "GET /api/me/graduation-status": [
+   "pages/student/StudentGraduation.tsx"
+  ],
+  "GET /api/competency/passport/mine": [
+   "pages/student/StudentPassport.tsx",
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "POST /api/portfolio-review/items/:p/submit": [
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "GET /api/me/portfolio": [
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "POST /api/me/portfolio": [
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "PATCH /api/me/portfolio/:p": [
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "DELETE /api/me/portfolio/:p": [
+   "pages/student/StudentPortfolio.tsx"
+  ],
+  "POST /api/peer-review": [
+   "pages/student/StudentPeerReview.tsx"
+  ],
+  "POST /api/peer-review/:p/report": [
+   "pages/student/StudentPeerReview.tsx"
+  ],
+  "GET /api/peer-review/assigned/:p": [
+   "pages/student/StudentPeerReview.tsx"
+  ],
+  "GET /api/peer-review/received/:p": [
+   "pages/student/StudentPeerReview.tsx"
+  ],
+  "GET /api/career/my-roles": [
+   "pages/student/StudentCareer.tsx"
+  ],
+  "POST /api/career/cv-draft": [
+   "pages/student/StudentCareer.tsx"
+  ],
+  "POST /api/career/cv-draft/save": [
+   "pages/student/StudentCareer.tsx"
+  ],
+  "POST /api/career/mock-interview": [
+   "pages/student/StudentCareer.tsx"
+  ],
+  "GET /api/badges/mine": [
+   "pages/student/StudentAchievements.tsx"
+  ],
+  "GET /api/competency/microcredentials/mine": [
+   "pages/student/StudentAchievements.tsx"
+  ],
+  "GET /api/courses/mine/certificates": [
+   "pages/student/StudentAchievements.tsx"
+  ],
+  "GET /api/badges/history": [
+   "pages/student/StudentAchievements.tsx"
+  ],
+  "GET /api/credentials/student-id/mine": [
+   "pages/student/StudentIdCard.tsx"
+  ],
+  "GET /api/lms/progress/me": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/lms/notes": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/lms/bookmarks": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/lms/activity/me": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/lms/gradebook/:p/me": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/lms/courses/:p/search": [
+   "pages/student/StudentLearning.tsx"
+  ],
+  "GET /api/assignments/:p/mine": [
+   "pages/student/StudentAssignments.tsx"
+  ],
+  "PUT /api/assignments/:p/draft": [
+   "pages/student/StudentAssignments.tsx"
+  ],
+  "POST /api/appeals/assignment": [
+   "pages/student/StudentAssignments.tsx"
+  ],
+  "GET /api/appeals/mine": [
+   "pages/student/StudentAppeals.tsx"
+  ],
+  "POST /api/appeals/exam": [
+   "pages/student/StudentAppeals.tsx"
+  ],
+  "POST /api/appeals": [
+   "pages/student/StudentAppeals.tsx"
+  ],
+  "GET /api/viva/sessions/mine": [
+   "pages/student/StudentViva.tsx"
+  ],
+  "POST /api/viva/turn": [
+   "pages/student/StudentViva.tsx"
+  ],
+  "PATCH /api/viva/sessions/:p/end": [
+   "pages/student/StudentViva.tsx"
+  ],
+  "GET /api/integration/v1/me/lab-activity": [
+   "pages/student/StudentVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/me/lab-results": [
+   "pages/student/StudentVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/me/lab-progress": [
+   "pages/student/StudentVirtualLab.tsx"
+  ],
+  "GET /api/integration/v1/my-lab-tasks": [
+   "pages/student/StudentVirtualLab.tsx"
+  ],
+  "GET /api/self/fee-account": [
+   "pages/student/StudentAccount.tsx"
+  ],
+  "GET /api/self/progression": [
+   "pages/student/StudentAccount.tsx"
+  ],
+  "PUT /api/notifications/preferences": [
+   "pages/student/StudentAccount.tsx"
+  ],
+  "POST /api/self/data-requests": [
+   "pages/student/StudentAccount.tsx"
+  ],
+  "GET /api/workplace-assignments/mine": [
+   "pages/student/StudentWorkplaceAssignments.tsx"
+  ],
+  "POST /api/workplace-assignments/:p/submit": [
+   "pages/student/StudentWorkplaceAssignments.tsx"
+  ],
+  "GET /api/me/term-registration": [
+   "pages/student/StudentCourseRegistration.tsx"
+  ],
+  "POST /api/me/register-units": [
+   "pages/student/StudentCourseRegistration.tsx"
+  ],
+  "GET /api/credentials/transcripts/mine": [
+   "pages/student/StudentGrades.tsx"
+  ],
+  "GET /api/me/results": [
+   "pages/student/StudentGrades.tsx"
+  ],
+  "GET /api/simulation/sessions/mine": [
+   "pages/student/StudentSimulation.tsx"
+  ],
+  "POST /api/simulation/turn": [
+   "pages/student/StudentSimulation.tsx"
+  ],
+  "PATCH /api/simulation/sessions/:p/end": [
+   "pages/student/StudentSimulation.tsx"
+  ],
+  "GET /api/registry-fil38/guides": [
+   "pages/student/StudentLibraryGuides.tsx"
+  ],
+  "GET /api/registry-fil38/guides/:p": [
+   "pages/student/StudentLibraryGuides.tsx"
+  ],
+  "POST /api/registry-fil38/guides/:p/steps": [
+   "pages/student/StudentLibraryGuides.tsx"
+  ],
+  "POST /api/registry-fil38/cite": [
+   "pages/student/StudentLibraryGuides.tsx"
+  ],
+  "GET /api/registry-fil38/similarity": [
+   "pages/student/StudentLibraryGuides.tsx"
+  ],
+  "GET /api/community/events": [
+   "pages/student/StudentEvents.tsx"
+  ],
+  "GET /api/community/clubs": [
+   "pages/student/StudentEvents.tsx"
+  ],
+  "POST /api/community/clubs/:p/join": [
+   "pages/student/StudentEvents.tsx"
+  ],
+  "PATCH /api/me/notebook/:p": [
+   "pages/student/StudentNotebook.tsx"
+  ],
+  "POST /api/me/notebook": [
+   "pages/student/AiTutor.tsx",
+   "pages/student/StudentNotebook.tsx"
+  ],
+  "DELETE /api/me/notebook/:p": [
+   "pages/student/StudentNotebook.tsx"
+  ],
+  "GET /api/wellbeing/mine": [
+   "pages/student/StudentWellbeing.tsx"
+  ],
+  "POST /api/wellbeing/counselling": [
+   "pages/student/StudentWellbeing.tsx"
+  ],
+  "POST /api/wellbeing/accommodations": [
+   "pages/student/StudentWellbeing.tsx"
+  ],
+  "GET /api/ai/suggested-difficulty": [
+   "pages/student/AiTutor.tsx"
+  ],
+  "POST /api/ai/tutor": [
+   "pages/student/AiTutor.tsx"
+  ],
+  "GET /api/registry-skl42/activities": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "GET /api/registry-skl42/mastery/mine": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "GET /api/registry-skl42/lessons/:p": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "GET /api/registry-skl42/activities/:p": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "POST /api/registry-skl42/programming/:p/submit": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "POST /api/registry-skl42/activities/:p/attempts": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "GET /api/registry-skl42/lesson/:p": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "POST /api/registry-skl42/lesson/:p/complete": [
+   "pages/student/StudentPractice.tsx"
+  ],
+  "GET /api/finance/receipts/mine": [
+   "pages/student/StudentReceipts.tsx"
+  ],
+  "GET /api/me/profile": [
+   "pages/student/StudentProfile.tsx"
+  ],
+  "PATCH /api/me/profile": [
+   "pages/student/StudentProfile.tsx"
+  ],
+  "GET /api/learning-analytics/me": [
+   "pages/student/StudentLearningAnalytics.tsx"
+  ],
+  "GET /api/learning-analytics/mastery/me": [
+   "pages/student/StudentLearningAnalytics.tsx"
+  ],
+  "GET /api/learning-analytics/weakness/me": [
+   "pages/student/StudentLearningAnalytics.tsx"
+  ],
+  "GET /api/self/profile": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/alerts": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/transcript": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/documents": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/services": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/announcements": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/self/privacy-notice": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "POST /api/self/privacy-notice/acknowledge": [
+   "pages/student/StudentRecord.tsx"
+  ],
+  "GET /api/registry-onb39/first-login": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/student-onboarding": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/home": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/faq": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/articles/open": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/escalation": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "POST /api/registry-onb39/student-onboarding/tick": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-onb39/search": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "POST /api/registry-onb39/faq/ask": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "POST /api/registry-onb39/escalation/ticket": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "POST /api/registry-onb39/first-login/dismiss": [
+   "pages/student/StudentHelpGuides.tsx"
+  ],
+  "GET /api/registry-path42/recommendations/revision": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "GET /api/registry-path42/goals": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "GET /api/registry-path42/assignments/mine": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "GET /api/registry-path42/paths/:p/prerequisites": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "GET /api/registry-path42/paths/:p/mandatory": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "POST /api/registry-path42/paths/:p/certificate/claim": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "POST /api/registry-path42/goals": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "POST /api/registry-path42/goals/:p/close": [
+   "pages/student/StudentMyPaths.tsx"
+  ],
+  "GET /api/competency/evidence/mine": [
+   "pages/student/StudentPassport.tsx"
+  ],
+  "GET /api/me/competency-gaps": [
+   "pages/student/StudentPassport.tsx"
+  ],
+  "POST /api/competency/evidence": [
+   "pages/student/StudentPassport.tsx"
+  ]
+ },
+ "reachable": [
+  "App.tsx",
+  "components/AcademicCalendarPanel.tsx",
+  "components/AccessibleVideo.tsx",
+  "components/CourseForum.tsx",
+  "components/CourseLifecyclePanel.tsx",
+  "components/CourseReportsPanel.tsx",
+  "components/CurriculumCoverage.tsx",
+  "components/CurriculumTools.tsx",
+  "components/ErrorBoundary.tsx",
+  "components/ExamCalendarPanel.tsx",
+  "components/Footer.tsx",
+  "components/LessonView.tsx",
+  "components/Logo.tsx",
+  "components/Nav.tsx",
+  "components/Photo.tsx",
+  "components/PlatformChrome.tsx",
+  "components/ReportAccessibilityIssue.tsx",
+  "components/RequirePortalAccess.tsx",
+  "components/RequireToken.tsx",
+  "components/SavedResourcesPanel.tsx",
+  "components/ScormPlayer.tsx",
+  "components/SubjectPicker.tsx",
+  "components/TextPresentationPanel.tsx",
+  "components/feature/EntityPicker.tsx",
+  "components/feature/ListPicker.tsx",
+  "components/feature/Panels.tsx",
+  "components/feature/Questionnaire.tsx",
+  "components/feature/ValueEditor.tsx",
+  "components/lesson/LessonLinkCheck.tsx",
+  "components/lesson/LessonSequencingPanel.tsx",
+  "components/lesson/StudentLessonTools.tsx",
+  "components/lesson/TrainerLessonExtras.tsx",
+  "components/live/WhiteboardCanvas.tsx",
+  "components/portal/AiFeedback.tsx",
+  "components/portal/AiPracticePanel.tsx",
+  "components/portal/AnalyticsFeaturesPanel.tsx",
+  "components/portal/AppealCasePanel.tsx",
+  "components/portal/AppealTools.tsx",
+  "components/portal/AtRiskPanel.tsx",
+  "components/portal/AttendanceDisputeDesk.tsx",
+  "components/portal/Breadcrumbs.tsx",
+  "components/portal/CalendarTools.tsx",
+  "components/portal/CommsPreferences.tsx",
+  "components/portal/CompetencyChecks.tsx",
+  "components/portal/ConfirmDialog.tsx",
+  "components/portal/ConsentPanel.tsx",
+  "components/portal/ContextualHelpDrawer.tsx",
+  "components/portal/CourseFiles.tsx",
+  "components/portal/CurriculumDocs.tsx",
+  "components/portal/DataExchange.tsx",
+  "components/portal/FeedbackWidget.tsx",
+  "components/portal/FileManager.tsx",
+  "components/portal/FormField.tsx",
+  "components/portal/GroupWorkspace.tsx",
+  "components/portal/GrowthPanel.tsx",
+  "components/portal/HeaderTools.tsx",
+  "components/portal/HelpHub.tsx",
+  "components/portal/LiveAnnouncer.tsx",
+  "components/portal/LiveClassRoom.tsx",
+  "components/portal/LiveSessionOpsPanel.tsx",
+  "components/portal/LmsAtAGlance.tsx",
+  "components/portal/MessageStudio.tsx",
+  "components/portal/ModerationPanels.tsx",
+  "components/portal/NoticeBanner.tsx",
+  "components/portal/OfficeHourBookings.tsx",
+  "components/portal/OnboardingPrompt.tsx",
+  "components/portal/OpsConsole.tsx",
+  "components/portal/PathDesk.tsx",
+  "components/portal/PeerReviewModeration.tsx",
+  "components/portal/PlatformSettings.tsx",
+  "components/portal/PortalShell.tsx",
+  "components/portal/PortalSidebar.tsx",
+  "components/portal/PortfolioEvidence.tsx",
+  "components/portal/PortfolioSharing.tsx",
+  "components/portal/Primitives.tsx",
+  "components/portal/PrivacyCentre.tsx",
+  "components/portal/ProductTip.tsx",
+  "components/portal/QrCode.tsx",
+  "components/portal/QualityEvidencePanel.tsx",
+  "components/portal/ReassessmentPanels.tsx",
+  "components/portal/RelatedTools.tsx",
+  "components/portal/SecurityCentre.tsx",
+  "components/portal/SecurityConfigPanels.tsx",
+  "components/portal/StateViews.tsx",
+  "components/portal/StudentDashboardWidgets.tsx",
+  "components/portal/SupportHubPanel.tsx",
+  "components/portal/SupportKbAdmin.tsx",
+  "components/portal/SupportKbSearch.tsx",
+  "components/portal/SupportNoticesBanner.tsx",
+  "components/portal/SurveyForm.tsx",
+  "components/portal/SurveyResults.tsx",
+  "components/portal/SurveyWorkbench.tsx",
+  "components/portal/SuspiciousLoginsPanel.tsx",
+  "components/portal/TicketWorkflowActions.tsx",
+  "components/portal/TrainerPickers.tsx",
+  "components/portal/acc63/AccessibilityDesk.tsx",
+  "components/portal/acc63/Audits.tsx",
+  "components/portal/acc63/Issues.tsx",
+  "components/portal/acc63/Media.tsx",
+  "components/portal/acc63/Reading.tsx",
+  "components/portal/acc63/Support.tsx",
+  "components/portal/acc63/accRoutes.ts",
+  "components/portal/acl65/AclDesks.tsx",
+  "components/portal/acl65/AclPanels.tsx",
+  "components/portal/acl65/aclRoutes.ts",
+  "components/portal/admin62/AdministrationDesk.tsx",
+  "components/portal/admin62/CompliancePanels.tsx",
+  "components/portal/admin62/OperationsPanels.tsx",
+  "components/portal/admin62/PolicyPanels.tsx",
+  "components/portal/admin62/StructurePanels.tsx",
+  "components/portal/ai62/AiDesk.tsx",
+  "components/portal/ai62/AnalysisPanels.tsx",
+  "components/portal/ai62/ApprovalPanels.tsx",
+  "components/portal/ai62/GeneratePanels.tsx",
+  "components/portal/ai62/MediaPanels.tsx",
+  "components/portal/ai62/ServicePanels.tsx",
+  "components/portal/ai62/index-parts.tsx",
+  "components/portal/ai62/parts.tsx",
+  "components/portal/ai65/AiDesks.tsx",
+  "components/portal/ai65/AiPanels.tsx",
+  "components/portal/ai65/aiRoutes.ts",
+  "components/portal/ait63/AiTrustDesk.tsx",
+  "components/portal/ait63/Learner.tsx",
+  "components/portal/ait63/Staff.tsx",
+  "components/portal/ait63/Tools.tsx",
+  "components/portal/ait63/aiRoutes.ts",
+  "components/portal/ana65/AnaDesks.tsx",
+  "components/portal/ana65/AnaPanels.tsx",
+  "components/portal/ana65/ana42Routes.ts",
+  "components/portal/ana65/anaRoutes.ts",
+  "components/portal/apl64/AplDesks.tsx",
+  "components/portal/apl64/LearnerPanels.tsx",
+  "components/portal/apl64/StaffPanels.tsx",
+  "components/portal/apl64/aplRoutes.ts",
+  "components/portal/apl64/aplShared.tsx",
+  "components/portal/asg65/AsgDesks.tsx",
+  "components/portal/asg65/AsgPanels.tsx",
+  "components/portal/asg65/asgRoutes.ts",
+  "components/portal/asn64/AllocationPanels.tsx",
+  "components/portal/asn64/BriefPanels.tsx",
+  "components/portal/asn64/LearnerDesk.tsx",
+  "components/portal/asn64/LearnerPanels.tsx",
+  "components/portal/asn64/MarkingSetupPanels.tsx",
+  "components/portal/asn64/OfficePanels.tsx",
+  "components/portal/asn64/ScriptPanels.tsx",
+  "components/portal/asn64/StaffDesk.tsx",
+  "components/portal/asn64/asnRoutes.ts",
+  "components/portal/asn64/asnShared.tsx",
+  "components/portal/att64/AttDesks.tsx",
+  "components/portal/att64/ClassPanels.tsx",
+  "components/portal/att64/RecordPanels.tsx",
+  "components/portal/att64/attRoutes.ts",
+  "components/portal/att65/AttDesks.tsx",
+  "components/portal/att65/AttPanels.tsx",
+  "components/portal/att65/attRoutes.ts",
+  "components/portal/authoring/ActivityPanels.tsx",
+  "components/portal/authoring/AuthoringStudio.tsx",
+  "components/portal/authoring/ContentPanels.tsx",
+  "components/portal/authoring/LifecyclePanels.tsx",
+  "components/portal/authoring/ReusePanels.tsx",
+  "components/portal/authoring/ReviewPanels.tsx",
+  "components/portal/authoring/TranslationPanels.tsx",
+  "components/portal/authoring/tabs.tsx",
+  "components/portal/b2applicant/AdmissionsAppealsScreen.tsx",
+  "components/portal/b2applicant/AdmissionsCapacityScreen.tsx",
+  "components/portal/b2applicant/AdmissionsCorrectionsScreen.tsx",
+  "components/portal/b2applicant/AdmissionsInfoRequestsScreen.tsx",
+  "components/portal/b2applicant/AdmissionsJourneyHubScreen.tsx",
+  "components/portal/b2applicant/AdmissionsOffersScreen.tsx",
+  "components/portal/b2applicant/AdmissionsOverviewScreen.tsx",
+  "components/portal/b2applicant/AdmissionsRetentionScreen.tsx",
+  "components/portal/b2applicant/AdmissionsSupportDeskScreen.tsx",
+  "components/portal/b2applicant/ApplicantAppealScreen.tsx",
+  "components/portal/b2applicant/ApplicantCorrectionsScreen.tsx",
+  "components/portal/b2applicant/ApplicantDocumentsScreen.tsx",
+  "components/portal/b2applicant/ApplicantFilePanel.tsx",
+  "components/portal/b2applicant/ApplicantFinder.tsx",
+  "components/portal/b2applicant/ApplicantHomeScreen.tsx",
+  "components/portal/b2applicant/ApplicantInfoRequestsScreen.tsx",
+  "components/portal/b2applicant/ApplicantMessagesScreen.tsx",
+  "components/portal/b2applicant/ApplicantOfferScreen.tsx",
+  "components/portal/b2applicant/ApplicantPreferencesScreen.tsx",
+  "components/portal/b2applicant/ApplicantSupportScreen.tsx",
+  "components/portal/b2applicant/ApplicantWithdrawScreen.tsx",
+  "components/portal/b2applicant/applicantShared.tsx",
+  "components/portal/b2governance/BoardLibraryScreen.tsx",
+  "components/portal/b2governance/BoardPacksScreen.tsx",
+  "components/portal/b2governance/CapabilityMatrixScreen.tsx",
+  "components/portal/b2governance/CommitteeRosterScreen.tsx",
+  "components/portal/b2governance/ConflictOfInterestScreen.tsx",
+  "components/portal/b2governance/GovernanceDashboardScreen.tsx",
+  "components/portal/b2governance/GovernanceHubScreen.tsx",
+  "components/portal/b2governance/MeetingAttendanceScreen.tsx",
+  "components/portal/b2governance/RecordGateScreen.tsx",
+  "components/portal/b2governance/SecurityExceptionsScreen.tsx",
+  "components/portal/b2governance/StrategicObjectivesScreen.tsx",
+  "components/portal/b2hr/HrAppraisalDeskScreen.tsx",
+  "components/portal/b2hr/HrAttendanceDeskScreen.tsx",
+  "components/portal/b2hr/HrContractsDeskScreen.tsx",
+  "components/portal/b2hr/HrDepartmentRosterScreen.tsx",
+  "components/portal/b2hr/HrGrievanceDeskScreen.tsx",
+  "components/portal/b2hr/HrHubScreen.tsx",
+  "components/portal/b2hr/HrLeaveDeskScreen.tsx",
+  "components/portal/b2hr/HrOffboardingDeskScreen.tsx",
+  "components/portal/b2hr/HrPersonnelFileScreen.tsx",
+  "components/portal/b2hr/HrRecruitmentScreen.tsx",
+  "components/portal/b2hr/HrWorkforceScreen.tsx",
+  "components/portal/b2hr/StaffAppraisalScreen.tsx",
+  "components/portal/b2hr/StaffAttendanceScreen.tsx",
+  "components/portal/b2hr/StaffGrievanceScreen.tsx",
+  "components/portal/b2hr/StaffLeaveScreen.tsx",
+  "components/portal/b2hr/hrShared.tsx",
+  "components/portal/b2workflow/ApprovalThresholdsScreen.tsx",
+  "components/portal/b2workflow/WorkflowApprovalsScreen.tsx",
+  "components/portal/b2workflow/WorkflowCasePanel.tsx",
+  "components/portal/b2workflow/WorkflowCaseScreen.tsx",
+  "components/portal/b2workflow/WorkflowDelegationsScreen.tsx",
+  "components/portal/b2workflow/WorkflowDesignerScreen.tsx",
+  "components/portal/b2workflow/WorkflowHubScreen.tsx",
+  "components/portal/b2workflow/WorkflowOverdueScreen.tsx",
+  "components/portal/b2workflow/WorkflowPerformanceScreen.tsx",
+  "components/portal/b2workflow/WorkflowReturnedScreen.tsx",
+  "components/portal/b2workflow/WorkflowVersionsScreen.tsx",
+  "components/portal/b2workflow/wfShared.ts",
+  "components/portal/b3applicant/AdmissionStatisticsScreen.tsx",
+  "components/portal/b3applicant/ApplicantCorrespondenceScreen.tsx",
+  "components/portal/b3applicant/ApplicantEligibilityScreen.tsx",
+  "components/portal/b3applicant/ApplicantNoticeScreen.tsx",
+  "components/portal/b3applicant/ApplicantRequirementsScreen.tsx",
+  "components/portal/b3applicant/AuditTrailScreen.tsx",
+  "components/portal/b3applicant/CapacityWatchScreen.tsx",
+  "components/portal/b3applicant/CommsComposerScreen.tsx",
+  "components/portal/b3applicant/DocChecklistConfigScreen.tsx",
+  "components/portal/b3applicant/DuplicatesScreen.tsx",
+  "components/portal/b3applicant/EligibilityScreen.tsx",
+  "components/portal/b3applicant/NoticeAdminScreen.tsx",
+  "components/portal/b3executive/ExecBudgetScreen.tsx",
+  "components/portal/b3executive/ExecDeliveryScreen.tsx",
+  "components/portal/b3executive/ExecOverviewScreen.tsx",
+  "components/portal/b3executive/ExecRisksScreen.tsx",
+  "components/portal/b3executive/ExecStaffPerformanceScreen.tsx",
+  "components/portal/b3executive/ExecTrendsScreen.tsx",
+  "components/portal/b3governance/BoardAccessScreen.tsx",
+  "components/portal/b3governance/BoardLibraryScreen.tsx",
+  "components/portal/b3governance/BoardReportsScreen.tsx",
+  "components/portal/b3governance/PerformanceTargetsScreen.tsx",
+  "components/portal/b3governance/PolicyReviewsScreen.tsx",
+  "components/portal/b3governance/RegulatoryDeadlinesScreen.tsx",
+  "components/portal/b3governance/RestrictedReportsScreen.tsx",
+  "components/portal/b3hr/CorrectionQueueScreen.tsx",
+  "components/portal/b3hr/DocAccessScreen.tsx",
+  "components/portal/b3hr/GateCoverageScreen.tsx",
+  "components/portal/b3hr/GrievanceRoutingScreen.tsx",
+  "components/portal/b3hr/HrReportsScreen.tsx",
+  "components/portal/b3hr/MinimisationScreen.tsx",
+  "components/portal/b3hr/RecordCorrectionScreen.tsx",
+  "components/portal/b3hr/RetentionScreen.tsx",
+  "components/portal/b3shared.tsx",
+  "components/portal/b3workflow/ChainIntegrityScreen.tsx",
+  "components/portal/b3workflow/DelegationLimitsScreen.tsx",
+  "components/portal/b3workflow/PolicyApprovalsScreen.tsx",
+  "components/portal/b3workflow/ReversalFollowUpScreen.tsx",
+  "components/portal/b3workflow/ThresholdHistoryScreen.tsx",
+  "components/portal/b4dpr/ContractChecksScreen.tsx",
+  "components/portal/b4dpr/NotificationAssessmentScreen.tsx",
+  "components/portal/b4dpr/RetentionExceptionsScreen.tsx",
+  "components/portal/b4executive/ExecDepartmentSpendScreen.tsx",
+  "components/portal/b4hod/ResourceRequestsScreen.tsx",
+  "components/portal/b4qa/RootCauseScreen.tsx",
+  "components/portal/b5att/AttachmentDeskScreen.tsx",
+  "components/portal/b5aud/ControlTestingScreen.tsx",
+  "components/portal/b5rin/InspectionFindingsScreen.tsx",
+  "components/portal/b5scr/CommandInjectionScreen.tsx",
+  "components/portal/b5std/ScholarshipCommitteeScreen.tsx",
+  "components/portal/b5std/StudentScholarshipsScreen.tsx",
+  "components/portal/b6alu/AlumniCorrectionsScreen.tsx",
+  "components/portal/b6alu/AlumniOpportunitiesScreen.tsx",
+  "components/portal/b6alu/AlumniProfileScreen.tsx",
+  "components/portal/b6alu/AlumniStaffScreen.tsx",
+  "components/portal/b6att/AgreementSignScreen.tsx",
+  "components/portal/b6att/AgreementsPanel.tsx",
+  "components/portal/b6att/AttachmentDeskScreen.tsx",
+  "components/portal/b6att/LogbookPanel.tsx",
+  "components/portal/b6att/OutcomesPanel.tsx",
+  "components/portal/b6dpr/DataProtectionDeskScreen.tsx",
+  "components/portal/b6dpr/DpiaPanel.tsx",
+  "components/portal/b6dpr/LawfulBasisPanel.tsx",
+  "components/portal/b6dpr/RetentionReviewPanel.tsx",
+  "components/portal/b6dpr/VendorPanel.tsx",
+  "components/portal/b6emp/CompletionReviewScreen.tsx",
+  "components/portal/b6emp/EmployerCompletionScreen.tsx",
+  "components/portal/b6emp/EmployerFeedbackScreen.tsx",
+  "components/portal/b6emp/EmployerMessagesScreen.tsx",
+  "components/portal/b6emp/EmployerOpportunitiesScreen.tsx",
+  "components/portal/b6emp/EmployerTeamScreen.tsx",
+  "components/portal/b6emp/EmployerTraineesScreen.tsx",
+  "components/portal/b6emp/FeedbackStaffScreen.tsx",
+  "components/portal/b6ict/CompromisePanel.tsx",
+  "components/portal/b6ict/DomainPanel.tsx",
+  "components/portal/b6ict/IctSecurityDeskScreen.tsx",
+  "components/portal/b6ict/InactivePanel.tsx",
+  "components/portal/b6ict/PatchPanel.tsx",
+  "components/portal/b6ict/SecretPanel.tsx",
+  "components/portal/b6msg/CommsDeskScreen.tsx",
+  "components/portal/b6msg/MessagesInbox.tsx",
+  "components/portal/b6pref/ContactPreferencesScreen.tsx",
+  "components/portal/b6pref/EmployerSharingScreen.tsx",
+  "components/portal/b6pref/SharingDeskScreen.tsx",
+  "components/portal/b6qms/DeadlinesPanel.tsx",
+  "components/portal/b6qms/IncidentsPanel.tsx",
+  "components/portal/b6qms/ObjectivesPanel.tsx",
+  "components/portal/b6qms/QualityComplianceDeskScreen.tsx",
+  "components/portal/b6ret/RetentionDeskScreen.tsx",
+  "components/portal/b6shared/b6kit.tsx",
+  "components/portal/b6srv/QuestionBuilder.tsx",
+  "components/portal/b6srv/SurveyStudioScreen.tsx",
+  "components/portal/b6srv/SurveyTaker.tsx",
+  "components/portal/b7att/AssessmentsPanel.tsx",
+  "components/portal/b7att/AttachmentAssuranceDeskScreen.tsx",
+  "components/portal/b7att/EmployerVerificationPanel.tsx",
+  "components/portal/b7att/ExpiryWatchPanel.tsx",
+  "components/portal/b7att/FeedbackChasePanel.tsx",
+  "components/portal/b7att/FollowUpsPanel.tsx",
+  "components/portal/b7att/TrainerAssessmentsScreen.tsx",
+  "components/portal/b7cnl/CaseloadPanel.tsx",
+  "components/portal/b7cnl/ClosuresPanel.tsx",
+  "components/portal/b7cnl/CounsellingCaseworkDeskScreen.tsx",
+  "components/portal/b7cnl/ReportsPanel.tsx",
+  "components/portal/b7cnl/StatisticsPanel.tsx",
+  "components/portal/b7cnl/StudentSupportPlanScreen.tsx",
+  "components/portal/b7cnl/SupportPlansPanel.tsx",
+  "components/portal/b7cnl/WellbeingReportingDeskScreen.tsx",
+  "components/portal/b7qa/AuditClosurePanel.tsx",
+  "components/portal/b7qa/EqualityMonitoringScreen.tsx",
+  "components/portal/b7qa/EvidencePanel.tsx",
+  "components/portal/b7qa/ObservationPlanPanel.tsx",
+  "components/portal/b7qa/ObservationsPanel.tsx",
+  "components/portal/b7qa/PolicyReviewsPanel.tsx",
+  "components/portal/b7qa/QualityAssuranceDeskScreen.tsx",
+  "components/portal/b7qa/ResultsChecksPanel.tsx",
+  "components/portal/b7qa/StudentEqualityScreen.tsx",
+  "components/portal/b7qa/TrainerObservationsScreen.tsx",
+  "components/portal/b7shared/b7kit.tsx",
+  "components/portal/b7tvc/AssessmentBodiesDeskScreen.tsx",
+  "components/portal/b7tvc/AssessorWatchPanel.tsx",
+  "components/portal/b7tvc/FinanceAccessDeskScreen.tsx",
+  "components/portal/b7tvc/OdelPanel.tsx",
+  "components/portal/b7tvc/OdelStandardsDeskScreen.tsx",
+  "components/portal/b7tvc/OfficialTimetableDeskScreen.tsx",
+  "components/portal/b7tvc/StandardsPanel.tsx",
+  "components/portal/b7tvc/TimetableLoadPanel.tsx",
+  "components/portal/bkp65/BkpDesks.tsx",
+  "components/portal/bkp65/BkpPanels.tsx",
+  "components/portal/bkp65/bkpRoutes.ts",
+  "components/portal/cal65/CalDesks.tsx",
+  "components/portal/cal65/CalPanels.tsx",
+  "components/portal/cal65/calRoutes.ts",
+  "components/portal/cba65/CbaDesks.tsx",
+  "components/portal/cba65/CbaOffice.tsx",
+  "components/portal/cba65/cbaRoutes.ts",
+  "components/portal/cdk65/CdkDesks.tsx",
+  "components/portal/cdk65/CdkPanels.tsx",
+  "components/portal/cdk65/credentialsRoutes.ts",
+  "components/portal/cdk65/documentsRoutes.ts",
+  "components/portal/cdk65/knowledge-baseRoutes.ts",
+  "components/portal/clc65/ClcDesks.tsx",
+  "components/portal/clc65/ClcPanels.tsx",
+  "components/portal/clc65/clcRoutes.ts",
+  "components/portal/cmp64/AssurancePanels.tsx",
+  "components/portal/cmp64/CmpDesks.tsx",
+  "components/portal/cmp64/MapPanels.tsx",
+  "components/portal/cmp64/cmpRoutes.ts",
+  "components/portal/cmy65/CmyDesks.tsx",
+  "components/portal/cmy65/CmyPanels.tsx",
+  "components/portal/cmy65/cmyRoutes.ts",
+  "components/portal/cnt65/CntDesks.tsx",
+  "components/portal/cnt65/CntPanels.tsx",
+  "components/portal/cnt65/cntRoutes.ts",
+  "components/portal/com65/ComDesks.tsx",
+  "components/portal/com65/ComPanels.tsx",
+  "components/portal/com65/comRoutes.ts",
+  "components/portal/crr65/CrrDesks.tsx",
+  "components/portal/crr65/CrrPanels.tsx",
+  "components/portal/crr65/crrRoutes.ts",
+  "components/portal/crt64/CertPanels.tsx",
+  "components/portal/crt64/CrtDesks.tsx",
+  "components/portal/crt64/crtRoutes.ts",
+  "components/portal/custom/ActivityTypesPanel.tsx",
+  "components/portal/custom/AssessmentTemplatesPanel.tsx",
+  "components/portal/custom/CourseTemplatesPanel.tsx",
+  "components/portal/custom/GradingScalesPanel.tsx",
+  "components/portal/custom/LearningPoliciesPanel.tsx",
+  "components/portal/custom/LocalesPanel.tsx",
+  "components/portal/custom/MetaFieldsPanel.tsx",
+  "components/portal/custom/NotificationTemplatesPanel.tsx",
+  "components/portal/custom/ReportBuilderPanel.tsx",
+  "components/portal/dev62/ApiPanels.tsx",
+  "components/portal/dev62/DeveloperDesk.tsx",
+  "components/portal/dev62/EnvPanels.tsx",
+  "components/portal/dev62/ReleasePanels.tsx",
+  "components/portal/dev62/SupplyPanels.tsx",
+  "components/portal/dev62/parts.tsx",
+  "components/portal/dsh65/DshDesks.tsx",
+  "components/portal/dsh65/DshPanels.tsx",
+  "components/portal/dsh65/dshRoutes.ts",
+  "components/portal/enr64/AccessPanels.tsx",
+  "components/portal/enr64/EnrDesks.tsx",
+  "components/portal/enr64/RecordPanels.tsx",
+  "components/portal/enr64/SyncOpsPanels.tsx",
+  "components/portal/enr64/enrRoutes.ts",
+  "components/portal/enr64/enrShared.tsx",
+  "components/portal/examoffice/ExCases.tsx",
+  "components/portal/examoffice/ExMarking.tsx",
+  "components/portal/examoffice/ExPapers.tsx",
+  "components/portal/examoffice/ExPeople.tsx",
+  "components/portal/examoffice/ExSchedule.tsx",
+  "components/portal/examoffice/ExamOfficeDesk.tsx",
+  "components/portal/exd65/ExdDesks.tsx",
+  "components/portal/exd65/ExdPanels.tsx",
+  "components/portal/exd65/ExdSupport.tsx",
+  "components/portal/exd65/quiz-attemptsRoutes.ts",
+  "components/portal/exd65/registry-exam-opsRoutes.ts",
+  "components/portal/exd65/support-workflowRoutes.ts",
+  "components/portal/exm64/ControlPanels.tsx",
+  "components/portal/exm64/ExmDesks.tsx",
+  "components/portal/exm64/IncidentPanels.tsx",
+  "components/portal/exm64/exmRoutes.ts",
+  "components/portal/ext/AuditPanel.tsx",
+  "components/portal/ext/ExtensionsPanel.tsx",
+  "components/portal/ext/IntegrationsPanel.tsx",
+  "components/portal/ext65/ExtDesks.tsx",
+  "components/portal/ext65/ExtPanels.tsx",
+  "components/portal/ext65/extRoutes.ts",
+  "components/portal/fdb65/FdbDesks.tsx",
+  "components/portal/fdb65/FdbLearner.tsx",
+  "components/portal/fdb65/FdbQuality.tsx",
+  "components/portal/fdb65/fdbRoutes.ts",
+  "components/portal/fil64/FilDesks.tsx",
+  "components/portal/fil64/FilesPanels.tsx",
+  "components/portal/fil64/LibraryPanels.tsx",
+  "components/portal/fil64/TranslationPanels.tsx",
+  "components/portal/fil64/filRoutes.ts",
+  "components/portal/fil64/filShared.tsx",
+  "components/portal/fil65/FilDesks.tsx",
+  "components/portal/fil65/FilPanels.tsx",
+  "components/portal/fil65/filRoutes.ts",
+  "components/portal/forum62/ForumDesk.tsx",
+  "components/portal/forum62/GradingPanels.tsx",
+  "components/portal/forum62/GroupPanels.tsx",
+  "components/portal/forum62/LearnerPanels.tsx",
+  "components/portal/forum62/ModerationPanels.tsx",
+  "components/portal/forum62/SafetyPanels.tsx",
+  "components/portal/forum62/TeachPanels.tsx",
+  "components/portal/forum62/ThreadPanels.tsx",
+  "components/portal/forum62/scope.tsx",
+  "components/portal/g66/BadgeDesk66.tsx",
+  "components/portal/g66/CaseDesks66.tsx",
+  "components/portal/g66/Desks66.tsx",
+  "components/portal/g66/OfficeDesks66.tsx",
+  "components/portal/g66/PathDesk66.tsx",
+  "components/portal/g66/PeerDesk66.tsx",
+  "components/portal/g66/RegistryDesksA66.tsx",
+  "components/portal/g66/RegistryDesksB66.tsx",
+  "components/portal/g66/SmallDesks66.tsx",
+  "components/portal/g66/StudentDesks66.tsx",
+  "components/portal/g66/kit66.tsx",
+  "components/portal/gam63/GamificationDesk.tsx",
+  "components/portal/gam63/Learner.tsx",
+  "components/portal/gam63/Staff.tsx",
+  "components/portal/gam63/gamRoutes.ts",
+  "components/portal/gbd65/GbdDesks.tsx",
+  "components/portal/gbd65/GbdPanels.tsx",
+  "components/portal/gbd65/registry-quizRoutes.ts",
+  "components/portal/gov65/GovDesks.tsx",
+  "components/portal/gov65/GovPanels.tsx",
+  "components/portal/gov65/govRoutes.ts",
+  "components/portal/governance/GovAssets.tsx",
+  "components/portal/governance/GovLifecycle.tsx",
+  "components/portal/governance/GovOversight.tsx",
+  "components/portal/grd64/FairnessPanels.tsx",
+  "components/portal/grd64/GrdDesks.tsx",
+  "components/portal/grd64/ScoreChangePanels.tsx",
+  "components/portal/grd64/grdRoutes.ts",
+  "components/portal/grd64/grdShared.tsx",
+  "components/portal/ins65/InsDesks.tsx",
+  "components/portal/ins65/InsPanels.tsx",
+  "components/portal/ins65/insRoutes.ts",
+  "components/portal/int63/Cases.tsx",
+  "components/portal/int63/Design.tsx",
+  "components/portal/int63/IntegrityDesk.tsx",
+  "components/portal/int63/Process.tsx",
+  "components/portal/int63/Reports.tsx",
+  "components/portal/int63/intRoutes.ts",
+  "components/portal/int65/IntDesks.tsx",
+  "components/portal/int65/IntPanels.tsx",
+  "components/portal/int65/intRoutes.ts",
+  "components/portal/lbx65/LbxCourse.tsx",
+  "components/portal/lbx65/LbxDesks.tsx",
+  "components/portal/lbx65/LbxLibrary.tsx",
+  "components/portal/lbx65/libraryRoutes.ts",
+  "components/portal/lbx65/lms-extrasRoutes.ts",
+  "components/portal/lbx65/self-service-2Routes.ts",
+  "components/portal/lib65/LibDesks.tsx",
+  "components/portal/lib65/LibPolicy.tsx",
+  "components/portal/lib65/LibResource.tsx",
+  "components/portal/lib65/libRoutes.ts",
+  "components/portal/liv64/LivDesks.tsx",
+  "components/portal/liv64/LivePanels.tsx",
+  "components/portal/liv64/livRoutes.ts",
+  "components/portal/live63/After.tsx",
+  "components/portal/live63/LiveDesk.tsx",
+  "components/portal/live63/Room.tsx",
+  "components/portal/live63/liveRoutes.ts",
+  "components/portal/lku65/LkuDesks.tsx",
+  "components/portal/lku65/LkuPanels.tsx",
+  "components/portal/mdl65/MdlDesks.tsx",
+  "components/portal/mdl65/MdlPanels.tsx",
+  "components/portal/mdl65/mdlRoutes.ts",
+  "components/portal/mfk65/MfkDesks.tsx",
+  "components/portal/mfk65/MfkPanels.tsx",
+  "components/portal/mfk65/kuccpsRoutes.ts",
+  "components/portal/mfk65/ledgerRoutes.ts",
+  "components/portal/mfk65/mediaRoutes.ts",
+  "components/portal/mob64/AppPanels.tsx",
+  "components/portal/mob64/CoursePanels.tsx",
+  "components/portal/mob64/MobileDesks.tsx",
+  "components/portal/mob64/OfflinePanels.tsx",
+  "components/portal/mob64/SecurityPanels.tsx",
+  "components/portal/mob64/TodayPanels.tsx",
+  "components/portal/mob64/TransferPanels.tsx",
+  "components/portal/mob64/mob43Routes.ts",
+  "components/portal/mob64/mob44Routes.ts",
+  "components/portal/mob64/mobShared.tsx",
+  "components/portal/onb63/Checklists.tsx",
+  "components/portal/onb63/Guides.tsx",
+  "components/portal/onb63/Help.tsx",
+  "components/portal/onb63/OnboardingDesk.tsx",
+  "components/portal/onb63/onbRoutes.ts",
+  "components/portal/ovr65/OvrDesks.tsx",
+  "components/portal/ovr65/OvrPanels.tsx",
+  "components/portal/ovr65/admin-overviewRoutes.ts",
+  "components/portal/ovr65/analytics-compareRoutes.ts",
+  "components/portal/ovr65/governanceRoutes.ts",
+  "components/portal/perf62/InfraPanels.tsx",
+  "components/portal/perf62/LoadPanels.tsx",
+  "components/portal/perf62/PerformanceDesk.tsx",
+  "components/portal/perf62/perfRoutes.ts",
+  "components/portal/perf63/Alerts.tsx",
+  "components/portal/perf63/Cache.tsx",
+  "components/portal/perf63/Health.tsx",
+  "components/portal/perf63/ReliabilityDesk.tsx",
+  "components/portal/perf63/Resilience.tsx",
+  "components/portal/perf63/Tests.tsx",
+  "components/portal/perf63/Uploads.tsx",
+  "components/portal/perf63/perfRoutes.ts",
+  "components/portal/platform/PlatformCampus.tsx",
+  "components/portal/platform/PlatformLanguage.tsx",
+  "components/portal/platform/PlatformOps.tsx",
+  "components/portal/platform/PlatformResilience.tsx",
+  "components/portal/platform/PlatformStructure.tsx",
+  "components/portal/platform/PlatformSwitches.tsx",
+  "components/portal/pol65/PolDesks.tsx",
+  "components/portal/pol65/PolPanels.tsx",
+  "components/portal/pol65/polRoutes.ts",
+  "components/portal/port65/PortDesks.tsx",
+  "components/portal/port65/PortPanels.tsx",
+  "components/portal/port65/portRoutes.ts",
+  "components/portal/pth65/PthDesks.tsx",
+  "components/portal/pth65/PthLearner.tsx",
+  "components/portal/pth65/PthStaff.tsx",
+  "components/portal/pth65/pthRoutes.ts",
+  "components/portal/qa/QaChanges.tsx",
+  "components/portal/qa/QaQuality.tsx",
+  "components/portal/qa/QaReviews.tsx",
+  "components/portal/qa/QualityDesk.tsx",
+  "components/portal/qa64/ChangePanels.tsx",
+  "components/portal/qa64/ChecklistPanels.tsx",
+  "components/portal/qa64/QaDesks.tsx",
+  "components/portal/qa64/ReviewPanels.tsx",
+  "components/portal/qa64/qaRoutes.ts",
+  "components/portal/qa64/qaShared.tsx",
+  "components/portal/qbank/QbAccessCoverage.tsx",
+  "components/portal/qbank/QbImportExport.tsx",
+  "components/portal/qbank/QbInsight.tsx",
+  "components/portal/qbank/QbReviews.tsx",
+  "components/portal/qbank/QbShared.tsx",
+  "components/portal/qbank/QuestionBankDesk.tsx",
+  "components/portal/qbk65/QbkBank.tsx",
+  "components/portal/qbk65/QbkDesks.tsx",
+  "components/portal/qbk65/QbkExam.tsx",
+  "components/portal/qbk65/QbkMarking.tsx",
+  "components/portal/qbk65/qbkRoutes.ts",
+  "components/portal/qbn65/QbnDesks.tsx",
+  "components/portal/qbn65/QbnPanels.tsx",
+  "components/portal/qbn65/qbnRoutes.ts",
+  "components/portal/qrv65/QrvDesks.tsx",
+  "components/portal/qrv65/QrvPanels.tsx",
+  "components/portal/qrv65/qrvRoutes.ts",
+  "components/portal/quizstudio/QsInsight.tsx",
+  "components/portal/quizstudio/QsQuestionTypes.tsx",
+  "components/portal/quizstudio/QsRules.tsx",
+  "components/portal/quizstudio/QsTemplates.tsx",
+  "components/portal/quizstudio/QuizStudioDesk.tsx",
+  "components/portal/quz65/QuzDesks.tsx",
+  "components/portal/quz65/QuzPanels.tsx",
+  "components/portal/quz65/quzRoutes.ts",
+  "components/portal/reg65/RegDesks.tsx",
+  "components/portal/reg65/RegPanels.tsx",
+  "components/portal/reg65/regRoutes.ts",
+  "components/portal/rel62/EnvPanels.tsx",
+  "components/portal/rel62/OpsPanels.tsx",
+  "components/portal/rel62/ReleaseDesk.tsx",
+  "components/portal/rel62/VersionPanels.tsx",
+  "components/portal/rel62/scope.tsx",
+  "components/portal/rep65/RepDesks.tsx",
+  "components/portal/rep65/RepPanels.tsx",
+  "components/portal/rep65/regulatory-reportsRoutes.ts",
+  "components/portal/rep65/reportsRoutes.ts",
+  "components/portal/rep65/searchRoutes.ts",
+  "components/portal/rep65/xapiRoutes.ts",
+  "components/portal/reports/ReportGovernance.tsx",
+  "components/portal/reports/ReportRunner.tsx",
+  "components/portal/rgs65/RgsDesks.tsx",
+  "components/portal/rgs65/RgsPanels.tsx",
+  "components/portal/rgs65/rgsRoutes.ts",
+  "components/portal/rsh65/RshDesks.tsx",
+  "components/portal/rsh65/RshOffice.tsx",
+  "components/portal/rsh65/RshWork.tsx",
+  "components/portal/rsh65/rshRoutes.ts",
+  "components/portal/sca65/ScaDesks.tsx",
+  "components/portal/sca65/ScaPanels.tsx",
+  "components/portal/sca65/scaRoutes.ts",
+  "components/portal/sec65/SecDesks.tsx",
+  "components/portal/sec65/SecPanels.tsx",
+  "components/portal/sec65/secRoutes.ts",
+  "components/portal/security61/SecAssurance.tsx",
+  "components/portal/security61/SecData.tsx",
+  "components/portal/security61/SecIncidents.tsx",
+  "components/portal/security61/SecNetwork.tsx",
+  "components/portal/security61/SecurityDesk.tsx",
+  "components/portal/sim64/SimDesks.tsx",
+  "components/portal/sim64/SimPanels.tsx",
+  "components/portal/sim64/simRoutes.ts",
+  "components/portal/skl64/ActivityPanels.tsx",
+  "components/portal/skl64/LearnPanels.tsx",
+  "components/portal/skl64/SklDesks.tsx",
+  "components/portal/skl64/sklRoutes.ts",
+  "components/portal/srch63/Admin.tsx",
+  "components/portal/srch63/Find.tsx",
+  "components/portal/srch63/SearchDesk.tsx",
+  "components/portal/srch63/srchRoutes.ts",
+  "components/portal/sre65/SreDesks.tsx",
+  "components/portal/sre65/SrePanels.tsx",
+  "components/portal/sre65/sreRoutes.ts",
+  "components/portal/stu65/StuDesks.tsx",
+  "components/portal/stu65/StuLearn.tsx",
+  "components/portal/stu65/StuWork.tsx",
+  "components/portal/stu65/stuRoutes.ts",
+  "components/portal/sup63/Content.tsx",
+  "components/portal/sup63/Ops.tsx",
+  "components/portal/sup63/Queue.tsx",
+  "components/portal/sup63/SupportDesk.tsx",
+  "components/portal/sup63/supRoutes.ts",
+  "components/portal/testing/AcceptancePanel.tsx",
+  "components/portal/testing/PackParts.tsx",
+  "components/portal/testing/PackTools.tsx",
+  "components/portal/testing/TestingDesk.tsx",
+  "components/portal/testing/TestingOverview.tsx",
+  "components/portal/testing/packRoutes.ts",
+  "components/portal/testing/packs.ts",
+  "components/portal/trn65/TrnClass.tsx",
+  "components/portal/trn65/TrnDesks.tsx",
+  "components/portal/trn65/TrnOffice.tsx",
+  "components/portal/trn65/TrnPractice.tsx",
+  "components/portal/trn65/trnRoutes.ts",
+  "components/portal/ui51.tsx",
+  "components/portal/ui52.tsx",
+  "components/portal/ui56.tsx",
+  "components/portal/ui57.tsx",
+  "components/portal/ui58.tsx",
+  "components/portal/ui59.tsx",
+  "components/portal/ui60.tsx",
+  "components/portal/ui61.tsx",
+  "components/portal/ui62.tsx",
+  "components/portal/useConfirm.tsx",
+  "components/portal/ux65/UxDesks.tsx",
+  "components/portal/ux65/UxPanels.tsx",
+  "components/portal/ux65/uxRoutes.ts",
+  "components/portal/vbl64/ResultsPanels.tsx",
+  "components/portal/vbl64/SetupPanels.tsx",
+  "components/portal/vbl64/SyncPanels.tsx",
+  "components/portal/vbl64/VblDesks.tsx",
+  "components/portal/vbl64/vblRoutes.ts",
+  "components/portal/vbl64/vblShared.tsx",
+  "components/portal/wel65/WelDesks.tsx",
+  "components/portal/wel65/WelStaff.tsx",
+  "components/portal/wel65/WelStudent.tsx",
+  "components/portal/wel65/welRoutes.ts",
+  "components/portal/xex65/XexDesks.tsx",
+  "components/portal/xex65/XexPanels.tsx",
+  "components/portal/xex65/registry-extRoutes.ts",
+  "components/quiz/AnswerInput.tsx",
+  "components/quiz/QuestionEditor.tsx",
+  "components/quiz/QuizManagePanels.tsx",
+  "components/quiz/quizTypes.ts",
+  "components/support/TicketAttachments.tsx",
+  "components/workspace/DataView.tsx",
+  "components/workspace/OpForm.tsx",
+  "components/workspace/SectionView.tsx",
+  "lib/a18-links.ts",
+  "lib/a19-links.ts",
+  "lib/accessibility.ts",
+  "lib/api-errors.ts",
+  "lib/api.ts",
+  "lib/apiCache.ts",
+  "lib/calendarEvents.ts",
+  "lib/citations.ts",
+  "lib/confirmAction.tsx",
+  "lib/feature-kit.ts",
+  "lib/field-errors.ts",
+  "lib/formatDateTime.ts",
+  "lib/labels.ts",
+  "lib/lesson-engagement.ts",
+  "lib/lessonTypes.ts",
+  "lib/lowBandwidth.tsx",
+  "lib/markdownLite.tsx",
+  "lib/nav-groups.ts",
+  "lib/nav-links.ts",
+  "lib/offline-sync.ts",
+  "lib/outlineOps.ts",
+  "lib/photos.ts",
+  "lib/programmes.ts",
+  "lib/publicSettings.ts",
+  "lib/qc-packs.ts",
+  "lib/role-access.ts",
+  "lib/scorm-api.ts",
+  "lib/session.ts",
+  "lib/student-links.ts",
+  "lib/textPresentation.ts",
+  "lib/theme.ts",
+  "lib/useDialogKeys.ts",
+  "lib/useFormDraft.ts",
+  "lib/useUnsavedChanges.ts",
+  "lib/virtualLab.ts",
+  "lib/voice.ts",
+  "lib/whiteboard-geometry.ts",
+  "lib/workspace-index.ts",
+  "lib/workspace-render.ts",
+  "lib/workspace-types.ts",
+  "pages/About.tsx",
+  "pages/AcceptInvitation.tsx",
+  "pages/AccountSecurity.tsx",
+  "pages/Accreditation.tsx",
+  "pages/Admissions.tsx",
+  "pages/ChangePassword.tsx",
+  "pages/Complaints.tsx",
+  "pages/Faqs.tsx",
+  "pages/ForgotPassword.tsx",
+  "pages/Home.tsx",
+  "pages/LiveWhiteboardPage.tsx",
+  "pages/Login.tsx",
+  "pages/NotFound.tsx",
+  "pages/NotificationCentre.tsx",
+  "pages/Privacy.tsx",
+  "pages/ProgrammeDetail.tsx",
+  "pages/Programmes.tsx",
+  "pages/Rpl.tsx",
+  "pages/SharedCertificate.tsx",
+  "pages/SsoCallback.tsx",
+  "pages/TranscriptView.tsx",
+  "pages/Verify.tsx",
+  "pages/VerifyStudent.tsx",
+  "pages/admin/AdminA42Console.tsx",
+  "pages/admin/AdminA43Console.tsx",
+  "pages/admin/AdminA44Console.tsx",
+  "pages/admin/AdminA45Console.tsx",
+  "pages/admin/AdminA46Console.tsx",
+  "pages/admin/AdminAcademicCalendar.tsx",
+  "pages/admin/AdminAcademicStatistics.tsx",
+  "pages/admin/AdminAccessDesk.tsx",
+  "pages/admin/AdminAccessOps.tsx",
+  "pages/admin/AdminAccessOpsDesk.tsx",
+  "pages/admin/AdminAccessReview.tsx",
+  "pages/admin/AdminAccessScope.tsx",
+  "pages/admin/AdminAccessibilityDesk.tsx",
+  "pages/admin/AdminAccessibilityOps.tsx",
+  "pages/admin/AdminAdministrationDesk.tsx",
+  "pages/admin/AdminAdmissions.tsx",
+  "pages/admin/AdminAiAssistant.tsx",
+  "pages/admin/AdminAiDesk.tsx",
+  "pages/admin/AdminAiGovernance.tsx",
+  "pages/admin/AdminAiOperations.tsx",
+  "pages/admin/AdminAiOversightDesk.tsx",
+  "pages/admin/AdminAiTrustDesk.tsx",
+  "pages/admin/AdminAnalyticsCompare.tsx",
+  "pages/admin/AdminAnalyticsTrustDesk.tsx",
+  "pages/admin/AdminAppeals.tsx",
+  "pages/admin/AdminAppealsOffice.tsx",
+  "pages/admin/AdminAssignmentModeration.tsx",
+  "pages/admin/AdminAssignmentsDesk.tsx",
+  "pages/admin/AdminAttendanceCasesDesk.tsx",
+  "pages/admin/AdminAttendanceOffice.tsx",
+  "pages/admin/AdminAttendanceOps.tsx",
+  "pages/admin/AdminAuditLog.tsx",
+  "pages/admin/AdminAuditPacks.tsx",
+  "pages/admin/AdminAuditPermissionsDesk66Page.tsx",
+  "pages/admin/AdminAuthoringStudio.tsx",
+  "pages/admin/AdminBackupSchedulesDesk.tsx",
+  "pages/admin/AdminBadgeStudioDesk66Page.tsx",
+  "pages/admin/AdminBooksOfAccountDesk.tsx",
+  "pages/admin/AdminBudgets.tsx",
+  "pages/admin/AdminCalendarDesk.tsx",
+  "pages/admin/AdminCertificateOffice.tsx",
+  "pages/admin/AdminCertificateOfficeDesk.tsx",
+  "pages/admin/AdminCertificateOps.tsx",
+  "pages/admin/AdminCommandCentre.tsx",
+  "pages/admin/AdminCommunication.tsx",
+  "pages/admin/AdminCompetencyCatalogueDesk.tsx",
+  "pages/admin/AdminCompetencyCurriculum.tsx",
+  "pages/admin/AdminCompetencyMap.tsx",
+  "pages/admin/AdminComplaints.tsx",
+  "pages/admin/AdminCompliance.tsx",
+  "pages/admin/AdminComplianceEvidence.tsx",
+  "pages/admin/AdminComplianceEvidenceDesk.tsx",
+  "pages/admin/AdminComplianceMapping.tsx",
+  "pages/admin/AdminContentCatalogue.tsx",
+  "pages/admin/AdminContentReviewDesk.tsx",
+  "pages/admin/AdminContinuityDesk.tsx",
+  "pages/admin/AdminCorrectiveActions.tsx",
+  "pages/admin/AdminCourseEvaluations.tsx",
+  "pages/admin/AdminCourseLifecycleDesk.tsx",
+  "pages/admin/AdminCourses.tsx",
+  "pages/admin/AdminCredentialsDesk.tsx",
+  "pages/admin/AdminCreditTransfer.tsx",
+  "pages/admin/AdminCurriculum.tsx",
+  "pages/admin/AdminCustomiseDesk.tsx",
+  "pages/admin/AdminDashboard.tsx",
+  "pages/admin/AdminDataDesk.tsx",
+  "pages/admin/AdminDataExport.tsx",
+  "pages/admin/AdminDataGovernance.tsx",
+  "pages/admin/AdminDataImport.tsx",
+  "pages/admin/AdminDataOwnershipDesk.tsx",
+  "pages/admin/AdminDecisionCentre.tsx",
+  "pages/admin/AdminDeliveryDesk.tsx",
+  "pages/admin/AdminDepartments.tsx",
+  "pages/admin/AdminDeveloperDesk.tsx",
+  "pages/admin/AdminDiscussionDesk.tsx",
+  "pages/admin/AdminDocuments.tsx",
+  "pages/admin/AdminEarlyWarningModelDesk.tsx",
+  "pages/admin/AdminEnrolmentDesk.tsx",
+  "pages/admin/AdminEnrolmentOps.tsx",
+  "pages/admin/AdminEnrolmentRequests.tsx",
+  "pages/admin/AdminEventsPublishDesk66Page.tsx",
+  "pages/admin/AdminExamBankDesk.tsx",
+  "pages/admin/AdminExamDayOfficeDesk.tsx",
+  "pages/admin/AdminExamOffice.tsx",
+  "pages/admin/AdminExamOps.tsx",
+  "pages/admin/AdminExamSecurity.tsx",
+  "pages/admin/AdminExamSecurityDesk.tsx",
+  "pages/admin/AdminExaminerExportDesk.tsx",
+  "pages/admin/AdminExaminerOffice.tsx",
+  "pages/admin/AdminExaminerTrailDesk.tsx",
+  "pages/admin/AdminExaminers.tsx",
+  "pages/admin/AdminExams.tsx",
+  "pages/admin/AdminExportDesk.tsx",
+  "pages/admin/AdminExportJobsDesk66Page.tsx",
+  "pages/admin/AdminExtensionToolsDesk.tsx",
+  "pages/admin/AdminExtensionsDesk.tsx",
+  "pages/admin/AdminFeeStructure.tsx",
+  "pages/admin/AdminFeedbackOffice.tsx",
+  "pages/admin/AdminFeedbackQualityDesk.tsx",
+  "pages/admin/AdminFileGovernance.tsx",
+  "pages/admin/AdminFileOperationsDesk.tsx",
+  "pages/admin/AdminFilesDesk.tsx",
+  "pages/admin/AdminFinance.tsx",
+  "pages/admin/AdminFinanceStoresDesk66Page.tsx",
+  "pages/admin/AdminFinancialPlanning.tsx",
+  "pages/admin/AdminGamificationDesk.tsx",
+  "pages/admin/AdminGovernance.tsx",
+  "pages/admin/AdminGradeBoundariesDesk.tsx",
+  "pages/admin/AdminGradeOps.tsx",
+  "pages/admin/AdminGradingOffice.tsx",
+  "pages/admin/AdminGraduation.tsx",
+  "pages/admin/AdminHelpCentre.tsx",
+  "pages/admin/AdminHelpOffice.tsx",
+  "pages/admin/AdminIdentityDesk.tsx",
+  "pages/admin/AdminInsights.tsx",
+  "pages/admin/AdminInstallments.tsx",
+  "pages/admin/AdminInstitutionConfig.tsx",
+  "pages/admin/AdminInstitutionalAnalytics.tsx",
+  "pages/admin/AdminInstitutionalOversightDesk.tsx",
+  "pages/admin/AdminInstitutionalReportsDesk.tsx",
+  "pages/admin/AdminIntegrations.tsx",
+  "pages/admin/AdminIntegrity.tsx",
+  "pages/admin/AdminIntegrityDesk.tsx",
+  "pages/admin/AdminInternalAudits.tsx",
+  "pages/admin/AdminInventory.tsx",
+  "pages/admin/AdminKnowledgeBase.tsx",
+  "pages/admin/AdminKnowledgeSourcesDesk.tsx",
+  "pages/admin/AdminKuccps.tsx",
+  "pages/admin/AdminKuccpsCodesDesk.tsx",
+  "pages/admin/AdminLabDesk.tsx",
+  "pages/admin/AdminLearnerSupportDesk.tsx",
+  "pages/admin/AdminLearningPaths.tsx",
+  "pages/admin/AdminLedger.tsx",
+  "pages/admin/AdminLibrary.tsx",
+  "pages/admin/AdminLibraryAdmin.tsx",
+  "pages/admin/AdminLibraryDesk.tsx",
+  "pages/admin/AdminLibraryStaffDesk.tsx",
+  "pages/admin/AdminLibraryWorkbench.tsx",
+  "pages/admin/AdminLifecycleDesk66Page.tsx",
+  "pages/admin/AdminLiveClassTools.tsx",
+  "pages/admin/AdminLiveControlDesk.tsx",
+  "pages/admin/AdminMediaLibraryDesk.tsx",
+  "pages/admin/AdminMessageStudio.tsx",
+  "pages/admin/AdminMessagesAlertsDesk.tsx",
+  "pages/admin/AdminMigrationDesk66Page.tsx",
+  "pages/admin/AdminMobileOpsDesk.tsx",
+  "pages/admin/AdminMyFiles.tsx",
+  "pages/admin/AdminMyNotifications.tsx",
+  "pages/admin/AdminMyPrivacy.tsx",
+  "pages/admin/AdminMySecurity.tsx",
+  "pages/admin/AdminMySettings.tsx",
+  "pages/admin/AdminNotifications.tsx",
+  "pages/admin/AdminOnboardingDesk.tsx",
+  "pages/admin/AdminOperations.tsx",
+  "pages/admin/AdminOralReviewDesk66Page.tsx",
+  "pages/admin/AdminPathDesk.tsx",
+  "pages/admin/AdminPathRulesDesk.tsx",
+  "pages/admin/AdminPathViewerDesk66Page.tsx",
+  "pages/admin/AdminPeopleLookupDesk.tsx",
+  "pages/admin/AdminPerformanceDesk.tsx",
+  "pages/admin/AdminPermissionAudit.tsx",
+  "pages/admin/AdminPlacementMatchesDesk66Page.tsx",
+  "pages/admin/AdminPlatformDesk.tsx",
+  "pages/admin/AdminPolicyComplianceDesk.tsx",
+  "pages/admin/AdminPortfolioReviewDesk.tsx",
+  "pages/admin/AdminPracticalOffice.tsx",
+  "pages/admin/AdminPrivacyOffice.tsx",
+  "pages/admin/AdminPrivacyRegisterDesk66Page.tsx",
+  "pages/admin/AdminProctoringDesk.tsx",
+  "pages/admin/AdminProcurement.tsx",
+  "pages/admin/AdminProgrammeAccreditation.tsx",
+  "pages/admin/AdminQaGovernance.tsx",
+  "pages/admin/AdminQaPeerDesk.tsx",
+  "pages/admin/AdminQualificationRegister.tsx",
+  "pages/admin/AdminQualityDesk.tsx",
+  "pages/admin/AdminQualityReviewCasesDesk.tsx",
+  "pages/admin/AdminQualityReviews.tsx",
+  "pages/admin/AdminQuestionBank.tsx",
+  "pages/admin/AdminQuestionQualityDesk.tsx",
+  "pages/admin/AdminReceivablePayable.tsx",
+  "pages/admin/AdminRegistrarActionsDesk.tsx",
+  "pages/admin/AdminRegistry.tsx",
+  "pages/admin/AdminRegistryOps.tsx",
+  "pages/admin/AdminRegulatorReturnsDesk.tsx",
+  "pages/admin/AdminRegulatoryRegister.tsx",
+  "pages/admin/AdminRegulatoryReports.tsx",
+  "pages/admin/AdminReleaseDesk.tsx",
+  "pages/admin/AdminReleaseOps.tsx",
+  "pages/admin/AdminReliabilityDesk.tsx",
+  "pages/admin/AdminReportHubDesk66Page.tsx",
+  "pages/admin/AdminReports.tsx",
+  "pages/admin/AdminReportsHub.tsx",
+  "pages/admin/AdminResearch.tsx",
+  "pages/admin/AdminResearchOfficeDesk.tsx",
+  "pages/admin/AdminResultApprovalWatchDesk.tsx",
+  "pages/admin/AdminResultsApproval.tsx",
+  "pages/admin/AdminRoleDashboardsDesk.tsx",
+  "pages/admin/AdminRolePermissions.tsx",
+  "pages/admin/AdminRpl.tsx",
+  "pages/admin/AdminScheduledReportsDesk.tsx",
+  "pages/admin/AdminSearchDesk.tsx",
+  "pages/admin/AdminSecurity.tsx",
+  "pages/admin/AdminSecurityDesk.tsx",
+  "pages/admin/AdminSecurityPrivacyDesk.tsx",
+  "pages/admin/AdminSecurityResilienceDesk.tsx",
+  "pages/admin/AdminSecurityScansPrivacyDesk.tsx",
+  "pages/admin/AdminSemesters.tsx",
+  "pages/admin/AdminSettings.tsx",
+  "pages/admin/AdminSimilarityChecking.tsx",
+  "pages/admin/AdminSimulationLabs.tsx",
+  "pages/admin/AdminSkillsPractice.tsx",
+  "pages/admin/AdminSnapshotsDesk66Page.tsx",
+  "pages/admin/AdminStaff.tsx",
+  "pages/admin/AdminStudents.tsx",
+  "pages/admin/AdminSupportActionsDesk.tsx",
+  "pages/admin/AdminSupportAnalytics.tsx",
+  "pages/admin/AdminSupportDesk.tsx",
+  "pages/admin/AdminSupportQueueDesk66Page.tsx",
+  "pages/admin/AdminSupportTickets.tsx",
+  "pages/admin/AdminSupportWorkflow.tsx",
+  "pages/admin/AdminSyncContract.tsx",
+  "pages/admin/AdminTestingDesk.tsx",
+  "pages/admin/AdminTimetableManagement.tsx",
+  "pages/admin/AdminTrainerOversightDesk.tsx",
+  "pages/admin/AdminTrainers.tsx",
+  "pages/admin/AdminTrainingOffice.tsx",
+  "pages/admin/AdminUsabilityDesk.tsx",
+  "pages/admin/AdminUsers.tsx",
+  "pages/admin/AdminVirtualLab.tsx",
+  "pages/admin/AdminWellbeingDesk.tsx",
+  "pages/admin/AdminWorkflows.tsx",
+  "pages/admin/AdmissionsAppealsPage.tsx",
+  "pages/admin/AdmissionsCapacityPage.tsx",
+  "pages/admin/AdmissionsCorrectionsPage.tsx",
+  "pages/admin/AdmissionsInfoRequestsPage.tsx",
+  "pages/admin/AdmissionsJourneyHubPage.tsx",
+  "pages/admin/AdmissionsOffersPage.tsx",
+  "pages/admin/AdmissionsOverviewPage.tsx",
+  "pages/admin/AdmissionsRetentionPage.tsx",
+  "pages/admin/AdmissionsSupportDeskPage.tsx",
+  "pages/admin/ApprovalThresholdsPage.tsx",
+  "pages/admin/B3AdmissionStatisticsPage.tsx",
+  "pages/admin/B3AuditTrailPage.tsx",
+  "pages/admin/B3BoardAccessPage.tsx",
+  "pages/admin/B3BoardLibraryPage.tsx",
+  "pages/admin/B3BoardReportsPage.tsx",
+  "pages/admin/B3CapacityWatchPage.tsx",
+  "pages/admin/B3ChainIntegrityPage.tsx",
+  "pages/admin/B3CommsComposerPage.tsx",
+  "pages/admin/B3CorrectionQueuePage.tsx",
+  "pages/admin/B3DelegationLimitsPage.tsx",
+  "pages/admin/B3DocAccessPage.tsx",
+  "pages/admin/B3DocChecklistConfigPage.tsx",
+  "pages/admin/B3DuplicatesPage.tsx",
+  "pages/admin/B3EligibilityPage.tsx",
+  "pages/admin/B3ExecBudgetPage.tsx",
+  "pages/admin/B3ExecDeliveryPage.tsx",
+  "pages/admin/B3ExecOverviewPage.tsx",
+  "pages/admin/B3ExecRisksPage.tsx",
+  "pages/admin/B3ExecStaffPerformancePage.tsx",
+  "pages/admin/B3ExecTrendsPage.tsx",
+  "pages/admin/B3GateCoveragePage.tsx",
+  "pages/admin/B3GrievanceRoutingPage.tsx",
+  "pages/admin/B3HrReportsPage.tsx",
+  "pages/admin/B3MinimisationPage.tsx",
+  "pages/admin/B3NoticeAdminPage.tsx",
+  "pages/admin/B3PerformanceTargetsPage.tsx",
+  "pages/admin/B3PolicyApprovalsPage.tsx",
+  "pages/admin/B3PolicyReviewsPage.tsx",
+  "pages/admin/B3RecordCorrectionPage.tsx",
+  "pages/admin/B3RegulatoryDeadlinesPage.tsx",
+  "pages/admin/B3RestrictedReportsPage.tsx",
+  "pages/admin/B3RetentionPage.tsx",
+  "pages/admin/B3ReversalFollowUpPage.tsx",
+  "pages/admin/B3ThresholdHistoryPage.tsx",
+  "pages/admin/B4ContractChecksPage.tsx",
+  "pages/admin/B4ExecDepartmentSpendPage.tsx",
+  "pages/admin/B4NotificationAssessmentPage.tsx",
+  "pages/admin/B4ResourceRequestsPage.tsx",
+  "pages/admin/B4RetentionExceptionsPage.tsx",
+  "pages/admin/B4RootCausePage.tsx",
+  "pages/admin/B5AttachmentDeskPage.tsx",
+  "pages/admin/B5CommandInjectionPage.tsx",
+  "pages/admin/B5ControlTestingPage.tsx",
+  "pages/admin/B5InspectionFindingsPage.tsx",
+  "pages/admin/B5ScholarshipCommitteePage.tsx",
+  "pages/admin/B6AlumniDeskPage.tsx",
+  "pages/admin/B6AttachmentDeskPage.tsx",
+  "pages/admin/B6CommsDeskPage.tsx",
+  "pages/admin/B6CompletionReviewPage.tsx",
+  "pages/admin/B6DataProtectionDeskPage.tsx",
+  "pages/admin/B6FeedbackStaffPage.tsx",
+  "pages/admin/B6IctSecurityDeskPage.tsx",
+  "pages/admin/B6QualityComplianceDeskPage.tsx",
+  "pages/admin/B6RetentionDeskPage.tsx",
+  "pages/admin/B6SharingDeskPage.tsx",
+  "pages/admin/B6SurveyStudioPage.tsx",
+  "pages/admin/B7AssessmentBodiesDeskPage.tsx",
+  "pages/admin/B7AttachmentAssuranceDeskPage.tsx",
+  "pages/admin/B7CounsellingCaseworkDeskPage.tsx",
+  "pages/admin/B7EqualityMonitoringPage.tsx",
+  "pages/admin/B7FinanceAccessDeskPage.tsx",
+  "pages/admin/B7OdelStandardsDeskPage.tsx",
+  "pages/admin/B7OfficialTimetableDeskPage.tsx",
+  "pages/admin/B7QualityAssuranceDeskPage.tsx",
+  "pages/admin/B7WellbeingReportingDeskPage.tsx",
+  "pages/admin/BoardLibraryPage.tsx",
+  "pages/admin/BoardPacksPage.tsx",
+  "pages/admin/CapabilityMatrixPage.tsx",
+  "pages/admin/CommitteeRosterPage.tsx",
+  "pages/admin/ConflictOfInterestPage.tsx",
+  "pages/admin/CounsellorQueue.tsx",
+  "pages/admin/ExaminerEvidenceReview.tsx",
+  "pages/admin/ExaminerPortal.tsx",
+  "pages/admin/ExaminerWorkspace.tsx",
+  "pages/admin/GovernanceDashboardPage.tsx",
+  "pages/admin/GovernanceHubPage.tsx",
+  "pages/admin/HrAppraisalDeskPage.tsx",
+  "pages/admin/HrAttendanceDeskPage.tsx",
+  "pages/admin/HrContractsDeskPage.tsx",
+  "pages/admin/HrDepartmentRosterPage.tsx",
+  "pages/admin/HrGrievanceDeskPage.tsx",
+  "pages/admin/HrHubPage.tsx",
+  "pages/admin/HrLeaveDeskPage.tsx",
+  "pages/admin/HrOffboardingDeskPage.tsx",
+  "pages/admin/HrPersonnelFilePage.tsx",
+  "pages/admin/HrRecruitmentPage.tsx",
+  "pages/admin/HrWorkforcePage.tsx",
+  "pages/admin/InsightPanels.tsx",
+  "pages/admin/MeetingAttendancePage.tsx",
+  "pages/admin/QualityControlDashboard.tsx",
+  "pages/admin/RecordGatePage.tsx",
+  "pages/admin/SecurityExceptionsPage.tsx",
+  "pages/admin/StaffAppraisalPage.tsx",
+  "pages/admin/StaffAttendancePage.tsx",
+  "pages/admin/StaffCaseworkDesk.tsx",
+  "pages/admin/StaffGrievancePage.tsx",
+  "pages/admin/StaffLeavePage.tsx",
+  "pages/admin/StrategicObjectivesPage.tsx",
+  "pages/admin/WorkflowApprovalsPage.tsx",
+  "pages/admin/WorkflowCasePage.tsx",
+  "pages/admin/WorkflowDelegationsPage.tsx",
+  "pages/admin/WorkflowDesignerPage.tsx",
+  "pages/admin/WorkflowHubPage.tsx",
+  "pages/admin/WorkflowOverduePage.tsx",
+  "pages/admin/WorkflowPerformancePage.tsx",
+  "pages/admin/WorkflowReturnedPage.tsx",
+  "pages/admin/WorkflowVersionsPage.tsx",
+  "pages/admin/adminLinks.ts",
+  "pages/alumni/AlumniDashboard.tsx",
+  "pages/alumni/B6AlumniBoardPage.tsx",
+  "pages/alumni/B6AlumniCorrectionsPage.tsx",
+  "pages/alumni/B6AlumniMessagesPage.tsx",
+  "pages/alumni/B6AlumniPreferencesPage.tsx",
+  "pages/alumni/B6AlumniProfilePage.tsx",
+  "pages/alumni/B6AlumniSurveysPage.tsx",
+  "pages/alumni/alumniLinks.ts",
+  "pages/applicant/ApplicantAppealPage.tsx",
+  "pages/applicant/ApplicantCorrectionsPage.tsx",
+  "pages/applicant/ApplicantDocumentsPage.tsx",
+  "pages/applicant/ApplicantHomePage.tsx",
+  "pages/applicant/ApplicantInfoRequestsPage.tsx",
+  "pages/applicant/ApplicantMessagesPage.tsx",
+  "pages/applicant/ApplicantOfferPage.tsx",
+  "pages/applicant/ApplicantPreferencesPage.tsx",
+  "pages/applicant/ApplicantSupportPage.tsx",
+  "pages/applicant/ApplicantWithdrawPage.tsx",
+  "pages/applicant/B3ApplicantCorrespondencePage.tsx",
+  "pages/applicant/B3ApplicantEligibilityPage.tsx",
+  "pages/applicant/B3ApplicantNoticePage.tsx",
+  "pages/applicant/B3ApplicantRequirementsPage.tsx",
+  "pages/applicant/applicantLinks.ts",
+  "pages/employer/B6EmployerAgreementPage.tsx",
+  "pages/employer/B6EmployerCompletionPage.tsx",
+  "pages/employer/B6EmployerFeedbackPage.tsx",
+  "pages/employer/B6EmployerMessagesPage.tsx",
+  "pages/employer/B6EmployerOpportunitiesPage.tsx",
+  "pages/employer/B6EmployerSharingPage.tsx",
+  "pages/employer/B6EmployerTeamPage.tsx",
+  "pages/employer/B6EmployerTraineesPage.tsx",
+  "pages/employer/EmployerDashboard.tsx",
+  "pages/employer/EmployerPlacements.tsx",
+  "pages/employer/EmployerPostings.tsx",
+  "pages/employer/employerLinks.ts",
+  "pages/features/FeaturePage.tsx",
+  "pages/observer/ObserverHome.tsx",
+  "pages/shared/RoleDashboardPage.tsx",
+  "pages/shared/Search.tsx",
+  "pages/student/AiTutor.tsx",
+  "pages/student/B5StudentScholarshipsPage.tsx",
+  "pages/student/B6StudentAgreementPage.tsx",
+  "pages/student/B6StudentPreferencesPage.tsx",
+  "pages/student/B6StudentSurveysPage.tsx",
+  "pages/student/B7StudentEqualityPage.tsx",
+  "pages/student/B7StudentSupportPlanPage.tsx",
+  "pages/student/StudentAcceptanceTesting.tsx",
+  "pages/student/StudentAccessibility.tsx",
+  "pages/student/StudentAccessibilityDesk.tsx",
+  "pages/student/StudentAccount.tsx",
+  "pages/student/StudentAchievements.tsx",
+  "pages/student/StudentAiAdvisor.tsx",
+  "pages/student/StudentAiCompanion.tsx",
+  "pages/student/StudentAiTrustDesk.tsx",
+  "pages/student/StudentAlerts.tsx",
+  "pages/student/StudentAppeals.tsx",
+  "pages/student/StudentAppealsHelp.tsx",
+  "pages/student/StudentAssignmentTextHandInDesk.tsx",
+  "pages/student/StudentAssignments.tsx",
+  "pages/student/StudentAttachment.tsx",
+  "pages/student/StudentAttendance.tsx",
+  "pages/student/StudentAttendanceDisputesDesk.tsx",
+  "pages/student/StudentCampusEventsDesk66Page.tsx",
+  "pages/student/StudentCareer.tsx",
+  "pages/student/StudentCatalogue.tsx",
+  "pages/student/StudentCertificates.tsx",
+  "pages/student/StudentCompetencyTracker.tsx",
+  "pages/student/StudentConsiderationDesk.tsx",
+  "pages/student/StudentContentLibrary.tsx",
+  "pages/student/StudentCourseExtrasDesk.tsx",
+  "pages/student/StudentCourseFiles.tsx",
+  "pages/student/StudentCourseRegistration.tsx",
+  "pages/student/StudentCourses.tsx",
+  "pages/student/StudentCourseworkDesk.tsx",
+  "pages/student/StudentCreditTransfer.tsx",
+  "pages/student/StudentCurriculumDocs.tsx",
+  "pages/student/StudentDashboard.tsx",
+  "pages/student/StudentDiscussionDesk.tsx",
+  "pages/student/StudentEnrolmentDesk.tsx",
+  "pages/student/StudentEvents.tsx",
+  "pages/student/StudentExams.tsx",
+  "pages/student/StudentFeedbackCentre.tsx",
+  "pages/student/StudentFees.tsx",
+  "pages/student/StudentFiles.tsx",
+  "pages/student/StudentFilesDesk.tsx",
+  "pages/student/StudentForums.tsx",
+  "pages/student/StudentGamificationDesk.tsx",
+  "pages/student/StudentGiveFeedback.tsx",
+  "pages/student/StudentGrades.tsx",
+  "pages/student/StudentGraduation.tsx",
+  "pages/student/StudentHandInAndGroupsDesk.tsx",
+  "pages/student/StudentHelpAnswersDesk66Page.tsx",
+  "pages/student/StudentHelpCentre.tsx",
+  "pages/student/StudentHelpGuides.tsx",
+  "pages/student/StudentHub.tsx",
+  "pages/student/StudentIdCard.tsx",
+  "pages/student/StudentIntegrityAppeals.tsx",
+  "pages/student/StudentIntegrityCentre.tsx",
+  "pages/student/StudentIntegrityDesk.tsx",
+  "pages/student/StudentJobMatches.tsx",
+  "pages/student/StudentLabDesk.tsx",
+  "pages/student/StudentLabs.tsx",
+  "pages/student/StudentLearning.tsx",
+  "pages/student/StudentLearningAnalytics.tsx",
+  "pages/student/StudentLearningHistory.tsx",
+  "pages/student/StudentLetters.tsx",
+  "pages/student/StudentLibrary.tsx",
+  "pages/student/StudentLibraryGuides.tsx",
+  "pages/student/StudentLiveClassHelp.tsx",
+  "pages/student/StudentLiveCompanion.tsx",
+  "pages/student/StudentLiveRoom.tsx",
+  "pages/student/StudentMessages.tsx",
+  "pages/student/StudentMobileCentre.tsx",
+  "pages/student/StudentMobileDesk.tsx",
+  "pages/student/StudentMyAttendance.tsx",
+  "pages/student/StudentMyCertificates.tsx",
+  "pages/student/StudentMyCompetence.tsx",
+  "pages/student/StudentMyData.tsx",
+  "pages/student/StudentMyDocumentsDesk.tsx",
+  "pages/student/StudentMyExamDayDesk.tsx",
+  "pages/student/StudentMyLearningDesk.tsx",
+  "pages/student/StudentMyLearningRecordDesk.tsx",
+  "pages/student/StudentMyPathHelpDesk.tsx",
+  "pages/student/StudentMyPaths.tsx",
+  "pages/student/StudentMyPathsDesk66Page.tsx",
+  "pages/student/StudentMyPeerReviewsDesk66Page.tsx",
+  "pages/student/StudentMyReadingDesk.tsx",
+  "pages/student/StudentMyReportsDesk.tsx",
+  "pages/student/StudentMyResearchDesk.tsx",
+  "pages/student/StudentMyReviewRulesDesk.tsx",
+  "pages/student/StudentMySettings.tsx",
+  "pages/student/StudentNotebook.tsx",
+  "pages/student/StudentNotificationSettings.tsx",
+  "pages/student/StudentOnboardingDesk.tsx",
+  "pages/student/StudentPassport.tsx",
+  "pages/student/StudentPathCoach.tsx",
+  "pages/student/StudentPeerReview.tsx",
+  "pages/student/StudentPortfolio.tsx",
+  "pages/student/StudentPortfolioCareDesk.tsx",
+  "pages/student/StudentPortfolioStudio.tsx",
+  "pages/student/StudentPractice.tsx",
+  "pages/student/StudentPrivacyDesk.tsx",
+  "pages/student/StudentPrivacyRegisterDesk66Page.tsx",
+  "pages/student/StudentProctoredExamDesk.tsx",
+  "pages/student/StudentProfile.tsx",
+  "pages/student/StudentReadingShelf.tsx",
+  "pages/student/StudentReassessments.tsx",
+  "pages/student/StudentReceipts.tsx",
+  "pages/student/StudentRecord.tsx",
+  "pages/student/StudentResearch.tsx",
+  "pages/student/StudentRoadmap.tsx",
+  "pages/student/StudentRplTrackDesk66Page.tsx",
+  "pages/student/StudentSearchDesk.tsx",
+  "pages/student/StudentSecurityCentre.tsx",
+  "pages/student/StudentSignOutDesk66Page.tsx",
+  "pages/student/StudentSimulation.tsx",
+  "pages/student/StudentSimulationLabs.tsx",
+  "pages/student/StudentSitExamDesk.tsx",
+  "pages/student/StudentSkillsPractice.tsx",
+  "pages/student/StudentStudentExtrasDesk66Page.tsx",
+  "pages/student/StudentStudyAids.tsx",
+  "pages/student/StudentStudyDesk.tsx",
+  "pages/student/StudentStudyGroups.tsx",
+  "pages/student/StudentStudyPlanner.tsx",
+  "pages/student/StudentStudyRecordDesk66Page.tsx",
+  "pages/student/StudentSubmissionHelp.tsx",
+  "pages/student/StudentSupport.tsx",
+  "pages/student/StudentSupportHelpDesk.tsx",
+  "pages/student/StudentSupportWellbeing.tsx",
+  "pages/student/StudentTimetable.tsx",
+  "pages/student/StudentTutorSessions.tsx",
+  "pages/student/StudentVirtualLab.tsx",
+  "pages/student/StudentViva.tsx",
+  "pages/student/StudentWellbeing.tsx",
+  "pages/student/StudentWorkplaceAssignments.tsx",
+  "pages/student/studentLinks.ts",
+  "pages/trainer/B7TrainerAssessmentsPage.tsx",
+  "pages/trainer/B7TrainerObservationsPage.tsx",
+  "pages/trainer/TrainerAcceptanceTesting.tsx",
+  "pages/trainer/TrainerAccessibilityDesk.tsx",
+  "pages/trainer/TrainerAiAssistant.tsx",
+  "pages/trainer/TrainerAiControls.tsx",
+  "pages/trainer/TrainerAiDesk.tsx",
+  "pages/trainer/TrainerAiOversightDesk.tsx",
+  "pages/trainer/TrainerAiStudio.tsx",
+  "pages/trainer/TrainerAiTrustDesk.tsx",
+  "pages/trainer/TrainerAnalytics.tsx",
+  "pages/trainer/TrainerAnalyticsDesk.tsx",
+  "pages/trainer/TrainerAppealsHelp.tsx",
+  "pages/trainer/TrainerAssignmentReleaseDesk.tsx",
+  "pages/trainer/TrainerAssignments.tsx",
+  "pages/trainer/TrainerAssignmentsDesk.tsx",
+  "pages/trainer/TrainerAtRisk.tsx",
+  "pages/trainer/TrainerAttendance.tsx",
+  "pages/trainer/TrainerAttendanceCasesDesk.tsx",
+  "pages/trainer/TrainerAttendanceDisputes.tsx",
+  "pages/trainer/TrainerAttendanceTools.tsx",
+  "pages/trainer/TrainerAuthoringStudio.tsx",
+  "pages/trainer/TrainerBadgeAwardDesk66Page.tsx",
+  "pages/trainer/TrainerBuildKit.tsx",
+  "pages/trainer/TrainerCalendar.tsx",
+  "pages/trainer/TrainerCalendarDesk.tsx",
+  "pages/trainer/TrainerCertificateTools.tsx",
+  "pages/trainer/TrainerCommunication.tsx",
+  "pages/trainer/TrainerCompetencyCurriculum.tsx",
+  "pages/trainer/TrainerCompetencyDesk.tsx",
+  "pages/trainer/TrainerCompetencyRecordsDesk.tsx",
+  "pages/trainer/TrainerContent.tsx",
+  "pages/trainer/TrainerCourseCare.tsx",
+  "pages/trainer/TrainerCourseExtrasDesk.tsx",
+  "pages/trainer/TrainerCourseFiles.tsx",
+  "pages/trainer/TrainerCourseStructure.tsx",
+  "pages/trainer/TrainerCourseWorkbench.tsx",
+  "pages/trainer/TrainerCourses.tsx",
+  "pages/trainer/TrainerCpd.tsx",
+  "pages/trainer/TrainerDashboard.tsx",
+  "pages/trainer/TrainerDiscussionDesk.tsx",
+  "pages/trainer/TrainerEarlyWarningScoresDesk.tsx",
+  "pages/trainer/TrainerEmbedsDesk66Page.tsx",
+  "pages/trainer/TrainerEvidenceReview.tsx",
+  "pages/trainer/TrainerExamBankDesk.tsx",
+  "pages/trainer/TrainerExamDayOfficeDesk.tsx",
+  "pages/trainer/TrainerExamDayTools.tsx",
+  "pages/trainer/TrainerExamOffice.tsx",
+  "pages/trainer/TrainerExamTools.tsx",
+  "pages/trainer/TrainerFeedbackDesk.tsx",
+  "pages/trainer/TrainerFileOperationsDesk.tsx",
+  "pages/trainer/TrainerFiles.tsx",
+  "pages/trainer/TrainerFilesDesk.tsx",
+  "pages/trainer/TrainerForums.tsx",
+  "pages/trainer/TrainerGamificationDesk.tsx",
+  "pages/trainer/TrainerGradeBoundariesDesk.tsx",
+  "pages/trainer/TrainerGradebook.tsx",
+  "pages/trainer/TrainerGradingDesk.tsx",
+  "pages/trainer/TrainerGradingTools.tsx",
+  "pages/trainer/TrainerHelpAnswersDesk66Page.tsx",
+  "pages/trainer/TrainerHelpCentre.tsx",
+  "pages/trainer/TrainerHonestAssessmentDesk.tsx",
+  "pages/trainer/TrainerInsightDesk.tsx",
+  "pages/trainer/TrainerIntegrityCasesDesk66Page.tsx",
+  "pages/trainer/TrainerIntegrityDesk.tsx",
+  "pages/trainer/TrainerKnowledgeSourcesDesk.tsx",
+  "pages/trainer/TrainerLabDesk.tsx",
+  "pages/trainer/TrainerLearnerSupportDesk.tsx",
+  "pages/trainer/TrainerLessonBuilder.tsx",
+  "pages/trainer/TrainerLessonQuality.tsx",
+  "pages/trainer/TrainerLibraryWorkbench.tsx",
+  "pages/trainer/TrainerLiveClassTools.tsx",
+  "pages/trainer/TrainerLiveControlDesk.tsx",
+  "pages/trainer/TrainerLiveOps.tsx",
+  "pages/trainer/TrainerLiveRoom.tsx",
+  "pages/trainer/TrainerLiveTeaching.tsx",
+  "pages/trainer/TrainerLmsTools.tsx",
+  "pages/trainer/TrainerMediaLibraryDesk.tsx",
+  "pages/trainer/TrainerMessageStudio.tsx",
+  "pages/trainer/TrainerMessagesAlertsDesk.tsx",
+  "pages/trainer/TrainerMobileTools.tsx",
+  "pages/trainer/TrainerMyReadingDesk.tsx",
+  "pages/trainer/TrainerMyReportsDesk.tsx",
+  "pages/trainer/TrainerMyResearchDesk.tsx",
+  "pages/trainer/TrainerMySettings.tsx",
+  "pages/trainer/TrainerNotificationSettings.tsx",
+  "pages/trainer/TrainerOnboardingDesk.tsx",
+  "pages/trainer/TrainerOralReviewDesk66Page.tsx",
+  "pages/trainer/TrainerPathDesk.tsx",
+  "pages/trainer/TrainerPathViewerDesk66Page.tsx",
+  "pages/trainer/TrainerPeerThreadsDesk66Page.tsx",
+  "pages/trainer/TrainerPerformance.tsx",
+  "pages/trainer/TrainerPortfolioDesk.tsx",
+  "pages/trainer/TrainerPortfolioReview.tsx",
+  "pages/trainer/TrainerPortfolioReviewDesk.tsx",
+  "pages/trainer/TrainerPracticalChecklist.tsx",
+  "pages/trainer/TrainerPracticalDesk.tsx",
+  "pages/trainer/TrainerPracticeDesk.tsx",
+  "pages/trainer/TrainerPrivacyDesk.tsx",
+  "pages/trainer/TrainerQaPeerDesk.tsx",
+  "pages/trainer/TrainerQualityDesk.tsx",
+  "pages/trainer/TrainerQuestionBank.tsx",
+  "pages/trainer/TrainerQuestionQualityDesk.tsx",
+  "pages/trainer/TrainerQuizBuilder.tsx",
+  "pages/trainer/TrainerQuizDesk.tsx",
+  "pages/trainer/TrainerQuizQuestionToolsDesk.tsx",
+  "pages/trainer/TrainerQuizStudio.tsx",
+  "pages/trainer/TrainerReadingLists.tsx",
+  "pages/trainer/TrainerReassessments.tsx",
+  "pages/trainer/TrainerReferralsDesk.tsx",
+  "pages/trainer/TrainerReportIncident.tsx",
+  "pages/trainer/TrainerReportsActivityDesk.tsx",
+  "pages/trainer/TrainerRoleDashboardsDesk.tsx",
+  "pages/trainer/TrainerRoster.tsx",
+  "pages/trainer/TrainerRubrics.tsx",
+  "pages/trainer/TrainerSearchDesk.tsx",
+  "pages/trainer/TrainerSecurityCentre.tsx",
+  "pages/trainer/TrainerSelfDesk.tsx",
+  "pages/trainer/TrainerSignOutDesk66Page.tsx",
+  "pages/trainer/TrainerSimulationLabs.tsx",
+  "pages/trainer/TrainerSimulationReview.tsx",
+  "pages/trainer/TrainerSkillsPractice.tsx",
+  "pages/trainer/TrainerSnapshotsDesk66Page.tsx",
+  "pages/trainer/TrainerStaffAppraisalPage.tsx",
+  "pages/trainer/TrainerStaffAttendancePage.tsx",
+  "pages/trainer/TrainerStaffGrievancePage.tsx",
+  "pages/trainer/TrainerStaffLeavePage.tsx",
+  "pages/trainer/TrainerSurveyStudio.tsx",
+  "pages/trainer/TrainerTeachingChecksDesk66Page.tsx",
+  "pages/trainer/TrainerTeachingPracticeDesk.tsx",
+  "pages/trainer/TrainerVirtualLab.tsx",
+  "pages/trainer/TrainerVivaReview.tsx",
+  "pages/trainer/WorkplaceAssignmentsStaff.tsx",
+  "pages/trainer/trainerLinks.ts",
+  "pages/workspace/WorkspaceArea.tsx"
+ ]
+}

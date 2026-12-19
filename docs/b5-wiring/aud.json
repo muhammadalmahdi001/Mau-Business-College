@@ -1,0 +1,28 @@
+{
+ "area": "aud",
+ "backend": [
+  {
+   "file": "routes/registry-b5-aud.ts",
+   "export": "registryB5AudRouter",
+   "mount": "/api/registry-b5-aud"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B5ControlTestingPage.tsx",
+   "component": "B5ControlTestingPage",
+   "path": "/admin/control-testing",
+   "portal": "admin",
+   "label": "Financial-control testing",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b5aud/ControlTestingScreen",
+   "screenComponent": "ControlTestingScreen"
+  }
+ ]
+}

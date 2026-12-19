@@ -1,0 +1,116 @@
+// B4 data protection (P0): DPR-033 retention exceptions, DPR-042 data-subject notification assessment, DPR-049 processor contract renewal and termination checks.
+// Prefix Dpr. Plain String references to older tables (ProcessorRecord, SecurityIncident); no relations to them.
+
+model DprRetentionException {
+  id            String   @id @default(cuid())
+  code          String   @unique            // RX-2026-0001
+  recordClass   String                      // a RetentionRule recordClass or an HR retention class
+  scopeNote     String                      // which records or people are covered, in words
+  reason        String
+  legalBasis    String                      // legal_claim | regulatory_request | audit | public_interest_archive | contract_dispute | other
+  reference     String?                     // case, court, or regulator reference
+  proposedUntil DateTime                    // the hard end date; an exception never runs open-ended
+  reviewEveryDays Int    @default(90)
+  nextReviewAt  DateTime
+  lastReviewedAt DateTime?
+  status        String   @default("requested") // requested | approved | rejected | expired | revoked | released
+  requestedById String
+  decidedById   String?
+  decidedAt     DateTime?
+  decisionNote  String?
+  endedAt       DateTime?
+  endedById     String?
+  endNote       String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  events        DprRetentionExceptionEvent[]
+  @@index([status, recordClass])
+  @@index([nextReviewAt])
+}
+
+model DprRetentionExceptionEvent {
+  id          String   @id @default(cuid())
+  exceptionId String
+  exception   DprRetentionException @relation(fields: [exceptionId], references: [id], onDelete: Cascade)
+  action      String   // requested | approved | rejected | reviewed | extended | released | revoked | expired
+  note        String?
+  actorId     String?
+  at          DateTime @default(now())
+  @@index([exceptionId, at])
+}
+
+model DprNotificationAssessment {
+  id            String   @id @default(cuid())
+  code          String   @unique            // NA-2026-0001
+  title         String
+  summary       String
+  incidentRef   String?                     // SecurityIncident id or a breach reference
+  discoveredAt  DateTime
+  containedAt   DateTime?
+  dataCategories Json                       // ["contact","identity","academic","financial","health","children"...]
+  subjectGroups Json                        // [{ group: "applicants", count: 120 }]
+  totalSubjects Int      @default(0)
+  factors       Json                        // { encrypted, exfiltrated, sensitive, childrenInvolved, publiclyExposed, malicious, mitigated, recoverable }
+  score         Int      @default(0)
+  recommendation String  @default("pending") // notify_subjects | notify_odpc_only | no_notification | need_more_information | pending
+  reasons       Json?
+  decision      String   @default("pending") // notify_subjects | notify_odpc_only | no_notification | pending
+  decisionRationale String?
+  decidedById   String?
+  decidedAt     DateTime?
+  odpcDeadline  DateTime
+  odpcNotifiedAt DateTime?
+  odpcReference String?
+  subjectsNotifiedAt DateTime?
+  subjectsNotice String?
+  status        String   @default("draft")  // draft | assessed | decided | notified | closed
+  createdById   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  events        DprNotificationAssessmentEvent[]
+  @@index([status])
+  @@index([odpcDeadline])
+}
+
+model DprNotificationAssessmentEvent {
+  id           String   @id @default(cuid())
+  assessmentId String
+  assessment   DprNotificationAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  action       String
+  note         String?
+  actorId      String?
+  at           DateTime @default(now())
+  @@index([assessmentId, at])
+}
+
+model DprContractCheck {
+  id          String   @id @default(cuid())
+  code        String   @unique              // CC-2026-0001
+  processorId String                        // ProcessorRecord.id
+  kind        String                        // renewal | termination
+  status      String   @default("open")     // open | passed | failed | completed | waived
+  dueOn       DateTime
+  items       Json                          // [{ key, label, mandatory, state, note, by, at }]
+  outcome     String?                       // renew | renew_with_conditions | do_not_renew | terminated
+  conditions  String?
+  newExpiresOn DateTime?
+  openedById  String
+  completedById String?
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  events      DprContractCheckEvent[]
+  @@index([processorId, kind])
+  @@index([status, dueOn])
+}
+
+model DprContractCheckEvent {
+  id        String   @id @default(cuid())
+  checkId   String
+  check     DprContractCheck @relation(fields: [checkId], references: [id], onDelete: Cascade)
+  action    String
+  note      String?
+  actorId   String?
+  at        DateTime @default(now())
+  @@index([checkId, at])
+}

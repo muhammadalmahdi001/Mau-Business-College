@@ -1,0 +1,75 @@
+[
+  {
+    "id": "student-login-and-courses",
+    "title": "A student signs in and sees their courses",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "as": "STUDENT",
+        "expect": [200],
+        "body": { "email": "{studentEmail}", "password": "{studentPassword}" },
+        "save": { "token": "token" }
+      },
+      { "method": "GET", "path": "/api/auth/me", "as": "STUDENT", "expect": [200] },
+      { "method": "GET", "path": "/api/courses", "as": "STUDENT", "expect": [200] }
+    ]
+  },
+  {
+    "id": "exam-attempt",
+    "title": "A student opens an exam attempt and ends it",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/exams/sessions/start",
+        "as": "STUDENT",
+        "expect": [200, 201, 409],
+        "body": { "assessmentId": "{assessmentId}" }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/exams/sessions/{assessmentId}/end",
+        "as": "STUDENT",
+        "expect": [200, 409]
+      }
+    ]
+  },
+  {
+    "id": "trainer-ai-draft-approval",
+    "title": "A trainer asks for AI flashcards, then reviews them",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/registry-ai46/courses/{courseId}/flashcards",
+        "as": "TRAINER",
+        "expect": [201, 503, 422],
+        "body": { "count": 6 },
+        "save": { "approvalId": "approvalId" }
+      },
+      {
+        "method": "GET",
+        "path": "/api/registry-ai46/plan-approvals",
+        "as": "TRAINER",
+        "expect": [200]
+      }
+    ]
+  },
+  {
+    "id": "registrar-proctoring-alt",
+    "title": "The examination office reviews alternative arrangements",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/registry-int46/proctoring-alternatives",
+        "as": "EXAMINATION_OFFICER",
+        "expect": [200]
+      },
+      {
+        "method": "GET",
+        "path": "/api/registry-int46/proctoring-sessions/{assessmentId}",
+        "as": "EXAMINATION_OFFICER",
+        "expect": [200]
+      }
+    ]
+  }
+]

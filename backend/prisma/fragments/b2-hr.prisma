@@ -1,0 +1,275 @@
+// B2 HR — new models (prefix Hr). Plain String references to User and Department.
+
+model HrVacancy {
+  id           String   @id @default(cuid())
+  title        String
+  departmentId String?
+  employmentType String // permanent | fixed_term | casual | consultant
+  headcount    Int      @default(1)
+  description  String
+  requirements Json?
+  status       String   @default("draft") // draft | open | closed | filled | cancelled
+  openedAt     DateTime?
+  closesAt     DateTime?
+  closedAt     DateTime?
+  createdById  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  candidates   HrCandidate[]
+  @@index([status])
+}
+
+model HrCandidate {
+  id         String   @id @default(cuid())
+  vacancyId  String
+  vacancy    HrVacancy @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+  fullName   String
+  email      String
+  phone      String?
+  source     String?
+  stage      String   @default("applied") // applied | shortlisted | interview | offer | hired | rejected | withdrawn
+  rejectReason String?
+  hiredUserId String?
+  addedById  String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  events     HrCandidateEvent[]
+  interviews HrInterview[]
+  @@unique([vacancyId, email])
+  @@index([stage])
+}
+
+model HrCandidateEvent {
+  id          String   @id @default(cuid())
+  candidateId String
+  candidate   HrCandidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  kind        String   // stage | note
+  fromStage   String?
+  toStage     String?
+  note        String?
+  actorId     String
+  createdAt   DateTime @default(now())
+  @@index([candidateId, createdAt])
+}
+
+model HrInterview {
+  id          String   @id @default(cuid())
+  candidateId String
+  candidate   HrCandidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  scheduledAt DateTime
+  location    String?
+  panel       Json     // [{ userId }]
+  status      String   @default("scheduled") // scheduled | done | cancelled
+  scores      Json?    // [{ userId, score, comment }]
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([candidateId])
+}
+
+model HrHoliday {
+  id    String   @id @default(cuid())
+  date  DateTime @unique
+  name  String
+}
+
+model HrLeaveRequest {
+  id          String   @id @default(cuid())
+  userId      String
+  leaveType   String   // annual | sick | maternity | paternity | compassionate | study | unpaid
+  startDate   DateTime
+  endDate     DateTime
+  days        Int
+  reason      String?
+  status      String   @default("pending") // pending | approved | rejected | cancelled
+  decidedById String?
+  decidedAt   DateTime?
+  decisionNote String?
+  coverUserId String?
+  createdAt   DateTime @default(now())
+  @@index([userId, status])
+  @@index([startDate, endDate])
+}
+
+model HrAttendanceEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  day       DateTime // date only (UTC midnight)
+  clockIn   DateTime?
+  clockOut  DateTime?
+  status    String   @default("present") // present | late | absent | leave | holiday
+  method    String   @default("self") // self | hr_entry | correction
+  note      String?
+  editedById String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, day])
+  @@index([day])
+}
+
+model HrAppraisalCycle {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  startDate DateTime
+  endDate   DateTime
+  status    String   @default("open") // open | closed
+  createdById String
+  createdAt DateTime @default(now())
+  appraisals HrAppraisal[]
+}
+
+model HrAppraisal {
+  id          String   @id @default(cuid())
+  cycleId     String
+  cycle       HrAppraisalCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  staffUserId String
+  reviewerId  String
+  status      String   @default("draft") // draft | self_submitted | reviewed | finalised | acknowledged
+  goals       Json     // [{ title, weight, selfScore?, managerScore? }]
+  selfComment String?
+  managerComment String?
+  overallScore Float?
+  rating      String?
+  selfSubmittedAt DateTime?
+  reviewedAt  DateTime?
+  finalisedById String?
+  finalisedAt DateTime?
+  acknowledgedAt DateTime?
+  staffResponse String?
+  createdAt   DateTime @default(now())
+  @@unique([cycleId, staffUserId])
+  @@index([reviewerId])
+}
+
+model HrPersonnelDocument {
+  id          String   @id @default(cuid())
+  userId      String
+  category    String   // identity | academic | contract | medical | disciplinary | other
+  title       String
+  fileUrl     String
+  confidential Boolean @default(false)
+  expiresAt   DateTime?
+  uploadedById String
+  supersededAt DateTime?
+  createdAt   DateTime @default(now())
+  @@index([userId])
+}
+
+model HrFileAccessLog {
+  id        String   @id @default(cuid())
+  userId    String   // whose file
+  actorId   String
+  actorRole String
+  action    String   // view | upload | supersede
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+
+model HrContract {
+  id          String   @id @default(cuid())
+  userId      String
+  contractType String  // permanent | fixed_term | probation | casual | consultant
+  startDate   DateTime
+  endDate     DateTime?
+  noticeDays  Int      @default(30)
+  terms       String?
+  status      String   @default("active") // draft | active | expired | terminated | renewed
+  supersedesId String?
+  endedReason String?
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([userId, status])
+  @@index([endDate])
+}
+
+model HrRenewal {
+  id          String   @id @default(cuid())
+  contractId  String
+  proposedEndDate DateTime
+  proposedType String?
+  status      String   @default("proposed") // proposed | approved | declined | completed
+  recommendation String
+  proposedById String
+  decidedById String?
+  decidedAt   DateTime?
+  decisionNote String?
+  newContractId String?
+  createdAt   DateTime @default(now())
+  @@index([contractId])
+  @@index([status])
+}
+
+model HrDepartmentAssignment {
+  id           String   @id @default(cuid())
+  userId       String
+  departmentId String
+  positionTitle String
+  isPrimary    Boolean  @default(true)
+  startDate    DateTime
+  endDate      DateTime?
+  reason       String?
+  assignedById String
+  createdAt    DateTime @default(now())
+  @@index([userId, endDate])
+  @@index([departmentId, endDate])
+}
+
+model HrOffboarding {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  lastDay     DateTime
+  reason      String   // resignation | termination | retirement | end_of_contract | redundancy
+  status      String   @default("open") // open | completed | cancelled
+  exitInterview String?
+  exitInterviewAt DateTime?
+  startedById String
+  completedAt DateTime?
+  completedById String?
+  createdAt   DateTime @default(now())
+}
+
+model HrAssetAssignment {
+  id         String   @id @default(cuid())
+  userId     String
+  assetName  String
+  assetTag   String
+  assignedAt DateTime @default(now())
+  assignedById String
+  returnedAt DateTime?
+  returnCondition String?  // good | damaged | lost
+  receivedById String?
+  note       String?
+  @@index([userId, returnedAt])
+  @@index([assetTag])
+}
+
+model HrGrievance {
+  id          String   @id @default(cuid())
+  caseNumber  String   @unique
+  raisedById  String
+  category    String   // workload | conduct | pay | safety | discrimination | other
+  summary     String
+  detail      String
+  againstUserId String?
+  confidential Boolean @default(true)
+  status      String   @default("received") // received | investigating | resolved | escalated | withdrawn
+  assignedToId String?
+  outcome     String?
+  resolvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  events      HrGrievanceEvent[]
+  @@index([status])
+  @@index([raisedById])
+}
+
+model HrGrievanceEvent {
+  id         String   @id @default(cuid())
+  grievanceId String
+  grievance  HrGrievance @relation(fields: [grievanceId], references: [id], onDelete: Cascade)
+  action     String
+  note       String?
+  actorId    String
+  visibleToRaiser Boolean @default(true)
+  createdAt  DateTime @default(now())
+  @@index([grievanceId, createdAt])
+}

@@ -1,0 +1,80 @@
+{
+ "routes": 598,
+ "probes": 928,
+ "leaks": [
+  {
+   "route": "/api/registry-iam/profile/:id",
+   "as": "peer",
+   "url": "/api/registry-iam/profile/cmxtuqwmr000av07dtbm4qdmf",
+   "markers": [
+    "Student One"
+   ],
+   "bytes": 125,
+   "kind": "identity"
+  },
+  {
+   "route": "/api/registry-iam/profile/:id",
+   "as": "alumnus",
+   "url": "/api/registry-iam/profile/cmxtuqwmr000av07dtbm4qdmf",
+   "markers": [
+    "Student One"
+   ],
+   "bytes": 125,
+   "kind": "identity"
+  },
+  {
+   "route": "/api/registry-iam/profile/:id",
+   "as": "employer",
+   "url": "/api/registry-iam/profile/cmxtuqwmr000av07dtbm4qdmf",
+   "markers": [
+    "Student One"
+   ],
+   "bytes": 125,
+   "kind": "identity"
+  }
+ ],
+ "accepted": {
+  "/api/courses/:id": "course record read by another trainer: carries the instructor reference ids only, no e-mail, phone or name; students outside the course, alumni, employers and anonymous callers are refused",
+  "/api/registry-iam/profile/:id": "shows display name only, by design (IAM045: set profile to private to hide it); e-mail, phone and photo stay hidden"
+ },
+ "owner_control_routes": [
+  "/api/attendance-ops/participation/:courseId/mine",
+  "/api/competency/programme/:programmeId/matrix",
+  "/api/enrolment-ops/my-access/:courseId",
+  "/api/quiz-attempts/:assessmentId/accessibility",
+  "/api/quiz-attempts/review/:submissionId",
+  "/api/registry-apl40/deadline/assignment/:id",
+  "/api/registry-apl40/eligibility/assignment/:id",
+  "/api/registry-cal/people/:id/calendar",
+  "/api/registry-cmp38/competencies/:id/prerequisites",
+  "/api/registry-cmp38/outcomes/:id/activities",
+  "/api/registry-com/users/:id/history",
+  "/api/registry-iam/profile/:id",
+  "/api/registry-iam37/lifecycle/:id/offboarding",
+  "/api/registry-iam37/lifecycle/:id/onboarding",
+  "/api/registry-lib/resources/:id/download-check",
+  "/api/registry-lib/resources/:id/identifiers",
+  "/api/registry-lib/resources/:id/licence",
+  "/api/registry-path42/certificates/verify/:code",
+  "/api/registry-path42/paths/:id/access-options",
+  "/api/registry-path42/units/:id/alternative-resources",
+  "/api/registry-port41/templates/course/:courseId"
+ ],
+ "caller_scoped_routes": [
+  "/api/attendance-ops/participation/:courseId/mine",
+  "/api/competency/programme/:programmeId/matrix",
+  "/api/enrolment-ops/my-access/:courseId",
+  "/api/quiz-attempts/:assessmentId/accessibility",
+  "/api/registry-apl40/deadline/assignment/:id",
+  "/api/registry-apl40/eligibility/assignment/:id",
+  "/api/registry-cmp38/competencies/:id/prerequisites",
+  "/api/registry-cmp38/outcomes/:id/activities",
+  "/api/registry-lib/resources/:id/download-check",
+  "/api/registry-lib/resources/:id/identifiers",
+  "/api/registry-lib/resources/:id/licence",
+  "/api/registry-path42/certificates/verify/:code",
+  "/api/registry-path42/paths/:id/access-options",
+  "/api/registry-path42/units/:id/alternative-resources",
+  "/api/registry-port41/templates/course/:courseId"
+ ]
+}

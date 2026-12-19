@@ -1,0 +1,8 @@
+{
+  "name": "measur-lms",
+  "private": true,
+  "scripts": {
+    "format": "npx --yes prettier@3.3.3 --write \"backend/**/*.{ts,tsx,js,mjs,cjs,json}\" \"frontend/**/*.{ts,tsx,js,mjs,cjs,json,css,html}\" \"scripts/**/*.{js,mjs,ts,json}\"",
+    "format:check": "npx --yes prettier@3.3.3 --check \"backend/**/*.{ts,tsx,js,mjs,cjs,json}\" \"frontend/**/*.{ts,tsx,js,mjs,cjs,json,css,html}\" \"scripts/**/*.{js,mjs,ts,json}\""
+  }
+}

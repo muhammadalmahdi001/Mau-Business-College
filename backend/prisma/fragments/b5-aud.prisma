@@ -1,0 +1,37 @@
+// B5 AUD-011 financial-control testing. Auditor-owned; reads finance data only through its own sample references.
+model AuditControlTest {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  controlName String
+  area        String   // receipts | payments | payroll | procurement | fees | bank | budget | assets
+  objective   String
+  procedure   String
+  auditId     String?  // optional InternalAudit.id; a deficiency raises an AuditFinding on it
+  population  Int
+  sampleSize  Int
+  tolerableExceptions Int @default(0)
+  periodFrom  DateTime
+  periodTo    DateTime
+  status      String   @default("planned") // planned | testing | concluded | cancelled
+  conclusion  String?  // effective | deficient | ineffective
+  conclusionNote String?
+  findingId   String?
+  testerId    String
+  concludedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  samples     AuditControlSample[]
+  @@index([status, area])
+}
+
+model AuditControlSample {
+  id        String   @id @default(cuid())
+  testId    String
+  test      AuditControlTest @relation(fields: [testId], references: [id], onDelete: Cascade)
+  reference String   // e.g. receipt number, voucher number
+  amountKes Int?
+  result    String   @default("untested") // untested | pass | exception
+  note      String?
+  testedAt  DateTime?
+  @@index([testId])
+}

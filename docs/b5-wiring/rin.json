@@ -1,0 +1,30 @@
+{
+ "area": "rin",
+ "backend": [
+  {
+   "file": "routes/registry-b5-rin.ts",
+   "export": "registryB5RinRouter",
+   "mount": "/api/registry-b5-rin"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/admin/B5InspectionFindingsPage.tsx",
+   "component": "B5InspectionFindingsPage",
+   "path": "/admin/inspection-findings",
+   "portal": "admin",
+   "label": "Inspection findings",
+   "nav": true,
+   "roles": [
+    "REGULATORY_INSPECTOR",
+    "QA_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b5rin/InspectionFindingsScreen",
+   "screenComponent": "InspectionFindingsScreen"
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "area": "hr",
+ "backend": [
+  {
+   "file": "routes/registry-b2-hr.ts",
+   "export": "registryB2HrRouter",
+   "mount": "/api/registry-b2-hr"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b2-hr.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b2-hr.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/StaffLeavePage.tsx",
+   "component": "StaffLeavePage",
+   "path": "/admin/my-leave",
+   "portal": "admin",
+   "label": "My leave",
+   "nav": true,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "ADMISSIONS_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN",
+    "COUNSELLOR",
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "BOARD_MEMBER"
+   ],
+   "screen": "components/portal/b2hr/StaffLeaveScreen",
+   "screenComponent": "StaffLeaveScreen"
+  },
+  {
+   "file": "pages/trainer/TrainerStaffLeavePage.tsx",
+   "component": "TrainerStaffLeavePage",
+   "path": "/trainer/my-leave",
+   "portal": "trainer",
+   "label": "My leave",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b2hr/StaffLeaveScreen",
+   "screenComponent": "StaffLeaveScreen"
+  },
+  {
+   "file": "pages/admin/StaffAttendancePage.tsx",
+   "component": "StaffAttendancePage",
+   "path": "/admin/my-attendance",
+   "portal": "admin",
+   "label": "My attendance",
+   "nav": true,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "ADMISSIONS_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN",
+    "COUNSELLOR",
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "BOARD_MEMBER"
+   ],
+   "screen": "components/portal/b2hr/StaffAttendanceScreen",
+   "screenComponent": "StaffAttendanceScreen"
+  },
+  {
+   "file": "pages/trainer/TrainerStaffAttendancePage.tsx",
+   "component": "TrainerStaffAttendancePage",
+   "path": "/trainer/my-attendance",
+   "portal": "trainer",
+   "label": "My attendance",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b2hr/StaffAttendanceScreen",
+   "screenComponent": "StaffAttendanceScreen"
+  },
+  {
+   "file": "pages/admin/StaffAppraisalPage.tsx",
+   "component": "StaffAppraisalPage",
+   "path": "/admin/my-appraisal",
+   "portal": "admin",
+   "label": "My appraisal",
+   "nav": true,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "ADMISSIONS_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN",
+    "COUNSELLOR",
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "BOARD_MEMBER"
+   ],
+   "screen": "components/portal/b2hr/StaffAppraisalScreen",
+   "screenComponent": "StaffAppraisalScreen"
+  },
+  {
+   "file": "pages/trainer/TrainerStaffAppraisalPage.tsx",
+   "component": "TrainerStaffAppraisalPage",
+   "path": "/trainer/my-appraisal",
+   "portal": "trainer",
+   "label": "My appraisal",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b2hr/StaffAppraisalScreen",
+   "screenComponent": "StaffAppraisalScreen"
+  },
+  {
+   "file": "pages/admin/StaffGrievancePage.tsx",
+   "component": "StaffGrievancePage",
+   "path": "/admin/my-grievance",
+   "portal": "admin",
+   "label": "Raise a grievance",
+   "nav": true,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "ADMISSIONS_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "AUDITOR",
+    "ICT_ADMIN",
+    "FINANCE_OFFICER",
+    "ACCOUNTANT",
+    "EXAMINATION_OFFICER",
+    "LIBRARIAN",
+    "COUNSELLOR",
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "BOARD_MEMBER"
+   ],
+   "screen": "components/portal/b2hr/StaffGrievanceScreen",
+   "screenComponent": "StaffGrievanceScreen"
+  },
+  {
+   "file": "pages/trainer/TrainerStaffGrievancePage.tsx",
+   "component": "TrainerStaffGrievancePage",
+   "path": "/trainer/my-grievance",
+   "portal": "trainer",
+   "label": "Raise a grievance",
+   "nav": true,
+   "roles": [],
+   "screen": "components/portal/b2hr/StaffGrievanceScreen",
+   "screenComponent": "StaffGrievanceScreen"
+  },
+  {
+   "file": "pages/admin/HrHubPage.tsx",
+   "component": "HrHubPage",
+   "path": "/admin/hr-desk",
+   "portal": "admin",
+   "label": "HR desk",
+   "nav": true,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "DEPARTMENT_HEAD"
+   ],
+   "screen": "components/portal/b2hr/HrHubScreen",
+   "screenComponent": "HrHubScreen"
+  },
+  {
+   "file": "pages/admin/HrRecruitmentPage.tsx",
+   "component": "HrRecruitmentPage",
+   "path": "/admin/hr-recruitment",
+   "portal": "admin",
+   "label": "Recruitment",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "DEPARTMENT_HEAD"
+   ],
+   "screen": "components/portal/b2hr/HrRecruitmentScreen",
+   "screenComponent": "HrRecruitmentScreen"
+  },
+  {
+   "file": "pages/admin/HrPersonnelFilePage.tsx",
+   "component": "HrPersonnelFilePage",
+   "path": "/admin/hr-personnel",
+   "portal": "admin",
+   "label": "Personnel files",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrPersonnelFileScreen",
+   "screenComponent": "HrPersonnelFileScreen"
+  },
+  {
+   "file": "pages/admin/HrContractsDeskPage.tsx",
+   "component": "HrContractsDeskPage",
+   "path": "/admin/hr-contracts",
+   "portal": "admin",
+   "label": "Contracts and renewals",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrContractsDeskScreen",
+   "screenComponent": "HrContractsDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrLeaveDeskPage.tsx",
+   "component": "HrLeaveDeskPage",
+   "path": "/admin/hr-leave-desk",
+   "portal": "admin",
+   "label": "Leave desk",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrLeaveDeskScreen",
+   "screenComponent": "HrLeaveDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrAttendanceDeskPage.tsx",
+   "component": "HrAttendanceDeskPage",
+   "path": "/admin/hr-attendance-desk",
+   "portal": "admin",
+   "label": "Staff attendance",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrAttendanceDeskScreen",
+   "screenComponent": "HrAttendanceDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrAppraisalDeskPage.tsx",
+   "component": "HrAppraisalDeskPage",
+   "path": "/admin/hr-appraisal-desk",
+   "portal": "admin",
+   "label": "Appraisal desk",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrAppraisalDeskScreen",
+   "screenComponent": "HrAppraisalDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrOffboardingDeskPage.tsx",
+   "component": "HrOffboardingDeskPage",
+   "path": "/admin/hr-offboarding",
+   "portal": "admin",
+   "label": "Offboarding",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrOffboardingDeskScreen",
+   "screenComponent": "HrOffboardingDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrGrievanceDeskPage.tsx",
+   "component": "HrGrievanceDeskPage",
+   "path": "/admin/hr-grievances",
+   "portal": "admin",
+   "label": "Grievance desk",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrGrievanceDeskScreen",
+   "screenComponent": "HrGrievanceDeskScreen"
+  },
+  {
+   "file": "pages/admin/HrDepartmentRosterPage.tsx",
+   "component": "HrDepartmentRosterPage",
+   "path": "/admin/hr-roster",
+   "portal": "admin",
+   "label": "Department roster",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrDepartmentRosterScreen",
+   "screenComponent": "HrDepartmentRosterScreen"
+  },
+  {
+   "file": "pages/admin/HrWorkforcePage.tsx",
+   "component": "HrWorkforcePage",
+   "path": "/admin/hr-workforce",
+   "portal": "admin",
+   "label": "Workforce picture",
+   "nav": false,
+   "roles": [
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2hr/HrWorkforceScreen",
+   "screenComponent": "HrWorkforceScreen"
+  }
+ ],
+ "tests": [
+  "tests/b2-hr-rules.test.ts"
+ ]
+}

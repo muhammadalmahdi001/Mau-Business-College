@@ -1,0 +1,42 @@
+// B4 HOD-012 programme resource requests. Plain String references to Programme.id and users.
+model HodResourceRequest {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  programmeId   String
+  department    String
+  kind          String   // equipment | consumables | software | facility | staffing | books
+  title         String
+  justification String
+  items         Json     // [{ name, qty, unitKes }]
+  totalKes      Int
+  priority      String   @default("normal") // low | normal | high | critical
+  studentsAffected Int   @default(0)
+  neededBy      DateTime
+  status        String   @default("draft")  // draft | submitted | endorsed | approved | partly_approved | rejected | withdrawn | fulfilled
+  requestedById String
+  endorsedById  String?
+  endorseNote   String?
+  endorsedAt    DateTime?
+  headroomKes   Int?     // department budget headroom recorded at endorsement
+  decidedById   String?
+  decidedAt     DateTime?
+  approvedKes   Int?
+  decisionNote  String?
+  fulfilledAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  events        HodResourceRequestEvent[]
+  @@index([status, department])
+  @@index([programmeId])
+}
+
+model HodResourceRequestEvent {
+  id        String   @id @default(cuid())
+  requestId String
+  request   HodResourceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  action    String
+  note      String?
+  actorId   String?
+  at        DateTime @default(now())
+  @@index([requestId, at])
+}

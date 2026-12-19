@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,'/home/claude/e2e')
+from h import *
+open('/tmp/ev_b8.txt','w').write("b8 evidence "+str(time.time()))
+with sync_playwright() as p:
+    s=Sess(p); pg=s.ctx("EMPLOYER")
+    visit(pg,"/employer/team")
+    rep("EMP-010 add",act(pg,"Add to team",tab="People",over={"Email":f"b8team{int(time.time())%100000}@example.com"},tick=False))
+    print("   team text:",pg.locator("main").inner_text()[-260:].replace("\n"," | "))
+    pg.get_by_role("tab",name="Who supervises whom").click(); pg.wait_for_timeout(1000)
+    rep("EMP-004? assign",act(pg,"Assign",tick=False))
+    visit(pg,"/employer/feedback"); rep("EMP-006",act(pg,"Send feedback",tick=False))
+    print("   fb text:",pg.locator("main").inner_text()[-300:].replace("\n"," | "))
+    visit(pg,"/employer/completion"); print("completion:",pg.locator("main").inner_text()[:420].replace("\n"," | "))
+    rep("EMP-008",act(pg,"Confirm completion",fill=True,tick=True))
+    visit(pg,"/employer/trainees"); print("trainees:",pg.locator("main").inner_text()[:380].replace("\n"," | "), pg.bad)
+    visit(pg,"/employer/alumni-opportunities"); print("alumni-opps:",pg.locator("main").inner_text()[:380].replace("\n"," | "), pg.bad)

@@ -1,0 +1,126 @@
+{
+ "HOD-004": {
+  "ok": true,
+  "notes": [
+   "PASS delivery shows both ICT courses with trainer",
+   "PASS other department courses are not shown",
+   "PASS course count on screen equals DB count",
+   "PASS attendance percent matches DB (3 learners x 5 sessions, 9 present = 60%)",
+   "PASS delivery mode shown",
+   "PASS head cannot widen scope by naming another department",
+   "PASS trainer refused",
+   "PASS student refused"
+  ]
+ },
+ "HOD-007": {
+  "ok": true,
+  "notes": [
+   "PASS trainer clash and shared-learner clash listed",
+   "PASS clash window shown (08:00-10:00 vs 09:00-11:00)",
+   "PASS API finds exactly 2 clashes for ICT",
+   "PASS Business head sees no clashes and none of ICT's courses",
+   "PASS new overlap is detected live",
+   "PASS and clears when fixed"
+  ]
+ },
+ "HOD-010": {
+  "ok": true,
+  "notes": [
+   "PASS assessment completion rows with 33% (1 of 3 marked)",
+   "PASS awaiting-marking and not-handed-in counts shown",
+   "PASS no Business assessments",
+   "PASS graded count matches DB",
+   "PASS Business head sees only Business assessments"
+  ]
+ },
+ "HOD-014": {
+  "ok": true,
+  "notes": [
+   "PASS ICT finding shown with its status",
+   "PASS Business finding not shown",
+   "PASS Business head sees Business findings only (every row is a Business course, none from ICT)"
+  ]
+ },
+ "HOD-015": {
+  "ok": true,
+  "notes": [
+   "PASS overdue corrective action flagged",
+   "PASS Business action not listed",
+   "PASS save disabled with no note",
+   "PASS save disabled for a 9-char note",
+   "PASS follow-up appears on the action",
+   "PASS follow-up row in DB",
+   "PASS owner notified",
+   "PASS Business head cannot follow up ICT's action",
+   "PASS short note refused by server"
+  ]
+ },
+ "HOD-016": {
+  "ok": true,
+  "notes": [
+   "PASS CSV downloaded with a department-named file",
+   "PASS CSV contains the ICT finding",
+   "PASS CSV contains nothing from Business",
+   "PASS export appears in the on-screen log",
+   "PASS audit row written",
+   "PASS unknown dataset refused",
+   "PASS trainer cannot export",
+   "PASS Business head's delivery export has no ICT rows",
+   "PASS corrective export includes the follow-up count"
+  ]
+ },
+ "PCO-004": {
+  "ok": true,
+  "notes": [
+   "PASS unassigned coordinator sees the empty state, no data",
+   "PASS unassigned coordinator API refused",
+   "PASS assignment made through the UI shows in the list",
+   "PASS assignment stored",
+   "PASS duplicate assignment refused with a message",
+   "PASS trainer cannot assign",
+   "PASS coordinator sees only the assigned programme",
+   "PASS naming another programme is refused",
+   "PASS coordinators do not get the assignment tab",
+   "PASS attachment desk flags missing supervisor / ending soon / no visit",
+   "PASS other programme's student placements not shown",
+   "PASS concern without a note is blocked",
+   "PASS visit shows on the placement",
+   "PASS visit stored",
+   "PASS \"No visit in 30 days\" flag cleared after the visit",
+   "PASS another programme's placement refused",
+   "PASS future date refused",
+   "PASS escalation accepted",
+   "PASS attachment officer notified on escalation"
+  ]
+ },
+ "PCO-008": {
+  "ok": true,
+  "notes": [
+   "PASS course roll-up and below-threshold learners",
+   "PASS programme percentage matches DB",
+   "PASS Ten 60% and Eleven 20% from DB-derived records",
+   "PASS Business learners absent",
+   "PASS record count equals DB"
+  ]
+ },
+ "PCO-009": {
+  "ok": true,
+  "notes": [
+   "PASS programme referrals listed with urgency/status",
+   "PASS Business learner's referral not shown",
+   "PASS counts open=2 urgent=1 closed=1"
+  ]
+ },
+ "PCO-010": {
+  "ok": true,
+  "notes": [
+   "PASS programme assessment completion"
+  ]
+ },
+ "PCO-006": {
+  "ok": true,
+  "notes": [
+   "PASS programme clash report"
+  ]
+ }
+}

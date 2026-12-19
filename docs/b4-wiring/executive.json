@@ -1,0 +1,8 @@
+{
+ "area": "executive",
+ "backend": [{ "file": "routes/registry-b4-executive.ts", "export": "registryB4ExecutiveRouter", "mount": "/api/registry-b4-executive" }],
+ "schemaFragments": [],
+ "pages": [
+  { "file": "pages/admin/B4ExecDepartmentSpendPage.tsx", "component": "B4ExecDepartmentSpendPage", "path": "/admin/exec-department-spend", "portal": "admin", "label": "Budget by department", "nav": true, "roles": ["DEPUTY_PRINCIPAL", "PRINCIPAL", "FINANCE_OFFICER", "ACCOUNTANT"], "screen": "components/portal/b4executive/ExecDepartmentSpendScreen", "screenComponent": "ExecDepartmentSpendScreen" }
+ ]
+}

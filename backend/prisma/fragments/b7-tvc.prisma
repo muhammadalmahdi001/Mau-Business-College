@@ -1,0 +1,185 @@
+// B7 regulatory and compliance: TVC-017 candidate and assessor records, TVC-028 ODeL delivery monitoring,
+// TVC-030 TVETS 05:2023 clause mapping, TVC-033 finance-based LMS access policy, TVC-034 authoritative timetable.
+
+model B7CandidateRecord {
+  id          String   @id @default(cuid())
+  studentId   String
+  bodyCode    String   // CDACC | KNEC | other
+  regNo       String
+  qualification String
+  level       Int
+  registeredOn DateTime
+  status      String   @default("registered") // registered | withdrawn | assessed | certified
+  createdById String
+  createdAt   DateTime @default(now())
+  @@unique([bodyCode, regNo])
+  @@index([studentId])
+}
+
+model B7AssessorRecord {
+  id          String   @id @default(cuid())
+  userId      String
+  bodyCode    String
+  licenceNo   String
+  expiresAt   DateTime
+  units       String[] @default([])
+  status      String   @default("active") // active | suspended | lapsed
+  createdById String
+  createdAt   DateTime @default(now())
+  @@unique([bodyCode, licenceNo])
+  @@index([userId])
+}
+
+model B7AssessorAssignment {
+  id          String   @id @default(cuid())
+  candidateId String
+  assessorId  String
+  sessionDate DateTime
+  venue       String
+  unitCode    String
+  status      String   @default("planned") // planned | held | cancelled
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([assessorId, sessionDate])
+  @@index([candidateId])
+}
+
+model B7StandardClause {
+  id          String   @id @default(cuid())
+  standard    String
+  clause      String
+  title       String
+  parent      String?
+  sortKey     Int
+  @@unique([standard, clause])
+}
+
+model B7ClauseMapping {
+  id          String   @id @default(cuid())
+  clauseId    String   @unique
+  status      String   // met | partial | gap | not_applicable
+  basisType   String   // system_report | evidence | record | process
+  basisRef    String
+  evidenceId  String?
+  ownerId     String
+  assessedById String
+  assessedAt  DateTime @default(now())
+  nextReviewAt DateTime
+  note        String
+  @@index([status])
+}
+
+model B7ClauseMappingLog {
+  id          String   @id @default(cuid())
+  clauseId    String
+  status      String
+  note        String
+  byId        String
+  at          DateTime @default(now())
+  @@index([clauseId, at])
+}
+
+model B7OdelThreshold {
+  key         String   @id
+  label       String
+  value       Float
+  unit        String
+  source      String   // standard | institution
+  clauseRef   String?
+  updatedById String?
+  updatedAt   DateTime @default(now())
+}
+
+model B7OdelSnapshot {
+  id          String   @id @default(cuid())
+  takenById   String
+  takenAt     DateTime @default(now())
+  windowDays  Int
+  metrics     Json
+  rag         Json
+  @@index([takenAt])
+}
+
+model B7AccessPolicy {
+  id          String   @id @default(cuid())
+  name        String
+  scope       String   // institution | programme | course
+  scopeRef    String?
+  activities  String[] @default([])
+  minPaidPercent Int
+  graceDays   Int      @default(0)
+  allowPlan   Boolean  @default(true)
+  allowSponsored Boolean @default(true)
+  action      String   // block | read_only | warn
+  priority    Int      @default(0)
+  status      String   @default("draft") // draft | pending | active | retired
+  effectiveFrom DateTime
+  effectiveTo DateTime?
+  createdById String
+  submittedAt DateTime?
+  approvedById String?
+  approvedAt  DateTime?
+  createdAt   DateTime @default(now())
+  @@index([status, scope])
+}
+
+model B7AccessDecision {
+  id          String   @id @default(cuid())
+  studentId   String
+  courseId    String?
+  activity    String
+  policyId    String?
+  outcome     String
+  reason      String
+  simulated   Boolean  @default(false)
+  at          DateTime @default(now())
+  @@index([studentId, at])
+}
+
+model B7TimetableVersion {
+  id          String   @id @default(cuid())
+  term        String
+  versionNo   Int
+  status      String   @default("draft") // draft | published | superseded
+  hash        String?
+  note        String?
+  createdById String
+  publishedById String?
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  @@unique([term, versionNo])
+}
+
+model B7TimetableSlot {
+  id          String   @id @default(cuid())
+  versionId   String
+  courseId    String
+  trainerId   String?
+  room        String
+  day         Int      // 1 Monday .. 7 Sunday
+  startMin    Int
+  endMin      Int
+  mode        String   // in_person | live_online
+  cohort      String
+  @@index([versionId, day])
+}
+
+model B7FeedKey {
+  id          String   @id @default(cuid())
+  name        String
+  tokenHash   String   @unique
+  createdById String
+  revokedAt   DateTime?
+  lastUsedAt  DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model B7FeedFetch {
+  id          String   @id @default(cuid())
+  keyId       String
+  kind        String   // fetch | ack
+  versionNo   Int
+  etag        String?
+  at          DateTime @default(now())
+  @@index([keyId, at])
+}

@@ -1,0 +1,83 @@
+CREATE TABLE "B12DocumentExpiry" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "title" TEXT NOT NULL,
+  "kind" TEXT NOT NULL,
+  "ownerUserId" TEXT NOT NULL,
+  "expiresOn" TIMESTAMP(3) NOT NULL,
+  "noticeStage" INTEGER NOT NULL DEFAULT 999,
+  "renewedById" TEXT,
+  "createdById" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX "B12DocumentExpiry_expiresOn_idx" ON "B12DocumentExpiry"("expiresOn");
+CREATE TABLE "B12CriticalAlert" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "kind" TEXT NOT NULL,
+  "title" TEXT NOT NULL,
+  "detail" TEXT NOT NULL,
+  "deliveries" JSONB NOT NULL,
+  "acknowledgedAt" TIMESTAMP(3),
+  "acknowledgedBy" TEXT,
+  "escalatedAt" TIMESTAMP(3),
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "B12CareerSlot" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "adviserId" TEXT NOT NULL,
+  "startsAt" TIMESTAMP(3) NOT NULL,
+  "minutes" INTEGER NOT NULL,
+  "location" TEXT NOT NULL,
+  "cancelled" BOOLEAN NOT NULL DEFAULT false,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "B12CareerBooking" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "slotId" TEXT NOT NULL,
+  "studentId" TEXT NOT NULL,
+  "topic" TEXT NOT NULL,
+  "status" TEXT NOT NULL DEFAULT 'booked',
+  "outcome" TEXT NOT NULL DEFAULT '',
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX "B12CareerBooking_slotId_idx" ON "B12CareerBooking"("slotId");
+CREATE TABLE "B12ContextRule" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "name" TEXT NOT NULL,
+  "pathPrefix" TEXT NOT NULL,
+  "roles" JSONB NOT NULL,
+  "allowCidr" TEXT NOT NULL DEFAULT '',
+  "fromHour" INTEGER NOT NULL DEFAULT 0,
+  "toHour" INTEGER NOT NULL DEFAULT 24,
+  "active" BOOLEAN NOT NULL DEFAULT true,
+  "createdById" TEXT NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE "B12RefreshToken" (
+  "id" TEXT NOT NULL PRIMARY KEY,
+  "userId" TEXT NOT NULL,
+  "sessionId" TEXT NOT NULL,
+  "tokenHash" TEXT NOT NULL,
+  "expiresAt" TIMESTAMP(3) NOT NULL,
+  "usedAt" TIMESTAMP(3),
+  "revokedAt" TIMESTAMP(3),
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE UNIQUE INDEX "B12RefreshToken_tokenHash_key" ON "B12RefreshToken"("tokenHash");
+CREATE INDEX "B12RefreshToken_sessionId_idx" ON "B12RefreshToken"("sessionId");
+CREATE UNIQUE INDEX "B12CareerBooking_slot_live" ON "B12CareerBooking"("slotId") WHERE status <> 'cancelled';
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='mau_app') THEN CREATE ROLE mau_app NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='mau_readonly') THEN CREATE ROLE mau_readonly NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE; END IF;
+END $$;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO mau_app, mau_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO mau_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO mau_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO mau_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO mau_app;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO mau_readonly;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO mau_readonly;
+REVOKE SELECT ON "User", "B12RefreshToken" FROM mau_readonly;

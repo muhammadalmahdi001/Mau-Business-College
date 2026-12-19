@@ -1,0 +1,124 @@
+// B6 data protection: DPR-004/007 lawful-basis register, DPR-035/036/037 DPIA scoring, DPR-045/046/047 vendor risk, DPA and subprocessors,
+// DPR-031 scheduled retention reviews, DPR-030 deletion evidence.
+model B6LawfulBasis {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  activity    String
+  purpose     String
+  basis       String   // consent | contract | legal_obligation | vital_interests | public_interest | legitimate_interest
+  basisNote   String
+  dataCategories Json  @default("[]")
+  subjectGroups Json   @default("[]")
+  special     Boolean  @default(false) // sensitive personal data
+  childrenData Boolean @default(false)
+  ownerId     String
+  status      String   @default("draft") // draft | approved | retired
+  approvedById String?
+  approvedAt  DateTime?
+  reviewDue   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, reviewDue])
+}
+
+model B6Dpia {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  activityId  String?
+  description String
+  triggers    Json     @default("[]")
+  factors     Json
+  score       Int
+  inherentLevel String // low | medium | high | very_high
+  mitigations Json     @default("[]") // [{ text, reduces, done }]
+  residualScore Int
+  residualLevel String
+  status      String   @default("draft") // draft | assessed | approved | rejected | review_due
+  ownerId     String
+  approvedById String?
+  approvedAt  DateTime?
+  decisionNote String?
+  nextReviewAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status])
+}
+
+model B6Vendor {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  service     String
+  country     String
+  dataCategories Json  @default("[]")
+  factors     Json
+  riskScore   Int
+  riskLevel   String
+  crossBorder Boolean  @default(false)
+  status      String   @default("assessed") // assessed | approved | suspended | exited
+  ownerId     String
+  reviewDue   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model B6VendorAgreement {
+  id          String   @id @default(cuid())
+  vendorId    String
+  kind        String   // dpa | scc | nda
+  signedAt    DateTime
+  expiresAt   DateTime?
+  clauses     Json     // { purposeLimited, security, breachNotice, subprocessorConsent, deletionOnExit, auditRights, crossBorderBasis }
+  breachNoticeHours Int?
+  ref         String?
+  recordedById String
+  createdAt   DateTime @default(now())
+  @@index([vendorId])
+}
+
+model B6Subprocessor {
+  id          String   @id @default(cuid())
+  vendorId    String
+  name        String
+  service     String
+  country     String
+  status      String   @default("proposed") // proposed | approved | objected | removed
+  proposedAt  DateTime @default(now())
+  decidedById String?
+  decidedAt   DateTime?
+  decisionNote String?
+  @@index([vendorId, status])
+}
+
+model B6RetentionReview {
+  id          String   @id @default(cuid())
+  recordClass String
+  dueAt       DateTime
+  reviewerId  String?
+  status      String   @default("scheduled") // scheduled | in_progress | completed | overdue
+  outcome     String?  // keep | dispose | shorten | extend
+  evidence    Json     @default("{}") // counts taken when the review was done
+  note        String?
+  completedAt DateTime?
+  nextDueAt   DateTime?
+  createdAt   DateTime @default(now())
+  @@index([status, dueAt])
+}
+
+model B6DeletionEvidence {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  recordClass String
+  source      String   // retention_sweep | disposal_proposal | manual
+  sourceRef   String?
+  itemCount   Int
+  method      String
+  executedAt  DateTime
+  executedById String?
+  digest      String
+  backupExpiresAt DateTime?
+  verifiedById String?
+  verifiedAt  DateTime?
+  createdAt   DateTime @default(now())
+  @@index([recordClass, executedAt])
+}

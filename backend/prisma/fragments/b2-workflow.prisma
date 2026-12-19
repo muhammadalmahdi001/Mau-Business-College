@@ -1,0 +1,83 @@
+// B2 workflow engine — new models. Plain String references to existing tables (no relations to them).
+
+model WfStageApprover {
+  id        String   @id @default(cuid())
+  stageId   String   // WorkflowStage.id
+  userId    String
+  addedById String?
+  createdAt DateTime @default(now())
+
+  @@unique([stageId, userId])
+  @@index([userId])
+}
+
+model WfDelegation {
+  id           String    @id @default(cuid())
+  fromUserId   String
+  toUserId     String
+  definitionId String?   // null = every workflow the delegator may approve
+  startsAt     DateTime
+  endsAt       DateTime
+  reason       String
+  createdById  String
+  revokedAt    DateTime?
+  revokedById  String?
+  createdAt    DateTime  @default(now())
+
+  @@index([fromUserId])
+  @@index([toUserId, endsAt])
+}
+
+model WfEvidence {
+  id           String    @id @default(cuid())
+  instanceId   String
+  stageOrder   Int
+  label        String
+  fileName     String?
+  assetId      String?
+  url          String?
+  note         String?
+  addedById    String
+  supersededAt DateTime?
+  supersededById String?
+  createdAt    DateTime  @default(now())
+
+  @@index([instanceId, stageOrder])
+}
+
+model WfEscalation {
+  id         String   @id @default(cuid())
+  instanceId String
+  stageOrder Int
+  level      Int
+  fromRole   String?
+  toRole     String
+  reason     String
+  notified   Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@unique([instanceId, stageOrder, level])
+  @@index([instanceId])
+}
+
+model WfCompensation {
+  id            String    @id @default(cuid())
+  instanceId    String
+  kind          String    // programme | executive_decision
+  status        String    // applied | failed | not_required
+  detail        Json?
+  requestedById String
+  appliedAt     DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([instanceId])
+}
+
+model WfSweepRun {
+  id            String   @id @default(cuid())
+  ranById       String?
+  checked       Int      @default(0)
+  overdueMarked Int      @default(0)
+  escalated     Int      @default(0)
+  createdAt     DateTime @default(now())
+}

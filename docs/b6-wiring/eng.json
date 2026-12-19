@@ -1,0 +1,315 @@
+{
+ "area": "eng",
+ "backend": [
+  {
+   "file": "routes/registry-b6-pref.ts",
+   "export": "registryB6PrefRouter",
+   "mount": "/api/registry-b6-pref"
+  },
+  {
+   "file": "routes/registry-b6-srv.ts",
+   "export": "registryB6SrvRouter",
+   "mount": "/api/registry-b6-srv"
+  },
+  {
+   "file": "routes/registry-b6-msg.ts",
+   "export": "registryB6MsgRouter",
+   "mount": "/api/registry-b6-msg"
+  },
+  {
+   "file": "routes/registry-b6-ret.ts",
+   "export": "registryB6RetRouter",
+   "mount": "/api/registry-b6-ret"
+  },
+  {
+   "file": "routes/registry-b6-alu.ts",
+   "export": "registryB6AluRouter",
+   "mount": "/api/registry-b6-alu"
+  },
+  {
+   "file": "routes/registry-b6-emp.ts",
+   "export": "registryB6EmpRouter",
+   "mount": "/api/registry-b6-emp"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B6SurveyStudioPage.tsx",
+   "component": "B6SurveyStudioPage",
+   "path": "/admin/survey-studio",
+   "portal": "admin",
+   "label": "Graduate and programme surveys",
+   "nav": true,
+   "screen": "components/portal/b6srv/SurveyStudioScreen",
+   "screenComponent": "SurveyStudioScreen",
+   "roles": [
+    "CAREER_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "AUDITOR"
+   ]
+  },
+  {
+   "file": "pages/admin/B6CommsDeskPage.tsx",
+   "component": "B6CommsDeskPage",
+   "path": "/admin/communications-desk",
+   "portal": "admin",
+   "label": "Alumni and employer messages",
+   "nav": true,
+   "screen": "components/portal/b6msg/CommsDeskScreen",
+   "screenComponent": "CommsDeskScreen",
+   "roles": [
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "REGISTRAR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR"
+   ]
+  },
+  {
+   "file": "pages/admin/B6SharingDeskPage.tsx",
+   "component": "B6SharingDeskPage",
+   "path": "/admin/data-sharing-desk",
+   "portal": "admin",
+   "label": "Data sharing and consent",
+   "nav": true,
+   "screen": "components/portal/b6pref/SharingDeskScreen",
+   "screenComponent": "SharingDeskScreen",
+   "roles": [
+    "CAREER_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "REGISTRAR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR"
+   ]
+  },
+  {
+   "file": "pages/admin/B6RetentionDeskPage.tsx",
+   "component": "B6RetentionDeskPage",
+   "path": "/admin/retention-desk",
+   "portal": "admin",
+   "label": "Attachment and counselling retention",
+   "nav": true,
+   "screen": "components/portal/b6ret/RetentionDeskScreen",
+   "screenComponent": "RetentionDeskScreen",
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "COUNSELLOR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "AUDITOR",
+    "QA_OFFICER"
+   ]
+  },
+  {
+   "file": "pages/admin/B6AlumniDeskPage.tsx",
+   "component": "B6AlumniDeskPage",
+   "path": "/admin/alumni-desk",
+   "portal": "admin",
+   "label": "Alumni desk",
+   "nav": true,
+   "screen": "components/portal/b6alu/AlumniStaffScreen",
+   "screenComponent": "AlumniStaffScreen",
+   "roles": [
+    "CAREER_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER"
+   ]
+  },
+  {
+   "file": "pages/admin/B6CompletionReviewPage.tsx",
+   "component": "B6CompletionReviewPage",
+   "path": "/admin/placement-completion-review",
+   "portal": "admin",
+   "label": "Placement completion review",
+   "nav": true,
+   "screen": "components/portal/b6emp/CompletionReviewScreen",
+   "screenComponent": "CompletionReviewScreen",
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "REGISTRAR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR"
+   ]
+  },
+  {
+   "file": "pages/admin/B6FeedbackStaffPage.tsx",
+   "component": "B6FeedbackStaffPage",
+   "path": "/admin/employer-feedback",
+   "portal": "admin",
+   "label": "Employer feedback on trainees",
+   "nav": true,
+   "screen": "components/portal/b6emp/FeedbackStaffScreen",
+   "screenComponent": "FeedbackStaffScreen",
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "REGISTRAR",
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL",
+    "QA_OFFICER",
+    "AUDITOR"
+   ]
+  },
+  {
+   "file": "pages/alumni/B6AlumniProfilePage.tsx",
+   "component": "B6AlumniProfilePage",
+   "path": "/alumni/profile",
+   "portal": "alumni",
+   "label": "My profile",
+   "nav": true,
+   "screen": "components/portal/b6alu/AlumniProfileScreen",
+   "screenComponent": "AlumniProfileScreen"
+  },
+  {
+   "file": "pages/alumni/B6AlumniBoardPage.tsx",
+   "component": "B6AlumniBoardPage",
+   "path": "/alumni/opportunity-board",
+   "portal": "alumni",
+   "label": "Opportunity board",
+   "nav": true,
+   "screen": "components/portal/b6alu/AlumniOpportunitiesScreen",
+   "screenComponent": "AlumniOpportunitiesScreen"
+  },
+  {
+   "file": "pages/alumni/B6AlumniCorrectionsPage.tsx",
+   "component": "B6AlumniCorrectionsPage",
+   "path": "/alumni/corrections",
+   "portal": "alumni",
+   "label": "Correct my details",
+   "nav": true,
+   "screen": "components/portal/b6alu/AlumniCorrectionsScreen",
+   "screenComponent": "AlumniCorrectionsScreen"
+  },
+  {
+   "file": "pages/alumni/B6AlumniMessagesPage.tsx",
+   "component": "B6AlumniMessagesPage",
+   "path": "/alumni/messages",
+   "portal": "alumni",
+   "label": "Messages",
+   "nav": true,
+   "screen": "components/portal/b6msg/MessagesInbox",
+   "screenComponent": "MessagesInbox"
+  },
+  {
+   "file": "pages/alumni/B6AlumniPreferencesPage.tsx",
+   "component": "B6AlumniPreferencesPage",
+   "path": "/alumni/contact-preferences",
+   "portal": "alumni",
+   "label": "Contact preferences",
+   "nav": true,
+   "screen": "components/portal/b6pref/ContactPreferencesScreen",
+   "screenComponent": "ContactPreferencesScreen"
+  },
+  {
+   "file": "pages/alumni/B6AlumniSurveysPage.tsx",
+   "component": "B6AlumniSurveysPage",
+   "path": "/alumni/surveys",
+   "portal": "alumni",
+   "label": "Surveys",
+   "nav": true,
+   "screen": "components/portal/b6srv/SurveyTaker",
+   "screenComponent": "SurveyTaker"
+  },
+  {
+   "file": "pages/employer/B6EmployerTeamPage.tsx",
+   "component": "B6EmployerTeamPage",
+   "path": "/employer/team",
+   "portal": "employer",
+   "label": "Team",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerTeamScreen",
+   "screenComponent": "EmployerTeamScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerTraineesPage.tsx",
+   "component": "B6EmployerTraineesPage",
+   "path": "/employer/trainees",
+   "portal": "employer",
+   "label": "Trainees",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerTraineesScreen",
+   "screenComponent": "EmployerTraineesScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerCompletionPage.tsx",
+   "component": "B6EmployerCompletionPage",
+   "path": "/employer/completion",
+   "portal": "employer",
+   "label": "Confirm completion",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerCompletionScreen",
+   "screenComponent": "EmployerCompletionScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerFeedbackPage.tsx",
+   "component": "B6EmployerFeedbackPage",
+   "path": "/employer/feedback",
+   "portal": "employer",
+   "label": "Feedback on trainees",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerFeedbackScreen",
+   "screenComponent": "EmployerFeedbackScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerOpportunitiesPage.tsx",
+   "component": "B6EmployerOpportunitiesPage",
+   "path": "/employer/alumni-openings",
+   "portal": "employer",
+   "label": "Post opening for alumni",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerOpportunitiesScreen",
+   "screenComponent": "EmployerOpportunitiesScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerMessagesPage.tsx",
+   "component": "B6EmployerMessagesPage",
+   "path": "/employer/messages",
+   "portal": "employer",
+   "label": "Messages",
+   "nav": true,
+   "screen": "components/portal/b6emp/EmployerMessagesScreen",
+   "screenComponent": "EmployerMessagesScreen"
+  },
+  {
+   "file": "pages/employer/B6EmployerSharingPage.tsx",
+   "component": "B6EmployerSharingPage",
+   "path": "/employer/data-sharing",
+   "portal": "employer",
+   "label": "Data sharing",
+   "nav": true,
+   "screen": "components/portal/b6pref/EmployerSharingScreen",
+   "screenComponent": "EmployerSharingScreen"
+  },
+  {
+   "file": "pages/student/B6StudentSurveysPage.tsx",
+   "component": "B6StudentSurveysPage",
+   "path": "/student/surveys",
+   "portal": "student",
+   "label": "Surveys",
+   "nav": true,
+   "screen": "components/portal/b6srv/SurveyTaker",
+   "screenComponent": "SurveyTaker"
+  },
+  {
+   "file": "pages/student/B6StudentPreferencesPage.tsx",
+   "component": "B6StudentPreferencesPage",
+   "path": "/student/contact-preferences",
+   "portal": "student",
+   "label": "Contact preferences",
+   "nav": true,
+   "screen": "components/portal/b6pref/ContactPreferencesScreen",
+   "screenComponent": "ContactPreferencesScreen"
+  }
+ ]
+}

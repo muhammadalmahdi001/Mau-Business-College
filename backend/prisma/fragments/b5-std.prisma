@@ -1,0 +1,57 @@
+// B5 STD-017 scholarship applications. Plain String references to Student.id, users; awarding writes the existing Scholarship row.
+model ScholarshipCall {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  title         String
+  sponsorName   String
+  kind          String   @default("scholarship") // scholarship | sponsorship | discount
+  amountKes     Int
+  places        Int      @default(1)
+  semester      String
+  criteria      String
+  needBased     Boolean  @default(false)
+  eligibleProgrammeIds Json @default("[]") // [] = every programme
+  opensAt       DateTime
+  closesAt      DateTime
+  status        String   @default("open") // open | closed | cancelled
+  createdById   String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  applications  ScholarshipApplication[]
+  @@index([status, closesAt])
+}
+
+model ScholarshipApplication {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  callId      String
+  call        ScholarshipCall @relation(fields: [callId], references: [id], onDelete: Cascade)
+  studentId   String
+  statement   String
+  householdIncomeKes Int?
+  dependants  Int      @default(0)
+  referee     String?
+  status      String   @default("submitted") // submitted | shortlisted | awarded | declined | withdrawn
+  reviewNote  String?
+  reviewedById String?
+  reviewedAt  DateTime?
+  awardedKes  Int?
+  scholarshipId String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  events      ScholarshipApplicationEvent[]
+  @@unique([callId, studentId])
+  @@index([studentId])
+  @@index([status])
+}
+
+model ScholarshipApplicationEvent {
+  id        String   @id @default(cuid())
+  applicationId String
+  application ScholarshipApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  action    String
+  note      String?
+  actorId   String?
+  at        DateTime @default(now())
+  @@index([applicationId, at])
+}

@@ -1,0 +1,46 @@
+// B5 ATT-011 workplace visit records and ATT-012 incident escalation. Reference AttachmentPlacement by id (plain String).
+model AttachmentVisit {
+  id          String   @id @default(cuid())
+  placementId String
+  visitedAt   DateTime
+  mode        String   // on_site | virtual | phone
+  visitorId   String
+  summary     String
+  supervisorMet Boolean
+  safetyOk    Boolean
+  tasksMatchPlan Boolean
+  logbookReviewed Boolean
+  studentInterviewed Boolean
+  outcome     String   // satisfactory | concerns | unsafe (derived from the checks)
+  followUpBy  DateTime?
+  followUpDone Boolean @default(false)
+  followUpNote String?
+  createdAt   DateTime @default(now())
+  @@index([placementId, visitedAt])
+}
+
+model AttachmentIncident {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  placementId String
+  kind        String   // injury | harassment | unsafe_conditions | absence | misconduct | other
+  severity    String   // minor | serious | critical
+  description String
+  occurredAt  DateTime
+  reportedById String
+  status      String   @default("reported") // reported | escalated | resolved | closed
+  escalateDue DateTime?
+  escalatedToRole String?
+  escalatedAt DateTime?
+  escalatedById String?
+  escalationNote String?
+  resolution  String?
+  resolvedById String?
+  resolvedAt  DateTime?
+  closedById  String?
+  closedAt    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([status, severity])
+  @@index([placementId])
+}

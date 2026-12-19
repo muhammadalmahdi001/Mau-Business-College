@@ -1,0 +1,205 @@
+{
+ "area": "governance",
+ "backend": [
+  {
+   "file": "routes/registry-b2-governance.ts",
+   "export": "registryB2GovernanceRouter",
+   "mount": "/api/registry-b2-governance"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b2-governance.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b2-governance.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/GovernanceHubPage.tsx",
+   "component": "GovernanceHubPage",
+   "path": "/admin/governance-desk",
+   "portal": "admin",
+   "label": "Governance desk",
+   "nav": true,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "ICT_ADMIN"
+   ],
+   "screen": "components/portal/b2governance/GovernanceHubScreen",
+   "screenComponent": "GovernanceHubScreen"
+  },
+  {
+   "file": "pages/admin/StrategicObjectivesPage.tsx",
+   "component": "StrategicObjectivesPage",
+   "path": "/admin/governance-objectives",
+   "portal": "admin",
+   "label": "Strategic objectives",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "FINANCE_OFFICER",
+    "HR_OFFICER",
+    "DEPARTMENT_HEAD"
+   ],
+   "screen": "components/portal/b2governance/StrategicObjectivesScreen",
+   "screenComponent": "StrategicObjectivesScreen"
+  },
+  {
+   "file": "pages/admin/CommitteeRosterPage.tsx",
+   "component": "CommitteeRosterPage",
+   "path": "/admin/governance-committees",
+   "portal": "admin",
+   "label": "Committees",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2governance/CommitteeRosterScreen",
+   "screenComponent": "CommitteeRosterScreen"
+  },
+  {
+   "file": "pages/admin/MeetingAttendancePage.tsx",
+   "component": "MeetingAttendancePage",
+   "path": "/admin/governance-attendance",
+   "portal": "admin",
+   "label": "Meeting attendance",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER",
+    "REGISTRAR"
+   ],
+   "screen": "components/portal/b2governance/MeetingAttendanceScreen",
+   "screenComponent": "MeetingAttendanceScreen"
+  },
+  {
+   "file": "pages/admin/ConflictOfInterestPage.tsx",
+   "component": "ConflictOfInterestPage",
+   "path": "/admin/governance-conflicts",
+   "portal": "admin",
+   "label": "Conflicts of interest",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b2governance/ConflictOfInterestScreen",
+   "screenComponent": "ConflictOfInterestScreen"
+  },
+  {
+   "file": "pages/admin/BoardPacksPage.tsx",
+   "component": "BoardPacksPage",
+   "path": "/admin/governance-packs",
+   "portal": "admin",
+   "label": "Board packs",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2governance/BoardPacksScreen",
+   "screenComponent": "BoardPacksScreen"
+  },
+  {
+   "file": "pages/admin/BoardLibraryPage.tsx",
+   "component": "BoardLibraryPage",
+   "path": "/admin/governance-library",
+   "portal": "admin",
+   "label": "Board library",
+   "nav": false,
+   "roles": [
+    "BOARD_MEMBER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL"
+   ],
+   "screen": "components/portal/b2governance/BoardLibraryScreen",
+   "screenComponent": "BoardLibraryScreen"
+  },
+  {
+   "file": "pages/admin/CapabilityMatrixPage.tsx",
+   "component": "CapabilityMatrixPage",
+   "path": "/admin/governance-capabilities",
+   "portal": "admin",
+   "label": "Principal and Deputy powers",
+   "nav": false,
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b2governance/CapabilityMatrixScreen",
+   "screenComponent": "CapabilityMatrixScreen"
+  },
+  {
+   "file": "pages/admin/SecurityExceptionsPage.tsx",
+   "component": "SecurityExceptionsPage",
+   "path": "/admin/governance-security",
+   "portal": "admin",
+   "label": "Security exceptions",
+   "nav": false,
+   "roles": [
+    "ICT_ADMIN",
+    "PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b2governance/SecurityExceptionsScreen",
+   "screenComponent": "SecurityExceptionsScreen"
+  },
+  {
+   "file": "pages/admin/RecordGatePage.tsx",
+   "component": "RecordGatePage",
+   "path": "/admin/governance-record-gate",
+   "portal": "admin",
+   "label": "Record access gate",
+   "nav": false,
+   "roles": [
+    "ICT_ADMIN",
+    "PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b2governance/RecordGateScreen",
+   "screenComponent": "RecordGateScreen"
+  },
+  {
+   "file": "pages/admin/GovernanceDashboardPage.tsx",
+   "component": "GovernanceDashboardPage",
+   "path": "/admin/governance-dashboard",
+   "portal": "admin",
+   "label": "Governance dashboard",
+   "nav": false,
+   "roles": [
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "BOARD_MEMBER"
+   ],
+   "screen": "components/portal/b2governance/GovernanceDashboardScreen",
+   "screenComponent": "GovernanceDashboardScreen"
+  }
+ ],
+ "tests": [
+  "tests/b2-governance-rules.test.ts"
+ ]
+}

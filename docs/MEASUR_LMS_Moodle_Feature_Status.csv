@@ -1,0 +1,801 @@
+﻿Code,Module,Feature Description,Status,Notes
+LMS-CNT-001,CNT,Trainer course creation,Partial (code audit 2026-10-15),Course records are created by admin roles (POST /courses); trainers author modules/lessons inside assigned courses
+LMS-CNT-002,CNT,Course title and description editor,Partial (code audit 2026-10-15),Title/description edited in AdminCourses (admin); trainers cannot edit course metadata
+LMS-CNT-003,CNT,Unit and subunit creation,Done (code audit 2026-10-15),POST /content/modules and /content/lessons; units created in AdminCurriculum
+LMS-CNT-004,CNT,Topic and subtopic management,Done (code audit 2026-10-15),"Modules and lessons, with rename, delete and drag-reorder (TrainerLessonBuilder)"
+LMS-CNT-005,CNT,Rich-text lesson editor,Partial (code audit 2026-10-15),Block editor with markdown-lite text; no WYSIWYG toolbar
+LMS-CNT-006,CNT,Direct typing of lesson content,Done (code audit 2026-10-15),Text blocks typed directly in the builder
+LMS-CNT-007,CNT,"Headings, paragraphs and formatting",Done (code audit 2026-10-15),Heading blocks plus markdown bold/italic/lists/links (markdownLite)
+LMS-CNT-008,CNT,Tables and structured content editor,Not implemented (code audit 2026-10-15),No table block; markdownLite has no table support
+LMS-CNT-009,CNT,Mathematical formula editor,Not implemented (code audit 2026-10-15),No formula/LaTeX/KaTeX support
+LMS-CNT-010,CNT,Scientific symbols editor,Not implemented (code audit 2026-10-15),No symbol picker; only typed Unicode
+LMS-CNT-011,CNT,Image insertion in lessons,Done (code audit 2026-10-15),Image block with upload via /media
+LMS-CNT-012,CNT,Audio insertion,Done (code audit 2026-10-15),Audio block with upload
+LMS-CNT-013,CNT,Video embedding,Done (code audit 2026-10-15),Video upload plus YouTube/Vimeo embed blocks
+LMS-CNT-014,CNT,Hyperlink insertion,Done (code audit 2026-10-15),Link block and markdown links
+LMS-CNT-015,CNT,PDF document upload,Done (code audit 2026-10-15),"PDF allowed by media policy, magic-byte validated"
+LMS-CNT-016,CNT,Word document upload,Done (code audit 2026-10-15),doc/docx allowed by media policy
+LMS-CNT-017,CNT,PowerPoint upload,Done (code audit 2026-10-15),ppt/pptx allowed by media policy
+LMS-CNT-018,CNT,Excel document upload,Done (code audit 2026-10-15),xls/xlsx allowed by media policy
+LMS-CNT-019,CNT,Text document upload,Not implemented (code audit 2026-10-15),text/plain is not in the upload allow-list; text can only be typed into blocks
+LMS-CNT-020,CNT,Multiple-file upload,Partial (code audit 2026-10-15),"Several attachments per lesson, but uploaded one at a time (no multi-select input)"
+LMS-CNT-021,CNT,Drag-and-drop document upload,Not implemented (code audit 2026-10-15),File inputs only; drag-and-drop is used solely for reordering
+LMS-CNT-022,CNT,Document preview before publishing,Done (code audit 2026-10-15),Student-view preview inside TrainerLessonBuilder
+LMS-CNT-023,CNT,In-browser PDF viewer,Done (code audit 2026-10-15),PDFs rendered inline in LessonView
+LMS-CNT-024,CNT,In-browser document viewer,Partial (code audit 2026-10-15),Only PDF is viewed inline; Office files download
+LMS-CNT-025,CNT,Downloadable learning materials,Done (Batch 77),Trainer attaches files in the lesson builder; students download from the lesson.
+LMS-CNT-026,CNT,Typed content and document combination,Done (code audit 2026-10-15),"Lesson blocks mix text, media and attached files"
+LMS-CNT-027,CNT,Lesson draft saving,Done (code audit 2026-10-15),Lessons save unpublished (isPublished=false)
+LMS-CNT-028,CNT,Automatic content saving,Not implemented (code audit 2026-10-15),No autosave timer; manual save only
+LMS-CNT-029,CNT,Lesson publishing,Done (code audit 2026-10-15),Publish plus scheduled publishAt
+LMS-CNT-030,CNT,Scheduled lesson publishing,Done (Batch 77),Schedule picker in the lesson builder; lesson goes live at that time (checked every 5 min).
+LMS-CNT-031,CNT,Lesson editing,Done (code audit 2026-10-15),PATCH /content/lessons/:id from the builder
+LMS-CNT-032,CNT,Lesson version history,Done (code audit 2026-10-15),LessonVersion snapshots listed in the builder
+LMS-CNT-033,CNT,Restore previous lesson versions,Done (code audit 2026-10-15),POST /content/lessons/:id/versions/:vid/restore wired in UI
+LMS-CNT-034,CNT,Lesson duplication,Done (code audit 2026-10-15),POST /content/lessons/:id/duplicate wired in UI
+LMS-CNT-035,CNT,Lesson deletion with recovery,Partial (code audit 2026-10-15),Deletion is permanent (prisma delete) with a warning when progress exists; no recovery
+LMS-CNT-036,CNT,Lesson access restrictions,Partial (code audit 2026-10-15),Course-level gating only (enrolment/courseGate); no per-lesson restriction rules
+LMS-CNT-037,CNT,Lesson prerequisites,Not implemented (code audit 2026-10-15),No lesson-level prerequisites; prerequisiteUnitIds only gates unit registration
+LMS-CNT-038,CNT,Lesson completion tracking,Done (code audit 2026-10-15),Lesson completion recorded via /lms/lessons/:id/complete and course completion rules
+LMS-CNT-039,CNT,Lesson visibility control,Done (code audit 2026-10-15),Draft/published/scheduled visibility
+LMS-CNT-040,CNT,Trainer content ownership,Done (code audit 2026-10-15),canTeachCourse ownership checks on content routes
+LMS-CNT-041,CNT,Collaborative lesson editing,Not implemented (code audit 2026-10-15),"No co-authoring, locking or presence"
+LMS-CNT-042,CNT,Administrator content approval,Done (code audit 2026-10-15),Pending-review approve/reject in AdminQaGovernance
+LMS-CNT-043,CNT,Content review and feedback,Done (Batch 77),Review comments with open/resolved status in the lesson builder panel.
+LMS-CNT-044,CNT,Content change notifications,Done (Batch 77),"""Notify students"" button on live lessons (max once an hour per lesson)."
+LMS-CNT-045,CNT,Lesson attachments,Done (Batch 77),"Lesson attachments: upload, label, remove (builder) and list/download (student lesson)."
+LMS-CNT-046,CNT,Learning resource library,Done (code audit 2026-10-15),GET /content/library with StudentContentLibrary page
+LMS-CNT-047,CNT,Reusable lesson templates,Done (Batch 77),"Save a lesson as a template (optionally shared); create lessons from ""+ Add lesson > From template""."
+LMS-CNT-048,CNT,Course content import,Done (Batch 77),Imports as unpublished drafts; media not copied.
+LMS-CNT-049,CNT,SCORM content support,Done (code audit 2026-10-15),"SCORM 1.2 upload, ScormPlayer and runtime API (SCORM 2004 not supported)"
+LMS-CNT-050,CNT,H5P interactive content support,Not implemented (code audit 2026-10-15),No H5P code anywhere
+LMS-CNT-051,CNT,Lesson bookmarking,Done (Batch 77),Save/Saved toggle on every student lesson; list under My Learning Tools.
+LMS-CNT-052,CNT,Student lesson notes,Done (Batch 77),Private notes panel on every student lesson; all notes under My Learning Tools.
+LMS-CNT-053,CNT,Lesson search,Done (Batch 77),Backend + UI wired.
+LMS-CNT-054,CNT,Content categorization,Done (Batch 77),Category field in the lesson builder panel.
+LMS-CNT-055,CNT,Content tagging,Done (Batch 77),Tags field in the lesson builder panel.
+LMS-CNT-056,CNT,Learning material replacement,Done (Batch 77),"""Replace file"" on an attachment keeps the old version id and bumps the version."
+LMS-CNT-057,CNT,File access permission management,Done (Batch 77),Per-file Students & staff / Staff only and Downloadable / View only controls.
+LMS-CNT-058,CNT,Content download tracking,Done (Batch 77),Downloads are logged and counted in LMS Tools > Content analytics.
+LMS-CNT-059,CNT,Content view analytics,Done (Batch 77),Each lesson open is recorded (once per 10 min per student).
+LMS-CNT-060,CNT,Course content export,Done (Batch 77),Backend + UI wired.
+LMS-QZ-001,QZ,Quiz creation dashboard,Done (existing before batch 76),"TP011 quiz builder: dashboard, title, instructions, course/unit link, question editor"
+LMS-QZ-002,QZ,Quiz title and description,Done (existing before batch 76),"TP011 quiz builder: dashboard, title, instructions, course/unit link, question editor"
+LMS-QZ-003,QZ,Quiz instructions editor,Done (existing before batch 76),"TP011 quiz builder: dashboard, title, instructions, course/unit link, question editor"
+LMS-QZ-004,QZ,Quiz linked to course and unit,Done (existing before batch 76),"TP011 quiz builder: dashboard, title, instructions, course/unit link, question editor"
+LMS-QZ-005,QZ,Quiz question editor,Done (existing before batch 76),"TP011 quiz builder: dashboard, title, instructions, course/unit link, question editor"
+LMS-QZ-006,QZ,Multiple-choice questions,Done (existing before batch 76),mcq single answer
+LMS-QZ-007,QZ,Single-answer questions,Done (existing before batch 76),mcq single answer
+LMS-QZ-008,QZ,Multiple-correct-answer questions,Done (batch 76),"mcq_multi; exact-set marking, optional partial credit"
+LMS-QZ-009,QZ,True-or-false questions,Done (existing before batch 76),true/false (stored as 2-option mcq)
+LMS-QZ-010,QZ,Fill-in-the-blank questions,Done (batch 76),fill_blank with per-blank accepted answers
+LMS-QZ-011,QZ,Short-answer questions,Done (existing before batch 76),short answer (hand-marked); now auto-markable when accepted answers are given
+LMS-QZ-012,QZ,Numerical questions,Done (batch 76),"numerical with absolute/percent tolerance, units, decimal comma"
+LMS-QZ-013,QZ,Matching questions,Done (batch 76),"matching, per-student shuffled"
+LMS-QZ-014,QZ,Ordering and sequencing questions,Done (batch 76),"ordering, never served in answer order"
+LMS-QZ-015,QZ,Essay questions,Done (existing before batch 76),"essay, hand-marked"
+LMS-QZ-016,QZ,Image-based questions,Partial (batch 76),media attaches via https/uploaded-file URL and renders in sitting; the editor has no upload button yet
+LMS-QZ-017,QZ,Audio-based questions,Partial (batch 76),media attaches via https/uploaded-file URL and renders in sitting; the editor has no upload button yet
+LMS-QZ-018,QZ,Video-based questions,Partial (batch 76),media attaches via https/uploaded-file URL and renders in sitting; the editor has no upload button yet
+LMS-QZ-019,QZ,Case-study questions,Done (batch 76),case_study / scenario / practical; always hand-marked via marking queue
+LMS-QZ-020,QZ,Scenario-based questions,Done (batch 76),case_study / scenario / practical; always hand-marked via marking queue
+LMS-QZ-021,QZ,Practical competency questions,Done (batch 76),case_study / scenario / practical; always hand-marked via marking queue
+LMS-QZ-022,QZ,Question-specific marks,Done (existing before batch 76),"per-quiz marks, correct-answer selection"
+LMS-QZ-023,QZ,Correct-answer selection,Done (existing before batch 76),"per-quiz marks, correct-answer selection"
+LMS-QZ-024,QZ,Multiple accepted answers,Done (batch 76),short_answer acceptedAnswers
+LMS-QZ-025,QZ,Partial-credit marking,Done (batch 76),partial credit for multi/fill/matching/ordering
+LMS-QZ-026,QZ,Negative marking configuration,Done (batch 76),"negative marking, attempted-wrong only, quiz floored at 0"
+LMS-QZ-027,QZ,Answer-specific feedback,Done (batch 76),"per-option feedback, explanation, why-wrong text in review"
+LMS-QZ-028,QZ,Explanation for correct answers,Done (batch 76),"per-option feedback, explanation, why-wrong text in review"
+LMS-QZ-029,QZ,Explanation for incorrect answers,Done (batch 76),"per-option feedback, explanation, why-wrong text in review"
+LMS-QZ-030,QZ,Question difficulty classification,Done (existing before batch 76),difficulty + topic existed; tags and bank facets added in 76
+LMS-QZ-031,QZ,"Easy, intermediate and advanced categories",Done (existing before batch 76),difficulty + topic existed; tags and bank facets added in 76
+LMS-QZ-032,QZ,Question categorization by topic,Done (existing before batch 76),difficulty + topic existed; tags and bank facets added in 76
+LMS-QZ-033,QZ,Question bank,Done (existing before batch 76),question bank + reuse across quizzes
+LMS-QZ-034,QZ,Reusable questions,Done (existing before batch 76),question bank + reuse across quizzes
+LMS-QZ-035,QZ,Random question selection,Done (batch 76),"random draws by topic/difficulty, seeded per student, publish-time feasibility check"
+LMS-QZ-036,QZ,Randomized answer options,Done (batch 76),separate option-shuffle setting
+LMS-QZ-037,QZ,Question shuffling,Done (existing before batch 76),question shuffling
+LMS-QZ-038,QZ,Question duplication,Done (batch 76),duplicate question from bank
+LMS-QZ-039,QZ,Question editing,Done (existing before batch 76),edit question
+LMS-QZ-040,QZ,Question version history,Done (batch 76),version snapshot on every edit; history + restore in bank list
+LMS-QZ-041,QZ,Question import,Done (batch 76),"CSV import (dry-run + valid rows), export; round-trips every type"
+LMS-QZ-042,QZ,Bulk question creation,Done (batch 76),"CSV import (dry-run + valid rows), export; round-trips every type"
+LMS-QZ-043,QZ,Question export,Done (batch 76),"CSV import (dry-run + valid rows), export; round-trips every type"
+LMS-QZ-044,QZ,Question preview,Done (code audit 2026-10-15),Trainer Preview button on TrainerQuizBuilder renders every question as the student sees it (stem/media/answer inputs/pagination) via GET /quizzes/:id/preview; POST /quizzes/questions/:qid/try also exists
+LMS-QZ-045,QZ,Quiz preview as student,Done (existing before batch 76),"preview as student (now renders every type, pages)"
+LMS-QZ-046,QZ,Quiz time limit,Done (existing before batch 76),time limit
+LMS-QZ-047,QZ,Quiz opening date,Done (batch 76),"opensAt / closesAt, enforced on list, take and submit"
+LMS-QZ-048,QZ,Quiz closing date,Done (batch 76),"opensAt / closesAt, enforced on list, take and submit"
+LMS-QZ-049,QZ,Attempts allowed,Done (existing before batch 76),attempts allowed
+LMS-QZ-050,QZ,Retake configuration,Done (batch 76),minimum wait between attempts
+LMS-QZ-051,QZ,Highest-attempt grading,Partial (batch 76),"gradingMethod enforced in Assessment Centre, attempts panel and review; Grades & Transcript / gradebook pages still read raw per-attempt scores"
+LMS-QZ-052,QZ,Average-attempt grading,Partial (batch 76),"gradingMethod enforced in Assessment Centre, attempts panel and review; Grades & Transcript / gradebook pages still read raw per-attempt scores"
+LMS-QZ-053,QZ,Latest-attempt grading,Partial (batch 76),"gradingMethod enforced in Assessment Centre, attempts panel and review; Grades & Transcript / gradebook pages still read raw per-attempt scores"
+LMS-QZ-054,QZ,Pass mark configuration,Done (existing before batch 76),"pass mark, total marks"
+LMS-QZ-055,QZ,Maximum quiz marks,Done (existing before batch 76),"pass mark, total marks"
+LMS-QZ-056,QZ,Question-per-page configuration,Done (batch 76),questions per page; 1 = one at a time
+LMS-QZ-057,QZ,One-question-at-a-time mode,Done (batch 76),questions per page; 1 = one at a time
+LMS-QZ-058,QZ,Quiz navigation controls,Done (batch 76),"forward-only mode, page jump, flag for review"
+LMS-QZ-059,QZ,Student answer review,Done (batch 76),answer review with option feedback and marker comments
+LMS-QZ-060,QZ,Auto-save student answers,Done (batch 76),autosave every ~2.5s and on tab hide; resume after refresh
+LMS-QZ-061,QZ,Automatic quiz submission,Done (batch 76),client auto-submit at deadline; server marks autosaved answers if time lapsed
+LMS-QZ-062,QZ,Time-expiry handling,Done (batch 76),client auto-submit at deadline; server marks autosaved answers if time lapsed
+LMS-QZ-063,QZ,Immediate marking,Done (batch 76),IMMEDIATE vs DEFERRED marking
+LMS-QZ-064,QZ,Deferred marking,Done (batch 76),IMMEDIATE vs DEFERRED marking
+LMS-QZ-065,QZ,Automatic objective-question marking,Done (batch 76),auto-marking for all objective types
+LMS-QZ-066,QZ,Manual essay marking,Done (batch 76),marking queue with per-question marks and comments
+LMS-QZ-067,QZ,Manual regrading,Partial (batch 76),"override API exists (requires reason, audited); UI only shows ungraded answers, no re-open of graded ones"
+LMS-QZ-068,QZ,Automatic regrading,Done (batch 76),"Regrade panel (preview, then apply) and audited answer-key correction API; manual marks never overwritten. Key correction has no UI button yet"
+LMS-QZ-069,QZ,Quiz result publication,Done (batch 76),"release results + notify, delayed key release, visibility modes"
+LMS-QZ-070,QZ,Delayed answer-key release,Done (batch 76),"release results + notify, delayed key release, visibility modes"
+LMS-QZ-071,QZ,Result visibility control,Done (batch 76),"release results + notify, delayed key release, visibility modes"
+LMS-QZ-072,QZ,Individual quiz feedback,Partial (batch 76),per-question trainer comments; no overall comment per attempt
+LMS-QZ-073,QZ,Quiz performance analytics,Done (batch 76),"analytics: distribution, topic mastery, item difficulty/discrimination, attempt history"
+LMS-QZ-074,QZ,Quiz attempt history,Done (batch 76),"analytics: distribution, topic mastery, item difficulty/discrimination, attempt history"
+LMS-QZ-075,QZ,Student quiz review,Done (batch 76),"analytics: distribution, topic mastery, item difficulty/discrimination, attempt history"
+LMS-QZ-076,QZ,Trainer quiz statistics,Done (batch 76),"analytics: distribution, topic mastery, item difficulty/discrimination, attempt history"
+LMS-QZ-077,QZ,Question performance analytics,Done (batch 76),"analytics: distribution, topic mastery, item difficulty/discrimination, attempt history"
+LMS-QZ-078,QZ,Question error reporting,Done (batch 76),students report a question; trainer resolves; student notified
+LMS-QZ-079,QZ,Quiz availability by student group,Done (batch 76),"allowedIntakes; hidden from other groups, enforced server-side"
+LMS-QZ-080,QZ,Quiz accommodations and approved extensions,Done (batch 76),"per-student extra attempts / later close, reason audited, student notified"
+LMS-EXM-001,EXM,Examination creation,Done (code audit 2026-10-15),AdminExams creates assessments
+LMS-EXM-002,EXM,Examination timetable,Partial (code audit 2026-10-15),scheduledAt and duration with calendar; no venue/invigilator timetable
+LMS-EXM-003,EXM,Examination calendar,Done (code audit 2026-10-15),GET /exams/calendar used by AdminExams
+LMS-EXM-004,EXM,Examination registration,Not implemented (code audit 2026-10-15),No exam registration model or route
+LMS-EXM-005,EXM,Examination eligibility checking,Partial (code audit 2026-10-15),"Take route checks enrolment, window, attempts and accommodations; no fee-clearance or attendance eligibility"
+LMS-EXM-006,EXM,Course-based examination assignment,Done (code audit 2026-10-15),Assessments are bound to a course
+LMS-EXM-007,EXM,Unit-based examinations,Done (code audit 2026-10-15),Assessments carry unitId
+LMS-EXM-008,EXM,Continuous assessment tests,Done (code audit 2026-10-15),CAT assessment type
+LMS-EXM-009,EXM,Midterm examinations,Partial (code audit 2026-10-15),No separate midterm type; configure as CAT
+LMS-EXM-010,EXM,End-of-term examinations,Done (code audit 2026-10-15),FINAL_EXAM type
+LMS-EXM-011,EXM,Mock examinations,Not implemented (code audit 2026-10-15),No mock exam type
+LMS-EXM-012,EXM,Supplementary examination configuration,Not implemented (code audit 2026-10-15),No supplementary exam configuration
+LMS-EXM-013,EXM,Special examination scheduling,Not implemented (code audit 2026-10-15),No special-exam scheduling
+LMS-EXM-014,EXM,Examination paper editor,Partial (code audit 2026-10-15),Questions come from the quiz/question-bank builder; no free-form paper editor
+LMS-EXM-015,EXM,Examination document upload,Not implemented (code audit 2026-10-15),No exam paper document upload route
+LMS-EXM-016,EXM,Examination question bank,Done (code audit 2026-10-15),Question bank with versions
+LMS-EXM-017,EXM,Examination blueprint,Done (code audit 2026-10-15),Blueprint generation in exams.ts with AdminExams UI
+LMS-EXM-018,EXM,Learning outcome mapping,Partial (code audit 2026-10-15),Only via competency unit mapping
+LMS-EXM-019,EXM,Competency-based assessment mapping,Done (code audit 2026-10-15),Competency map-units and programme matrix UI
+LMS-EXM-020,EXM,Examination section configuration,Not implemented (code audit 2026-10-15),No section model or field
+LMS-EXM-021,EXM,Section-based marks,Not implemented (code audit 2026-10-15),No section-based marks
+LMS-EXM-022,EXM,Examination time limits,Done (code audit 2026-10-15),Duration enforced
+LMS-EXM-023,EXM,Examination access windows,Done (code audit 2026-10-15),Open/close window enforced
+LMS-EXM-024,EXM,Examination attempt limits,Done (code audit 2026-10-15),Attempt limit enforced
+LMS-EXM-025,EXM,Randomized examination questions,Done (code audit 2026-10-15),Question shuffling
+LMS-EXM-026,EXM,Randomized examination versions,Not implemented (code audit 2026-10-15),No paper versions/variants
+LMS-EXM-027,EXM,Examination instructions,Done (code audit 2026-10-15),instructions field shown to students
+LMS-EXM-028,EXM,Examination preview,Partial (code audit 2026-10-15),Preview exists for quizzes only
+LMS-EXM-029,EXM,Examination approval workflow,Partial (code audit 2026-10-15),Staged results approval exists; no pre-sitting paper approval
+LMS-EXM-030,EXM,Examination publishing,Not audited,
+LMS-EXM-031,EXM,Examination access control,Done (code audit 2026-10-15),Role and enrolment checks on take
+LMS-EXM-032,EXM,Approved extra-time settings,Done (code audit 2026-10-15),Extra-time accommodations applied in take
+LMS-EXM-033,EXM,Examination autosave,Done (code audit 2026-10-15),Draft answers saved during attempt
+LMS-EXM-034,EXM,Examination submission tracking,Done (code audit 2026-10-15),Submissions list and status
+LMS-EXM-035,EXM,Interrupted-attempt recovery,Done (code audit 2026-10-15),Open session resumes
+LMS-EXM-036,EXM,Examination marking,Done (code audit 2026-10-15),Marking and rubric grading in TrainerGradebook
+LMS-EXM-037,EXM,Examination moderation,Done (code audit 2026-10-15),Moderation routes and AdminExams UI
+LMS-EXM-038,EXM,Examination result approval,Done (code audit 2026-10-15),Results approval workflow
+LMS-EXM-039,EXM,Examination result release,Done (code audit 2026-10-15),Release at PUBLISHED stage
+LMS-EXM-040,EXM,Examination result analytics,Done (code audit 2026-10-15),Analytics endpoints
+LMS-EXM-041,EXM,Examination scripts archive,Not implemented (code audit 2026-10-15),No scripts archive
+LMS-EXM-042,EXM,Examination audit trail,Partial (code audit 2026-10-15),Amendments and audit entries; no dedicated exam audit view
+LMS-EXM-043,EXM,Examination incident reporting,Partial (code audit 2026-10-15),POST/GET /exams/incidents exist; no UI anywhere
+LMS-EXM-044,EXM,Examination rescheduling,Not implemented (code audit 2026-10-15),No exam rescheduling
+LMS-EXM-045,EXM,Examination report generation,Partial (code audit 2026-10-15),"Admit cards, results slips and CSV; no PDF"
+LMS-ASG-001,ASG,Assignment creation,Done (Batch 77),Backend + UI wired.
+LMS-ASG-002,ASG,Assignment instructions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-003,ASG,Assignment linked to units,Done (Batch 77),Backend + UI wired.
+LMS-ASG-004,ASG,Assignment deadlines,Done (Batch 77),Backend + UI wired.
+LMS-ASG-005,ASG,Scheduled assignment release,Done (Batch 77),Hidden until release time; sweeper announces it (lib/lesson-publisher.ts).
+LMS-ASG-006,ASG,Individual assignments,Done (Batch 77),Backend + UI wired.
+LMS-ASG-007,ASG,Group assignments,Done (Batch 77),"Groups form/join; one hand-in, grade shared to all members."
+LMS-ASG-008,ASG,Online text submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-009,ASG,File submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-010,ASG,Multiple-file submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-011,ASG,PDF submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-012,ASG,Document submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-013,ASG,Spreadsheet submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-014,ASG,Presentation submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-015,ASG,Audio and video submissions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-016,ASG,Practical evidence submissions,Done (Batch 77),"Per-assignment ""evidence required"" rule."
+LMS-ASG-017,ASG,Assignment draft saving,Done (Batch 77),Draft saves; student page autosaves every 20s.
+LMS-ASG-018,ASG,Submission confirmation,Done (Batch 77),Backend + UI wired.
+LMS-ASG-019,ASG,Late submission configuration,Done (Batch 77),None / per-day penalty with cap / accept; optional cutoff.
+LMS-ASG-020,ASG,Late submission tracking,Done (Batch 77),Backend + UI wired.
+LMS-ASG-021,ASG,Extension requests,Done (Batch 77),Backend + UI wired.
+LMS-ASG-022,ASG,Trainer-approved extensions,Done (Batch 77),Backend + UI wired.
+LMS-ASG-023,ASG,Resubmission configuration,Done (Batch 77),Backend + UI wired.
+LMS-ASG-024,ASG,Submission version history,Done (Batch 77),SubmissionVersion snapshots; trainer sees word-level change.
+LMS-ASG-025,ASG,Bulk submission download,Done (Batch 77),ZIP by student number with manifest.csv.
+LMS-ASG-026,ASG,Inline document marking,Partial (Batch 78),PARTIAL: typed-answer highlighting and PDF page-anchored feedback are available; no drawn PDF overlays or Word in-browser editor.
+LMS-ASG-027,ASG,Assignment grading,Done (Batch 77),Backend + UI wired.
+LMS-ASG-028,ASG,Rubric-based grading,Done (Batch 77),Backend + UI wired.
+LMS-ASG-029,ASG,Competency-based grading,Done (Batch 77),Backend + UI wired.
+LMS-ASG-030,ASG,Numerical marking,Done (Batch 77),Backend + UI wired.
+LMS-ASG-031,ASG,Written feedback,Done (Batch 77),Backend + UI wired.
+LMS-ASG-032,ASG,Audio feedback,Done (Batch 77),Trainer uploads audio files in the marking panel; students open them with their result.
+LMS-ASG-033,ASG,Video feedback,Done (Batch 77),Trainer uploads video files in the marking panel; students open them with their result.
+LMS-ASG-034,ASG,Annotated document feedback,Done (Batch 77),"Upload an annotated copy of the student document as a feedback file, plus highlight-and-comment on typed answers."
+LMS-ASG-035,ASG,Assignment moderation,Done (Batch 77),"Deterministic sample %, second mark by a different user, release blocked until sample moderated."
+LMS-ASG-036,ASG,Assignment resubmission review,Done (Batch 77),Resubmission flags work for re-marking; shows what changed.
+LMS-ASG-037,ASG,Assignment grade publication,Done (Batch 77),Backend + UI wired.
+LMS-ASG-038,ASG,Assignment performance analytics,Done (Batch 77),Backend + UI wired.
+LMS-ASG-039,ASG,Plagiarism-checking integration,Partial (Batch 77),PARTIAL: word-overlap (Jaccard + 3-word shingles) against classmates; not an external plagiarism service.
+LMS-ASG-040,ASG,Assignment archive,Done (Batch 77),Backend + UI wired.
+LMS-STU-001,STU,Personalized student dashboard,Done (code audit 2026-10-15),StudentDashboard
+LMS-STU-002,STU,Enrolled course display,Done (code audit 2026-10-15),StudentCourses
+LMS-STU-003,STU,Course unit navigation,Done (code audit 2026-10-15),Modules/lessons navigation
+LMS-STU-004,STU,Lesson access,Done (code audit 2026-10-15),LessonView with enrolment gate
+LMS-STU-005,STU,PDF reading interface,Done (code audit 2026-10-15),Inline PDF
+LMS-STU-006,STU,Document viewing,Partial (code audit 2026-10-15),Office files download only
+LMS-STU-007,STU,Learning material downloads,Done (code audit 2026-10-15),Lesson attachments download
+LMS-STU-008,STU,Video lesson playback,Done (code audit 2026-10-15),Video block
+LMS-STU-009,STU,Audio lesson playback,Done (code audit 2026-10-15),Audio block
+LMS-STU-010,STU,Interactive lesson viewer,Partial (code audit 2026-10-15),SCORM only; no H5P
+LMS-STU-011,STU,Course announcements,Done (code audit 2026-10-15),Course announcements
+LMS-STU-012,STU,Learning calendar,Partial (code audit 2026-10-15),StudentTimetable and .ics export; no unified learning calendar
+LMS-STU-013,STU,Upcoming assessments,Done (code audit 2026-10-15),Upcoming assessments in StudentExams/dashboard
+LMS-STU-014,STU,Upcoming assignment deadlines,Done (code audit 2026-10-15),Assignment deadlines plus reminder job
+LMS-STU-015,STU,Quiz availability display,Done (code audit 2026-10-15),Quiz availability
+LMS-STU-016,STU,Examination timetable,Done (code audit 2026-10-15),StudentExams scheduled times and admit card
+LMS-STU-017,STU,Online quiz participation,Done (code audit 2026-10-15),Quiz attempts
+LMS-STU-018,STU,Online examination participation,Done (code audit 2026-10-15),Exam take flow
+LMS-STU-019,STU,Assignment submission,Done (code audit 2026-10-15),Assignment submission
+LMS-STU-020,STU,Assignment submission history,Done (code audit 2026-10-15),Submission history
+LMS-STU-021,STU,Personal study notes,Done (code audit 2026-10-15),Lesson notes and StudentNotebook
+LMS-STU-022,STU,Lesson bookmarking,Done (code audit 2026-10-15),Lesson bookmark endpoint wired
+LMS-STU-023,STU,Lesson completion indicators,Done (code audit 2026-10-15),Completion indicators
+LMS-STU-024,STU,Course progress tracking,Done (code audit 2026-10-15),Course progress
+LMS-STU-025,STU,Unit completion tracking,Not audited,
+LMS-STU-026,STU,Assessment marks display,Done (code audit 2026-10-15),Marks displayed
+LMS-STU-027,STU,Gradebook access,Done (code audit 2026-10-15),StudentGrades
+LMS-STU-028,STU,Assessment feedback viewing,Done (code audit 2026-10-15),Feedback shown
+LMS-STU-029,STU,Quiz answer review,Not audited,
+LMS-STU-030,STU,Examination results viewing,Done (code audit 2026-10-15),Results viewing
+LMS-STU-031,STU,Academic progress visualization,Not audited,
+LMS-STU-032,STU,Competency achievement tracking,Done (code audit 2026-10-15),Competency passport
+LMS-STU-033,STU,Learning outcome progress,Not audited,
+LMS-STU-034,STU,Personal learning goals,Not implemented (code audit 2026-10-15),No personal goals feature
+LMS-STU-035,STU,Study reminders,Partial (code audit 2026-10-15),Assignment reminders and AI study planner; no personal study reminders
+LMS-STU-036,STU,Course discussion access,Done (code audit 2026-10-15),CourseForum
+LMS-STU-037,STU,Trainer messaging,Not audited,
+LMS-STU-038,STU,Peer collaboration,Partial (code audit 2026-10-15),Forums only; study groups are trainer-created with no student join UI
+LMS-STU-039,STU,Question and answer forum,Done (code audit 2026-10-15),Forum Q&A
+LMS-STU-040,STU,Student support requests,Done (code audit 2026-10-15),StudentSupport
+LMS-STU-041,STU,Learning resource search,Done (code audit 2026-10-15),Lesson/course search in StudentLearning
+LMS-STU-042,STU,Recently accessed lessons,Partial (code audit 2026-10-15),Recent activity list only
+LMS-STU-043,STU,Continue learning feature,Partial (code audit 2026-10-15),Recent activity only; no resume button
+LMS-STU-044,STU,Low-bandwidth learning mode,Done (code audit 2026-10-15),Low-bandwidth mode wired
+LMS-STU-045,STU,Mobile-responsive learning,Done (code audit 2026-10-15),Responsive layout (not device-tested)
+LMS-STU-046,STU,Offline resource access,Partial (code audit 2026-10-15),IndexedDB lesson cache and service worker; limited resource types
+LMS-STU-047,STU,Offline activity synchronization,Partial (code audit 2026-10-15),Only lesson progress syncs offline
+LMS-STU-048,STU,Accessibility preferences,Done (code audit 2026-10-15),StudentAccessibility
+LMS-STU-049,STU,Language preferences,Not implemented (code audit 2026-10-15),No interface-language preference
+LMS-STU-050,STU,Personal learning activity history,Done (code audit 2026-10-15),/lms/activity/me history
+LMS-STU-051,STU,Achievement badges,Done (code audit 2026-10-15),StudentAchievements badges
+LMS-STU-052,STU,Course completion certificates,Partial (code audit 2026-10-15),Issued manually by trainer/registrar; not auto-issued on completion
+LMS-STU-053,STU,Academic transcript integration,Done (code audit 2026-10-15),transcripts/mine in StudentGrades
+LMS-STU-054,STU,Student learning analytics,Done (code audit 2026-10-15),StudentLearningAnalytics
+LMS-STU-055,STU,Student course feedback,Done (code audit 2026-10-15),Course feedback
+LMS-TRN-001,TRN,Trainer dashboard,Done (code audit 2026-10-15),TrainerDashboard
+LMS-TRN-002,TRN,Assigned courses,Done (code audit 2026-10-15),trainer-self/courses
+LMS-TRN-003,TRN,Course creation requests,Not implemented (code audit 2026-10-15),Course creation/approval requests are admin-side only
+LMS-TRN-004,TRN,Student roster,Done (code audit 2026-10-15),Roster
+LMS-TRN-005,TRN,Student profile access,Partial (code audit 2026-10-15),Student performance view only
+LMS-TRN-006,TRN,Class grouping,Not implemented (code audit 2026-10-15),No class grouping
+LMS-TRN-007,TRN,Tutorial group management,Partial (code audit 2026-10-15),Study groups created by trainer; no student join UI
+LMS-TRN-008,TRN,Student enrollment overview,Done (code audit 2026-10-15),Roster/enrolment overview
+LMS-TRN-009,TRN,Attendance recording,Done (code audit 2026-10-15),Attendance marking
+LMS-TRN-010,TRN,Live attendance tracking,Done (code audit 2026-10-15),Live class attendance
+LMS-TRN-011,TRN,Lesson creation,Done (code audit 2026-10-15),Lesson builder
+LMS-TRN-012,TRN,Course content editing,Done (code audit 2026-10-15),Content editing
+LMS-TRN-013,TRN,Resource management,Done (code audit 2026-10-15),Media library and attachments
+LMS-TRN-014,TRN,Quiz management,Done (code audit 2026-10-15),TrainerQuizBuilder
+LMS-TRN-015,TRN,Examination management,Partial (code audit 2026-10-15),Grading and practical checklists; exam creation is admin-side
+LMS-TRN-016,TRN,Assignment management,Done (code audit 2026-10-15),TrainerAssignments
+LMS-TRN-017,TRN,Assessment marking dashboard,Done (code audit 2026-10-15),TrainerGradebook
+LMS-TRN-018,TRN,Bulk grading,Not implemented (code audit 2026-10-15),No bulk grading action
+LMS-TRN-019,TRN,Rubric management,Done (code audit 2026-10-15),TrainerRubrics
+LMS-TRN-020,TRN,Gradebook management,Done (code audit 2026-10-15),lms/gradebook
+LMS-TRN-021,TRN,Grade correction requests,Partial (code audit 2026-10-15),Amendment API exists; no trainer creation UI
+LMS-TRN-022,TRN,Student performance monitoring,Done (code audit 2026-10-15),Performance monitoring
+LMS-TRN-023,TRN,Student engagement analytics,Done (code audit 2026-10-15),Engagement analytics
+LMS-TRN-024,TRN,At-risk student identification,Done (code audit 2026-10-15),TrainerAtRisk
+LMS-TRN-025,TRN,Individual learner reports,Done (code audit 2026-10-15),Individual learner report
+LMS-TRN-026,TRN,Class performance reports,Done (code audit 2026-10-15),Progress report
+LMS-TRN-027,TRN,Course announcements,Done (code audit 2026-10-15),Announcements
+LMS-TRN-028,TRN,Class messaging,Done (code audit 2026-10-15),Messages and course notify
+LMS-TRN-029,TRN,Discussion moderation,Not implemented (code audit 2026-10-15),Forum has no edit/delete/hide/lock
+LMS-TRN-030,TRN,Live lesson scheduling,Done (code audit 2026-10-15),Live scheduling
+LMS-TRN-031,TRN,Live classroom management,Partial (code audit 2026-10-15),BBB join/end only
+LMS-TRN-032,TRN,Student consultation scheduling,Done (code audit 2026-10-15),Office hours
+LMS-TRN-033,TRN,Academic intervention records,Done (code audit 2026-10-15),Interventions
+LMS-TRN-034,TRN,Course completion monitoring,Done (code audit 2026-10-15),Completion analytics
+LMS-TRN-035,TRN,Learning outcome assessment,Not audited,
+LMS-TRN-036,TRN,Competency evidence review,Done (code audit 2026-10-15),Evidence review
+LMS-TRN-037,TRN,Course content approval tracking,Done (code audit 2026-10-15),Approval status shown; pending-review in admin
+LMS-TRN-038,TRN,Course resource sharing,Not audited,
+LMS-TRN-039,TRN,Course duplication,Partial (code audit 2026-10-15),Course export/import JSON and lesson duplicate; no one-click course duplicate
+LMS-TRN-040,TRN,Course archive access,Not implemented (code audit 2026-10-15),No archive feature
+LMS-TRN-041,TRN,Teaching workload overview,Not audited,
+LMS-TRN-042,TRN,Trainer activity reports,Partial (code audit 2026-10-15),Performance profile only
+LMS-TRN-043,TRN,Student support referrals,Not audited,
+LMS-TRN-044,TRN,Trainer calendar,Not implemented (code audit 2026-10-15),No trainer calendar page
+LMS-TRN-045,TRN,Trainer notification center,Done (code audit 2026-10-15),NotificationCentre
+LMS-MDL-001,MDL,Moodle connection configuration,Partial (code audit 2026-10-03),Single-instance URL and tokens are environment-configured in backend/src/moodle/client.ts
+LMS-MDL-002,MDL,Moodle instance registration,Not implemented (code audit 2026-10-03),No multi-instance registry or administration workflow
+LMS-MDL-003,MDL,Secure API integration,Partial (code audit 2026-10-03),REST client uses token authentication; live Moodle verification is outstanding
+LMS-MDL-004,MDL,Moodle web service configuration,Partial (code audit 2026-10-03),Provisioning helper exists; administrator must run and verify it in Moodle
+LMS-MDL-005,MDL,API authentication,Partial (code audit 2026-10-03),Separate service and SSO tokens are supported; live token validation is outstanding
+LMS-MDL-006,MDL,Moodle health monitoring,Partial (code audit 2026-10-03),Live probe exists at /api/insights/moodle-health; not verified against the institution instance
+LMS-MDL-007,MDL,Moodle connection status,Partial (code audit 2026-10-03),Health route reports live probe and configuration status; requires live verification
+LMS-MDL-008,MDL,Moodle course creation,Partial (code audit 2026-10-03),Admin course workflow creates Moodle courses when integration credentials are configured
+LMS-MDL-009,MDL,Course mapping between platforms,Partial (code audit 2026-10-03),Moodle course id is persisted on the application course; live behavior is unverified
+LMS-MDL-010,MDL,Unit mapping,Not implemented (code audit 2026-10-03),Courses use a configured default Moodle category rather than per-unit mapping
+LMS-MDL-011,MDL,Student account mapping,Done (code audit 2026-10-15),Lazy account creation and Moodle id persistence are implemented
+LMS-MDL-012,MDL,Trainer account mapping,Partial (code audit 2026-10-03),Trainer role mapping exists; automatic trainer synchronization and enrolment are absent
+LMS-MDL-013,MDL,Single sign-on integration,Partial (code audit 2026-10-03),auth_userkey launch flow exists; Moodle plugin and live redirect are unverified
+LMS-MDL-014,MDL,Centralized access management,Partial (code audit 2026-10-03),Application roles map narrowly to Moodle roles; ongoing permission sync is absent
+LMS-MDL-015,MDL,Student enrollment synchronization,Partial (code audit 2026-10-03),Existing students are enrolled during course-mode sync; new enrolment lifecycle hooks are absent
+LMS-MDL-016,MDL,Student unenrollment synchronization,Partial (code audit 2026-10-03),Unenrol API helper exists but is not wired to withdrawal or payment status changes
+LMS-MDL-017,MDL,Trainer enrollment synchronization,Not implemented (code audit 2026-10-03),No trainer enrolment workflow is wired
+LMS-MDL-018,MDL,Moodle course content access,Partial (code audit 2026-10-03),Student SSO launch route and frontend action exist; live course access is unverified
+LMS-MDL-019,MDL,Moodle lesson synchronization,Not implemented (code audit 2026-10-03),No lesson synchronization workflow
+LMS-MDL-020,MDL,Moodle resource synchronization,Not implemented (code audit 2026-10-03),No resource synchronization workflow
+LMS-MDL-021,MDL,Moodle file reference synchronization,Not implemented (code audit 2026-10-03),No file reference synchronization workflow
+LMS-MDL-022,MDL,Moodle quiz integration,Not implemented (code audit 2026-10-03),No Moodle quiz synchronization or attempt integration
+LMS-MDL-023,MDL,Moodle question bank integration,Not implemented (code audit 2026-10-03),No Moodle question bank integration
+LMS-MDL-024,MDL,Moodle examination integration,Not implemented (code audit 2026-10-03),No Moodle examination integration
+LMS-MDL-025,MDL,Moodle assignment integration,Not implemented (code audit 2026-10-03),No Moodle assignment synchronization
+LMS-MDL-026,MDL,Moodle submission status synchronization,Not implemented (code audit 2026-10-03),No submission status synchronization
+LMS-MDL-027,MDL,Moodle grade synchronization,Not implemented (code audit 2026-10-03),No Moodle grade synchronization
+LMS-MDL-028,MDL,Moodle gradebook mapping,Not implemented (code audit 2026-10-03),No gradebook mapping workflow
+LMS-MDL-029,MDL,Assessment category mapping,Not implemented (code audit 2026-10-03),No assessment category mapping
+LMS-MDL-030,MDL,Grade weighting synchronization,Not implemented (code audit 2026-10-03),No grade weighting synchronization
+LMS-MDL-031,MDL,Assessment attempt tracking,Not implemented (code audit 2026-10-03),No assessment attempt tracking
+LMS-MDL-032,MDL,Quiz completion synchronization,Not implemented (code audit 2026-10-03),No quiz completion synchronization
+LMS-MDL-033,MDL,Assignment completion synchronization,Not implemented (code audit 2026-10-03),No assignment completion synchronization
+LMS-MDL-034,MDL,Course completion synchronization,Partial (code audit 2026-10-03),Webhook events trigger a notification but do not synchronize completion state
+LMS-MDL-035,MDL,Competency completion synchronization,Not implemented (code audit 2026-10-03),No competency completion synchronization
+LMS-MDL-036,MDL,Moodle feedback synchronization,Not implemented (code audit 2026-10-03),No feedback synchronization
+LMS-MDL-037,MDL,Moodle activity tracking,Not implemented (code audit 2026-10-03),No Moodle activity data synchronization
+LMS-MDL-038,MDL,Moodle announcement integration,Not implemented (code audit 2026-10-03),No announcement synchronization
+LMS-MDL-039,MDL,Moodle calendar integration,Not implemented (code audit 2026-10-03),No calendar synchronization
+LMS-MDL-040,MDL,Moodle notification integration,Partial (code audit 2026-10-03),Limited completion webhook events create in-app notifications
+LMS-MDL-041,MDL,Moodle discussion integration,Not implemented (code audit 2026-10-03),No discussion integration
+LMS-MDL-042,MDL,Moodle attendance integration,Not implemented (code audit 2026-10-03),No attendance integration
+LMS-MDL-043,MDL,Moodle H5P integration,Not implemented (code audit 2026-10-03),No Moodle H5P integration
+LMS-MDL-044,MDL,Moodle SCORM integration,Not implemented (code audit 2026-10-03),App SCORM support is separate and not synchronized with Moodle SCORM activities
+LMS-MDL-045,MDL,Moodle LTI integration,Not implemented (code audit 2026-10-03),No LTI integration
+LMS-MDL-046,MDL,Moodle data import,Not implemented (code audit 2026-10-03),No Moodle data import workflow
+LMS-MDL-047,MDL,Moodle data export,Not implemented (code audit 2026-10-03),No Moodle data export workflow
+LMS-MDL-048,MDL,Moodle backup tracking,Not implemented (code audit 2026-10-03),No Moodle backup tracking
+LMS-MDL-049,MDL,Moodle synchronization queue,Not implemented (code audit 2026-10-03),No durable Moodle synchronization queue
+LMS-MDL-050,MDL,Automatic retry on synchronization failure,Partial (code audit 2026-10-03),REST client retries transient failures once; there is no durable retry queue
+LMS-MDL-051,MDL,Duplicate synchronization prevention,Partial (code audit 2026-10-03),Webhook deduplication uses event fields but has no unique receipt constraint
+LMS-MDL-052,MDL,Synchronization conflict resolution,Not implemented (code audit 2026-10-03),No synchronization conflict resolution workflow
+LMS-MDL-053,MDL,Synchronization audit log,Done (code audit 2026-10-15),Webhook receipt and processing outcomes are stored in audit logs
+LMS-MDL-054,MDL,Moodle integration error reporting,Partial (code audit 2026-10-03),Errors return failure responses and logs; no Moodle error dashboard exists
+LMS-MDL-055,MDL,Manual synchronization controls,Partial (code audit 2026-10-03),Admin can manually synchronize Moodle course records only
+LMS-MDL-056,MDL,Scheduled synchronization,Not implemented (code audit 2026-10-03),No scheduled Moodle synchronization
+LMS-MDL-057,MDL,Event-driven synchronization,Partial (code audit 2026-10-03),Inbound webhook handling supports limited event types and effects
+LMS-MDL-058,MDL,Synchronization dashboard,Partial (code audit 2026-10-03),Course-level sync status is shown; no system-wide dashboard exists
+LMS-MDL-059,MDL,Integration permission controls,Partial (code audit 2026-10-03),Course administration is role-gated; no configurable per-integration permissions exist
+LMS-MDL-060,MDL,Moodle integration analytics,Not implemented (code audit 2026-10-03),No Moodle integration analytics
+LMS-ADM-001,ADM,Central LMS administration dashboard,Done (code audit 2026-10-15),AdminDashboard
+LMS-ADM-002,ADM,Course creation and management,Done (code audit 2026-10-15),AdminCourses
+LMS-ADM-003,ADM,Course approval,Done (code audit 2026-10-15),Approvals pending/decision
+LMS-ADM-004,ADM,Course allocation to departments,Not audited,
+LMS-ADM-005,ADM,Unit and curriculum management,Done (code audit 2026-10-15),AdminCurriculum
+LMS-ADM-006,ADM,Academic year configuration,Partial (code audit 2026-10-15),Semesters only; no academic-year entity
+LMS-ADM-007,ADM,Semester management,Done (code audit 2026-10-15),AdminSemesters
+LMS-ADM-008,ADM,Academic calendar,Done (code audit 2026-10-15),Academic calendar
+LMS-ADM-009,ADM,Trainer account management,Done (code audit 2026-10-15),AdminTrainers
+LMS-ADM-010,ADM,Trainer verification,Done (code audit 2026-10-15),Licence verification
+LMS-ADM-011,ADM,Trainer course allocation,Done (code audit 2026-10-15),Course trainer assignment
+LMS-ADM-012,ADM,Student enrollment management,Done (code audit 2026-10-15),Registry enrolment
+LMS-ADM-013,ADM,Student course allocation,Done (code audit 2026-10-15),Course registration
+LMS-ADM-014,ADM,Bulk student enrollment,Partial (code audit 2026-10-15),CSV import in AdminDataImport
+LMS-ADM-015,ADM,Bulk trainer allocation,Not audited,
+LMS-ADM-016,ADM,Student group management,Not implemented (code audit 2026-10-15),No admin student-group management
+LMS-ADM-017,ADM,Department management,Done (code audit 2026-10-15),Departments
+LMS-ADM-018,ADM,Faculty management,Not implemented (code audit 2026-10-15),No faculty entity
+LMS-ADM-019,ADM,Academic program management,Done (code audit 2026-10-15),Programmes
+LMS-ADM-020,ADM,Curriculum version management,Done (code audit 2026-10-15),Programme history
+LMS-ADM-021,ADM,Course content approval,Done (code audit 2026-10-15),Pending-review approval
+LMS-ADM-022,ADM,Assessment approval,Not audited,
+LMS-ADM-023,ADM,Examination approval,Not audited,
+LMS-ADM-024,ADM,Assessment moderation assignment,Not audited,
+LMS-ADM-025,ADM,Academic results approval,Done (code audit 2026-10-15),Results approval
+LMS-ADM-026,ADM,Grade change authorization,Done (code audit 2026-10-15),Amendment decide UI
+LMS-ADM-027,ADM,Grade correction audit,Not audited,
+LMS-ADM-028,ADM,Course progress monitoring,Not audited,
+LMS-ADM-029,ADM,Student academic activity monitoring,Not audited,
+LMS-ADM-030,ADM,Trainer activity monitoring,Not audited,
+LMS-ADM-031,ADM,LMS configuration,Done (code audit 2026-10-15),Settings
+LMS-ADM-032,ADM,Assessment policy configuration,Not audited,
+LMS-ADM-033,ADM,Grading scale configuration,Not implemented (code audit 2026-10-15),Grade bands hard-coded in lib/grade-scale.ts
+LMS-ADM-034,ADM,Pass mark configuration,Not implemented (code audit 2026-10-15),Pass mark hard-coded at 40% institution-wide
+LMS-ADM-035,ADM,Course completion rules,Done (code audit 2026-10-15),Completion rule UI
+LMS-ADM-036,ADM,Student access permissions,Not audited,
+LMS-ADM-037,ADM,Trainer access permissions,Not audited,
+LMS-ADM-038,ADM,Administrator role management,Not audited,
+LMS-ADM-039,ADM,Permission audit trail,Not audited,
+LMS-ADM-040,ADM,LMS-wide announcements,Done (code audit 2026-10-15),Broadcasts and notices
+LMS-ADM-041,ADM,LMS notification management,Not audited,
+LMS-ADM-042,ADM,Content storage management,Not audited,
+LMS-ADM-043,ADM,File size and type restrictions,Partial (code audit 2026-10-15),Enforced in media-policy.ts; not configurable in UI
+LMS-ADM-044,ADM,Moodle integration administration,Partial (code audit 2026-10-15),Moodle sync and launch; limited admin UI
+LMS-ADM-045,ADM,LMS backup management,Not implemented (code audit 2026-10-15),No backup code
+LMS-ADM-046,ADM,LMS system health dashboard,Done (code audit 2026-10-15),AdminOperations health/metrics
+LMS-ADM-047,ADM,LMS error monitoring,Partial (code audit 2026-10-15),Logger and metrics; no error tracker or UI
+LMS-ADM-048,ADM,LMS usage analytics,Not audited,
+LMS-ADM-049,ADM,Academic performance reports,Not audited,
+LMS-ADM-050,ADM,LMS maintenance mode,Partial (code audit 2026-10-15),Maintenance notices only; no lockout
+LMS-ADM-051,ADM,Archived course management,Not implemented (code audit 2026-10-15),No archive feature
+LMS-ADM-052,ADM,Course restoration,Not implemented (code audit 2026-10-15),No restore feature
+LMS-ADM-053,ADM,Student learning access review,Not audited,
+LMS-ADM-054,ADM,Academic audit reports,Not audited,
+LMS-ADM-055,ADM,Data retention configuration,Done (code audit 2026-10-15),Retention report and purge
+LMS-REG-001,REG,Registrar LMS dashboard,Not audited,
+LMS-REG-002,REG,Registered student verification,Done (code audit 2026-10-15),Verification
+LMS-REG-003,REG,Academic program verification,Done (code audit 2026-10-15),Registration
+LMS-REG-004,REG,Registered unit verification,Done (code audit 2026-10-15),Registration
+LMS-REG-005,REG,Student course eligibility,Not audited,
+LMS-REG-006,REG,Semester registration synchronization,Not audited,
+LMS-REG-007,REG,Course enrollment reconciliation,Not audited,
+LMS-REG-008,REG,Examination eligibility synchronization,Not audited,
+LMS-REG-009,REG,Continuous assessment records,Not audited,
+LMS-REG-010,REG,Examination marks synchronization,Not audited,
+LMS-REG-011,REG,Grade validation,Not audited,
+LMS-REG-012,REG,Grade approval workflow,Done (code audit 2026-10-15),Workflow
+LMS-REG-013,REG,Grade moderation records,Done (code audit 2026-10-15),Moderation
+LMS-REG-014,REG,Academic progression calculations,Done (code audit 2026-10-15),Standing
+LMS-REG-015,REG,Unit completion records,Not audited,
+LMS-REG-016,REG,Course completion records,Not audited,
+LMS-REG-017,REG,Competency achievement records,Done (code audit 2026-10-15),Records
+LMS-REG-018,REG,Academic transcript synchronization,Done (code audit 2026-10-15),Transcripts
+LMS-REG-019,REG,Missing marks detection,Not audited,
+LMS-REG-020,REG,Unregistered unit assessment detection,Not audited,
+LMS-REG-021,REG,Result amendment requests,Partial (code audit 2026-10-15),Amendments
+LMS-REG-022,REG,Results release authorization,Done (code audit 2026-10-15),Release
+LMS-REG-023,REG,Academic performance reports,Done (code audit 2026-10-15),Statistics
+LMS-REG-024,REG,Graduation eligibility data,Done (code audit 2026-10-15),Graduation audit
+LMS-REG-025,REG,Academic records audit trail,Done (code audit 2026-10-15),Record changes
+LMS-LIB-001,LIB,Integrated digital library,Done (code audit 2026-10-15),Library
+LMS-LIB-002,LIB,Library resource catalog,Done (code audit 2026-10-15),Catalogue
+LMS-LIB-003,LIB,Academic book catalog,Partial (code audit 2026-10-15),ebook type with ISBN metadata
+LMS-LIB-004,LIB,E-book integration,Partial (code audit 2026-10-15),File/URL resources
+LMS-LIB-005,LIB,Academic journal integration,Done (code audit 2026-10-15),Federated sources
+LMS-LIB-006,LIB,Research paper integration,Done (code audit 2026-10-15),Federated sources
+LMS-LIB-007,LIB,Open educational resource integration,Done (code audit 2026-10-15),OER type and sources
+LMS-LIB-008,LIB,Library API integration,Done (code audit 2026-10-15),OAI-PMH/DSpace connectors
+LMS-LIB-009,LIB,Library resource search,Done (code audit 2026-10-15),Search
+LMS-LIB-010,LIB,Search by course,Not implemented (code audit 2026-10-15),No course filter
+LMS-LIB-011,LIB,Search by unit,Not implemented (code audit 2026-10-15),No unit filter
+LMS-LIB-012,LIB,Search by author,Done (code audit 2026-10-15),Author search
+LMS-LIB-013,LIB,Search by ISBN,Not implemented (code audit 2026-10-15),ISBN not searchable
+LMS-LIB-014,LIB,Search by subject,Done (code audit 2026-10-15),Subject filter
+LMS-LIB-015,LIB,Search by publication year,Not implemented (code audit 2026-10-15),No year filter
+LMS-LIB-016,LIB,Academic resource categorization,Done (code audit 2026-10-15),Type/licence/subject
+LMS-LIB-017,LIB,Trainer resource recommendations,Not implemented (code audit 2026-10-15),No trainer recommendation
+LMS-LIB-018,LIB,Lesson-linked references,Partial (code audit 2026-10-15),Link blocks only
+LMS-LIB-019,LIB,Course reading lists,Not implemented (code audit 2026-10-15),"Reading lists are personal, not course-linked"
+LMS-LIB-020,LIB,Recommended textbooks,Partial (code audit 2026-10-15),Rule-based recommendations
+LMS-LIB-021,LIB,Digital reading interface,Done (code audit 2026-10-15),Reader
+LMS-LIB-022,LIB,PDF reader,Done (code audit 2026-10-15),PDF viewer
+LMS-LIB-023,LIB,Book bookmarking,Done (code audit 2026-10-15),Bookmarks
+LMS-LIB-024,LIB,Personal reading notes,Done (code audit 2026-10-15),Annotations
+LMS-LIB-025,LIB,Reading progress tracking,Not implemented (code audit 2026-10-15),No reading progress
+LMS-LIB-026,LIB,Student resource collections,Done (code audit 2026-10-15),Reading lists
+LMS-LIB-027,LIB,Library access permissions,Done (code audit 2026-10-15),Grant access
+LMS-LIB-028,LIB,Licensed resource access controls,Done (code audit 2026-10-15),Licence controls
+LMS-LIB-029,LIB,Library usage analytics,Done (code audit 2026-10-15),Usage analytics
+LMS-LIB-030,LIB,Library resource availability monitoring,Partial (code audit 2026-10-15),Link checking in insights
+LMS-LIB-031,LIB,Citation and reference tools,Done (code audit 2026-10-15),APA citation
+LMS-LIB-032,LIB,Bibliography generation,Done (code audit 2026-10-15),Research bibliography
+LMS-LIB-033,LIB,Trainer-curated resource lists,Not implemented (code audit 2026-10-15),No trainer lists
+LMS-LIB-034,LIB,Resource sharing within courses,Not implemented (code audit 2026-10-15),No course sharing
+LMS-LIB-035,LIB,Library resource reporting,Not audited,
+LMS-LIVE-001,LIVE,Live classroom dashboard,Done (code audit 2026-10-15),TrainerLiveTeaching
+LMS-LIVE-002,LIVE,Live lesson scheduling,Done (code audit 2026-10-15),Scheduling
+LMS-LIVE-003,LIVE,Video conferencing integration,Partial (code audit 2026-10-15),BigBlueButton
+LMS-LIVE-004,LIVE,Trainer live classroom creation,Done (code audit 2026-10-15),Create
+LMS-LIVE-005,LIVE,Student classroom joining,Done (code audit 2026-10-15),Join
+LMS-LIVE-006,LIVE,Live attendance tracking,Done (code audit 2026-10-15),Attendance
+LMS-LIVE-007,LIVE,Interactive whiteboard,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-008,LIVE,Screen sharing,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-009,LIVE,Presentation sharing,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-010,LIVE,Live text chat,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-011,LIVE,Question and answer sessions,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-012,LIVE,Hand-raising functionality,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-013,LIVE,Polls during lessons,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-014,LIVE,Live quizzes,Not implemented (code audit 2026-10-15),Not built
+LMS-LIVE-015,LIVE,Breakout rooms,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-016,LIVE,Group discussions,Partial (code audit 2026-10-15),BBB room feature
+LMS-LIVE-017,LIVE,Session recording,Done (code audit 2026-10-15),Recording link
+LMS-LIVE-018,LIVE,Recording access permissions,Partial (code audit 2026-10-15),Course-level
+LMS-LIVE-019,LIVE,Recording library,Not audited,
+LMS-LIVE-020,LIVE,Attendance reports,Done (code audit 2026-10-15),Attendance reports
+LMS-LIVE-021,LIVE,Live classroom notifications,Not audited,
+LMS-LIVE-022,LIVE,Trainer consultation sessions,Done (code audit 2026-10-15),Office hours
+LMS-LIVE-023,LIVE,Virtual office hours,Done (code audit 2026-10-15),Office hours
+LMS-LIVE-024,LIVE,Live session calendar,Done (code audit 2026-10-15),Live class list
+LMS-LIVE-025,LIVE,Low-bandwidth video options,Not implemented (code audit 2026-10-15),Not found
+LMS-LIVE-026,LIVE,Live session feedback,Not implemented (code audit 2026-10-15),Not found
+LMS-LIVE-027,LIVE,Live lesson analytics,Not audited,
+LMS-LIVE-028,LIVE,Session replay,Not audited,
+LMS-LIVE-029,LIVE,Live lesson resource sharing,Not audited,
+LMS-LIVE-030,LIVE,Moodle live classroom integration,Partial (code audit 2026-10-15),moodle/liveClasses.ts
+LMS-COM-001,COM,Course discussion forums,Done (code audit 2026-10-15),Forums
+LMS-COM-002,COM,Unit discussion forums,Partial (code audit 2026-10-15),Course-level only
+LMS-COM-003,COM,Topic-based discussions,Partial (code audit 2026-10-15),Course-level only
+LMS-COM-004,COM,Trainer announcements,Done (code audit 2026-10-15),Announcements
+LMS-COM-005,COM,Student discussion threads,Done (code audit 2026-10-15),Threads
+LMS-COM-006,COM,Student replies,Done (code audit 2026-10-15),Replies
+LMS-COM-007,COM,Discussion moderation,Not implemented (code audit 2026-10-15),No moderation
+LMS-COM-008,COM,Discussion search,Done (Batch 77),Backend + UI wired.
+LMS-COM-009,COM,Forum subscriptions,Done (Batch 77),Backend + UI wired.
+LMS-COM-010,COM,Direct trainer messaging,Done (code audit 2026-10-15),Messages
+LMS-COM-011,COM,Student-to-student messaging,Not audited,
+LMS-COM-012,COM,Group messaging,Not audited,
+LMS-COM-013,COM,Course-wide notifications,Done (Batch 77),Backend + UI wired.
+LMS-COM-014,COM,Email notifications,Not implemented (code audit 2026-10-15),Email never sent
+LMS-COM-015,COM,In-platform notifications,Done (code audit 2026-10-15),In-app
+LMS-COM-016,COM,Mobile notifications,Not implemented (code audit 2026-10-15),No push
+LMS-COM-017,COM,Assessment reminders,Partial (code audit 2026-10-15),Assignment reminders only
+LMS-COM-018,COM,Assignment deadline reminders,Done (Batch 77),Backend + UI wired.
+LMS-COM-019,COM,New content notifications,Done (Batch 77),Backend + UI wired.
+LMS-COM-020,COM,Results release notifications,Done (Batch 77),Backend + UI wired.
+LMS-COM-021,COM,Scheduled notifications,Done (Batch 78),Course announcements can be scheduled and are delivered by the background job to enrolled learners.
+LMS-COM-022,COM,Notification preferences,Done (code audit 2026-10-15),Preferences
+LMS-COM-023,COM,Student feedback surveys,Done (code audit 2026-10-15),Feedback
+LMS-COM-024,COM,Trainer feedback surveys,Not audited,
+LMS-COM-025,COM,Student engagement reporting,Done (Batch 77),Backend + UI wired.
+LMS-COM-026,COM,Academic support requests,Done (code audit 2026-10-15),Support
+LMS-COM-027,COM,Frequently asked questions,Partial (code audit 2026-10-15),Static FAQ
+LMS-COM-028,COM,Peer learning groups,Partial (code audit 2026-10-15),No student join UI
+LMS-COM-029,COM,Collaborative workspaces,Not implemented (code audit 2026-10-15),Not found
+LMS-COM-030,COM,Communication history,Not audited,
+LMS-GRD-001,GRD,Central gradebook,Done (Batch 77),Backend + UI wired.
+LMS-GRD-002,GRD,Course gradebook,Done (Batch 77),Backend + UI wired.
+LMS-GRD-003,GRD,Unit gradebook,Done (Batch 77),Backend + UI wired.
+LMS-GRD-004,GRD,Student individual gradebook,Done (Batch 77),Backend + UI wired.
+LMS-GRD-005,GRD,Assessment category creation,Done (Batch 77),Backend + UI wired.
+LMS-GRD-006,GRD,Continuous assessment weighting,Done (Batch 77),Backend + UI wired.
+LMS-GRD-007,GRD,Examination weighting,Done (Batch 77),Backend + UI wired.
+LMS-GRD-008,GRD,Assignment weighting,Done (Batch 77),Backend + UI wired.
+LMS-GRD-009,GRD,Practical assessment weighting,Done (Batch 77),Backend + UI wired.
+LMS-GRD-010,GRD,Custom grading scales,Not implemented (code audit 2026-10-15),Hard-coded bands
+LMS-GRD-011,GRD,Percentage-based grading,Done (Batch 77),Backend + UI wired.
+LMS-GRD-012,GRD,Numerical grading,Done (Batch 77),Backend + UI wired.
+LMS-GRD-013,GRD,Letter grading,Done (Batch 77),Backend + UI wired.
+LMS-GRD-014,GRD,Competency-based grading,Partial (Batch 77),PARTIAL: competency marking on assignments; not on assessments.
+LMS-GRD-015,GRD,Automated grade calculations,Done (Batch 77),Backend + UI wired.
+LMS-GRD-016,GRD,Weighted grade calculations,Done (Batch 77),Backend + UI wired.
+LMS-GRD-017,GRD,Missing grade detection,Done (Batch 77),Backend + UI wired.
+LMS-GRD-018,GRD,Incomplete assessment detection,Done (Batch 77),Backend + UI wired.
+LMS-GRD-019,GRD,Grade import,Done (Batch 77),"CSV (student_number,score,feedback) with dry run; assignments only."
+LMS-GRD-020,GRD,Grade export,Done (Batch 77),Backend + UI wired.
+LMS-GRD-021,GRD,Moodle grade synchronization,Not implemented (code audit 2026-10-15),Not found
+LMS-GRD-022,GRD,Virtual Business Lab grade synchronization,Done (code audit 2026-10-15),VBL sync
+LMS-GRD-023,GRD,Grade change history,Done (Batch 77),From audit log for assignment/grade actions.
+LMS-GRD-024,GRD,Grade correction workflow,Partial (code audit 2026-10-15),No creation UI
+LMS-GRD-025,GRD,Grade approval workflow,Done (code audit 2026-10-15),Approval
+LMS-GRD-026,GRD,Grade moderation,Partial (Batch 77),PARTIAL: assignment moderation only.
+LMS-GRD-027,GRD,Grade publication control,Partial (Batch 77),PARTIAL: assignment grades only; quizzes use their own release (Batch 76).
+LMS-GRD-028,GRD,Student grade visibility,Done (Batch 77),Backend + UI wired.
+LMS-GRD-029,GRD,Class average calculations,Done (Batch 77),Backend + UI wired.
+LMS-GRD-030,GRD,Assessment performance analysis,Done (Batch 77),Backend + UI wired.
+LMS-GRD-031,GRD,Student performance trends,Done (Batch 77),Backend + UI wired.
+LMS-GRD-032,GRD,Unit performance comparison,Done (Batch 77),Backend + UI wired.
+LMS-GRD-033,GRD,Assessment difficulty analysis,Done (Batch 77),Backend + UI wired.
+LMS-GRD-034,GRD,Competency attainment reports,Done (Batch 77),Backend + UI wired.
+LMS-GRD-035,GRD,Academic progress reports,Done (Batch 78),Printable HTML progress report added alongside the existing CSV and dashboard.
+LMS-GRD-036,GRD,Grade distribution visualization,Done (Batch 78),Accessible score histogram added to trainer class analysis.
+LMS-GRD-037,GRD,Grade audit trail,Done (Batch 77),Backend + UI wired.
+LMS-GRD-038,GRD,Grade discrepancy detection,Done (Batch 77),Backend + UI wired.
+LMS-GRD-039,GRD,Academic result summaries,Done (Batch 78),Printable per-student result document with an audit event and staff course-access check.
+LMS-GRD-040,GRD,Official results export,Done (code audit 2026-10-15),results.csv
+LMS-AI-001,AI,AI learning assistant,Done (code audit 2026-10-15),AiTutor
+LMS-AI-002,AI,Course-aware AI assistant,Not audited,
+LMS-AI-003,AI,Lesson-based question answering,Not audited,
+LMS-AI-004,AI,Learning material summarization,Partial (code audit 2026-10-15),Trainer summary and library literature summary
+LMS-AI-005,AI,Study guide generation,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-006,AI,Revision notes generation,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-007,AI,Flashcard generation,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-008,AI,Practice question generation,Done (code audit 2026-10-15),generate-quiz-questions
+LMS-AI-009,AI,Quiz draft generation,Done (code audit 2026-10-15),Quiz drafting
+LMS-AI-010,AI,Examination question drafting,Done (code audit 2026-10-15),Exam question drafting via same route
+LMS-AI-011,AI,Question difficulty suggestions,Not audited,
+LMS-AI-012,AI,Learning outcome mapping assistance,Not audited,
+LMS-AI-013,AI,Lesson structure suggestions,Done (code audit 2026-10-15),Lesson plan action
+LMS-AI-014,AI,Course content proofreading,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-015,AI,Lesson readability assistance,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-016,AI,Trainer lesson preparation assistant,Done (code audit 2026-10-15),Trainer assistant
+LMS-AI-017,AI,Assignment rubric drafting,Not audited,
+LMS-AI-018,AI,Student study planning,Done (code audit 2026-10-15),Study planner in StudentAiAdvisor
+LMS-AI-019,AI,Personalized revision suggestions,Not audited,
+LMS-AI-020,AI,Student knowledge gap identification,Partial (code audit 2026-10-15),Remediation generator for at-risk students
+LMS-AI-021,AI,Course resource recommendations,Partial (code audit 2026-10-15),Rule-based library recommendations
+LMS-AI-022,AI,Academic glossary generation,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-023,AI,Interactive tutoring,Done (code audit 2026-10-15),Tutor sessions
+LMS-AI-024,AI,Step-by-step educational explanations,Not audited,
+LMS-AI-025,AI,AI-generated practice scenarios,Not audited,
+LMS-AI-026,AI,AI support for case studies,Done (code audit 2026-10-15),Case study action
+LMS-AI-027,AI,Multilingual learning assistance,Not audited,
+LMS-AI-028,AI,Text simplification,Not implemented (code audit 2026-10-15),Not found
+LMS-AI-029,AI,Accessibility support,Partial (code audit 2026-10-15),Voice input/output only
+LMS-AI-030,AI,AI usage analytics,Done (code audit 2026-10-15),Usage analytics
+LMS-AI-031,AI,AI provider configuration,Partial (code audit 2026-10-15),Provider chosen by environment config
+LMS-AI-032,AI,AI API cost monitoring,Partial (code audit 2026-10-15),Cost estimate function; no dashboard
+LMS-AI-033,AI,AI usage limits,Done (code audit 2026-10-15),Daily quotas
+LMS-AI-034,AI,AI request queuing,Done (code audit 2026-10-15),Bounded concurrency queue
+LMS-AI-035,AI,AI response caching,Not implemented (code audit 2026-10-15),No response cache
+LMS-AI-036,AI,AI service fallback,Partial (code audit 2026-10-15),Deterministic fallback text; no cross-provider failover
+LMS-AI-037,AI,AI-generated content review,Partial (code audit 2026-10-15),Trainer review before saving
+LMS-AI-038,AI,AI answer verification prompts,Not audited,
+LMS-AI-039,AI,AI-assisted feedback drafting,Done (code audit 2026-10-15),Marking assistant feedback sessions
+LMS-AI-040,AI,Trainer approval of AI-generated materials,Done (code audit 2026-10-15),save-as-lesson and save-questions require trainer action
+LMS-PRG-001,PRG,Course progress dashboard,Done (Batch 77),Backend + UI wired.
+LMS-PRG-002,PRG,Lesson completion tracking,Done (Batch 77),Backend + UI wired.
+LMS-PRG-003,PRG,Unit completion tracking,Done (Batch 77),Backend + UI wired.
+LMS-PRG-004,PRG,Course completion tracking,Done (Batch 77),Backend + UI wired.
+LMS-PRG-005,PRG,Assessment completion tracking,Done (Batch 77),Backend + UI wired.
+LMS-PRG-006,PRG,Learning activity history,Done (Batch 77),Backend + UI wired.
+LMS-PRG-007,PRG,Student engagement metrics,Done (Batch 77),Backend + UI wired.
+LMS-PRG-008,PRG,Learning outcome mapping,Partial (code audit 2026-10-15),Competency map
+LMS-PRG-009,PRG,Competency framework,Done (code audit 2026-10-15),Framework
+LMS-PRG-010,PRG,Competency evidence collection,Done (code audit 2026-10-15),Evidence
+LMS-PRG-011,PRG,Competency assessment,Done (code audit 2026-10-15),Records
+LMS-PRG-012,PRG,Competency achievement records,Done (code audit 2026-10-15),Records
+LMS-PRG-013,PRG,Competency gap identification,Partial (code audit 2026-10-15),Matrix
+LMS-PRG-014,PRG,Practical assessment tracking,Done (code audit 2026-10-15),Practical checklist
+LMS-PRG-015,PRG,Virtual lab progress integration,Done (code audit 2026-10-15),Lab results
+LMS-PRG-016,PRG,Industrial attachment tracking,Done (code audit 2026-10-15),Placements
+LMS-PRG-017,PRG,Workplace supervisor feedback,Partial (code audit 2026-10-15),Sign-off only
+LMS-PRG-018,PRG,Trainer competency verification,Done (code audit 2026-10-15),Verification
+LMS-PRG-019,PRG,Competency portfolio,Done (code audit 2026-10-15),Passport
+LMS-PRG-020,PRG,Student learning portfolio,Done (code audit 2026-10-15),Portfolio
+LMS-PRG-021,PRG,Course completion eligibility,Partial (code audit 2026-10-15),Completion rule
+LMS-PRG-022,PRG,Certificate generation,Partial (code audit 2026-10-15),Manual
+LMS-PRG-023,PRG,Certificate verification,Done (code audit 2026-10-15),Verify
+LMS-PRG-024,PRG,Digital badges,Done (code audit 2026-10-15),Badges
+LMS-PRG-025,PRG,Student achievement records,Done (code audit 2026-10-15),Achievements
+LMS-PRG-026,PRG,Academic progression dashboard,Done (Batch 77),Backend + UI wired.
+LMS-PRG-027,PRG,At-risk student alerts,Done (code audit 2026-10-15),Alerts
+LMS-PRG-028,PRG,Student support intervention tracking,Done (Batch 77),Backend + UI wired.
+LMS-PRG-029,PRG,Completion analytics,Done (Batch 77),Backend + UI wired.
+LMS-PRG-030,PRG,Academic progress export,Done (Batch 77),Backend + UI wired.
+LMS-SEC-001,SEC,Role-based access control,Done (code audit 2026-10-15),requireRole and role-scope
+LMS-SEC-002,SEC,Student permission isolation,Done (code audit 2026-10-15),Role scoping on /me routes
+LMS-SEC-003,SEC,Trainer course-level permissions,Done (code audit 2026-10-15),canTeachCourse
+LMS-SEC-004,SEC,Administrator privilege management,Not audited,
+LMS-SEC-005,SEC,Secure authentication,Done (code audit 2026-10-15),"Hashed passwords, JWT, throttling"
+LMS-SEC-006,SEC,Single sign-on security,Partial (code audit 2026-10-15),Moodle SSO launch only; inbound assertion verifier unused in src
+LMS-SEC-007,SEC,Session management,Not audited,
+LMS-SEC-008,SEC,Session expiration,Not audited,
+LMS-SEC-009,SEC,Multi-factor authentication support,Not implemented (code audit 2026-10-15),Status report of an mfaEnabled flag only
+LMS-SEC-010,SEC,Password recovery security,Partial (code audit 2026-10-15),Reset token generated but email never delivered
+LMS-SEC-011,SEC,API access control,Done (code audit 2026-10-15),API keys and auth
+LMS-SEC-012,SEC,Secure file storage,Not audited,
+LMS-SEC-013,SEC,File upload validation,Done (code audit 2026-10-15),Magic-byte validation
+LMS-SEC-014,SEC,Malware scanning integration,Not implemented (code audit 2026-10-15),No malware scanning
+LMS-SEC-015,SEC,Data encryption in transit,Not audited,
+LMS-SEC-016,SEC,Sensitive data encryption at rest,Partial (code audit 2026-10-15),Encryption of integration secrets only
+LMS-SEC-017,SEC,Student data privacy controls,Not audited,
+LMS-SEC-018,SEC,Academic record access logging,Done (code audit 2026-10-15),Access logging (no UI report)
+LMS-SEC-019,SEC,Administrative audit logs,Done (code audit 2026-10-15),AdminAuditLog
+LMS-SEC-020,SEC,Assessment access logging,Not audited,
+LMS-SEC-021,SEC,Assessment change audit,Not audited,
+LMS-SEC-022,SEC,Suspicious activity monitoring,Partial (code audit 2026-10-15),Failed-login view
+LMS-SEC-023,SEC,Rate limiting,Partial (code audit 2026-10-15),Login throttle and integration limiter; no global limiter
+LMS-SEC-024,SEC,API abuse prevention,Not audited,
+LMS-SEC-025,SEC,Automated backup scheduling,Not implemented (code audit 2026-10-15),No backup code
+LMS-SEC-026,SEC,Backup integrity verification,Not implemented (code audit 2026-10-15),No backup code
+LMS-SEC-027,SEC,Disaster recovery,Not implemented (code audit 2026-10-15),No code
+LMS-SEC-028,SEC,Data restoration testing,Not implemented (code audit 2026-10-15),No code
+LMS-SEC-029,SEC,Data retention policies,Done (code audit 2026-10-15),Retention
+LMS-SEC-030,SEC,Secure data deletion,Not audited,
+LMS-SEC-031,SEC,Privacy consent management,Done (code audit 2026-10-15),Privacy notice acknowledgement
+LMS-SEC-032,SEC,Accessibility compliance monitoring,Not audited,
+LMS-SEC-033,SEC,Error monitoring,Partial (code audit 2026-10-15),Logger/metrics only
+LMS-SEC-034,SEC,Performance monitoring,Done (code audit 2026-10-15),Metrics
+LMS-SEC-035,SEC,Database health monitoring,Done (code audit 2026-10-15),health/deps
+LMS-SEC-036,SEC,Background task monitoring,Done (code audit 2026-10-15),Job monitoring
+LMS-SEC-037,SEC,Synchronization failure alerts,Not audited,
+LMS-SEC-038,SEC,Automated system health checks,Done (code audit 2026-10-15),Health endpoint and smoke scripts
+LMS-SEC-039,SEC,Security incident reporting,Not audited,
+LMS-SEC-040,SEC,Security audit reporting,Not audited,
+LMS-ANL-001,ANL,Institutional LMS dashboard,Not audited,
+LMS-ANL-002,ANL,Total enrolled students,Not audited,
+LMS-ANL-003,ANL,Active student reporting,Not audited,
+LMS-ANL-004,ANL,Course enrollment analytics,Not audited,
+LMS-ANL-005,ANL,Departmental analytics,Not audited,
+LMS-ANL-006,ANL,Trainer workload analytics,Not audited,
+LMS-ANL-007,ANL,Course completion analytics,Done (code audit 2026-10-15),completion-analytics
+LMS-ANL-008,ANL,Unit completion analytics,Not audited,
+LMS-ANL-009,ANL,Lesson engagement analytics,Done (code audit 2026-10-15),engagement
+LMS-ANL-010,ANL,Resource usage analytics,Done (code audit 2026-10-15),content-analytics
+LMS-ANL-011,ANL,Video lesson analytics,Not audited,
+LMS-ANL-012,ANL,Live classroom attendance analytics,Done (code audit 2026-10-15),Attendance analytics
+LMS-ANL-013,ANL,Quiz performance analytics,Done (code audit 2026-10-15),Quiz analytics
+LMS-ANL-014,ANL,Examination performance analytics,Not audited,
+LMS-ANL-015,ANL,Assignment performance analytics,Done (code audit 2026-10-15),Assignment analytics
+LMS-ANL-016,ANL,Grade distribution analytics,Done (code audit 2026-10-15),Grade analysis
+LMS-ANL-017,ANL,Competency attainment analytics,Not audited,
+LMS-ANL-018,ANL,Student participation analytics,Not audited,
+LMS-ANL-019,ANL,Student inactivity alerts,Done (code audit 2026-10-15),Inactivity
+LMS-ANL-020,ANL,At-risk student analytics,Done (code audit 2026-10-15),At-risk
+LMS-ANL-021,ANL,Learning resource effectiveness,Not audited,
+LMS-ANL-022,ANL,Trainer engagement analytics,Not audited,
+LMS-ANL-023,ANL,Academic progression analytics,Not audited,
+LMS-ANL-024,ANL,Semester performance reports,Not audited,
+LMS-ANL-025,ANL,Academic year comparisons,Not audited,
+LMS-ANL-026,ANL,Moodle integration analytics,Partial (code audit 2026-10-15),"Moodle health API, no UI"
+LMS-ANL-027,ANL,Virtual Business Lab analytics,Not audited,
+LMS-ANL-028,ANL,Student learning time reports,Not audited,
+LMS-ANL-029,ANL,Assessment completion reports,Not audited,
+LMS-ANL-030,ANL,Custom report builder,Not audited,
+LMS-ANL-031,ANL,PDF report generation,Partial (code audit 2026-10-15),Print HTML only
+LMS-ANL-032,ANL,Excel report generation,Not implemented (code audit 2026-10-15),No xlsx library
+LMS-ANL-033,ANL,CSV report export,Done (code audit 2026-10-15),CSV export
+LMS-ANL-034,ANL,Scheduled report generation,Partial (code audit 2026-10-15),scheduledReports job
+LMS-ANL-035,ANL,Authorized report sharing,Not audited,
+LMS-ACC-001,ACC,Responsive learning interface,Not audited,
+LMS-ACC-002,ACC,Mobile-first content display,Not audited,
+LMS-ACC-003,ACC,Screen reader compatibility,Not audited,
+LMS-ACC-004,ACC,Keyboard navigation,Not audited,
+LMS-ACC-005,ACC,Accessible lesson editor,Not audited,
+LMS-ACC-006,ACC,Image alternative text,Not audited,
+LMS-ACC-007,ACC,Video captions,Not audited,
+LMS-ACC-008,ACC,Transcripts for audio,Not audited,
+LMS-ACC-009,ACC,Adjustable text display,Not audited,
+LMS-ACC-010,ACC,Accessible document preview,Not audited,
+LMS-ACC-011,ACC,Low-bandwidth mode,Not audited,
+LMS-ACC-012,ACC,Reduced media loading,Not audited,
+LMS-ACC-013,ACC,Compressed learning resources,Not audited,
+LMS-ACC-014,ACC,Downloadable lessons,Not audited,
+LMS-ACC-015,ACC,Offline reading,Not audited,
+LMS-ACC-016,ACC,Offline progress synchronization,Not audited,
+LMS-ACC-017,ACC,Interrupted download recovery,Not audited,
+LMS-ACC-018,ACC,Slow connection handling,Not audited,
+LMS-ACC-019,ACC,Network interruption recovery,Not audited,
+LMS-ACC-020,ACC,Accessible assessment interfaces,Not audited,
+LMS-ACC-021,ACC,Approved assessment accommodations,Not audited,
+LMS-ACC-022,ACC,Accessible feedback display,Not audited,
+LMS-ACC-023,ACC,Accessible mathematical content,Not audited,
+LMS-ACC-024,ACC,Language support,Not audited,
+LMS-ACC-025,ACC,Accessibility testing reports,Not audited,
+LMS-DEV-001,DEV,Audit existing LMS features before development,Not audited,
+LMS-DEV-002,DEV,Preserve existing working functionality,Not audited,
+LMS-DEV-003,DEV,Use unique identifiers for all new features,Not audited,
+LMS-DEV-004,DEV,Map every feature code to its implementation,Not audited,
+LMS-DEV-005,DEV,Use reusable course and assessment components,Not audited,
+LMS-DEV-006,DEV,Implement role-specific dashboards,Not audited,
+LMS-DEV-007,DEV,Use a consistent database schema,Not audited,
+LMS-DEV-008,DEV,Implement secure API endpoints,Done (code audit 2026-10-15),Route audit
+LMS-DEV-009,DEV,Implement server-side permission validation,Done (code audit 2026-10-15),Server checks
+LMS-DEV-010,DEV,Implement database transaction management,Not audited,
+LMS-DEV-011,DEV,Implement background synchronization jobs,Not audited,
+LMS-DEV-012,DEV,Implement idempotent synchronization,Not audited,
+LMS-DEV-013,DEV,Implement synchronization retry mechanisms,Not audited,
+LMS-DEV-014,DEV,Implement structured error handling,Done (code audit 2026-10-15),Error handler
+LMS-DEV-015,DEV,Implement audit logging,Done (code audit 2026-10-15),Audit logging
+LMS-DEV-016,DEV,Implement automated unit tests,Done (code audit 2026-10-15),Unit tests
+LMS-DEV-017,DEV,Implement API integration tests,Done (code audit 2026-10-15),DB tests in CI
+LMS-DEV-018,DEV,Implement end-to-end user workflow tests,Partial (code audit 2026-10-15),Local e2e only
+LMS-DEV-019,DEV,Implement automated accessibility tests,Not implemented (code audit 2026-10-15),None
+LMS-DEV-020,DEV,Implement load and performance tests,Not implemented (code audit 2026-10-15),None
+LMS-DEV-021,DEV,Implement backup and recovery tests,Not implemented (code audit 2026-10-15),None
+LMS-DEV-022,DEV,Implement Moodle integration tests,Not audited,
+LMS-DEV-023,DEV,Implement grade reconciliation tests,Not audited,
+LMS-DEV-024,DEV,Implement automated regression testing,Partial (code audit 2026-10-15),CI backend only
+LMS-DEV-025,DEV,Implement feature-level documentation,Done (code audit 2026-10-15),docs
+LMS-DEV-026,DEV,Maintain a feature implementation registry,Done (code audit 2026-10-15),CSV
+LMS-DEV-027,DEV,Maintain a feature completion dashboard,Not audited,
+LMS-DEV-028,DEV,Implement environment-specific configurations,Partial (code audit 2026-10-15),docker-compose
+LMS-DEV-029,DEV,Implement production deployment checks,Not audited,
+LMS-DEV-030,DEV,Implement post-deployment health monitoring,Not audited,

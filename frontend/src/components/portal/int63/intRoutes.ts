@@ -1,0 +1,53 @@
+// A63 INT — every route of /registry-int45 this desk uses, written out in full so each call is a plain path the register can see.
+const get = (path: string) => path;
+const send = (path: string, _method: "POST") => path;
+
+export const I = {
+  cases: get("/registry-int45/confidential-cases"),
+  caseLog: get("/registry-int45/case-access-log"),
+  refusals: get("/registry-int45/case-access-refusals"),
+  evidenceAudit: get("/registry-int45/evidence/audit"),
+  falsePositives: get("/registry-int45/false-positives"),
+  reportFalsePositive: send("/registry-int45/false-positives", "POST"),
+  falseRates: get("/registry-int45/false-positive-rates"),
+  reports: get("/registry-int45/integrity-reports"),
+  saveReport: send("/registry-int45/integrity-reports", "POST"),
+  buildReport: send("/registry-int45/integrity-reports/build", "POST"),
+  compareReports: send("/registry-int45/integrity-reports/compare", "POST"),
+  myViews: get("/registry-int45/policies-viewed/mine"),
+  recentViews: get("/registry-int45/policies-viewed/recent"),
+  repeatOpen: get("/registry-int45/repeat-incidents"),
+  repeatSummary: get("/registry-int45/repeat-incidents/summary"),
+  overdue: get("/registry-int45/remediation/overdue"),
+  case: (id: string) => get(`/registry-int45/confidential-cases/${id}`),
+  access: (id: string) => get(`/registry-int45/cases/${id}/access`),
+  grant: (id: string) => send(`/registry-int45/cases/${id}/access`, "POST"),
+  revoke: (id: string) => send(`/registry-int45/cases/${id}/access/revoke`, "POST"),
+  accessLog: (id: string) => get(`/registry-int45/cases/${id}/access-log`),
+  readiness: (id: string) => get(`/registry-int45/cases/${id}/decision-readiness`),
+  evidence: (id: string) => get(`/registry-int45/cases/${id}/evidence`),
+  addEvidence: (id: string) => send(`/registry-int45/cases/${id}/evidence`, "POST"),
+  verifyEvidence: (id: string) => get(`/registry-int45/cases/${id}/evidence/verify`),
+  explain: (id: string) => send(`/registry-int45/cases/${id}/explanation`, "POST"),
+  askResponse: (id: string) => send(`/registry-int45/cases/${id}/response-request`, "POST"),
+  responses: (id: string) => get(`/registry-int45/cases/${id}/responses`),
+  recordReview: (id: string) => send(`/registry-int45/cases/${id}/human-review`, "POST"),
+  reviews: (id: string) => get(`/registry-int45/cases/${id}/human-reviews`),
+  remediation: (id: string) => get(`/registry-int45/cases/${id}/remediation`),
+  assignRemediation: (id: string) => send(`/registry-int45/cases/${id}/remediation`, "POST"),
+  decideRemediation: (id: string) => send(`/registry-int45/remediation/${id}/decide`, "POST"),
+  resolveFalse: (id: string) => send(`/registry-int45/false-positives/${id}/resolve`, "POST"),
+  ackRepeat: (id: string) => send(`/registry-int45/repeat-incidents/${id}/acknowledge`, "POST"),
+  studentRepeats: (id: string) => get(`/registry-int45/students/${id}/repeat-incidents`),
+  policyCoverage: (id: string) => get(`/registry-int45/policies/${id}/coverage`),
+  policyMissing: (id: string) => get(`/registry-int45/policies/${id}/not-acknowledged`),
+  declarationCoverage: (courseId: string) =>
+    get(`/registry-int45/courses/${courseId}/ai-declaration/coverage`),
+  resourceCoverage: (courseId: string) =>
+    get(`/registry-int45/courses/${courseId}/permitted-resources/coverage`),
+  measuresReport: (courseId: string) =>
+    get(`/registry-int45/courses/${courseId}/authenticity-measures`),
+  exposure: (questionId: string) => get(`/registry-int45/questions/${questionId}/exposure`),
+  citeSubmission: (id: string) => send(`/registry-int45/submissions/${id}/citation-check`, "POST"),
+  citeHistory: (id: string) => get(`/registry-int45/submissions/${id}/citation-checks`),
+};

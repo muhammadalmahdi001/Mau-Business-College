@@ -1,0 +1,199 @@
+// B3 applicant journey and admissions — new models (prefix Adm). Plain String references; no relations to existing models.
+
+// ADS-003 / APP-003: the documents each programme asks for
+model AdmProgrammeDocRequirement {
+  id              String   @id @default(cuid())
+  programmeId     String
+  category        String   // id_document | certificate | evidence | passport_photo | recommendation | ...
+  label           String
+  hint            String   @default("")
+  mandatory       Boolean  @default(true)
+  appliesWhen     String   @default("always") // always | prior_learning
+  acceptedFormats Json?    // ["pdf","jpg","png"]
+  maxSizeMb       Int      @default(5)
+  sortOrder       Int      @default(0)
+  active          Boolean  @default(true)
+  updatedById     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([programmeId, category])
+  @@index([programmeId, active])
+}
+
+model AdmChecklistChange {
+  id          String   @id @default(cuid())
+  programmeId String
+  summary     String
+  changes     Json
+  changedById String
+  createdAt   DateTime @default(now())
+
+  @@index([programmeId, createdAt])
+}
+
+// ADS-005: eligibility rules, the facts staff read from documents, and each evaluation
+model AdmEligibilityRule {
+  id          String   @id @default(cuid())
+  programmeId String
+  kind        String   // min_mean_grade | min_cluster_grade | min_age | prior_qualification | intake_window
+  label       String
+  config      Json
+  severity    String   @default("fail") // fail | refer
+  active      Boolean  @default(true)
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([programmeId, active])
+}
+
+model AdmEligibilityFacts {
+  id                      String   @id @default(cuid())
+  applicationId           String   @unique
+  dateOfBirth             DateTime?
+  priorQualification      String?
+  priorQualificationLevel Int?
+  subjectGrades           Json?    // { "MAT": "C+", "ENG": "B" }
+  note                    String?
+  recordedById            String
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model AdmEligibilityResult {
+  id            String   @id @default(cuid())
+  applicationId String
+  outcome       String   // pass | fail | refer
+  reasons       Json
+  rulesChecked  Int
+  evaluatedById String
+  releasedAt    DateTime?
+  releasedById  String?
+  applicantNote String?
+  createdAt     DateTime @default(now())
+
+  @@index([applicationId, createdAt])
+}
+
+// ADS-013: suspected duplicate applications
+model AdmDuplicateCase {
+  id             String   @id @default(cuid())
+  applicationAId String
+  applicationBId String
+  score          Int
+  signals        Json
+  status         String   @default("open") // open | merged | dismissed
+  decisionNote   String?
+  decidedById    String?
+  decidedAt      DateTime?
+  createdAt      DateTime @default(now())
+
+  @@unique([applicationAId, applicationBId])
+  @@index([status, score])
+}
+
+// ADS-011 / APP-009 / APP-008: templates, campaigns and per-channel delivery
+model AdmCommTemplate {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  topic       String   @default("status_updates") // status_updates | offers | reminders | support
+  subject     String
+  body        String
+  active      Boolean  @default(true)
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AdmCommCampaign {
+  id          String   @id @default(cuid())
+  name        String
+  topic       String
+  subject     String
+  body        String
+  audience    Json
+  recipients  Int      @default(0)
+  delivered   Int      @default(0)
+  failed      Int      @default(0)
+  skipped     Int      @default(0)
+  status      String   @default("sent") // sending | sent
+  createdById String
+  createdAt   DateTime @default(now())
+  sentAt      DateTime?
+
+  @@index([createdAt])
+}
+
+model AdmCommDelivery {
+  id            String   @id @default(cuid())
+  campaignId    String?
+  applicationId String
+  messageId     String?
+  channel       String   // email | sms
+  address       String
+  status        String   // sent | failed | skipped
+  reason        String?
+  attempts      Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([campaignId])
+  @@index([applicationId, createdAt])
+  @@index([status])
+}
+
+// APP-010: versioned data-protection notice and who acknowledged which version
+model AdmDpNotice {
+  id            String   @id @default(cuid())
+  version       Int      @unique
+  title         String
+  summary       String
+  body          String
+  changeNote    String?
+  publishedById String
+  publishedAt   DateTime @default(now())
+  createdAt     DateTime @default(now())
+}
+
+model AdmDpAcknowledgement {
+  id             String   @id @default(cuid())
+  userId         String
+  noticeVersion  Int
+  applicationId  String?
+  acknowledgedAt DateTime @default(now())
+
+  @@unique([userId, noticeVersion])
+  @@index([noticeVersion])
+}
+
+// ADS-015: alert thresholds and raised alerts
+model AdmCapacityThreshold {
+  id               String   @id @default(cuid())
+  programmeId      String   @default("*") // "*" = every programme without its own row
+  warnPct          Int      @default(85)
+  criticalPct      Int      @default(100)
+  declineBufferPct Int      @default(0)
+  updatedById      String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([programmeId])
+}
+
+model AdmCapacityAlert {
+  id             String   @id @default(cuid())
+  programmeId    String
+  intakeKey      String
+  level          String   // warn | critical
+  utilisation    Int
+  committed      Int
+  capacity       Int
+  raisedAt       DateTime @default(now())
+  acknowledgedById String?
+  acknowledgedAt DateTime?
+  resolvedAt     DateTime?
+
+  @@index([programmeId, intakeKey, resolvedAt])
+}

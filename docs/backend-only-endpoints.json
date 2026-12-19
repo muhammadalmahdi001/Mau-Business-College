@@ -1,0 +1,210 @@
+[
+{
+"path": "/api/finance/mpesa/callback",
+"method": "POST",
+"codes": [],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/finance/card/webhook",
+"method": "POST",
+"codes": [],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/grade-ops/reopenings/sweep",
+"method": "POST",
+"codes": [
+"GRD040"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/integration/v1/webhooks/vbl",
+"method": "POST",
+"codes": [],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/deliveries/sweep",
+"method": "POST",
+"codes": [
+"COM024"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/webhooks/bounce",
+"method": "POST",
+"codes": [
+"COM031"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/scheduled/sweep",
+"method": "POST",
+"codes": [
+"COM010"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/escalations/sweep",
+"method": "POST",
+"codes": [
+"COM032"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/live-reminders/sweep",
+"method": "POST",
+"codes": [
+"COM012",
+"COM014",
+"COM015",
+"COM016",
+"COM017"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-com/feedback-release/sweep",
+"method": "POST",
+"codes": [
+"COM015",
+"QUIZ044"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-ext/sweeps/expiry",
+"method": "POST",
+"codes": [
+"EXT016"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-fdb/surveys/sweep",
+"method": "POST",
+"codes": [
+"FDB011",
+"FDB012",
+"STU040"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-fdb/actions/sweep",
+"method": "POST",
+"codes": [
+"FDB018",
+"FDB017"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-fdb/content-alerts/sweep",
+"method": "POST",
+"codes": [
+"FDB022"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-fil/retention/sweep",
+"method": "POST",
+"codes": [
+"FIL024"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-lib/access-expiry/sweep",
+"method": "POST",
+"codes": [
+"LIB026",
+"LIB029",
+"LIB024",
+"LIB028",
+"LIB034",
+"LIB035",
+"LIB013"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-qa/reviews/deadlines/sweep",
+"method": "POST",
+"codes": [
+"QA021"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-rel41/downtime/sweep",
+"method": "POST",
+"codes": [
+"REL016"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-sec/incidents/sweep",
+"method": "POST",
+"codes": [
+"SEC029"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-sec/vulnerabilities/sweep",
+"method": "POST",
+"codes": [
+"SEC030"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-sec36/keys/sweep",
+"method": "POST",
+"codes": [
+"SEC021"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-sec37/alerts/sweep",
+"method": "POST",
+"codes": [
+"SEC057"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-sim37/alerts/sweep",
+"method": "POST",
+"codes": [
+"SIM028"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-skl42/runner/callback",
+"method": "POST",
+"codes": [
+"SKL013"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+},
+{
+"path": "/api/registry-lms38/backups/report",
+"method": "POST",
+"codes": [
+"LMS024"
+],
+"why": "signed callback, webhook or key endpoint: called by another system, not a person"
+}
+]

@@ -1,0 +1,55 @@
+
+// B10 — platform assurance (ROOT-015/016/020/021, RPT-010). No relations, additive.
+model B10AlertRule {
+  id           String   @id @default(cuid())
+  name         String
+  actionPrefix String
+  notifyRoles  String[]
+  active       Boolean  @default(true)
+  createdById  String
+  createdAt    DateTime @default(now())
+}
+
+model B10AlertEvent {
+  id        String   @id @default(cuid())
+  ruleId    String
+  auditId   String
+  action    String
+  actorId   String?
+  notified  Int
+  createdAt DateTime @default(now())
+  @@unique([ruleId, auditId])
+}
+
+model B10ConfigBaseline {
+  id           String    @id @default(cuid())
+  snapshot     Json
+  status       String    @default("pending") // pending | approved | superseded
+  createdById  String
+  approvedById String?
+  approvedAt   DateTime?
+  note         String    @default("")
+  createdAt    DateTime  @default(now())
+}
+
+// B10 — registration confirmation slips (STD-005) and event RSVPs / engagement (ALU-007).
+model B10RegistrationSlip {
+  id          String   @id @default(cuid())
+  studentId   String
+  termId      String
+  version     Int
+  reference   String   @unique
+  snapshot    Json
+  status      String   @default("current") // current | superseded
+  issuedAt    DateTime @default(now())
+  @@unique([studentId, termId, version])
+}
+
+model B10EventRsvp {
+  id        String   @id @default(cuid())
+  eventId   String
+  userId    String
+  status    String   // going | interested | declined
+  updatedAt DateTime @default(now())
+  @@unique([eventId, userId])
+}

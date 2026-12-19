@@ -1,0 +1,9 @@
+-- Batch B10 employer desk (additive only).
+CREATE TABLE "B10EmployerOrg" ("id" TEXT NOT NULL,"employerId" TEXT NOT NULL,"registrationNo" TEXT NOT NULL DEFAULT '',"website" TEXT NOT NULL DEFAULT '',"contactName" TEXT NOT NULL DEFAULT '',"contactPhone" TEXT NOT NULL DEFAULT '',"address" TEXT NOT NULL DEFAULT '',"about" TEXT NOT NULL DEFAULT '',"updatedById" TEXT NOT NULL,"updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10EmployerOrg_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "B10EmployerOrg_employerId_key" ON "B10EmployerOrg"("employerId");
+CREATE TABLE "B10Supervisor" ("id" TEXT NOT NULL,"employerId" TEXT NOT NULL,"name" TEXT NOT NULL,"email" TEXT NOT NULL,"phone" TEXT NOT NULL DEFAULT '',"jobTitle" TEXT NOT NULL DEFAULT '',"active" BOOLEAN NOT NULL DEFAULT true,"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10Supervisor_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "B10Supervisor_employerId_idx" ON "B10Supervisor"("employerId");
+CREATE TABLE "B10SupervisorAssignment" ("id" TEXT NOT NULL,"placementId" TEXT NOT NULL,"supervisorId" TEXT NOT NULL,"assignedById" TEXT NOT NULL,"assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,"endedAt" TIMESTAMP(3), CONSTRAINT "B10SupervisorAssignment_pkey" PRIMARY KEY ("id"));
+CREATE INDEX "B10SupervisorAssignment_placementId_idx" ON "B10SupervisorAssignment"("placementId");
+CREATE TABLE "B10AttachmentVerification" ("id" TEXT NOT NULL,"placementId" TEXT NOT NULL,"employerId" TEXT NOT NULL,"verifiedById" TEXT NOT NULL,"outcome" TEXT NOT NULL,"startConfirmed" BOOLEAN NOT NULL,"endConfirmed" BOOLEAN NOT NULL,"weeksCompleted" INTEGER NOT NULL,"comment" TEXT NOT NULL DEFAULT '',"createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "B10AttachmentVerification_pkey" PRIMARY KEY ("id"));
+CREATE UNIQUE INDEX "B10AttachmentVerification_placementId_key" ON "B10AttachmentVerification"("placementId");

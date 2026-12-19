@@ -1,0 +1,75 @@
+{
+ "area": "qa",
+ "backend": [
+  {
+   "file": "routes/registry-b7-qa.ts",
+   "export": "registryB7QaRouter",
+   "mount": "/api/registry-b7-qa"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B7QualityAssuranceDeskPage.tsx",
+   "component": "B7QualityAssuranceDeskPage",
+   "path": "/admin/quality-assurance-desk",
+   "portal": "admin",
+   "label": "Quality assurance desk",
+   "nav": true,
+   "screen": "components/portal/b7qa/QualityAssuranceDeskScreen",
+   "screenComponent": "QualityAssuranceDeskScreen",
+   "roles": [
+    "QA_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "REGISTRAR",
+    "DEPARTMENT_HEAD",
+    "EXAMINATION_OFFICER",
+    "PROGRAMME_COORDINATOR",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/admin/B7EqualityMonitoringPage.tsx",
+   "component": "B7EqualityMonitoringPage",
+   "path": "/admin/equality-monitoring",
+   "portal": "admin",
+   "label": "Equality monitoring",
+   "nav": true,
+   "screen": "components/portal/b7qa/EqualityMonitoringScreen",
+   "screenComponent": "EqualityMonitoringScreen",
+   "roles": [
+    "QA_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "REGISTRAR",
+    "AUDITOR",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/trainer/B7TrainerObservationsPage.tsx",
+   "component": "B7TrainerObservationsPage",
+   "path": "/trainer/observations",
+   "portal": "trainer",
+   "label": "My observations",
+   "nav": true,
+   "screen": "components/portal/b7qa/TrainerObservationsScreen",
+   "screenComponent": "TrainerObservationsScreen",
+   "roles": []
+  },
+  {
+   "file": "pages/student/B7StudentEqualityPage.tsx",
+   "component": "B7StudentEqualityPage",
+   "path": "/student/equality",
+   "portal": "student",
+   "label": "Equality information",
+   "nav": true,
+   "screen": "components/portal/b7qa/StudentEqualityScreen",
+   "screenComponent": "StudentEqualityScreen",
+   "roles": []
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+// A62 TST — every route of the twenty-nine test packs written out in full, so each screen call is a plain path (and the register can see it).
+// Generated once from packs.ts; the shapes are the same for every pack: status, self-check, runs (POST and GET), findings, details.
+// get() and send() only mark the HTTP method next to each path; they return the path unchanged.
+const get = (path: string) => path;
+const send = (path: string, _method: "POST") => path;
+
+export type PackRoutes = {
+  status: string;
+  selfCheck: string;
+  record: string;
+  runs: string;
+  findings: string;
+  details: string;
+};
+
+export const ROUTES: Record<string, PackRoutes> = {
+  TST007: {
+    status: get("/registry-tst45/role-permission-matrix/status"),
+    selfCheck: send("/registry-tst45/role-permission-matrix/self-check", "POST"),
+    record: send("/registry-tst45/role-permission-matrix/runs", "POST"),
+    runs: get("/registry-tst45/role-permission-matrix/runs"),
+    findings: get("/registry-tst45/role-permission-matrix/findings"),
+    details: get("/registry-tst45/role-permission-matrix/details"),
+  },
+  TST021: {
+    status: get("/registry-tst45/data-privacy/status"),
+    selfCheck: send("/registry-tst45/data-privacy/self-check", "POST"),
+    record: send("/registry-tst45/data-privacy/runs", "POST"),
+    runs: get("/registry-tst45/data-privacy/runs"),
+    findings: get("/registry-tst45/data-privacy/findings"),
+    details: get("/registry-tst45/data-privacy/details"),
+  },
+  TST035: {
+    status: get("/registry-tst45/data-export-permissions/status"),
+    selfCheck: send("/registry-tst45/data-export-permissions/self-check", "POST"),
+    record: send("/registry-tst45/data-export-permissions/runs", "POST"),
+    runs: get("/registry-tst45/data-export-permissions/runs"),
+    findings: get("/registry-tst45/data-export-permissions/findings"),
+    details: get("/registry-tst45/data-export-permissions/details"),
+  },
+  TST032: {
+    status: get("/registry-tst45/audit-log-integrity/status"),
+    selfCheck: send("/registry-tst45/audit-log-integrity/self-check", "POST"),
+    record: send("/registry-tst45/audit-log-integrity/runs", "POST"),
+    runs: get("/registry-tst45/audit-log-integrity/runs"),
+    findings: get("/registry-tst45/audit-log-integrity/findings"),
+    details: get("/registry-tst45/audit-log-integrity/details"),
+  },
+  TST008: {
+    status: get("/registry-tst45/course-enrolment/status"),
+    selfCheck: send("/registry-tst45/course-enrolment/self-check", "POST"),
+    record: send("/registry-tst45/course-enrolment/runs", "POST"),
+    runs: get("/registry-tst45/course-enrolment/runs"),
+    findings: get("/registry-tst45/course-enrolment/findings"),
+    details: get("/registry-tst45/course-enrolment/details"),
+  },
+  TST009: {
+    status: get("/registry-tst45/content-publication/status"),
+    selfCheck: send("/registry-tst45/content-publication/self-check", "POST"),
+    record: send("/registry-tst45/content-publication/runs", "POST"),
+    runs: get("/registry-tst45/content-publication/runs"),
+    findings: get("/registry-tst45/content-publication/findings"),
+    details: get("/registry-tst45/content-publication/details"),
+  },
+  TST010: {
+    status: get("/registry-tst45/assignment-submission/status"),
+    selfCheck: send("/registry-tst45/assignment-submission/self-check", "POST"),
+    record: send("/registry-tst45/assignment-submission/runs", "POST"),
+    runs: get("/registry-tst45/assignment-submission/runs"),
+    findings: get("/registry-tst45/assignment-submission/findings"),
+    details: get("/registry-tst45/assignment-submission/details"),
+  },
+  TST014: {
+    status: get("/registry-tst45/grade-approval/status"),
+    selfCheck: send("/registry-tst45/grade-approval/self-check", "POST"),
+    record: send("/registry-tst45/grade-approval/runs", "POST"),
+    runs: get("/registry-tst45/grade-approval/runs"),
+    findings: get("/registry-tst45/grade-approval/findings"),
+    details: get("/registry-tst45/grade-approval/details"),
+  },
+  TST034: {
+    status: get("/registry-tst45/data-import-validation/status"),
+    selfCheck: send("/registry-tst45/data-import-validation/self-check", "POST"),
+    record: send("/registry-tst45/data-import-validation/runs", "POST"),
+    runs: get("/registry-tst45/data-import-validation/runs"),
+    findings: get("/registry-tst45/data-import-validation/findings"),
+    details: get("/registry-tst45/data-import-validation/details"),
+  },
+  TST012: {
+    status: get("/registry-tst46/examination-workflow/status"),
+    selfCheck: send("/registry-tst46/examination-workflow/self-check", "POST"),
+    record: send("/registry-tst46/examination-workflow/runs", "POST"),
+    runs: get("/registry-tst46/examination-workflow/runs"),
+    findings: get("/registry-tst46/examination-workflow/findings"),
+    details: get("/registry-tst46/examination-workflow/details"),
+  },
+  TST015: {
+    status: get("/registry-tst46/competency-workflow/status"),
+    selfCheck: send("/registry-tst46/competency-workflow/self-check", "POST"),
+    record: send("/registry-tst46/competency-workflow/runs", "POST"),
+    runs: get("/registry-tst46/competency-workflow/runs"),
+    findings: get("/registry-tst46/competency-workflow/findings"),
+    details: get("/registry-tst46/competency-workflow/details"),
+  },
+  TST016: {
+    status: get("/registry-tst45/file-upload-security/status"),
+    selfCheck: send("/registry-tst45/file-upload-security/self-check", "POST"),
+    record: send("/registry-tst45/file-upload-security/runs", "POST"),
+    runs: get("/registry-tst45/file-upload-security/runs"),
+    findings: get("/registry-tst45/file-upload-security/findings"),
+    details: get("/registry-tst45/file-upload-security/details"),
+  },
+  TST017: {
+    status: get("/registry-tst45/notification-delivery/status"),
+    selfCheck: send("/registry-tst45/notification-delivery/self-check", "POST"),
+    record: send("/registry-tst45/notification-delivery/runs", "POST"),
+    runs: get("/registry-tst45/notification-delivery/runs"),
+    findings: get("/registry-tst45/notification-delivery/findings"),
+    details: get("/registry-tst45/notification-delivery/details"),
+  },
+  TST020: {
+    status: get("/registry-tst45/ai-access-control/status"),
+    selfCheck: send("/registry-tst45/ai-access-control/self-check", "POST"),
+    record: send("/registry-tst45/ai-access-control/runs", "POST"),
+    runs: get("/registry-tst45/ai-access-control/runs"),
+    findings: get("/registry-tst45/ai-access-control/findings"),
+    details: get("/registry-tst45/ai-access-control/details"),
+  },
+  TST033: {
+    status: get("/registry-tst45/error-recovery/status"),
+    selfCheck: send("/registry-tst45/error-recovery/self-check", "POST"),
+    record: send("/registry-tst45/error-recovery/runs", "POST"),
+    runs: get("/registry-tst45/error-recovery/runs"),
+    findings: get("/registry-tst45/error-recovery/findings"),
+    details: get("/registry-tst45/error-recovery/details"),
+  },
+  TST036: {
+    status: get("/registry-tst46/security-vulnerability/status"),
+    selfCheck: send("/registry-tst46/security-vulnerability/self-check", "POST"),
+    record: send("/registry-tst46/security-vulnerability/runs", "POST"),
+    runs: get("/registry-tst46/security-vulnerability/runs"),
+    findings: get("/registry-tst46/security-vulnerability/findings"),
+    details: get("/registry-tst46/security-vulnerability/details"),
+  },
+  TST023: {
+    status: get("/registry-tst46/accessibility/status"),
+    selfCheck: send("/registry-tst46/accessibility/self-check", "POST"),
+    record: send("/registry-tst46/accessibility/runs", "POST"),
+    runs: get("/registry-tst46/accessibility/runs"),
+    findings: get("/registry-tst46/accessibility/findings"),
+    details: get("/registry-tst46/accessibility/details"),
+  },
+  TST024: {
+    status: get("/registry-tst46/mobile-responsiveness/status"),
+    selfCheck: send("/registry-tst46/mobile-responsiveness/self-check", "POST"),
+    record: send("/registry-tst46/mobile-responsiveness/runs", "POST"),
+    runs: get("/registry-tst46/mobile-responsiveness/runs"),
+    findings: get("/registry-tst46/mobile-responsiveness/findings"),
+    details: get("/registry-tst46/mobile-responsiveness/details"),
+  },
+  TST025: {
+    status: get("/registry-tst46/cross-browser/status"),
+    selfCheck: send("/registry-tst46/cross-browser/self-check", "POST"),
+    record: send("/registry-tst46/cross-browser/runs", "POST"),
+    runs: get("/registry-tst46/cross-browser/runs"),
+    findings: get("/registry-tst46/cross-browser/findings"),
+    details: get("/registry-tst46/cross-browser/details"),
+  },
+  TST026: {
+    status: get("/registry-tst46/low-bandwidth/status"),
+    selfCheck: send("/registry-tst46/low-bandwidth/self-check", "POST"),
+    record: send("/registry-tst46/low-bandwidth/runs", "POST"),
+    runs: get("/registry-tst46/low-bandwidth/runs"),
+    findings: get("/registry-tst46/low-bandwidth/findings"),
+    details: get("/registry-tst46/low-bandwidth/details"),
+  },
+  TST027: {
+    status: get("/registry-tst46/concurrent-user-load/status"),
+    selfCheck: send("/registry-tst46/concurrent-user-load/self-check", "POST"),
+    record: send("/registry-tst46/concurrent-user-load/runs", "POST"),
+    runs: get("/registry-tst46/concurrent-user-load/runs"),
+    findings: get("/registry-tst46/concurrent-user-load/findings"),
+    details: get("/registry-tst46/concurrent-user-load/details"),
+  },
+  TST028: {
+    status: get("/registry-tst46/examination-peak-load/status"),
+    selfCheck: send("/registry-tst46/examination-peak-load/self-check", "POST"),
+    record: send("/registry-tst46/examination-peak-load/runs", "POST"),
+    runs: get("/registry-tst46/examination-peak-load/runs"),
+    findings: get("/registry-tst46/examination-peak-load/findings"),
+    details: get("/registry-tst46/examination-peak-load/details"),
+  },
+  TST038: {
+    status: get("/registry-tst46/performance-regression/status"),
+    selfCheck: send("/registry-tst46/performance-regression/self-check", "POST"),
+    record: send("/registry-tst46/performance-regression/runs", "POST"),
+    runs: get("/registry-tst46/performance-regression/runs"),
+    findings: get("/registry-tst46/performance-regression/findings"),
+    details: get("/registry-tst46/performance-regression/details"),
+  },
+  TST022: {
+    status: get("/registry-tst46/backup-restoration/status"),
+    selfCheck: send("/registry-tst46/backup-restoration/self-check", "POST"),
+    record: send("/registry-tst46/backup-restoration/runs", "POST"),
+    runs: get("/registry-tst46/backup-restoration/runs"),
+    findings: get("/registry-tst46/backup-restoration/findings"),
+    details: get("/registry-tst46/backup-restoration/details"),
+  },
+  TST037: {
+    status: get("/registry-tst46/disaster-recovery/status"),
+    selfCheck: send("/registry-tst46/disaster-recovery/self-check", "POST"),
+    record: send("/registry-tst46/disaster-recovery/runs", "POST"),
+    runs: get("/registry-tst46/disaster-recovery/runs"),
+    findings: get("/registry-tst46/disaster-recovery/findings"),
+    details: get("/registry-tst46/disaster-recovery/details"),
+  },
+  TST019: {
+    status: get("/registry-tst46/ai-provider-failure/status"),
+    selfCheck: send("/registry-tst46/ai-provider-failure/self-check", "POST"),
+    record: send("/registry-tst46/ai-provider-failure/runs", "POST"),
+    runs: get("/registry-tst46/ai-provider-failure/runs"),
+    findings: get("/registry-tst46/ai-provider-failure/findings"),
+    details: get("/registry-tst46/ai-provider-failure/details"),
+  },
+  TST004: {
+    status: get("/registry-tst46/end-to-end/status"),
+    selfCheck: send("/registry-tst46/end-to-end/self-check", "POST"),
+    record: send("/registry-tst46/end-to-end/runs", "POST"),
+    runs: get("/registry-tst46/end-to-end/runs"),
+    findings: get("/registry-tst46/end-to-end/findings"),
+    details: get("/registry-tst46/end-to-end/details"),
+  },
+  TST039: {
+    status: get("/registry-tst46/user-acceptance/status"),
+    selfCheck: send("/registry-tst46/user-acceptance/self-check", "POST"),
+    record: send("/registry-tst46/user-acceptance/runs", "POST"),
+    runs: get("/registry-tst46/user-acceptance/runs"),
+    findings: get("/registry-tst46/user-acceptance/findings"),
+    details: get("/registry-tst46/user-acceptance/details"),
+  },
+  TST040: {
+    status: get("/registry-tst45/release-readiness/status"),
+    selfCheck: send("/registry-tst45/release-readiness/self-check", "POST"),
+    record: send("/registry-tst45/release-readiness/runs", "POST"),
+    runs: get("/registry-tst45/release-readiness/runs"),
+    findings: get("/registry-tst45/release-readiness/findings"),
+    details: get("/registry-tst45/release-readiness/details"),
+  },
+};
+
+export const routesOf = (code: string): PackRoutes => ROUTES[code];
+
+// Pack-specific tools.
+export const TOOL = {
+  checkRoutes: send("/registry-tst46/end-to-end/check-routes", "POST"),
+  scanAccessibility: send("/registry-tst46/accessibility/scan", "POST"),
+  scanSecurity: send("/registry-tst46/security-vulnerability/scan", "POST"),
+  judgeLoad: send("/registry-tst46/concurrent-user-load/judge", "POST"),
+  judgeDrill: send("/registry-tst46/disaster-recovery/judge-drill", "POST"),
+  timings: get("/registry-tst46/performance-regression/timings"),
+  uatResults: send("/registry-tst46/user-acceptance/results", "POST"),
+  uatScenarios: get("/registry-tst46/user-acceptance/scenarios"),
+  uatSummary: get("/registry-tst46/user-acceptance/summary"),
+  matrix: get("/registry-tst45/role-permission-matrix/matrix"),
+  coverage: get("/registry-tst45/role-permission-matrix/coverage"),
+  verifyStored: get("/registry-tst45/audit-log-integrity/verify-stored"),
+} as const;

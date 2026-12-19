@@ -1,0 +1,33 @@
+
+// B10 — department / programme desks (no relations, additive).
+model B10ProgrammeCoordinator {
+  id           String   @id @default(cuid())
+  userId       String
+  programmeId  String
+  assignedById String
+  createdAt    DateTime @default(now())
+  @@unique([userId, programmeId])
+  @@index([userId])
+}
+
+model B10Followup {
+  id                 String   @id @default(cuid())
+  correctiveActionId String
+  authorId           String
+  department         String
+  note               String
+  createdAt          DateTime @default(now())
+  @@index([correctiveActionId])
+}
+
+model B10AttachmentVisit {
+  id          String   @id @default(cuid())
+  placementId String
+  visitedOn   DateTime
+  kind        String
+  outcome     String
+  note        String   @default("")
+  byId        String
+  createdAt   DateTime @default(now())
+  @@index([placementId])
+}

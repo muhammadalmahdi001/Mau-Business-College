@@ -1,0 +1,54 @@
+{
+ "TRO-015": {
+  "ok": true,
+  "notes": [
+   "PASS checklist shows licence number, expiry countdown and missing items",
+   "PASS licence flagged Due soon, induction/background flagged Action needed",
+   "PASS summary says 3 items need attention",
+   "PASS code of conduct and verification show OK",
+   "PASS fully compliant trainer is told they are in good standing",
+   "PASS API reflects the DB licence (expiry in 39-40 days)",
+   "PASS non-trainer refused",
+   "PASS expired licence flagged Expired"
+  ]
+ },
+ "TRO-017": {
+  "ok": true,
+  "notes": [
+   "PASS both assigned tasks listed with due date",
+   "PASS course the trainer teaches is flagged as a conflict with no action buttons",
+   "PASS start moves the review to in review (DB)",
+   "PASS approve blocked until a finding is written",
+   "PASS approved with note; stored with decider",
+   "PASS server also refuses the conflicted review",
+   "PASS another trainer cannot act on someone else's task",
+   "PASS trainer 1 sees none of trainer 2's tasks",
+   "PASS requester notified or event logged"
+  ]
+ },
+ "TRO-021": {
+  "ok": true,
+  "notes": [
+   "PASS only learners on this trainer's courses are selectable",
+   "PASS reason of fewer than 10 characters blocks opening",
+   "PASS record opens with limited fields and attendance in the trainer's courses",
+   "PASS access logged in DB with the stated purpose",
+   "PASS another department's learner refused",
+   "PASS history lists own access with reason and counts the refusal",
+   "PASS another trainer's history is empty (cannot see this trainer's accesses)",
+   "PASS student refused"
+  ]
+ },
+ "TRO-019": {
+  "ok": true,
+  "notes": [
+   "PASS placements of own learners shown",
+   "PASS other trainers' learners' placements not shown",
+   "PASS concern without notes blocked",
+   "PASS visit recorded on the placement and in DB",
+   "PASS another trainer's learner's placement refused",
+   "PASS trainer 2 sees the Business learners' placements only",
+   "PASS employer refused"
+  ]
+ }
+}

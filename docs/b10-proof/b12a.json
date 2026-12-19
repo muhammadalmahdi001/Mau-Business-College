@@ -1,0 +1,146 @@
+{
+ "IAM-035": {
+  "ok": true,
+  "notes": [
+   "PASS signed-in page loads after a full reload with nothing in browser storage",
+   "PASS no token (anything shaped like a JWT) in localStorage or sessionStorage",
+   "PASS legacy token key is absent",
+   "PASS refresh credential is one cookie: HttpOnly, SameSite=Strict, scoped to /api/auth",
+   "PASS page script cannot read the cookie",
+   "PASS refresh without the X-Requested-With marker is refused",
+   "PASS refresh with no cookie is refused",
+   "PASS after another reload the user is still signed in (cookie rotated, not reused)"
+  ]
+ },
+ "IAM-024": {
+  "ok": true,
+  "notes": [
+   "PASS refresh gives a new access token",
+   "PASS the refresh credential changed on use (rotation)",
+   "PASS only the newest credential is live for the session",
+   "PASS replaying the OLD credential is refused",
+   "PASS the replay ended the whole session",
+   "PASS the newer credential from the same session no longer works either",
+   "PASS a critical alert was raised for the reuse",
+   "PASS the in-memory access token of that session is refused too",
+   "PASS sign out works",
+   "PASS after sign-out the cookie cannot be refreshed",
+   "PASS a deactivated account cannot refresh",
+   "PASS an expired refresh credential is refused"
+  ]
+ },
+ "RPT-012": {
+  "ok": true,
+  "notes": [
+   "PASS default limit leaves a normal export whole",
+   "PASS trainer cannot change export limits",
+   "PASS limit 0 refused",
+   "PASS limit 50001 refused",
+   "PASS limit 1.5 refused",
+   "PASS super admin sets limit 2 and drops column \"value\"",
+   "PASS export is cut to the limit",
+   "PASS the export says it was cut",
+   "PASS the extra column was removed",
+   "PASS restoring the limit restores the full export",
+   "PASS policy changes are audited",
+   "PASS screen refuses a zero limit and says why",
+   "PASS screen saves a limit"
+  ]
+ },
+ "ICT-032": {
+  "ok": true,
+  "notes": [
+   "PASS an audit record holding secret-named fields is shown with them hidden",
+   "PASS ordinary fields and booleans in the same record are untouched",
+   "PASS a stored password hash in free text is hidden wherever a read returns it",
+   "PASS the user list never carries password hashes",
+   "PASS student@b4.test: whoami carries no secret fields",
+   "PASS auditor@b4.test: whoami carries no secret fields",
+   "PASS one-time secrets are still shown where they are created (POST is not redacted)",
+   "PASS but a later read of the same account shows no secret"
+  ]
+ },
+ "TKT-015": {
+  "ok": true,
+  "notes": [
+   "PASS groups under 5 are hidden",
+   "PASS no small group appears under any heading",
+   "PASS a single hidden group takes the next smallest with it, so it cannot be worked out from the total",
+   "PASS with fewer than 5 tickets overall, even the total is withheld",
+   "PASS the existing support analytics apply the same rule",
+   "PASS a student cannot read the report",
+   "PASS a trainer cannot read the report",
+   "PASS screen shows the groups and says how many were hidden"
+  ]
+ },
+ "IAM-016": {
+  "ok": true,
+  "notes": [
+   "PASS before any denial the trainer reaches the area by its role list (403 comes from the role list here)",
+   "PASS lower-case or non RESOURCE.ACTION names are refused",
+   "PASS a name with no action is refused",
+   "PASS an unknown action is refused",
+   "PASS the super administrator cannot be denied",
+   "PASS nobody can deny their own role",
+   "PASS a trainer cannot set denials",
+   "PASS control: the trainer reaches /me",
+   "PASS super admin denies ME.READ to trainers",
+   "PASS the trainer is now refused ME.READ on every route under /me, with the permission named",
+   "PASS a different action on the same resource is not affected (CREATE is a different permission)",
+   "PASS other roles are not affected",
+   "PASS refusal is logged",
+   "PASS screen lists the denial",
+   "PASS allowing it again restores access",
+   "PASS screen builds the RESOURCE.ACTION name for the user",
+   "PASS screen denies a permission"
+  ]
+ },
+ "IAM-007": {
+  "ok": true,
+  "notes": [
+   "PASS ICT admin cannot create rules (only super admin or principal)",
+   "PASS rule with no limit refused",
+   "PASS bad network refused",
+   "PASS sign-in cannot be restricted",
+   "PASS path without leading slash refused",
+   "PASS network rule created",
+   "PASS a request from outside the allowed network is refused, naming the rule",
+   "PASS other areas are unaffected",
+   "PASS rule switched off",
+   "PASS switching it off restores access",
+   "PASS hours rule for principals created",
+   "PASS outside the allowed hours the named role is refused",
+   "PASS a role the rule does not name is not affected",
+   "PASS a rule on the rule screen itself cannot lock the super administrator out",
+   "PASS but it does apply to others",
+   "PASS screen lists rules and offers on/off",
+   "PASS screen shows the server refusal for a bad network",
+   "PASS screen adds a valid rule",
+   "PASS refusals are logged"
+  ]
+ },
+ "IAM-022": {
+  "ok": true,
+  "notes": [
+   "PASS with no authenticator and the policy off, a risky action goes ahead",
+   "PASS policy: ask everyone",
+   "PASS now the same action is stopped and asks for a password",
+   "PASS wrong password gives no proof",
+   "PASS right password gives a 5-minute proof",
+   "PASS the action goes ahead with the proof",
+   "PASS someone else's proof is refused",
+   "PASS a forged proof is refused",
+   "PASS a tampered proof is refused",
+   "PASS five wrong tries lock the step-up for 15 minutes",
+   "PASS reading is never interrupted",
+   "PASS the screen asks \"Confirm it is you\" in a dialog",
+   "PASS a wrong password is explained inside the dialog",
+   "PASS with the right password the action completes without retyping the form",
+   "PASS principal enrols an authenticator",
+   "PASS for an enrolled person the question is an authenticator code",
+   "PASS a wrong code gives no proof",
+   "PASS a current authenticator code gives the proof",
+   "PASS and the action then goes ahead"
+  ]
+ }
+}

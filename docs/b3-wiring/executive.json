@@ -1,0 +1,121 @@
+{
+ "area": "executive",
+ "backend": [
+  {
+   "file": "routes/registry-b3-executive.ts",
+   "export": "registryB3ExecutiveRouter",
+   "mount": "/api/registry-b3-executive"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b3-executive.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b3-executive.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B3ExecOverviewPage.tsx",
+   "component": "B3ExecOverviewPage",
+   "path": "/admin/exec-overview",
+   "portal": "admin",
+   "label": "Executive overview",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3executive/ExecOverviewScreen",
+   "screenComponent": "ExecOverviewScreen"
+  },
+  {
+   "file": "pages/admin/B3ExecTrendsPage.tsx",
+   "component": "B3ExecTrendsPage",
+   "path": "/admin/exec-trends",
+   "portal": "admin",
+   "label": "Admission trends",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3executive/ExecTrendsScreen",
+   "screenComponent": "ExecTrendsScreen"
+  },
+  {
+   "file": "pages/admin/B3ExecDeliveryPage.tsx",
+   "component": "B3ExecDeliveryPage",
+   "path": "/admin/exec-delivery",
+   "portal": "admin",
+   "label": "Delivery and outcomes",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3executive/ExecDeliveryScreen",
+   "screenComponent": "ExecDeliveryScreen"
+  },
+  {
+   "file": "pages/admin/B3ExecBudgetPage.tsx",
+   "component": "B3ExecBudgetPage",
+   "path": "/admin/exec-budget",
+   "portal": "admin",
+   "label": "Budget utilisation",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3executive/ExecBudgetScreen",
+   "screenComponent": "ExecBudgetScreen"
+  },
+  {
+   "file": "pages/admin/B3ExecRisksPage.tsx",
+   "component": "B3ExecRisksPage",
+   "path": "/admin/exec-risks",
+   "portal": "admin",
+   "label": "Risks and incidents",
+   "nav": true,
+   "roles": [
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "AUDITOR",
+    "CAREER_OFFICER",
+    "COUNSELLOR",
+    "DEPARTMENT_HEAD",
+    "DEPUTY_PRINCIPAL",
+    "EXAMINATION_OFFICER",
+    "FINANCE_OFFICER",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "LIBRARIAN",
+    "PRINCIPAL",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "TRAINER"
+   ],
+   "screen": "components/portal/b3executive/ExecRisksScreen",
+   "screenComponent": "ExecRisksScreen"
+  },
+  {
+   "file": "pages/admin/B3ExecStaffPerformancePage.tsx",
+   "component": "B3ExecStaffPerformancePage",
+   "path": "/admin/exec-staff-performance",
+   "portal": "admin",
+   "label": "Staff performance",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL",
+    "QA_OFFICER"
+   ],
+   "screen": "components/portal/b3executive/ExecStaffPerformanceScreen",
+   "screenComponent": "ExecStaffPerformanceScreen"
+  }
+ ]
+}

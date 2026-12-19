@@ -1,0 +1,159 @@
+// B2 governance — new models (prefix Gov). Plain String references to User and Meeting.
+
+model GovObjective {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  title       String
+  description String
+  perspective String   // academic | financial | learner | operations | people | compliance
+  ownerId     String
+  startDate   DateTime
+  targetDate  DateTime
+  status      String   @default("on_track") // not_started | on_track | at_risk | off_track | achieved | dropped
+  progress    Int      @default(0)
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  updates     GovObjectiveUpdate[]
+  @@index([status])
+}
+
+model GovObjectiveUpdate {
+  id          String   @id @default(cuid())
+  objectiveId String
+  objective   GovObjective @relation(fields: [objectiveId], references: [id], onDelete: Cascade)
+  progress    Int
+  status      String
+  note        String
+  actorId     String
+  createdAt   DateTime @default(now())
+  @@index([objectiveId, createdAt])
+}
+
+model GovCommittee {
+  id               String   @id @default(cuid())
+  name             String   @unique
+  purpose          String
+  responsibilities Json     // string[]
+  meetingLabel     String?  // matches Meeting.committee
+  quorumPercent    Int      @default(50)
+  active           Boolean  @default(true)
+  createdById      String
+  createdAt        DateTime @default(now())
+  members          GovCommitteeMember[]
+}
+
+model GovCommitteeMember {
+  id          String   @id @default(cuid())
+  committeeId String
+  committee   GovCommittee @relation(fields: [committeeId], references: [id], onDelete: Cascade)
+  userId      String
+  role        String   // chair | secretary | member
+  startDate   DateTime
+  endDate     DateTime?
+  addedById   String
+  createdAt   DateTime @default(now())
+  @@index([committeeId, endDate])
+  @@index([userId])
+}
+
+model GovAttendance {
+  id        String   @id @default(cuid())
+  meetingId String
+  userId    String
+  status    String   // present | apology | absent
+  arrivedLate Boolean @default(false)
+  note      String?
+  recordedById String
+  createdAt DateTime @default(now())
+  @@unique([meetingId, userId])
+  @@index([userId])
+}
+
+model GovCoiDeclaration {
+  id          String   @id @default(cuid())
+  userId      String
+  scope       String   // annual | meeting
+  meetingId   String?
+  hasInterest Boolean
+  entityName  String?
+  nature      String?
+  detail      String?
+  status      String   @default("declared") // declared | managed | cleared
+  managementPlan String? // e.g. recuse from item
+  reviewedById String?
+  reviewedAt  DateTime?
+  declaredAt  DateTime @default(now())
+  @@index([userId, scope])
+  @@index([meetingId])
+}
+
+model GovBoardPack {
+  id          String   @id @default(cuid())
+  title       String
+  meetingId   String?
+  version     Int      @default(1)
+  status      String   @default("draft") // draft | published | withdrawn
+  publishedAt DateTime?
+  publishedById String?
+  createdById String
+  createdAt   DateTime @default(now())
+  items       GovBoardPackItem[]
+  @@index([status])
+}
+
+model GovBoardPackItem {
+  id        String   @id @default(cuid())
+  packId    String
+  pack      GovBoardPack @relation(fields: [packId], references: [id], onDelete: Cascade)
+  position  Int
+  kind      String   // agenda | paper | report | minutes | policy
+  title     String
+  fileUrl   String
+  confidential Boolean @default(false)
+  addedById String
+  createdAt DateTime @default(now())
+  @@index([packId, position])
+}
+
+model GovBoardDocAccess {
+  id        String   @id @default(cuid())
+  packId    String
+  itemId    String?
+  userId    String
+  userRole  String
+  action    String   // view | download
+  createdAt DateTime @default(now())
+  @@index([packId, createdAt])
+  @@index([userId])
+}
+
+model GovCapabilityGrant {
+  id         String   @id @default(cuid())
+  role       String
+  capability String
+  granted    Boolean
+  reason     String
+  changedById String
+  createdAt  DateTime @default(now())
+  @@index([role, capability, createdAt])
+}
+
+model GovSecurityException {
+  id           String   @id @default(cuid())
+  caseNumber   String   @unique
+  title        String
+  controlAffected String
+  riskLevel    String   // low | medium | high | critical
+  justification String
+  compensatingControls String
+  requestedById String
+  status       String   @default("requested") // requested | approved | rejected | expired | revoked | closed
+  decidedById  String?
+  decidedAt    DateTime?
+  decisionNote String?
+  expiresAt    DateTime?
+  reviewedAt   DateTime?
+  createdAt    DateTime @default(now())
+  @@index([status])
+}

@@ -1,0 +1,115 @@
+{
+ "DPR-001": {
+  "ok": true,
+  "notes": [
+   "PASS registration assessment stored with outcome computed by the rule (required)",
+   "PASS author cannot approve own assessment (403)",
+   "PASS missing answers refused",
+   "PASS too-short rationale refused",
+   "PASS trainer refused",
+   "PASS principal approval stored with approver and 12-month review date",
+   "PASS screen shows it as current with its review date",
+   "PASS approving twice refused"
+  ]
+ },
+ "DPR-002": {
+  "ok": true,
+  "notes": [
+   "PASS cannot appoint before a DPO applicability assessment is approved",
+   "PASS DPO assessment outcome computed from answers",
+   "PASS principal approves DPO assessment",
+   "PASS registrar cannot appoint (only principal/super admin)",
+   "PASS appointing yourself refused",
+   "PASS ICT admin refused as DPO (conflict of interest)",
+   "PASS appointment stored, active, appointed by principal",
+   "PASS re-appointing someone else works",
+   "PASS previous appointment was ended, exactly one is active",
+   "PASS listing shows both appointments with the current officer flagged",
+   "PASS student refused"
+  ]
+ },
+ "DPR-020": {
+  "ok": true,
+  "notes": [
+   "PASS cannot draft a response before the requester is verified",
+   "PASS acting for someone without document reference refused",
+   "PASS unknown authority kind refused",
+   "PASS failed check needs a reason",
+   "PASS trainer refused",
+   "PASS check saved: acting for another, authority kind and reference stored",
+   "PASS screen shows the verified third-party check",
+   "PASS failed check recorded",
+   "PASS after a failed check a normal response is impossible",
+   "PASS only an authority-not-verified refusal can be drafted"
+  ]
+ },
+ "DPR-023": {
+  "ok": true,
+  "notes": [
+   "PASS draft saved, request moved to in progress",
+   "PASS drafter cannot approve own response",
+   "PASS unapproved response cannot be released",
+   "PASS old one-officer close route is refused",
+   "PASS registrar also cannot close it directly",
+   "PASS second person approval stored",
+   "PASS release shows a one-time code to the officer",
+   "PASS request completed; only a hash of the code is stored",
+   "PASS another user cannot open it, even with the code",
+   "PASS wrong code refused and response stays unopened",
+   "PASS requester sees the waiting response in the student portal",
+   "PASS correct code reveals the approved response",
+   "PASS code is single use",
+   "PASS cannot reissue after the learner opened it",
+   "PASS audit trail has verify, draft, approve, release, delivered"
+  ]
+ },
+ "DPR-022": {
+  "ok": true,
+  "notes": [
+   "PASS exemption catalogue lists the grounds with the request types each applies to",
+   "PASS requester verified",
+   "PASS an access-only exemption is refused for an erasure request",
+   "PASS unknown exemption refused",
+   "PASS exemption without a real explanation refused",
+   "PASS screen offers only exemptions that fit an erasure request",
+   "PASS refusal draft stored with its exemption code and reasoning",
+   "PASS sending back without a reason refused",
+   "PASS refusal approved by a second person",
+   "PASS release closes the request as rejected with the exemption in the note",
+   "PASS the learner is told the reason in plain words",
+   "PASS identity-failure refusal completes the same controlled path",
+   "PASS an expired code is refused (410)",
+   "PASS officer can reissue and the new code works"
+  ]
+ },
+ "DPR-039": {
+  "ok": true,
+  "notes": [
+   "PASS score = 4\u00d74 + 5 (120 people) + 2 (health) = 23 \u2192 notify regulator (stored)",
+   "PASS regulator deadline set to detection + 72 hours",
+   "PASS screen shows the score, outcome and deadline",
+   "PASS principal was alerted",
+   "PASS re-assessing lowers the outcome (score 2 \u2192 internal only)",
+   "PASS earlier regulator deadline is not erased",
+   "PASS incident without personal data refused",
+   "PASS out-of-range likelihood refused",
+   "PASS unknown data kind refused",
+   "PASS closed incident refused",
+   "PASS student refused"
+  ]
+ },
+ "DPR-043": {
+  "ok": true,
+  "notes": [
+   "PASS review cannot start while the incident is still being contained",
+   "PASS review without actions refused",
+   "PASS review with an empty section refused",
+   "PASS review draft stored with its action list",
+   "PASS author cannot sign off own review",
+   "PASS principal sign-off stored",
+   "PASS incident record updated with the review root cause and lessons",
+   "PASS a signed-off review cannot be edited",
+   "PASS student refused"
+  ]
+ }
+}

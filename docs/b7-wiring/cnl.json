@@ -1,0 +1,56 @@
+{
+ "area": "cnl",
+ "backend": [
+  {
+   "file": "routes/registry-b7-cnl.ts",
+   "export": "registryB7CnlRouter",
+   "mount": "/api/registry-b7-cnl"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B7CounsellingCaseworkDeskPage.tsx",
+   "component": "B7CounsellingCaseworkDeskPage",
+   "path": "/admin/counselling-casework-desk",
+   "portal": "admin",
+   "label": "Counselling casework",
+   "nav": true,
+   "screen": "components/portal/b7cnl/CounsellingCaseworkDeskScreen",
+   "screenComponent": "CounsellingCaseworkDeskScreen",
+   "roles": [
+    "COUNSELLOR",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/admin/B7WellbeingReportingDeskPage.tsx",
+   "component": "B7WellbeingReportingDeskPage",
+   "path": "/admin/wellbeing-reporting-desk",
+   "portal": "admin",
+   "label": "Wellbeing reporting",
+   "nav": true,
+   "screen": "components/portal/b7cnl/WellbeingReportingDeskScreen",
+   "screenComponent": "WellbeingReportingDeskScreen",
+   "roles": [
+    "COUNSELLOR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "QA_OFFICER",
+    "BOARD_MEMBER",
+    "DEPARTMENT_HEAD",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/student/B7StudentSupportPlanPage.tsx",
+   "component": "B7StudentSupportPlanPage",
+   "path": "/student/support-plan",
+   "portal": "student",
+   "label": "My support plan",
+   "nav": true,
+   "screen": "components/portal/b7cnl/StudentSupportPlanScreen",
+   "screenComponent": "StudentSupportPlanScreen",
+   "roles": []
+  }
+ ]
+}

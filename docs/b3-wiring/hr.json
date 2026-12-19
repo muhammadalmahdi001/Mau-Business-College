@@ -1,0 +1,161 @@
+{
+ "area": "hr",
+ "backend": [
+  {
+   "file": "routes/registry-b3-hr.ts",
+   "export": "registryB3HrRouter",
+   "mount": "/api/registry-b3-hr"
+  }
+ ],
+ "schemaFragments": [
+  "prisma/fragments/b3-hr.prisma"
+ ],
+ "sqlFragments": [
+  "prisma/fragments/b3-hr.sql"
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B3DocAccessPage.tsx",
+   "component": "B3DocAccessPage",
+   "path": "/admin/hr-doc-access",
+   "portal": "admin",
+   "label": "HR document access",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/DocAccessScreen",
+   "screenComponent": "DocAccessScreen"
+  },
+  {
+   "file": "pages/admin/B3HrReportsPage.tsx",
+   "component": "B3HrReportsPage",
+   "path": "/admin/hr-reports",
+   "portal": "admin",
+   "label": "HR reports",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/HrReportsScreen",
+   "screenComponent": "HrReportsScreen"
+  },
+  {
+   "file": "pages/admin/B3RecordCorrectionPage.tsx",
+   "component": "B3RecordCorrectionPage",
+   "path": "/admin/my-record-correction",
+   "portal": "admin",
+   "label": "Correct my staff record",
+   "nav": true,
+   "roles": [
+    "ACCOUNTANT",
+    "ADMISSIONS_OFFICER",
+    "ATTACHMENT_OFFICER",
+    "AUDITOR",
+    "BOARD_MEMBER",
+    "CAREER_OFFICER",
+    "COUNSELLOR",
+    "DEPARTMENT_HEAD",
+    "DEPUTY_PRINCIPAL",
+    "EXAMINATION_OFFICER",
+    "FINANCE_OFFICER",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "LIBRARIAN",
+    "PRINCIPAL",
+    "PROGRAMME_COORDINATOR",
+    "QA_OFFICER",
+    "REGISTRAR",
+    "TRAINER"
+   ],
+   "screen": "components/portal/b3hr/RecordCorrectionScreen",
+   "screenComponent": "RecordCorrectionScreen"
+  },
+  {
+   "file": "pages/admin/B3CorrectionQueuePage.tsx",
+   "component": "B3CorrectionQueuePage",
+   "path": "/admin/record-corrections",
+   "portal": "admin",
+   "label": "Record corrections",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/CorrectionQueueScreen",
+   "screenComponent": "CorrectionQueueScreen"
+  },
+  {
+   "file": "pages/admin/B3RetentionPage.tsx",
+   "component": "B3RetentionPage",
+   "path": "/admin/hr-retention",
+   "portal": "admin",
+   "label": "HR retention",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/RetentionScreen",
+   "screenComponent": "RetentionScreen"
+  },
+  {
+   "file": "pages/admin/B3GrievanceRoutingPage.tsx",
+   "component": "B3GrievanceRoutingPage",
+   "path": "/admin/grievance-routing",
+   "portal": "admin",
+   "label": "Grievance routing",
+   "nav": true,
+   "roles": [
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/GrievanceRoutingScreen",
+   "screenComponent": "GrievanceRoutingScreen"
+  },
+  {
+   "file": "pages/admin/B3MinimisationPage.tsx",
+   "component": "B3MinimisationPage",
+   "path": "/admin/hr-minimisation",
+   "portal": "admin",
+   "label": "HR data minimisation",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/MinimisationScreen",
+   "screenComponent": "MinimisationScreen"
+  },
+  {
+   "file": "pages/admin/B3GateCoveragePage.tsx",
+   "component": "B3GateCoveragePage",
+   "path": "/admin/hr-gate-coverage",
+   "portal": "admin",
+   "label": "HR access gate coverage",
+   "nav": true,
+   "roles": [
+    "AUDITOR",
+    "DEPUTY_PRINCIPAL",
+    "HR_OFFICER",
+    "ICT_ADMIN",
+    "PRINCIPAL"
+   ],
+   "screen": "components/portal/b3hr/GateCoverageScreen",
+   "screenComponent": "GateCoverageScreen"
+  }
+ ]
+}

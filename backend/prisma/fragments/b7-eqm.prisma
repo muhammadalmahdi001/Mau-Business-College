@@ -1,0 +1,27 @@
+// B7 QMS-027 equality monitoring: voluntary self-declaration (consent recorded), aggregate outcome gaps, review actions.
+
+model B7EqualityDeclaration {
+  id          String   @id @default(cuid())
+  studentId   String   @unique
+  gender      String   // female | male | another | prefer_not
+  disability  String   // yes | no | prefer_not
+  consentAt   DateTime
+  withdrawnAt DateTime?
+  updatedAt   DateTime @updatedAt
+}
+
+model B7EqualityReview {
+  id          String   @id @default(cuid())
+  period      String
+  metric      String   // retention | pass_rate | completion
+  characteristic String // gender | disability
+  finding     String
+  action      String
+  ownerId     String
+  dueAt       DateTime
+  status      String   @default("open") // open | actioned | closed
+  outcomeNote String?
+  createdById String
+  createdAt   DateTime @default(now())
+  @@index([status, dueAt])
+}

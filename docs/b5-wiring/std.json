@@ -1,0 +1,43 @@
+{
+ "area": "std",
+ "backend": [
+  {
+   "file": "routes/registry-b5-std.ts",
+   "export": "registryB5StdRouter",
+   "mount": "/api/registry-b5-std"
+  }
+ ],
+ "schemaFragments": [],
+ "pages": [
+  {
+   "file": "pages/student/B5StudentScholarshipsPage.tsx",
+   "component": "B5StudentScholarshipsPage",
+   "path": "/student/scholarships",
+   "portal": "student",
+   "label": "Scholarships",
+   "nav": true,
+   "roles": [
+    "STUDENT"
+   ],
+   "screen": "components/portal/b5std/StudentScholarshipsScreen",
+   "screenComponent": "StudentScholarshipsScreen"
+  },
+  {
+   "file": "pages/admin/B5ScholarshipCommitteePage.tsx",
+   "component": "B5ScholarshipCommitteePage",
+   "path": "/admin/scholarship-committee",
+   "portal": "admin",
+   "label": "Scholarship committee",
+   "nav": true,
+   "roles": [
+    "FINANCE_OFFICER",
+    "REGISTRAR",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR"
+   ],
+   "screen": "components/portal/b5std/ScholarshipCommitteeScreen",
+   "screenComponent": "ScholarshipCommitteeScreen"
+  }
+ ]
+}

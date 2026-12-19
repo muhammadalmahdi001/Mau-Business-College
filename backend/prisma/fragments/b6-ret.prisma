@@ -1,0 +1,43 @@
+// B6 ATT-015 attachment-evidence retention and CNL-012 counselling case retention and closure.
+model B6RetentionPolicy {
+  id          String   @id @default(cuid())
+  area        String   @unique // attachment_evidence | counselling_case
+  periodMonths Int
+  anchor      String   // placement_end | case_closed
+  basis       String
+  setById     String
+  approvedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+model B6DisposalProposal {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  area        String   // attachment_evidence | counselling_case
+  status      String   @default("proposed") // proposed | approved | rejected | executed | blocked
+  items       Json     // [{ id, label, reason }]
+  heldItems   Json     @default("[]") // [{ id, label, why }] left out because of a hold or open matter
+  note        String?
+  proposedById String
+  decidedById String?
+  decidedAt   DateTime?
+  decisionNote String?
+  executedAt  DateTime?
+  executedById String?
+  certificate String?  // sha-256 over the sorted item ids and the execution time
+  createdAt   DateTime @default(now())
+  @@index([area, status])
+}
+
+model B6CounsellingClosure {
+  id          String   @id @default(cuid())
+  requestId   String   @unique
+  closedById  String
+  closedAt    DateTime @default(now())
+  category    String   // goals_met | referred_on | student_withdrew | no_contact | other
+  followUpOffered Boolean @default(false)
+  retainUntil DateTime
+  legalHold   Boolean  @default(false)
+  disposedAt  DateTime?
+  @@index([retainUntil])
+}

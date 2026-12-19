@@ -1,0 +1,83 @@
+// A44 DEV — mounted at /api/registry-dev44. API authentication, authorization and contract tests, sandbox and test data, configuration docs, error monitoring, dependency inventory, SBOM and licences, build and deployment, code quality, static security, releases and rollback, release notes, migration rollback, secret scanning, API usage and runbooks.
+import { Router } from "express";
+import { z } from "zod";
+import { ep } from "./a33-route-kit.js";
+import { sendTable } from "../lib/a41-kit.js";
+import * as authTests from "../lib/api-authentication-testing-service.js";
+import * as authzTests from "../lib/api-authorization-testing-service.js";
+import * as contract from "../lib/api-contract-tests-service.js";
+import * as sandbox from "../lib/integration-sandbox-service.js";
+import * as testData from "../lib/test-data-generation-service.js";
+import * as configDocs from "../lib/feature-configuration-documentation-service.js";
+import * as errors from "../lib/error-monitoring-service.js";
+import * as deps from "../lib/dependency-inventory-service.js";
+import * as sbom from "../lib/software-bill-of-materials-service.js";
+import * as licences from "../lib/dependency-license-review-service.js";
+import * as build from "../lib/build-and-deployment-automation-service.js";
+import * as quality from "../lib/code-quality-checks-service.js";
+import * as staticSec from "../lib/static-security-analysis-service.js";
+import * as rollback from "../lib/deployment-rollback-support-service.js";
+import * as notes from "../lib/release-notes-generation-service.js";
+import * as migrations from "../lib/migration-rollback-planning-service.js";
+import * as secrets from "../lib/secret-scanning-service.js";
+import * as usage from "../lib/api-usage-monitoring-service.js";
+import * as runbooks from "../lib/technical-operations-runbooks-service.js";
+
+export const registryDev44Router = Router();
+const R = registryDev44Router; const D = ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "AUDITOR"] as const;
+const fmt = (q: (k: string) => string | undefined) => q("format");
+/* DEV003-005 */
+ep(R, "get", "/api-tests/auth", D, null, ({ actor }) => authTests.audit(actor));
+ep(R, "post", "/api-tests/auth/probe", D, z.object({ baseUrl: z.string().max(200), limit: z.number().int().optional() }), ({ actor, body }) => authTests.probe(actor, body.baseUrl, { limit: body.limit }), 200);
+ep(R, "get", "/api-tests/authorization", D, null, ({ actor }) => authzTests.audit(actor));
+ep(R, "post", "/api-tests/authorization/role-matrix", D, z.object({ baseUrl: z.string().max(200), tokens: z.record(z.string().max(4000)), limit: z.number().int().optional() }), ({ actor, body }) => authzTests.roleMatrix(actor, body.baseUrl, body.tokens, { limit: body.limit }), 200);
+ep(R, "get", "/api-tests/contract", D, null, ({ actor }) => contract.check(actor));
+ep(R, "post", "/api-tests/contract/validate", D, z.object({ schema: z.string().max(80), body: z.unknown() }), ({ actor, body }) => contract.validateBody(actor, body.schema, body.body), 200);
+ep(R, "get", "/api-tests/contract/schemas", D, null, ({ actor }) => contract.schemas(actor));
+/* DEV010, DEV011, DEV013 */
+ep(R, "post", "/sandboxes", D, z.object({ name: z.string().max(80), days: z.number().int().optional(), students: z.number().int().optional(), courses: z.number().int().optional() }), ({ actor, body }) => sandbox.create(actor, body));
+ep(R, "get", "/sandboxes", D, null, ({ actor }) => sandbox.list(actor));
+ep(R, "delete", "/sandboxes/:id", D, null, ({ actor, id }) => sandbox.revoke(actor, id));
+ep(R, "post", "/sandboxes/:id/reset", D, null, ({ actor, id }) => sandbox.reset(actor, id), 200);
+R.get("/sandbox/data", async (req, res) => { try { const key = String(req.header("x-sandbox-key") ?? ""); res.json(await sandbox.data(key)); } catch (e) { const s = (e as { status?: number }).status ?? 500; res.status(s).json({ message: (e as Error).message }); } });
+ep(R, "post", "/test-data", D, z.object({ seed: z.string().max(60), students: z.number().int().optional(), courses: z.number().int().optional() }), ({ actor, body }) => testData.generate(actor, body.seed, body), 200);
+ep(R, "get", "/test-data/table", D, null, async ({ actor, res, q }) => sendTable(res, await testData.table(actor, q("seed") ?? "demo", { students: Number(q("students") ?? 20), courses: Number(q("courses") ?? 3) }, (q("which") as "students" | "courses" | "scores") ?? "students"), fmt(q)));
+ep(R, "get", "/config-docs", D, null, ({ actor }) => configDocs.report(actor));
+ep(R, "get", "/config-docs/markdown", D, null, ({ actor }) => configDocs.markdown(actor));
+/* DEV016, DEV029, DEV030 */
+ep(R, "get", "/errors", D, null, ({ actor, q }) => errors.list(actor, q("status") ?? "open", Number(q("limit") ?? 50)));
+ep(R, "get", "/errors/stats", D, null, ({ actor }) => errors.stats(actor));
+ep(R, "get", "/errors/:id", D, null, ({ actor, id }) => errors.detail(actor, id));
+ep(R, "put", "/errors/:id/status", D, z.object({ to: z.enum(["open", "resolved", "ignored"]) }), ({ actor, id, body }) => errors.setStatus(actor, id, body.to), 200);
+ep(R, "get", "/usage", D, null, ({ actor, q }) => usage.report(actor, Number(q("hours") ?? 24)));
+ep(R, "post", "/usage/flush", D, null, async () => usage.flush(), 200);
+ep(R, "get", "/runbooks", D, null, ({ actor }) => runbooks.list(actor));
+ep(R, "get", "/runbooks/markdown", D, null, ({ actor }) => runbooks.markdown(actor));
+ep(R, "get", "/runbooks/:id", D, null, ({ actor, id }) => runbooks.one(actor, id));
+/* DEV017-019, DEV027, DEV022, DEV023 */
+ep(R, "get", "/dependencies", D, null, ({ actor }) => deps.summary(actor));
+ep(R, "get", "/dependencies/list", D, null, ({ actor, q }) => deps.list(actor, { q: q("q"), scope: q("scope") as never, limit: q("limit") ? Number(q("limit")) : undefined }));
+ep(R, "get", "/dependencies/table", D, null, async ({ actor, res, q }) => sendTable(res, await deps.table(actor), fmt(q)));
+ep(R, "get", "/sbom", D, null, async ({ actor, res, q }) => { const r = await sbom.generate(actor, { includeDev: q("dev") === "1" }); if (q("download") === "1") { res.setHeader("Content-Disposition", "attachment; filename=sbom.cdx.json"); res.type("application/json").send(JSON.stringify(r.bom, null, 2)); return; } return { components: r.components, problems: r.problems, serialNumber: r.bom.serialNumber }; });
+ep(R, "post", "/sbom/verify", D, z.object({ bom: z.unknown() }), ({ actor, body }) => sbom.verify(actor, body.bom), 200);
+ep(R, "get", "/licences", D, null, ({ actor }) => licences.review(actor));
+ep(R, "get", "/licences/table", D, null, async ({ actor, res, q }) => sendTable(res, await licences.table(actor), fmt(q)));
+ep(R, "get", "/secret-scan", D, null, ({ actor, q }) => secrets.scan(actor, q("path") ?? ""));
+ep(R, "get", "/secret-scan/table", D, null, async ({ actor, res, q }) => sendTable(res, await secrets.table(actor), fmt(q)));
+ep(R, "get", "/code-quality", D, null, ({ actor, q }) => quality.report(actor, { sub: q("path"), top: q("top") ? Number(q("top")) : undefined }));
+ep(R, "get", "/code-quality/table", D, null, async ({ actor, res, q }) => sendTable(res, await quality.table(actor), fmt(q)));
+ep(R, "get", "/static-security", D, null, ({ actor, q }) => staticSec.run(actor, { minSeverity: q("min") as never }));
+ep(R, "get", "/static-security/table", D, null, async ({ actor, res, q }) => sendTable(res, await staticSec.table(actor), fmt(q)));
+/* DEV020, DEV024, DEV025, DEV028 */
+ep(R, "get", "/build/readiness", D, null, ({ actor }) => build.readiness(actor));
+ep(R, "get", "/build/plan", D, null, ({ actor, q }) => build.plan(actor, q("version") ?? ""));
+ep(R, "post", "/releases", D, z.object({ version: z.string().max(40), commit: z.string().max(60).optional(), migrations: z.array(z.string().max(120)).max(200).optional(), notes: z.array(z.string().max(5000)).max(50).optional() }), ({ actor, body }) => rollback.recordRelease(actor, body));
+ep(R, "get", "/releases", D, null, ({ actor, q }) => rollback.history(actor, Number(q("limit") ?? 20)));
+ep(R, "get", "/releases/current", D, null, ({ actor }) => rollback.current(actor));
+ep(R, "get", "/releases/rollback/preview", D, null, ({ actor, q }) => rollback.preview(actor, q("target") ?? ""));
+ep(R, "post", "/releases/rollback", ["SUPER_ADMIN", "ICT_ADMIN"], z.object({ target: z.string().max(40), reason: z.string().max(500), acceptDataLoss: z.boolean().optional() }), ({ actor, body }) => rollback.rollback(actor, body.target, body.reason, body.acceptDataLoss), 200);
+ep(R, "post", "/release-notes", D, z.object({ version: z.string().max(40), codes: z.array(z.string().max(20)).max(500), fixes: z.array(z.string().max(300)).max(100).optional(), save: z.boolean().optional() }), ({ actor, body }) => notes.generate(actor, body), 200);
+ep(R, "get", "/release-notes/:id", D, null, ({ actor, id }) => notes.forRelease(actor, id));
+ep(R, "get", "/migrations/audit", D, null, ({ actor }) => migrations.auditAll(actor));
+ep(R, "get", "/migrations/:id/down", D, null, ({ actor, id }) => migrations.plan(actor, id));
+ep(R, "get", "/migrations/rollback-script", D, null, ({ actor, q }) => migrations.rollbackScript(actor, q("target") ?? ""));

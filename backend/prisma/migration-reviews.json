@@ -1,0 +1,4 @@
+{
+  "20261003173000_admissions_staff_workflow": "Claude (B8 review, 2026-12-13): SET NOT NULL on Student.cardId is safe — the same migration first fills every NULL cardId with a unique md5-derived value (UPDATE ... WHERE cardId IS NULL) and builds the unique index before tightening the column.",
+  "20270215090000_a39_registry_ops": "Claude (B8 review, 2026-12-13): BackupRun.sizeBytes INTEGER -> DOUBLE PRECISION is a lossless widening (every integer fits), needed for backups over 2 GB; BackupRun is a small log table so the rewrite is instant."
+}

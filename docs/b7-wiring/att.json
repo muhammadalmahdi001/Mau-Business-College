@@ -1,0 +1,44 @@
+{
+ "area": "att",
+ "backend": [
+  {
+   "file": "routes/registry-b7-att.ts",
+   "export": "registryB7AttRouter",
+   "mount": "/api/registry-b7-att"
+  }
+ ],
+ "pages": [
+  {
+   "file": "pages/admin/B7AttachmentAssuranceDeskPage.tsx",
+   "component": "B7AttachmentAssuranceDeskPage",
+   "path": "/admin/attachment-assurance-desk",
+   "portal": "admin",
+   "label": "Attachment assurance",
+   "nav": true,
+   "screen": "components/portal/b7att/AttachmentAssuranceDeskScreen",
+   "screenComponent": "AttachmentAssuranceDeskScreen",
+   "roles": [
+    "ATTACHMENT_OFFICER",
+    "CAREER_OFFICER",
+    "PRINCIPAL",
+    "DEPUTY_PRINCIPAL",
+    "AUDITOR",
+    "QA_OFFICER",
+    "DEPARTMENT_HEAD",
+    "PROGRAMME_COORDINATOR",
+    "SUPER_ADMIN"
+   ]
+  },
+  {
+   "file": "pages/trainer/B7TrainerAssessmentsPage.tsx",
+   "component": "B7TrainerAssessmentsPage",
+   "path": "/trainer/workplace-assessments",
+   "portal": "trainer",
+   "label": "Workplace assessments",
+   "nav": true,
+   "screen": "components/portal/b7att/TrainerAssessmentsScreen",
+   "screenComponent": "TrainerAssessmentsScreen",
+   "roles": []
+  }
+ ]
+}
