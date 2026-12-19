@@ -1,0 +1,10 @@
+[
+  "Primary store on PostgreSQL (the JSON file store is single-instance; this is what blocks running two app servers behind a balancer, LC-005 / LC-087 / LC-559)",
+  "Multi-tenant separation of several colleges in one deployment (LC-382)",
+  "A real SFU, TURN server, S3 bucket, speech-recognition server and identity provider have not been run against the code (black boxes B10-007, 008, 019, 020, 021, 024 and the OIDC provider side of B10-025)",
+  "Physical-device and assistive-technology testing (screen readers, real phones on mobile networks)",
+  "Role-capability matrix editor (LC-004), unit-rule test framework (LC-591 / 599 / 600), template preview and approval (LC-496)",
+  "Served OpenAPI contract with generated clients (LC-512 / 530), KMS envelope-encryption adapter (LC-300 / 380), breach-notification package (LC-404)",
+  "Browser verification of the caption and replay screens (LC-257 / 415 / 478)",
+  "The 16 live-class slots that are still unbuilt, and the B3-B9 items that are still yellow or black (see the register)"
+]

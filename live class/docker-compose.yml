@@ -1,0 +1,7 @@
+services:
+  live-class:
+    build: .
+    ports: ["4300:4300"]
+    env_file: .env
+    volumes: ["lc-data:/app/data"]
+volumes: { lc-data: {} }

@@ -1,0 +1,85 @@
+/* Compatibility styles for older live modules (frontend/js/live/*.js) that were written before the redesign.
+   They keep working and pick up the brand colours. */
+.mut {
+  color: var(--ink-2);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  background: var(--line-soft);
+  color: var(--ink-2);
+}
+.badge.ok {
+  background: var(--covered-bg);
+  color: var(--covered);
+}
+.badge.ok::before {
+  content: '✓';
+}
+.badge.warn {
+  background: var(--waiting-bg);
+  color: var(--waiting);
+}
+.badge.warn::before {
+  content: '!';
+  font-weight: 800;
+}
+.badge.bad {
+  background: var(--problem-bg);
+  color: var(--problem);
+}
+.badge.bad::before {
+  content: '✕';
+}
+.badge.dark {
+  background: var(--graphite);
+  color: #fff;
+}
+/* :where() keeps these at zero specificity so any component rule wins. */
+:where(button:not(.btn):not(.tab):not(.choice):not(.swatch)) {
+  font: inherit;
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 600;
+}
+:where(button:not(.btn):not(.tab):not(.choice):not(.swatch)):hover {
+  background: var(--mint);
+}
+:where(button.pri) {
+  background: var(--green);
+  color: var(--ink-on-green);
+  border-color: var(--green);
+}
+:where(button.dng) {
+  color: var(--problem);
+  border-color: var(--problem);
+}
+:where(button:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.perm {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+.sr {
+  position: absolute;
+  left: -9999px;
+}
+
+/* The stage is dark in both themes, so muted text on it must be light (the page's muted ink was 2.3:1 there). */
+.stage .mut,
+.stage-note {
+  color: #c9d6d1;
+}

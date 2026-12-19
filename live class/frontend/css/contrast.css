@@ -1,0 +1,110 @@
+/* Accessibility preferences chosen by the learner (FE-023): high contrast, reduced motion, and the operating
+   system's forced-colours mode. These only override tokens and a few borders; no screen needs its own rules. */
+:root[data-contrast='high'] {
+  --ink: #000;
+  --ink-2: #111;
+  --ink-3: #222;
+  --line: #333;
+  --line-soft: #555;
+  --line-strong: #000;
+  --link: #0000c8;
+  --focus-ring: #000;
+}
+:root[data-contrast='high'][data-theme='dark'] {
+  --ink: #fff;
+  --ink-2: #f2f2f2;
+  --ink-3: #e0e0e0;
+  --line: #ccc;
+  --line-soft: #aaa;
+  --line-strong: #fff;
+  --link: #9bc1ff;
+  --focus-ring: #fff;
+}
+/* Theme "auto" on a dark device must get the dark high-contrast colours too. */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='high'][data-theme='auto'] {
+    --ink: #fff;
+    --ink-2: #f2f2f2;
+    --ink-3: #e0e0e0;
+    --line: #ccc;
+    --line-soft: #aaa;
+    --line-strong: #fff;
+    --link: #9bc1ff;
+    --focus-ring: #fff;
+  }
+}
+
+:root[data-contrast='high'] .card,
+:root[data-contrast='high'] .metric,
+:root[data-contrast='high'] .qz-option,
+:root[data-contrast='high'] .note-row {
+  border-width: 2px;
+}
+:root[data-contrast='high'] .btn {
+  border-width: 2px;
+}
+:root[data-contrast='high'] a {
+  text-decoration: underline;
+}
+:root[data-contrast='high'] .chip {
+  border: 1px solid currentColor;
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='auto']) .qz-timer.is-urgent {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .heat-cell {
+    border: 2px solid CanvasText;
+    forced-color-adjust: none;
+  }
+  .heat-cell.is-present {
+    background: Highlight;
+  }
+  .heat-cell.is-absent {
+    background: Canvas;
+    border-style: dashed;
+  }
+  .heat-cell.is-late,
+  .heat-cell.is-left_early {
+    background: GrayText;
+  }
+  .qz-option.is-chosen,
+  .qz-nav-btn.is-answered {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+  }
+  .qz-nav-btn.is-flagged {
+    border-style: dashed;
+  }
+  .rv-opt.is-right,
+  .rv-opt.is-missed {
+    border-color: Highlight;
+  }
+  .rv-opt.is-wrong {
+    border-style: dashed;
+  }
+  .cc-line,
+  .caption-sample {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .pl-event {
+    border: 2px solid CanvasText;
+  }
+  .pl-event.has-clash {
+    border-style: dashed;
+  }
+}

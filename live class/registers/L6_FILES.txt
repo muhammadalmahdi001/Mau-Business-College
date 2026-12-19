@@ -1,0 +1,17 @@
+frontend/js/tools/watch.js
+frontend/js/views/admin/security-watch.js
+frontend/js/views/admin/system-health.js
+frontend/js/views/admin/privacy-data.js
+frontend/js/views/admin/capacity.js
+frontend/js/views/admin/messaging.js
+frontend/js/views/admin/evidence.js
+frontend/js/tools/reports.js
+frontend/js/tools/report-catalog.js
+frontend/js/views/report-library.js
+frontend/js/views/learn/my-progress.js
+frontend/js/views/cohort-insights.js
+frontend/js/views/admin/timetable.js
+frontend/js/views/admin/portal-link.js
+frontend/js/views/learn/comfort.js
+frontend/js/views/quiz-tools.js
+frontend/js/views/learn/practice.js

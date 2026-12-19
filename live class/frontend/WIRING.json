@@ -1,0 +1,2869 @@
+[
+  {
+    "call": "GET /api/v1/auth/me",
+    "route": "/api/v1/auth/me",
+    "files": ["frontend/js/core/session.js"]
+  },
+  {
+    "call": "POST /api/v1/auth/logout",
+    "route": "/api/v1/auth/logout",
+    "files": ["frontend/js/core/session.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/lookup/sessions",
+    "route": "/api/v1/b3/lookup/:kind",
+    "files": [
+      "frontend/js/layout/shell.js",
+      "frontend/js/ui/palette.js",
+      "frontend/js/views/admin/access.js",
+      "frontend/js/views/admin/compliance.js",
+      "frontend/js/views/admin/operations.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/notifications",
+    "route": "/api/v1/notifications",
+    "files": [
+      "frontend/js/layout/shell.js",
+      "frontend/js/views/home.js",
+      "frontend/js/views/notifications.js"
+    ]
+  },
+  {
+    "call": "POST /api/v1/notifications/read",
+    "route": "/api/v1/notifications/read",
+    "files": ["frontend/js/layout/shell.js", "frontend/js/views/notifications.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/notes/X",
+    "route": "/api/v1/learner/notes/:sid",
+    "files": [
+      "frontend/js/learn/class-companion.js",
+      "frontend/js/views/learn/my-data.js",
+      "frontend/js/views/learn/note-editor.js",
+      "frontend/js/views/learn/watch.js",
+      "frontend/js/room/learner-notes.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/learner/net/history",
+    "route": "/api/v1/learner/net/history",
+    "files": [
+      "frontend/js/learn/class-companion.js",
+      "frontend/js/learn/onboarding-card.js",
+      "frontend/js/views/learn/connection.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/learner/sessions/X/study",
+    "route": "/api/v1/learner/sessions/:sid/study",
+    "files": [
+      "frontend/js/learn/class-companion.js",
+      "frontend/js/views/learn/flashcards.js",
+      "frontend/js/views/learn/glossary.js",
+      "frontend/js/views/learn/study.js",
+      "frontend/js/views/learn/watch.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/feedback/form",
+    "route": "/api/v1/sessions/:sid/feedback/form",
+    "files": [
+      "frontend/js/learn/class-companion.js",
+      "frontend/js/views/feedback.js",
+      "frontend/js/views/results.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/public/limits",
+    "route": "/api/v1/public/limits",
+    "files": ["frontend/js/learn/common.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/notes",
+    "route": "/api/v1/learner/notes",
+    "files": [
+      "frontend/js/learn/onboarding-card.js",
+      "frontend/js/views/learn/find.js",
+      "frontend/js/views/learn/notes.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/learner/goals",
+    "route": "/api/v1/learner/goals",
+    "files": [
+      "frontend/js/learn/onboarding-card.js",
+      "frontend/js/views/learn/my-data.js",
+      "frontend/js/views/learn/study-timer.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/learner/prefs",
+    "route": "/api/v1/learner/prefs",
+    "files": ["frontend/js/learn/onboarding-card.js", "frontend/js/learn/prefs-sync.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/prefs",
+    "route": "/api/v1/learner/prefs",
+    "files": ["frontend/js/learn/prefs-sync.js"]
+  },
+  {
+    "call": "GET /api/v1/b7/push/key",
+    "route": "/api/v1/b7/push/key",
+    "files": ["frontend/js/learn/push-client.js", "frontend/js/live/b7-079-push-subscribe.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/push/subscribe",
+    "route": "/api/v1/b7/push/subscribe",
+    "files": ["frontend/js/learn/push-client.js", "frontend/js/live/b7-079-push-subscribe.js"]
+  },
+  {
+    "call": "POST /api/v1/learner/push/unsubscribe",
+    "route": "/api/v1/learner/push/unsubscribe",
+    "files": ["frontend/js/learn/push-client.js"]
+  },
+  {
+    "call": "GET /api/v1/dashboard/student",
+    "route": "/api/v1/dashboard/student",
+    "files": [
+      "frontend/js/learn/reminder-runtime.js",
+      "frontend/js/views/home.js",
+      "frontend/js/views/learn/find.js",
+      "frontend/js/views/learn/flashcards.js",
+      "frontend/js/views/learn/glossary.js",
+      "frontend/js/views/learn/planner.js",
+      "frontend/js/views/learn/replay-library.js",
+      "frontend/js/views/learn/revision.js",
+      "frontend/js/views/learn/study-timer.js",
+      "frontend/js/views/ready.js",
+      "frontend/js/views/results.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/b10/media/client-config",
+    "route": "/api/v1/b10/media/client-config",
+    "files": ["frontend/js/live/b10-021-sfu-client.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b10/sfu-grant",
+    "route": "/api/v1/sessions/:sid/b10/sfu-grant",
+    "files": ["frontend/js/live/b10-021-sfu-client.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/a11y/names",
+    "route": "/api/v1/b11/a11y/names",
+    "files": ["frontend/js/live/b11-a11y.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/a11y/keyboard",
+    "route": "/api/v1/b11/a11y/keyboard",
+    "files": ["frontend/js/live/b11-a11y.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/a11y/text-size",
+    "route": "/api/v1/b11/a11y/text-size",
+    "files": ["frontend/js/live/b11-a11y.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/a11y/announcements",
+    "route": "/api/v1/b11/a11y/announcements",
+    "files": ["frontend/js/live/b11-a11y.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/a11y/text-size",
+    "route": "/api/v1/b11/a11y/text-size",
+    "files": ["frontend/js/live/b11-a11y.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/devices/X/resolve",
+    "route": "/api/v1/b11/devices/microphone/resolve",
+    "files": ["frontend/js/live/b11-device-select.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/devices/microphone",
+    "route": "/api/v1/b11/devices/microphone",
+    "files": ["frontend/js/live/b11-device-select.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/devices/camera",
+    "route": "/api/v1/b11/devices/camera",
+    "files": ["frontend/js/live/b11-device-select.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/devices/speaker",
+    "route": "/api/v1/b11/devices/speaker",
+    "files": ["frontend/js/live/b11-device-select.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/lab/browsers",
+    "route": "/api/v1/b11/lab/browsers",
+    "files": ["frontend/js/live/b11-lab.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/mobile/profile",
+    "route": "/api/v1/b11/mobile/profile",
+    "files": ["frontend/js/live/b11-lab.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/lab/network",
+    "route": "/api/v1/b11/lab/network",
+    "files": ["frontend/js/live/b11-lab.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/lab/device",
+    "route": "/api/v1/b11/lab/device",
+    "files": ["frontend/js/live/b11-lab.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recording/state",
+    "route": "/api/v1/sessions/:sid/recording/state",
+    "files": ["frontend/js/live/b11-lab.js", "frontend/js/room/recording.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b11/recorder-crash",
+    "route": "/api/v1/sessions/:sid/b11/recorder-crash",
+    "files": ["frontend/js/live/b11-lab.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/permissions/report",
+    "route": "/api/v1/b11/permissions/report",
+    "files": ["frontend/js/live/b11-permission-banner.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/devices/camera/judge",
+    "route": "/api/v1/b11/devices/camera/judge",
+    "files": ["frontend/js/live/b11-prejoin-test.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/devices/microphone/judge",
+    "route": "/api/v1/b11/devices/microphone/judge",
+    "files": ["frontend/js/live/b11-prejoin-test.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b11/prejoin-test",
+    "route": "/api/v1/sessions/:sid/b11/prejoin-test",
+    "files": ["frontend/js/live/b11-prejoin-test.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b11/poll-queue/X/launch",
+    "route": "/api/v1/sessions/:sid/b11/poll-queue/:pid/launch",
+    "files": ["frontend/js/live/b11-prep.js", "frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/dashboard-resources",
+    "route": "/api/v1/b11/dashboard-resources",
+    "files": ["frontend/js/live/b11-prep.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/b11/progress",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/b11/progress",
+    "files": ["frontend/js/live/b11-replay.js", "frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/replay/speed",
+    "route": "/api/v1/b11/replay/speed",
+    "files": ["frontend/js/live/b11-replay.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings/X/b11/progress",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/b11/progress",
+    "files": ["frontend/js/live/b11-replay.js", "frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/replay/speed",
+    "route": "/api/v1/b11/replay/speed",
+    "files": ["frontend/js/live/b11-replay.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings/X/b11/caption-languages",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/b11/caption-languages",
+    "files": ["frontend/js/live/b11-replay.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b11/layout/X",
+    "route": "/api/v1/sessions/:sid/b11/layout/tiles",
+    "files": ["frontend/js/live/b11-room-bridge.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/overrun/extend",
+    "route": "/api/v1/sessions/:sid/overrun/extend",
+    "files": ["frontend/js/live/b3-017-overrun.js", "frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/pause",
+    "route": "/api/v1/sessions/:sid/pause",
+    "files": ["frontend/js/live/b3-018-break.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/focus",
+    "route": "/api/v1/sessions/:sid/b3/focus",
+    "files": ["frontend/js/live/b3-094-focus.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/watermark/mine",
+    "route": "/api/v1/b3/watermark/mine",
+    "files": ["frontend/js/live/b3-095-watermark.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/captions/line",
+    "route": "/api/v1/sessions/:sid/b3/captions/line",
+    "files": ["frontend/js/live/b3-122-captions.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/device-report",
+    "route": "/api/v1/sessions/:sid/b3/device-report",
+    "files": ["frontend/js/live/b3-125-device-report.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/clock",
+    "route": "/api/v1/b3/clock",
+    "files": ["frontend/js/live/b3-133-clock.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/clock",
+    "route": "/api/v1/b3/clock",
+    "files": ["frontend/js/live/b3-133-clock.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/catchup",
+    "route": "/api/v1/sessions/:sid/b4/catchup",
+    "files": ["frontend/js/live/b4-021-catchup.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/room-health",
+    "route": "/api/v1/sessions/:sid/b4/room-health",
+    "files": ["frontend/js/live/b4-022-room-health.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/exit-ticket/form",
+    "route": "/api/v1/sessions/:sid/b4/exit-ticket/form",
+    "files": ["frontend/js/live/b4-034-exit-ticket.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b4/exit-ticket",
+    "route": "/api/v1/sessions/:sid/b4/exit-ticket",
+    "files": ["frontend/js/live/b4-034-exit-ticket.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b5/pulse",
+    "route": "/api/v1/sessions/:sid/b5/pulse",
+    "files": ["frontend/js/live/b5-028-pulse.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b5/announcement-pending",
+    "route": "/api/v1/sessions/:sid/b5/announcement-pending",
+    "files": ["frontend/js/live/b5-086-ack.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b5/announcement-ack",
+    "route": "/api/v1/sessions/:sid/b5/announcement-ack",
+    "files": ["frontend/js/live/b5-086-ack.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b7/audio-level",
+    "route": "/api/v1/sessions/:sid/b7/audio-level",
+    "files": ["frontend/js/live/b7-058-audio-level.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b7/missed",
+    "route": "/api/v1/sessions/:sid/b7/missed",
+    "files": ["frontend/js/live/b7-060-catchup.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/b7/watched",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/b7/watched",
+    "files": ["frontend/js/live/b7-090-replay-watch.js", "frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/client/errors",
+    "route": "/api/v1/b7/client/errors",
+    "files": ["frontend/js/live/b7-101-error-reporter.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/client/transport",
+    "route": "/api/v1/b7/client/transport",
+    "files": ["frontend/js/live/b7-104-ws-transport.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/ws-ticket",
+    "route": "/api/v1/sessions/:sid/b3/ws-ticket",
+    "files": ["frontend/js/live/b7-104-ws-transport.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b7/network-type",
+    "route": "/api/v1/sessions/:sid/b7/network-type",
+    "files": ["frontend/js/live/b7-108-network-type.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/browser/shortcuts",
+    "route": "/api/v1/b8/browser/shortcuts",
+    "files": ["frontend/js/live/b8-113-shortcuts.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/browser/rtt",
+    "route": "/api/v1/b8/browser/rtt",
+    "files": ["frontend/js/live/b8-115-rtt-badge.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/browser/focus",
+    "route": "/api/v1/b8/browser/focus",
+    "files": ["frontend/js/live/b8-116-focus.js"]
+  },
+  {
+    "call": "PUT /api/v1/b8/browser/focus",
+    "route": "/api/v1/b8/browser/focus",
+    "files": ["frontend/js/live/b8-116-focus.js", "frontend/js/views/learn/comfort.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/browser/theme",
+    "route": "/api/v1/b8/browser/theme",
+    "files": ["frontend/js/live/b8-117-theme.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b8/away-config",
+    "route": "/api/v1/sessions/:sid/b8/away-config",
+    "files": ["frontend/js/live/b8-118-away.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b8/away",
+    "route": "/api/v1/sessions/:sid/b8/away",
+    "files": ["frontend/js/live/b8-118-away.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/browser/timer-thresholds",
+    "route": "/api/v1/b8/browser/timer-thresholds",
+    "files": ["frontend/js/live/b8-119-timer-announcer.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/browser/webrtc-test",
+    "route": "/api/v1/b8/browser/webrtc-test",
+    "files": ["frontend/js/live/b8-120-webrtc-test.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/browser/bandwidth",
+    "route": "/api/v1/b8/browser/bandwidth",
+    "files": ["frontend/js/live/b8-121-bandwidth.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/browser/announcer",
+    "route": "/api/v1/b8/browser/announcer",
+    "files": ["frontend/js/live/b8-122-announcer.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b9/av-sync",
+    "route": "/api/v1/sessions/:sid/b9/av-sync",
+    "files": ["frontend/js/live/b9-129-av-sync.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/agenda/X/X",
+    "route": "/api/v1/sessions/:sid/agenda/:id/start",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/agenda",
+    "route": "/api/v1/sessions/:sid/agenda",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/timer/start",
+    "route": "/api/v1/sessions/:sid/timer/start",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/timer/stop",
+    "route": "/api/v1/sessions/:sid/timer/stop",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/outcomes/X/toggle",
+    "route": "/api/v1/sessions/:sid/outcomes/:i/toggle",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/notes/private",
+    "route": "/api/v1/sessions/:sid/notes/private",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/notes/private",
+    "route": "/api/v1/sessions/:sid/notes/private",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/notes/shared",
+    "route": "/api/v1/sessions/:sid/notes/shared",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/breakouts/return",
+    "route": "/api/v1/sessions/:sid/breakouts/return",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/groups/propose",
+    "route": "/api/v1/sessions/:sid/groups/propose",
+    "files": ["frontend/js/room/agenda.js", "frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/pairs",
+    "route": "/api/v1/sessions/:sid/pairs",
+    "files": ["frontend/js/room/agenda.js", "frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/agenda",
+    "route": "/api/v1/sessions/:sid/agenda",
+    "files": ["frontend/js/room/agenda.js", "frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/outcomes",
+    "route": "/api/v1/sessions/:sid/outcomes",
+    "files": [
+      "frontend/js/room/agenda.js",
+      "frontend/js/views/class-detail.js",
+      "frontend/js/views/class-summary.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/timer",
+    "route": "/api/v1/sessions/:sid/timer",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/notes/shared",
+    "route": "/api/v1/sessions/:sid/notes/shared",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/breakouts",
+    "route": "/api/v1/sessions/:sid/breakouts",
+    "files": ["frontend/js/room/agenda.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance",
+    "route": "/api/v1/sessions/:sid/attendance",
+    "files": ["frontend/js/room/attendance-panel.js", "frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance/live",
+    "route": "/api/v1/sessions/:sid/attendance/live",
+    "files": ["frontend/js/room/attendance-panel.js", "frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/geometry/commit",
+    "route": "/api/v1/sessions/:sid/l4/geometry/commit",
+    "files": ["frontend/js/room/board/diagram.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/recognize",
+    "route": "/api/v1/sessions/:sid/l4/recognize",
+    "files": ["frontend/js/room/board/diagram.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/math/analyse",
+    "route": "/api/v1/sessions/:sid/l4/math/analyse",
+    "files": ["frontend/js/room/board/editors.js"]
+  },
+  {
+    "call": "PATCH /api/v1/sessions/X/l4/pages/X",
+    "route": "/api/v1/sessions/:sid/l4/pages/:pid",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/pages",
+    "route": "/api/v1/sessions/:sid/l4/pages",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "DELETE /api/v1/sessions/X/l4/pages/X",
+    "route": "/api/v1/sessions/:sid/l4/pages/:pid",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/pages/reorder",
+    "route": "/api/v1/sessions/:sid/l4/pages/reorder",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/history/scene",
+    "route": "/api/v1/sessions/:sid/l4/history/scene",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/history/restore",
+    "route": "/api/v1/sessions/:sid/l4/history/restore",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/history",
+    "route": "/api/v1/sessions/:sid/l4/history",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/snapshots",
+    "route": "/api/v1/sessions/:sid/l4/snapshots",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/snapshots/X/restore",
+    "route": "/api/v1/sessions/:sid/l4/snapshots/:id/restore",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/l4/library",
+    "route": "/api/v1/l4/library",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/library/X/insert",
+    "route": "/api/v1/sessions/:sid/l4/library/:id/insert",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "DELETE /api/v1/l4/library/X",
+    "route": "/api/v1/l4/library/:id",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/library",
+    "route": "/api/v1/sessions/:sid/l4/library",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/export",
+    "route": "/api/v1/sessions/:sid/l4/export",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/l4/export/allow",
+    "route": "/api/v1/sessions/:sid/l4/export/allow",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/dictation.txt",
+    "route": "/api/v1/sessions/:sid/l4/dictation.txt",
+    "files": ["frontend/js/room/board/manage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/live",
+    "route": "/api/v1/sessions/:sid/l4/live",
+    "files": ["frontend/js/room/board/misc.js", "frontend/js/room/board/select.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/assets",
+    "route": "/api/v1/sessions/:sid/l4/assets",
+    "files": ["frontend/js/room/board/misc.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/assets/X",
+    "route": "/api/v1/sessions/:sid/l4/assets/:aid",
+    "files": ["frontend/js/room/board/misc.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/board",
+    "route": "/api/v1/sessions/:sid/l4/board",
+    "files": ["frontend/js/room/board/store.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/board/ops",
+    "route": "/api/v1/sessions/:sid/l4/board/ops",
+    "files": ["frontend/js/room/board/store.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l4/board/since",
+    "route": "/api/v1/sessions/:sid/l4/board/since",
+    "files": ["frontend/js/room/board/store.js"]
+  },
+  {
+    "call": "PUT /api/v1/l4/prefs",
+    "route": "/api/v1/l4/prefs",
+    "files": ["frontend/js/room/board/studio.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/wb/goto",
+    "route": "/api/v1/sessions/:sid/wb/goto",
+    "files": ["frontend/js/room/board/studio.js"]
+  },
+  {
+    "call": "GET /api/v1/l4/clock",
+    "route": "/api/v1/l4/clock",
+    "files": ["frontend/js/room/board/studio.js"]
+  },
+  {
+    "call": "GET /api/v1/l4/prefs",
+    "route": "/api/v1/l4/prefs",
+    "files": ["frontend/js/room/board/studio.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/wb/permissions",
+    "route": "/api/v1/sessions/:sid/wb/permissions",
+    "files": ["frontend/js/room/board/teach.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/dictation",
+    "route": "/api/v1/sessions/:sid/l4/dictation",
+    "files": ["frontend/js/room/board/voice-ui.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l4/timer",
+    "route": "/api/v1/sessions/:sid/l4/timer",
+    "files": ["frontend/js/room/board/voice-ui.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/wb/clear",
+    "route": "/api/v1/sessions/:sid/wb/clear",
+    "files": ["frontend/js/room/board/voice-ui.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l3/captions/status",
+    "route": "/api/v1/sessions/:sid/l3/captions/status",
+    "files": ["frontend/js/room/caption-console.js", "frontend/js/room/captions.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/captions/start",
+    "route": "/api/v1/sessions/:sid/l3/captions/start",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/captions/stop",
+    "route": "/api/v1/sessions/:sid/l3/captions/stop",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/captions/lines",
+    "route": "/api/v1/sessions/:sid/l3/captions/lines",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l3/captions/mine",
+    "route": "/api/v1/sessions/:sid/l3/captions/mine",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/captions/fix",
+    "route": "/api/v1/sessions/:sid/l3/captions/fix",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "GET /api/v1/l3/captions/phrases",
+    "route": "/api/v1/l3/captions/phrases",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "PUT /api/v1/l3/captions/phrases",
+    "route": "/api/v1/l3/captions/phrases",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/captions/ping",
+    "route": "/api/v1/sessions/:sid/l3/captions/ping",
+    "files": ["frontend/js/room/caption-console.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/captions/recent",
+    "route": "/api/v1/sessions/:sid/b3/captions/recent",
+    "files": ["frontend/js/room/captions.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/chat/private",
+    "route": "/api/v1/sessions/:sid/chat/private",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/chat",
+    "route": "/api/v1/sessions/:sid/chat",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/chat/X/pin",
+    "route": "/api/v1/sessions/:sid/chat/:mid/pin",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/chat/X/report",
+    "route": "/api/v1/sessions/:sid/chat/:mid/report",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/chat/X/moderate",
+    "route": "/api/v1/sessions/:sid/chat/:mid/moderate",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/chat",
+    "route": "/api/v1/sessions/:sid/chat",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/roster",
+    "route": "/api/v1/sessions/:sid/roster",
+    "files": [
+      "frontend/js/room/chat.js",
+      "frontend/js/room/people.js",
+      "frontend/js/room/settings.js",
+      "frontend/js/room/stage.js",
+      "frontend/js/views/classroom.js"
+    ]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/chat/config",
+    "route": "/api/v1/sessions/:sid/chat/config",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/announce",
+    "route": "/api/v1/sessions/:sid/announce",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/chat-export",
+    "route": "/api/v1/sessions/:sid/chat-export",
+    "files": ["frontend/js/room/chat.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l3/quiz-review",
+    "route": "/api/v1/sessions/:sid/l3/quiz-review",
+    "files": ["frontend/js/room/class-quiz-review.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/hand/lower",
+    "route": "/api/v1/sessions/:sid/hand/lower",
+    "files": ["frontend/js/room/controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/hand/raise",
+    "route": "/api/v1/sessions/:sid/hand/raise",
+    "files": ["frontend/js/room/controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/reactions",
+    "route": "/api/v1/sessions/:sid/reactions",
+    "files": ["frontend/js/room/controls.js"]
+  },
+  {
+    "call": "GET /api/v1/reactions/approved",
+    "route": "/api/v1/reactions/approved",
+    "files": ["frontend/js/room/controls.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/layout/me",
+    "route": "/api/v1/sessions/:sid/layout/me",
+    "files": ["frontend/js/room/controls.js", "frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/media/mute-all",
+    "route": "/api/v1/sessions/:sid/media/mute-all",
+    "files": ["frontend/js/room/controls.js", "frontend/js/room/settings.js", "frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/questions",
+    "route": "/api/v1/sessions/:sid/questions",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/hand/X/ack",
+    "route": "/api/v1/sessions/:sid/hand/:uid/ack",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/speaking/X/grant",
+    "route": "/api/v1/sessions/:sid/speaking/:uid/grant",
+    "files": ["frontend/js/room/engage.js", "frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/questions/X/vote",
+    "route": "/api/v1/sessions/:sid/questions/:qid/vote",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/questions/X/answer",
+    "route": "/api/v1/sessions/:sid/questions/:qid/answer",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/feedback-signal",
+    "route": "/api/v1/sessions/:sid/feedback-signal",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quick-check",
+    "route": "/api/v1/sessions/:sid/quick-check",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/hand",
+    "route": "/api/v1/sessions/:sid/hand",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/questions",
+    "route": "/api/v1/sessions/:sid/questions",
+    "files": ["frontend/js/room/engage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/pace",
+    "route": "/api/v1/sessions/:sid/pace",
+    "files": ["frontend/js/room/engage.js", "frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/incidents",
+    "route": "/api/v1/sessions/:sid/incidents",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/library-links",
+    "route": "/api/v1/sessions/:sid/library-links",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/media/profile",
+    "route": "/api/v1/sessions/:sid/media/profile",
+    "files": ["frontend/js/room/help-panel.js", "frontend/js/room/stage.js", "frontend/js/room/status.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/end-checklist",
+    "route": "/api/v1/sessions/:sid/end-checklist",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/moderation",
+    "route": "/api/v1/sessions/:sid/moderation",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/incidents",
+    "route": "/api/v1/sessions/:sid/incidents",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/incidents/X/resolve",
+    "route": "/api/v1/sessions/:sid/incidents/:iid/resolve",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "DELETE /api/v1/sessions/X/library-links/X",
+    "route": "/api/v1/sessions/:sid/library-links/:id",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/library-links",
+    "route": "/api/v1/sessions/:sid/library-links",
+    "files": ["frontend/js/room/help-panel.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/X",
+    "route": "/api/v1/sessions/:sid/seats",
+    "files": ["frontend/js/room/insights.js", "frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/cold-call",
+    "route": "/api/v1/sessions/:sid/cold-call",
+    "files": ["frontend/js/room/insights.js", "frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/materials",
+    "route": "/api/v1/sessions/:sid/materials",
+    "files": ["frontend/js/room/materials.js", "frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/presentation",
+    "route": "/api/v1/sessions/:sid/presentation",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/materials/X/link",
+    "route": "/api/v1/sessions/:sid/materials/:mid/link",
+    "files": ["frontend/js/room/materials.js", "frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/presentation/open",
+    "route": "/api/v1/sessions/:sid/presentation/open",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b10/presentation/convert",
+    "route": "/api/v1/sessions/:sid/b10/presentation/convert",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/materials/X/audience",
+    "route": "/api/v1/sessions/:sid/materials/:mid/audience",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "DELETE /api/v1/sessions/X/materials/X",
+    "route": "/api/v1/sessions/:sid/materials/:mid",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/presentation/page",
+    "route": "/api/v1/sessions/:sid/presentation/page",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/presentation/close",
+    "route": "/api/v1/sessions/:sid/presentation/close",
+    "files": ["frontend/js/room/materials.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/waiting",
+    "route": "/api/v1/sessions/:sid/waiting",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/media/mute/X",
+    "route": "/api/v1/sessions/:sid/media/mute/:uid",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/speaking/X/revoke",
+    "route": "/api/v1/sessions/:sid/speaking/:uid/revoke",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/media/permissions/X",
+    "route": "/api/v1/sessions/:sid/media/permissions/:uid",
+    "files": ["frontend/js/room/people.js", "frontend/js/room/settings.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/media/featured",
+    "route": "/api/v1/sessions/:sid/media/featured",
+    "files": ["frontend/js/room/people.js", "frontend/js/room/settings.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/members/X/suspend",
+    "route": "/api/v1/sessions/:sid/members/:uid/suspend",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/members/X/remove",
+    "route": "/api/v1/sessions/:sid/members/:uid/remove",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/waiting/X/admit",
+    "route": "/api/v1/sessions/:sid/waiting/:uid/admit",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/waiting/X/reject",
+    "route": "/api/v1/sessions/:sid/waiting/:uid/reject",
+    "files": ["frontend/js/room/people.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/polls",
+    "route": "/api/v1/sessions/:sid/polls",
+    "files": ["frontend/js/room/polls.js", "frontend/js/views/results.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/polls/X/view",
+    "route": "/api/v1/sessions/:sid/polls/:pid/view",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/polls/X/results",
+    "route": "/api/v1/sessions/:sid/polls/:pid/results",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/polls/X/submit",
+    "route": "/api/v1/sessions/:sid/polls/:pid/submit",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/polls/X/open",
+    "route": "/api/v1/sessions/:sid/polls/:pid/open",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/polls/X/close",
+    "route": "/api/v1/sessions/:sid/polls/:pid/close",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/polls/X/release",
+    "route": "/api/v1/sessions/:sid/polls/:pid/release",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/polls/X/b8/results.xlsx",
+    "route": "/api/v1/sessions/:sid/polls/:pid/b8/results.xlsx",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/polls",
+    "route": "/api/v1/sessions/:sid/polls",
+    "files": ["frontend/js/room/polls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/polls-report.csv",
+    "route": "/api/v1/sessions/:sid/polls-report.csv",
+    "files": ["frontend/js/room/polls.js", "frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/quizzes",
+    "route": "/api/v1/sessions/:sid/quizzes",
+    "files": ["frontend/js/room/quiz.js", "frontend/js/tools/reports.js", "frontend/js/views/results.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quizzes",
+    "route": "/api/v1/sessions/:sid/quizzes",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/quizzes/X/results",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/results",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quizzes/X/open",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/open",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quizzes/X/close",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/close",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quizzes/X/begin",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/begin",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/quizzes/X/progress",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/progress",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/quizzes/X/submit",
+    "route": "/api/v1/sessions/:sid/quizzes/:qid/submit",
+    "files": ["frontend/js/room/quiz.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recording/notice",
+    "route": "/api/v1/sessions/:sid/recording/notice",
+    "files": ["frontend/js/room/recording.js", "frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings",
+    "route": "/api/v1/sessions/:sid/recordings",
+    "files": [
+      "frontend/js/room/recording.js",
+      "frontend/js/views/class-summary.js",
+      "frontend/js/views/learn/replay-library.js",
+      "frontend/js/views/replays.js"
+    ]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recording/start",
+    "route": "/api/v1/sessions/:sid/recording/start",
+    "files": ["frontend/js/room/recording.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/failure",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/failure",
+    "files": ["frontend/js/room/recording.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/recordings/X/chunks/X",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/chunks/:n",
+    "files": ["frontend/js/room/recording.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recording/stop",
+    "route": "/api/v1/sessions/:sid/recording/stop",
+    "files": ["frontend/js/room/recording.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/finalize",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/finalize",
+    "files": ["frontend/js/room/recording.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/link",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/link",
+    "files": ["frontend/js/room/replay-player.js", "frontend/js/views/learn/watch.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings/X/marks",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/marks",
+    "files": ["frontend/js/room/replay-player.js", "frontend/js/views/learn/watch.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/marks",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/marks",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings/X/transcript",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/transcript",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "PATCH /api/v1/sessions/X/recordings/X/captions/cues/X",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/captions/cues/:i",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/recordings/X/captions",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/captions",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/recordings/X/captions",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/captions",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/captions/review",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/captions/review",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/b10/captions/generate",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/b10/captions/generate",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/recordings/X/verify",
+    "route": "/api/v1/sessions/:sid/recordings/:rid/verify",
+    "files": ["frontend/js/room/replay-player.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/media/policy",
+    "route": "/api/v1/sessions/:sid/media/policy",
+    "files": ["frontend/js/room/settings.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/media/permissions",
+    "route": "/api/v1/sessions/:sid/media/permissions",
+    "files": ["frontend/js/room/settings.js", "frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/state/snapshot",
+    "route": "/api/v1/sessions/:sid/state/snapshot",
+    "files": ["frontend/js/room/settings.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/state/restore",
+    "route": "/api/v1/sessions/:sid/state/restore",
+    "files": ["frontend/js/room/settings.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/catalog",
+    "route": "/api/v1/b3/catalog",
+    "files": ["frontend/js/room/smart.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/signal",
+    "route": "/api/v1/sessions/:sid/signal",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/media/state",
+    "route": "/api/v1/sessions/:sid/media/state",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/screenshare/stop",
+    "route": "/api/v1/sessions/:sid/screenshare/stop",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/screenshare/start",
+    "route": "/api/v1/sessions/:sid/screenshare/start",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/media/quality",
+    "route": "/api/v1/sessions/:sid/media/quality",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/media/speaking",
+    "route": "/api/v1/sessions/:sid/media/speaking",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/b10/media/effective",
+    "route": "/api/v1/b10/media/effective",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/l3/stream/watching",
+    "route": "/api/v1/sessions/:sid/l3/stream/watching",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l3/media-plan",
+    "route": "/api/v1/sessions/:sid/l3/media-plan",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/ice-config",
+    "route": "/api/v1/sessions/:sid/ice-config",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/layout/me",
+    "route": "/api/v1/sessions/:sid/layout/me",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/screenshare",
+    "route": "/api/v1/sessions/:sid/screenshare",
+    "files": ["frontend/js/room/stage.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/l3/net-tests",
+    "route": "/api/v1/sessions/:sid/l3/net-tests",
+    "files": ["frontend/js/room/support-nets.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/exam-mode",
+    "route": "/api/v1/sessions/:sid/b3/exam-mode",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/exam-mode/off",
+    "route": "/api/v1/sessions/:sid/b3/exam-mode/off",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/exam-mode/on",
+    "route": "/api/v1/sessions/:sid/b3/exam-mode/on",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/announcements",
+    "route": "/api/v1/sessions/:sid/b3/announcements",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "DELETE /api/v1/sessions/X/b3/announcements/X",
+    "route": "/api/v1/sessions/:sid/b3/announcements/:id",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b3/announcements",
+    "route": "/api/v1/sessions/:sid/b3/announcements",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b5/slow-mode",
+    "route": "/api/v1/sessions/:sid/b5/slow-mode",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/b5/slow-mode",
+    "route": "/api/v1/sessions/:sid/b5/slow-mode",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b7/chat-timeouts",
+    "route": "/api/v1/sessions/:sid/b7/chat-timeouts",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b7/chat-timeouts/lift",
+    "route": "/api/v1/sessions/:sid/b7/chat-timeouts/lift",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/b11/poll-queue/order",
+    "route": "/api/v1/sessions/:sid/b11/poll-queue/order",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b11/poll-queue",
+    "route": "/api/v1/sessions/:sid/b11/poll-queue",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b11/poll-queue",
+    "route": "/api/v1/sessions/:sid/b11/poll-queue",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b8/breakout-groups",
+    "route": "/api/v1/sessions/:sid/b8/breakout-groups",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b8/breakout-groups",
+    "route": "/api/v1/sessions/:sid/b8/breakout-groups",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/breakout-balance",
+    "route": "/api/v1/sessions/:sid/b4/breakout-balance",
+    "files": ["frontend/js/tools/class-controls.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b11/share/policy",
+    "route": "/api/v1/sessions/:sid/b11/share/policy",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "PUT /api/v1/sessions/X/b11/share/policy",
+    "route": "/api/v1/sessions/:sid/b11/share/policy",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b11/agenda-plan",
+    "route": "/api/v1/sessions/:sid/b11/agenda-plan",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b12/lms-links",
+    "route": "/api/v1/sessions/:sid/b12/lms-links",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "DELETE /api/v1/sessions/X/b12/lms-links/X",
+    "route": "/api/v1/sessions/:sid/b12/lms-links/:id",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b12/lms-links",
+    "route": "/api/v1/sessions/:sid/b12/lms-links",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b12/lms-links/check",
+    "route": "/api/v1/sessions/:sid/b12/lms-links/check",
+    "files": ["frontend/js/tools/class-live.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/cold-call",
+    "route": "/api/v1/sessions/:sid/cold-call",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/participation-equity",
+    "route": "/api/v1/sessions/:sid/participation-equity",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/talk-time",
+    "route": "/api/v1/sessions/:sid/talk-time",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/engagement",
+    "route": "/api/v1/sessions/:sid/engagement",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/present-at-risk",
+    "route": "/api/v1/sessions/:sid/b4/present-at-risk",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/understanding",
+    "route": "/api/v1/sessions/:sid/b4/understanding",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b4/question-triage",
+    "route": "/api/v1/sessions/:sid/b4/question-triage",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/summary",
+    "route": "/api/v1/sessions/:sid/b3/summary",
+    "files": ["frontend/js/tools/class-tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/action-items",
+    "route": "/api/v1/sessions/:sid/action-items",
+    "files": ["frontend/js/tools/class-tools.js", "frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/lookup/",
+    "route": "/api/v1/b3/lookup/:kind",
+    "files": ["frontend/js/tools/kit.js"]
+  },
+  {
+    "call": "POST /api/v1/auth/mfa/enroll",
+    "route": "/api/v1/auth/mfa/enroll",
+    "files": ["frontend/js/views/account.js"]
+  },
+  {
+    "call": "POST /api/v1/auth/mfa/confirm",
+    "route": "/api/v1/auth/mfa/confirm",
+    "files": ["frontend/js/views/account.js"]
+  },
+  {
+    "call": "GET /api/v1/privacy/requests",
+    "route": "/api/v1/privacy/requests",
+    "files": ["frontend/js/views/account.js", "frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/privacy/requests",
+    "route": "/api/v1/privacy/requests",
+    "files": ["frontend/js/views/account.js"]
+  },
+  {
+    "call": "GET /api/v1/compliance/data-categories",
+    "route": "/api/v1/compliance/data-categories",
+    "files": ["frontend/js/views/account.js", "frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/access-requests",
+    "route": "/api/v1/admin/access-requests",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "GET /api/v1/attendance/corrections",
+    "route": "/api/v1/attendance/corrections",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "GET /api/v1/identity/mappings",
+    "route": "/api/v1/identity/mappings",
+    "files": ["frontend/js/views/admin/access.js", "frontend/js/views/admin/people.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/access-requests/X/approve",
+    "route": "/api/v1/admin/access-requests/:id/approve",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/access-requests/X/review",
+    "route": "/api/v1/admin/access-requests/:id/review",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/access-requests",
+    "route": "/api/v1/admin/access-requests",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "POST /api/v1/attendance/corrections/X/approve",
+    "route": "/api/v1/attendance/corrections/:id/approve",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "POST /api/v1/attendance/corrections/X/reject",
+    "route": "/api/v1/attendance/corrections/:id/reject",
+    "files": ["frontend/js/views/admin/access.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/automations",
+    "route": "/api/v1/b3/automations",
+    "files": ["frontend/js/views/admin/automations.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/automations/X/toggle",
+    "route": "/api/v1/b3/automations/:id/toggle",
+    "files": ["frontend/js/views/admin/automations.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/automations/X/run",
+    "route": "/api/v1/b3/automations/:id/run",
+    "files": ["frontend/js/views/admin/automations.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/auto/X/status",
+    "route": "/api/v1/b3/auto/readiness/:sessionId",
+    "files": ["frontend/js/views/admin/automations.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/auto/X/config",
+    "route": "/api/v1/b3/auto/pre-class-readiness/config",
+    "files": ["frontend/js/views/admin/automations.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/cap/media-architecture",
+    "route": "/api/v1/b9/cap/media-architecture",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "PUT /api/v1/b9/cap/media/settings",
+    "route": "/api/v1/b9/cap/media/settings",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/media/test",
+    "route": "/api/v1/b9/cap/media/test",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/media/turn/plan",
+    "route": "/api/v1/b10/media/turn/plan",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/media/turn/apply",
+    "route": "/api/v1/b10/media/turn/apply",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/release",
+    "route": "/api/v1/b9/cap/release",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/arch/audit-service/mode",
+    "route": "/api/v1/b12/arch/audit-service/mode",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/findings/close",
+    "route": "/api/v1/b9/cap/findings/close",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/findings",
+    "route": "/api/v1/b9/cap/findings",
+    "files": ["frontend/js/views/admin/capacity.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/legal-holds",
+    "route": "/api/v1/admin/legal-holds",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "GET /api/v1/compliance/processors",
+    "route": "/api/v1/compliance/processors",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/privacy/requests/X/export",
+    "route": "/api/v1/admin/privacy/requests/:id/export",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/privacy/requests/X/decide",
+    "route": "/api/v1/admin/privacy/requests/:id/decide",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/legal-holds/X/release",
+    "route": "/api/v1/admin/legal-holds/:id/release",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/legal-holds",
+    "route": "/api/v1/admin/legal-holds",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/retention/run",
+    "route": "/api/v1/admin/retention/run",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/privacy-incidents",
+    "route": "/api/v1/admin/privacy-incidents",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/compliance/cross-border",
+    "route": "/api/v1/admin/compliance/cross-border",
+    "files": ["frontend/js/views/admin/compliance.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/config",
+    "route": "/api/v1/admin/config",
+    "files": ["frontend/js/views/admin/config.js"]
+  },
+  {
+    "call": "PUT /api/v1/admin/config",
+    "route": "/api/v1/admin/config",
+    "files": ["frontend/js/views/admin/config.js"]
+  },
+  {
+    "call": "GET /api/v1/b12/lms/config",
+    "route": "/api/v1/b12/lms/config",
+    "files": ["frontend/js/views/admin/connections.js"]
+  },
+  {
+    "call": "PUT /api/v1/b12/lms/config",
+    "route": "/api/v1/b12/lms/config",
+    "files": ["frontend/js/views/admin/connections.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/proof/readiness/review",
+    "route": "/api/v1/b9/proof/readiness/review",
+    "files": ["frontend/js/views/admin/evidence.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/drill/media-crash/start",
+    "route": "/api/v1/b11/drill/media-crash/start",
+    "files": ["frontend/js/views/admin/evidence.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/comms/segment",
+    "route": "/api/v1/b8/comms/segment",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/segment/send",
+    "route": "/api/v1/b8/comms/segment/send",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/prep-digest/send",
+    "route": "/api/v1/b8/comms/prep-digest/send",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/weekly-summary/send",
+    "route": "/api/v1/b8/comms/weekly-summary/send",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/plain-language",
+    "route": "/api/v1/b8/comms/plain-language",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/bounces/lift",
+    "route": "/api/v1/b8/comms/bounces/lift",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/bounces",
+    "route": "/api/v1/b8/comms/bounces",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/comms/send-time",
+    "route": "/api/v1/b8/comms/send-time",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/comms/language/render",
+    "route": "/api/v1/b8/comms/language/render",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "PUT /api/v1/b12/channels/config",
+    "route": "/api/v1/b12/channels/config",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/channels/me/verify",
+    "route": "/api/v1/b12/channels/me/verify",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "PUT /api/v1/b12/channels/me",
+    "route": "/api/v1/b12/channels/me",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "DELETE /api/v1/b12/channels/me",
+    "route": "/api/v1/b12/channels/me",
+    "files": ["frontend/js/views/admin/messaging.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/backups",
+    "route": "/api/v1/admin/backups",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/failed-jobs",
+    "route": "/api/v1/admin/failed-jobs",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/integration/conflicts",
+    "route": "/api/v1/admin/integration/conflicts",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/schema",
+    "route": "/api/v1/admin/schema",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/evidence-custody",
+    "route": "/api/v1/admin/evidence-custody",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/backup",
+    "route": "/api/v1/admin/backup",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/backup/verify",
+    "route": "/api/v1/admin/backup/verify",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/jobs/X/retry",
+    "route": "/api/v1/admin/jobs/:id/retry",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/integration/reconcile",
+    "route": "/api/v1/admin/integration/reconcile",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "POST /api/v1/admin/evidence/X",
+    "route": "/api/v1/admin/evidence/:sid",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/integration/key",
+    "route": "/api/v1/admin/integration/key",
+    "files": ["frontend/js/views/admin/operations.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/metrics",
+    "route": "/api/v1/admin/metrics",
+    "files": ["frontend/js/views/admin/overview.js", "frontend/js/views/home.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/slo",
+    "route": "/api/v1/admin/slo",
+    "files": ["frontend/js/views/admin/overview.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/alerts",
+    "route": "/api/v1/admin/alerts",
+    "files": ["frontend/js/views/admin/overview.js", "frontend/js/views/home.js"]
+  },
+  {
+    "call": "GET /api/v1/admin/integration/health",
+    "route": "/api/v1/admin/integration/health",
+    "files": ["frontend/js/views/admin/overview.js"]
+  },
+  {
+    "call": "GET /api/v1/ready",
+    "route": "/api/v1/ready",
+    "files": ["frontend/js/views/admin/overview.js"]
+  },
+  {
+    "call": "GET /api/v1/cohorts",
+    "route": "/api/v1/cohorts",
+    "files": [
+      "frontend/js/views/admin/people.js",
+      "frontend/js/views/class-create.js",
+      "frontend/js/views/reports.js"
+    ]
+  },
+  {
+    "call": "POST /api/v1/identity/X/deactivate",
+    "route": "/api/v1/identity/:uid/deactivate",
+    "files": ["frontend/js/views/admin/people.js"]
+  },
+  {
+    "call": "PUT /api/v1/admin/notification-templates/X",
+    "route": "/api/v1/admin/notification-templates/:type",
+    "files": ["frontend/js/views/admin/people.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/portal/breaker/reset",
+    "route": "/api/v1/b7/portal/breaker/reset",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/portal/contract-suite",
+    "route": "/api/v1/b11/portal/contract-suite",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/portal/live-verify",
+    "route": "/api/v1/b11/portal/live-verify",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/portal/events/ping",
+    "route": "/api/v1/b11/portal/events/ping",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/sso/provider",
+    "route": "/api/v1/b6/sso/provider",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/portal/jwks/refresh",
+    "route": "/api/v1/b7/portal/jwks/refresh",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/sso/verify",
+    "route": "/api/v1/b6/sso/verify",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/sso/mapping",
+    "route": "/api/v1/b6/sso/mapping",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/sso/mapping/dry-run",
+    "route": "/api/v1/b6/sso/mapping/dry-run",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/portal/eligibility",
+    "route": "/api/v1/b11/portal/eligibility",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/portal/cohort-remap",
+    "route": "/api/v1/b7/portal/cohort-remap",
+    "files": ["frontend/js/views/admin/portal-link.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/privacy/erase",
+    "route": "/api/v1/b6/privacy/erase",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/governance/footprint",
+    "route": "/api/v1/b5/governance/footprint",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/legal-basis",
+    "route": "/api/v1/b12/legal-basis",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/legal-basis/X/reject",
+    "route": "/api/v1/b12/legal-basis/:id/reject",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/transfers",
+    "route": "/api/v1/b12/transfers",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/privacy/monitoring-gate",
+    "route": "/api/v1/b6/privacy/monitoring-gate",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "DELETE /api/v1/b6/privacy/monitoring-gate",
+    "route": "/api/v1/b6/privacy/monitoring-gate",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "PUT /api/v1/b11/privacy/consent-mode",
+    "route": "/api/v1/b11/privacy/consent-mode",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/privacy/region-table",
+    "route": "/api/v1/b11/privacy/region-table",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/retention/propose",
+    "route": "/api/v1/b12/retention/propose",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b12/retention/X/approve",
+    "route": "/api/v1/b12/retention/:id/approve",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/admin/ledger-retention",
+    "route": "/api/v1/b6/admin/ledger-retention",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/admin/ledger-retention/segment",
+    "route": "/api/v1/b6/admin/ledger-retention/segment",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/privacy/retention-proposals",
+    "route": "/api/v1/b6/privacy/retention-proposals",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/privacy/retention-proposals/X/decide",
+    "route": "/api/v1/b6/privacy/retention-proposals/:id/decide",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "GET /api/v1/b6/docs/storage-estimate",
+    "route": "/api/v1/b6/docs/storage-estimate",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/storage/orphans/quarantine",
+    "route": "/api/v1/b6/storage/orphans/quarantine",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/storage/archive",
+    "route": "/api/v1/b6/storage/archive",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/storage/restore",
+    "route": "/api/v1/b6/storage/restore",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/admin/exports/X/approve",
+    "route": "/api/v1/b6/admin/exports/:id/approve",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/admin/exports",
+    "route": "/api/v1/b6/admin/exports",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/admin/maintenance",
+    "route": "/api/v1/b6/admin/maintenance",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "DELETE /api/v1/b6/admin/maintenance",
+    "route": "/api/v1/b6/admin/maintenance",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/admin/endpoints",
+    "route": "/api/v1/b6/admin/endpoints",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "GET /api/v1/b11/privacy/breach-package/",
+    "route": "/api/v1/b11/privacy/breach-package/:iid",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b11/privacy/breach-package/X/send",
+    "route": "/api/v1/b11/privacy/breach-package/:iid/send",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "GET /api/v1/b6/docs/traceability",
+    "route": "/api/v1/b6/docs/traceability",
+    "files": ["frontend/js/views/admin/privacy-data.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/secure/lockouts/unlock",
+    "route": "/api/v1/b8/secure/lockouts/unlock",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/secure/inactive-admins/deactivate",
+    "route": "/api/v1/b8/secure/inactive-admins/deactivate",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/secure/privilege-diff/propose",
+    "route": "/api/v1/b8/secure/privilege-diff/propose",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/secure/privilege-diff/approve",
+    "route": "/api/v1/b8/secure/privilege-diff/approve",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/security/webhook",
+    "route": "/api/v1/b6/security/webhook",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b6/security/webhook/test",
+    "route": "/api/v1/b6/security/webhook/test",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/tls-proxy",
+    "route": "/api/v1/b10/sec/tls-proxy",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/ntp/check",
+    "route": "/api/v1/b10/sec/ntp/check",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/keys",
+    "route": "/api/v1/b9/cap/keys",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b9/cap/keys/revoke",
+    "route": "/api/v1/b9/cap/keys/revoke",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/append-only/lock",
+    "route": "/api/v1/b10/sec/append-only/lock",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/append-only/unlock",
+    "route": "/api/v1/b10/sec/append-only/unlock",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/offsite/run",
+    "route": "/api/v1/b10/sec/offsite/run",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b10/sec/dr-drill",
+    "route": "/api/v1/b10/sec/dr-drill",
+    "files": ["frontend/js/views/admin/security-watch.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/ops/self-test",
+    "route": "/api/v1/b8/ops/self-test",
+    "files": ["frontend/js/views/admin/system-health.js"]
+  },
+  {
+    "call": "PUT /api/v1/b6/resilience/degraded",
+    "route": "/api/v1/b6/resilience/degraded",
+    "files": ["frontend/js/views/admin/system-health.js"]
+  },
+  {
+    "call": "GET /api/v1/b7/ops/logs",
+    "route": "/api/v1/b7/ops/logs",
+    "files": ["frontend/js/views/admin/system-health.js"]
+  },
+  {
+    "call": "POST /api/v1/b7/ops/config-history/rollback",
+    "route": "/api/v1/b7/ops/config-history/rollback",
+    "files": ["frontend/js/views/admin/system-health.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/sched/holidays",
+    "route": "/api/v1/b3/sched/holidays",
+    "files": ["frontend/js/views/admin/timetable-rules.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/auto/holiday-calendar/config",
+    "route": "/api/v1/b3/auto/holiday-calendar/config",
+    "files": ["frontend/js/views/admin/timetable-rules.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/sched/holidays/extra/remove",
+    "route": "/api/v1/b3/sched/holidays/extra/remove",
+    "files": ["frontend/js/views/admin/timetable-rules.js", "frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/sched/holidays/extra",
+    "route": "/api/v1/b3/sched/holidays/extra",
+    "files": ["frontend/js/views/admin/timetable-rules.js", "frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/sched/assessment-weeks",
+    "route": "/api/v1/b8/sched/assessment-weeks",
+    "files": ["frontend/js/views/admin/timetable-rules.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/sched/assessment-weeks",
+    "route": "/api/v1/b8/sched/assessment-weeks",
+    "files": ["frontend/js/views/admin/timetable-rules.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/sched/holiday-shifts/apply",
+    "route": "/api/v1/b8/sched/holiday-shifts/apply",
+    "files": ["frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "GET /api/v1/b8/sched/series-shift/preview",
+    "route": "/api/v1/b8/sched/series-shift/preview",
+    "files": ["frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "POST /api/v1/b8/sched/series-shift/apply",
+    "route": "/api/v1/b8/sched/series-shift/apply",
+    "files": ["frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/sched/term",
+    "route": "/api/v1/b3/sched/term",
+    "files": ["frontend/js/views/admin/timetable.js"]
+  },
+  {
+    "call": "GET /api/v1/attendance/me",
+    "route": "/api/v1/attendance/me",
+    "files": ["frontend/js/views/attendance.js", "frontend/js/views/home.js", "frontend/js/views/results.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/dispute",
+    "route": "/api/v1/sessions/:sid/attendance/dispute",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/dashboard/attendance-review",
+    "route": "/api/v1/dashboard/attendance-review",
+    "files": ["frontend/js/views/attendance.js", "frontend/js/views/home.js"]
+  },
+  {
+    "call": "GET /api/v1/dashboard/trainer",
+    "route": "/api/v1/dashboard/trainer",
+    "files": ["frontend/js/views/attendance.js", "frontend/js/views/home.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance/flags",
+    "route": "/api/v1/sessions/:sid/attendance/flags",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance/disputes",
+    "route": "/api/v1/sessions/:sid/attendance/disputes",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b12/corrections",
+    "route": "/api/v1/sessions/:sid/b12/corrections",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/X/correction",
+    "route": "/api/v1/sessions/:sid/attendance/:uid/correction",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/X/manual",
+    "route": "/api/v1/sessions/:sid/attendance/:uid/manual",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance/timeline/X",
+    "route": "/api/v1/sessions/:sid/attendance/timeline/:uid",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/approve",
+    "route": "/api/v1/sessions/:sid/attendance/approve",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance.csv",
+    "route": "/api/v1/sessions/:sid/attendance.csv",
+    "files": ["frontend/js/views/attendance.js", "frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/disputes/X/decide",
+    "route": "/api/v1/sessions/:sid/attendance/disputes/:did/decide",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/b12/corrections/X/withdraw",
+    "route": "/api/v1/sessions/:sid/b12/corrections/:id/withdraw",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/attendance/tech-excusals",
+    "route": "/api/v1/sessions/:sid/attendance/tech-excusals",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/attendance/tech-excusals/submit",
+    "route": "/api/v1/sessions/:sid/attendance/tech-excusals/submit",
+    "files": ["frontend/js/views/attendance.js"]
+  },
+  {
+    "call": "GET /api/v1/audit/status",
+    "route": "/api/v1/audit/status",
+    "files": ["frontend/js/views/audit.js", "frontend/js/views/home.js"]
+  },
+  {
+    "call": "GET /api/v1/audit/events",
+    "route": "/api/v1/audit/events",
+    "files": ["frontend/js/views/audit.js"]
+  },
+  {
+    "call": "GET /api/v1/audit/verify",
+    "route": "/api/v1/audit/verify",
+    "files": ["frontend/js/views/audit.js"]
+  },
+  {
+    "call": "POST /api/v1/audit/checkpoint",
+    "route": "/api/v1/audit/checkpoint",
+    "files": ["frontend/js/views/audit.js"]
+  },
+  {
+    "call": "POST /api/v1/audit/keys/rotate",
+    "route": "/api/v1/audit/keys/rotate",
+    "files": ["frontend/js/views/audit.js"]
+  },
+  {
+    "call": "GET /api/v1/l3/large-class/options",
+    "route": "/api/v1/l3/large-class/options",
+    "files": ["frontend/js/views/class-create.js"]
+  },
+  {
+    "call": "POST /api/v1/classes/X/recurrence",
+    "route": "/api/v1/classes/:cid/recurrence",
+    "files": ["frontend/js/views/class-create.js", "frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/classes",
+    "route": "/api/v1/classes",
+    "files": ["frontend/js/views/class-create.js"]
+  },
+  {
+    "call": "POST /api/v1/classes/X/timetable-link",
+    "route": "/api/v1/classes/:cid/timetable-link",
+    "files": ["frontend/js/views/class-create.js", "frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/classes/instant",
+    "route": "/api/v1/classes/instant",
+    "files": ["frontend/js/views/class-create.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/access",
+    "route": "/api/v1/sessions/:sid/access",
+    "files": ["frontend/js/views/class-detail.js", "frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/seats",
+    "route": "/api/v1/sessions/:sid/seats",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/schedule-history",
+    "route": "/api/v1/sessions/:sid/schedule-history",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/reschedule",
+    "route": "/api/v1/sessions/:sid/reschedule",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/cancel",
+    "route": "/api/v1/sessions/:sid/cancel",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "PATCH /api/v1/classes/X",
+    "route": "/api/v1/classes/:cid",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/lookup/trainers",
+    "route": "/api/v1/b3/lookup/:kind",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "PUT /api/v1/classes/X/staff",
+    "route": "/api/v1/classes/:cid/staff",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/substitute",
+    "route": "/api/v1/sessions/:sid/substitute",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/lookup/students",
+    "route": "/api/v1/b3/lookup/:kind",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/invites",
+    "route": "/api/v1/sessions/:sid/invites",
+    "files": ["frontend/js/views/class-detail.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/summary",
+    "route": "/api/v1/sessions/:sid/summary",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/glossary",
+    "route": "/api/v1/sessions/:sid/glossary",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/feedback/summary",
+    "route": "/api/v1/sessions/:sid/feedback/summary",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b8/recap",
+    "route": "/api/v1/sessions/:sid/b8/recap",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/report.pdf",
+    "route": "/api/v1/sessions/:sid/b3/report.pdf",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b3/roll-sheet",
+    "route": "/api/v1/sessions/:sid/b3/roll-sheet",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b7/minutes.docx",
+    "route": "/api/v1/sessions/:sid/b7/minutes.docx",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/b7/evidence.zip",
+    "route": "/api/v1/sessions/:sid/b7/evidence.zip",
+    "files": ["frontend/js/views/class-summary.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/join",
+    "route": "/api/v1/sessions/:sid/join",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/waitlist/join",
+    "route": "/api/v1/sessions/:sid/waitlist/join",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/waitlist/me",
+    "route": "/api/v1/sessions/:sid/waitlist/me",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/waitlist/leave",
+    "route": "/api/v1/sessions/:sid/waitlist/leave",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/leave",
+    "route": "/api/v1/sessions/:sid/leave",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/X",
+    "route": "/api/v1/sessions/:sid/reconnect",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/reconnect",
+    "route": "/api/v1/sessions/:sid/reconnect",
+    "files": ["frontend/js/views/classroom.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/feedback",
+    "route": "/api/v1/sessions/:sid/feedback",
+    "files": ["frontend/js/views/feedback.js"]
+  },
+  {
+    "call": "POST /api/v1/sessions/X/invites/redeem",
+    "route": "/api/v1/sessions/:sid/invites/redeem",
+    "files": ["frontend/js/views/join.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/achievements",
+    "route": "/api/v1/learner/achievements",
+    "files": ["frontend/js/views/learn/achievements.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/progress",
+    "route": "/api/v1/learner/progress",
+    "files": ["frontend/js/views/learn/achievements.js", "frontend/js/views/learn/progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/engagement/leaderboard",
+    "route": "/api/v1/b3/engagement/leaderboard",
+    "files": ["frontend/js/views/learn/achievements.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/engagement/leaderboard/optin",
+    "route": "/api/v1/b3/engagement/leaderboard/optin",
+    "files": ["frontend/js/views/learn/achievements.js"]
+  },
+  {
+    "call": "PUT /api/v1/b8/browser/theme",
+    "route": "/api/v1/b8/browser/theme",
+    "files": ["frontend/js/views/learn/comfort.js"]
+  },
+  {
+    "call": "PUT /api/v1/b8/browser/announcer",
+    "route": "/api/v1/b8/browser/announcer",
+    "files": ["frontend/js/views/learn/comfort.js"]
+  },
+  {
+    "call": "PUT /api/v1/b8/browser/timer-thresholds",
+    "route": "/api/v1/b8/browser/timer-thresholds",
+    "files": ["frontend/js/views/learn/comfort.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/net/ping",
+    "route": "/api/v1/learner/net/ping",
+    "files": ["frontend/js/views/learn/connection.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/net/download",
+    "route": "/api/v1/learner/net/download",
+    "files": ["frontend/js/views/learn/connection.js"]
+  },
+  {
+    "call": "POST /api/v1/learner/net/upload",
+    "route": "/api/v1/learner/net/upload",
+    "files": ["frontend/js/views/learn/connection.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/net/ice",
+    "route": "/api/v1/learner/net/ice",
+    "files": ["frontend/js/views/learn/connection.js"]
+  },
+  {
+    "call": "POST /api/v1/learner/net/report",
+    "route": "/api/v1/learner/net/report",
+    "files": ["frontend/js/views/learn/connection.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/quizzes",
+    "route": "/api/v1/learner/quizzes",
+    "files": ["frontend/js/views/learn/find.js", "frontend/js/views/learn/quiz-centre.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/dates",
+    "route": "/api/v1/learner/dates",
+    "files": [
+      "frontend/js/views/learn/hub.js",
+      "frontend/js/views/learn/key-dates.js",
+      "frontend/js/views/learn/revision.js"
+    ]
+  },
+  {
+    "call": "GET /api/v1/learner/hub",
+    "route": "/api/v1/learner/hub",
+    "files": ["frontend/js/views/learn/hub.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/dates/X",
+    "route": "/api/v1/learner/dates/:id",
+    "files": ["frontend/js/views/learn/key-dates.js"]
+  },
+  {
+    "call": "POST /api/v1/learner/dates",
+    "route": "/api/v1/learner/dates",
+    "files": ["frontend/js/views/learn/key-dates.js"]
+  },
+  {
+    "call": "DELETE /api/v1/learner/dates/X",
+    "route": "/api/v1/learner/dates/:id",
+    "files": ["frontend/js/views/learn/key-dates.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/notes-export",
+    "route": "/api/v1/learner/notes-export",
+    "files": ["frontend/js/views/learn/my-data.js", "frontend/js/views/learn/notes.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/notes/X",
+    "route": "/api/v1/learner/notes/:sid",
+    "files": [
+      "frontend/js/views/learn/my-data.js",
+      "frontend/js/views/learn/note-editor.js",
+      "frontend/js/views/learn/watch.js",
+      "frontend/js/room/learner-notes.js"
+    ]
+  },
+  {
+    "call": "PUT /api/v1/learner/goals",
+    "route": "/api/v1/learner/goals",
+    "files": [
+      "frontend/js/views/learn/my-data.js",
+      "frontend/js/views/learn/study-timer.js",
+      "frontend/js/views/learn/week.js"
+    ]
+  },
+  {
+    "call": "DELETE /api/v1/learner/notes/X",
+    "route": "/api/v1/learner/notes/:sid",
+    "files": ["frontend/js/views/learn/my-data.js", "frontend/js/views/learn/note-editor.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/next-class",
+    "route": "/api/v1/b5/student/next-class",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/week-hours",
+    "route": "/api/v1/b5/student/week-hours",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/week-ahead",
+    "route": "/api/v1/b9/me/week-ahead",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/reach-target",
+    "route": "/api/v1/b9/me/reach-target",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/target",
+    "route": "/api/v1/b5/student/target",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/streaks",
+    "route": "/api/v1/b5/student/streaks",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/punctuality",
+    "route": "/api/v1/b5/student/punctuality",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/lateness-profile",
+    "route": "/api/v1/b9/me/lateness-profile",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/attendance-by-unit",
+    "route": "/api/v1/b9/me/attendance-by-unit",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/catch-up",
+    "route": "/api/v1/b9/me/catch-up",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/weak-questions",
+    "route": "/api/v1/b9/me/weak-questions",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/engagement",
+    "route": "/api/v1/b5/student/engagement",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/feedback-vs-class",
+    "route": "/api/v1/b9/me/feedback-vs-class",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/feedback-owed",
+    "route": "/api/v1/b5/student/feedback-owed",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/replay-log",
+    "route": "/api/v1/b5/student/replay-log",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/requests",
+    "route": "/api/v1/b5/student/requests",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b5/student/connection-coach",
+    "route": "/api/v1/b5/student/connection-coach",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/b9/me/notification-digest",
+    "route": "/api/v1/b9/me/notification-digest",
+    "files": ["frontend/js/views/learn/my-progress.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/push",
+    "route": "/api/v1/learner/push",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/push",
+    "route": "/api/v1/learner/push",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/week-email",
+    "route": "/api/v1/learner/week-email",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/week-email",
+    "route": "/api/v1/learner/week-email",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/net/share",
+    "route": "/api/v1/learner/net/share",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "PUT /api/v1/learner/net/share",
+    "route": "/api/v1/learner/net/share",
+    "files": ["frontend/js/views/learn/phone-alerts.js"]
+  },
+  {
+    "call": "GET /api/v1/b4/support/review/due",
+    "route": "/api/v1/b4/support/review/due",
+    "files": ["frontend/js/views/learn/practice.js"]
+  },
+  {
+    "call": "GET /api/v1/b4/support/retest-set",
+    "route": "/api/v1/b4/support/retest-set",
+    "files": ["frontend/js/views/learn/practice.js"]
+  },
+  {
+    "call": "POST /api/v1/b4/support/review/grade",
+    "route": "/api/v1/b4/support/review/grade",
+    "files": ["frontend/js/views/learn/practice.js"]
+  },
+  {
+    "call": "GET /api/v1/b4/support/weak-outcomes",
+    "route": "/api/v1/b4/support/weak-outcomes",
+    "files": ["frontend/js/views/learn/practice.js"]
+  },
+  {
+    "call": "GET /api/v1/b4/support/catch-up",
+    "route": "/api/v1/b4/support/catch-up",
+    "files": ["frontend/js/views/learn/practice.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/i18n/me",
+    "route": "/api/v1/b3/i18n/me",
+    "files": ["frontend/js/views/learn/preferences.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/quiet-hours",
+    "route": "/api/v1/b3/quiet-hours",
+    "files": ["frontend/js/views/learn/preferences.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/digest",
+    "route": "/api/v1/b3/digest",
+    "files": ["frontend/js/views/learn/preferences.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/quiet-hours",
+    "route": "/api/v1/b3/quiet-hours",
+    "files": ["frontend/js/views/learn/preferences.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/digest",
+    "route": "/api/v1/b3/digest",
+    "files": ["frontend/js/views/learn/preferences.js"]
+  },
+  {
+    "call": "POST /api/v1/b3/certificate",
+    "route": "/api/v1/b3/certificate",
+    "files": ["frontend/js/views/learn/progress.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/quizzes/X/review",
+    "route": "/api/v1/learner/quizzes/:qid/review",
+    "files": ["frontend/js/views/learn/quiz-review.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/sessions/X/transcript",
+    "route": "/api/v1/learner/sessions/:sid/transcript",
+    "files": ["frontend/js/views/learn/watch.js"]
+  },
+  {
+    "call": "GET /api/v1/learner/week",
+    "route": "/api/v1/learner/week",
+    "files": ["frontend/js/views/learn/week.js"]
+  },
+  {
+    "call": "GET /api/v1/auth/oidc/config",
+    "route": "/api/v1/auth/oidc/config",
+    "files": ["frontend/js/views/login.js"]
+  },
+  {
+    "call": "POST /api/v1/auth/login",
+    "route": "/api/v1/auth/login",
+    "files": ["frontend/js/views/login.js"]
+  },
+  {
+    "call": "PUT /api/v1/notifications/preferences",
+    "route": "/api/v1/notifications/preferences",
+    "files": ["frontend/js/views/notifications.js"]
+  },
+  {
+    "call": "GET /api/v1/dashboard/X",
+    "route": "/api/v1/dashboard/upcoming",
+    "files": ["frontend/js/views/replays.js", "frontend/js/views/schedule.js"]
+  },
+  {
+    "call": "GET /api/v1/reports/sessions.csv",
+    "route": "/api/v1/reports/sessions.csv",
+    "files": ["frontend/js/views/reports.js"]
+  },
+  {
+    "call": "GET /api/v1/reports/analytics",
+    "route": "/api/v1/reports/analytics",
+    "files": ["frontend/js/views/reports.js"]
+  },
+  {
+    "call": "GET /api/v1/reports/sessions",
+    "route": "/api/v1/reports/sessions",
+    "files": ["frontend/js/views/reports.js"]
+  },
+  {
+    "call": "GET /api/v1/reports/recordings",
+    "route": "/api/v1/reports/recordings",
+    "files": ["frontend/js/views/reports.js"]
+  },
+  {
+    "call": "GET /api/v1/dashboard/upcoming",
+    "route": "/api/v1/dashboard/upcoming",
+    "files": ["frontend/js/views/schedule.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/attendance/dropout-risk",
+    "route": "/api/v1/b3/attendance/dropout-risk",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/attendance/eligibility",
+    "route": "/api/v1/b3/attendance/eligibility",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "PUT /api/v1/b3/attendance/eligibility/config",
+    "route": "/api/v1/b3/attendance/eligibility/config",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/reports/cohort-card",
+    "route": "/api/v1/b3/reports/cohort-card",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/reports/trainer-scorecard",
+    "route": "/api/v1/b3/reports/trainer-scorecard",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/sched/free-slots",
+    "route": "/api/v1/b3/sched/free-slots",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/b3/sched/makeup",
+    "route": "/api/v1/b3/sched/makeup",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/assess/distribution",
+    "route": "/api/v1/sessions/:sid/assess/distribution",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X/assess/items",
+    "route": "/api/v1/sessions/:sid/assess/items",
+    "files": ["frontend/js/views/tools.js"]
+  },
+  {
+    "call": "GET /api/v1/sessions/X",
+    "route": "/api/v1/sessions/:sid",
+    "files": ["frontend/js/views/class-detail.js", "frontend/js/views/classroom.js"]
+  }
+]

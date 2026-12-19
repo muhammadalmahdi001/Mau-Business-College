@@ -1,0 +1,178 @@
+# Frontend feature list for batch L1. One tuple per feature:
+#   (area, feature, what it does, files, status, verified, note)
+# status:   B built | P partly built | U not built | K built but cannot be tested in this environment
+# verified: 'Browser-tested' (real Chromium against the real backend) | 'Static check' (syntax + route wiring only) | 'Cannot test here'
+BT, ST, CT = 'Browser-tested', 'Static check', 'Cannot test here'
+
+F = []
+def add(area, rows):
+    for r in rows:
+        F.append((area,) + r)
+
+add('Design system', [
+ ('Brand tokens', 'Workshop green, tape amber, graphite, sawdust mint, bench canvas and the four status colours as CSS variables, taken from the Portfolio of Evidence references.', 'css/tokens.css', 'B', BT, 'Colours checked against the supplied palette on screenshots.'),
+ ('Typography', 'Fraunces for big moments, Figtree for everything else, tabular figures, the 36/28/22/16/14 scale. Fonts are self-hosted, no external requests.', 'css/tokens.css, css/base.css, fonts/', 'B', BT, ''),
+ ('Dark theme', 'Same hues lightened; follows the device or is chosen by the person.', 'css/tokens.css, core/state.js', 'B', BT, 'Seen on screenshots (mobile, Swahili).'),
+ ('Larger text mode', 'One switch raises body and small text sizes everywhere.', 'css/tokens.css, layout/shell.js', 'B', ST, 'Switch works; not visually reviewed on every page.'),
+ ('Amber focus ring', '3 px amber-edged ring on every focusable element, keyboard only.', 'css/base.css', 'B', ST, 'Rule is global; not checked with a physical keyboard pass.'),
+ ('Button system', 'Primary, secondary, tertiary, destructive filled and outlined, icon, split, loading, disabled, 44 px minimum, verb + object labels.', 'ui/button.js, ui/menu.js, css/components.css', 'B', BT, 'Used by every flow in the browser tests.'),
+ ('Status chips', 'Icon, word and colour for every status; colour is never the only signal.', 'ui/chip.js, core/format.js', 'B', BT, ''),
+ ('Progress bars and meter', 'Accessible progress bars with value, label and detail line; microphone level meter.', 'ui/progress.js', 'B', BT, ''),
+ ('Form fields with error voice', 'Label above, hint below, error in words with an icon, first bad field focused.', 'ui/field.js', 'B', BT, 'Exercised by the class wizard, dialogs and login.'),
+ ('Segmented controls and choice cards', 'Pressed-state toggles and large choice cards for waiting room, presets and recording policy.', 'ui/field.js', 'B', BT, ''),
+ ('Sortable data table', 'Sort by column, plain-word empty state, row actions, caption for screen readers.', 'ui/table.js', 'B', BT, ''),
+ ('Tabs', 'Roving focus, arrow keys, Home/End, count badges.', 'ui/tabs.js', 'B', BT, ''),
+ ('Dialogs', 'Focus trap, Escape, focus restored; confirm, form and message dialogs replace browser pop-ups.', 'ui/modal.js', 'B', BT, ''),
+ ('Drawer, menus, split button', 'Slide-in drawer, keyboard menu, split button.', 'ui/drawer.js, ui/menu.js', 'B', BT, ''),
+ ('Toasts and live region', 'Messages that are also spoken to screen readers; errors announced assertively.', 'ui/toast.js, core/dom.js', 'B', BT, 'Announcement text not checked with a real screen reader.'),
+ ('Banners, empty and loading states', 'Four banner tones, empty states with a next step, skeleton loaders, retry box.', 'ui/banner.js, ui/empty.js', 'B', BT, ''),
+ ('Charts', 'Bar chart, sparkline, donut, legend and horizontal bars, drawn as SVG with text alternatives.', 'ui/charts.js', 'B', BT, ''),
+ ('Icon set', 'About 90 outline icons as path data, inheriting text colour.', 'core/icons.js', 'B', BT, ''),
+ ('Style guide page', 'Every component in every state, in the brand, at #/styleguide.', 'views/styleguide.js', 'B', BT, ''),
+ ('Responsive layout', 'Sidebar becomes a slide-in menu on narrow screens; room panel stacks under the stage.', 'css/layout.css, css/room.css', 'B', BT, 'Checked at 390 px wide and 1360 px wide.'),
+ ('Reduced motion', 'Animations and transitions switched off when the device asks.', 'css/base.css', 'K', CT, 'Rule written; the headless run did not emulate the preference.'),
+ ('Print styles', 'Clean printing of summaries, rosters and reports.', '', 'U', '', 'Only the server-made roll sheet prints well today.'),
+ ('High-contrast and forced-colours mode', 'Dedicated styles for Windows high contrast.', '', 'U', '', ''),
+])
+
+add('Core app', [
+ ('Hash router', 'Path parameters, lazy-loaded views, role guards, scroll and heading focus on every page change.', 'core/router.js, app.js', 'B', BT, ''),
+ ('API client', 'Bearer token, one-time nonce and timestamp, idempotency key on writes, retry of reads, timeouts, plain-language errors.', 'core/api.js, api.js', 'B', BT, 'Every one of 286 distinct API calls matches a real backend route.'),
+ ('Plain-language errors', 'About 90 server error codes turned into sentences that say what happened and what to do.', 'core/errors.js', 'B', BT, ''),
+ ('Sign in', 'Portal ID and password, authenticator code step, college single sign-on button when configured.', 'views/login.js', 'B', BT, 'Password path tested for four roles.'),
+ ('Two-step sign-in code step', 'Asks for the six-digit code when the server says it is needed.', 'views/login.js', 'K', CT, 'Needs a real authenticator-enrolled account.'),
+ ('College single sign-on button', 'Shown when the server reports an identity provider.', 'views/login.js', 'K', CT, 'No identity provider in this environment.'),
+ ('Sign-out and lost-session handling', 'Sign out, and a clear message when the token expires mid-session.', 'core/session.js, app.js', 'B', ST, ''),
+ ('Role-based navigation', 'Different left navigation for learner, trainer, administrator and auditor.', 'layout/shell.js', 'B', BT, 'All four roles signed in.'),
+ ('Top bar search', 'Search classes and pages; press / to focus.', 'layout/shell.js', 'B', BT, ''),
+ ('Notification bell and drawer', 'Unread count, drawer with latest items, marks as read.', 'layout/shell.js', 'B', BT, ''),
+ ('Quick menu (Ctrl K)', 'Keyboard-only jump to any page, class or action.', 'ui/palette.js', 'B', BT, ''),
+ ('Keyboard shortcuts', 'G then H/S/A/R/N/P go to pages, ? lists shortcuts, M/V/H/C inside a class.', 'core/shortcuts.js', 'B', BT, ''),
+ ('Offline banner', 'Banner when the device is offline.', 'core/offline.js', 'B', ST, 'Event wiring only; no network cut in the test run.'),
+ ('Offline write queue', 'Holds a few writes until the connection returns.', 'core/offline.js', 'P', ST, 'Written but no screen uses it yet.'),
+ ('Installable app and offline shell', 'Web manifest, icon and a service worker that keeps the app shell.', 'sw.js, manifest.webmanifest, icon.svg', 'B', BT, 'Worker became active; manifest and fonts served. Install prompt and offline reload not tried.'),
+ ('English and Kiswahili', 'Language switch with translations for navigation, sign-in, greeting, room controls and tab names.', 'core/i18n.js, locales/en.js, locales/sw.js', 'P', BT, 'Roughly a fifth of the text is translated; the rest is English.'),
+ ('Preferences', 'Theme, text size, language, class layout and email copies remembered on the device.', 'core/state.js, views/account.js', 'B', BT, ''),
+ ('Visible-tab polling', 'Polls pause when the tab is hidden and back off after errors.', 'core/poll.js', 'B', BT, ''),
+ ('Event stream with reconnect', 'Live events for the class with automatic reconnect and a visible banner.', 'core/api.js, views/classroom.js', 'B', BT, ''),
+])
+
+add('Learner screens', [
+ ('Home for learners', 'Good morning, next classes with a join button, attendance standing, recent activity, catch-up list.', 'views/home.js', 'B', BT, ''),
+ ('Schedule (week and list)', 'Week grid and sortable list, status filter, move between weeks.', 'views/schedule.js', 'B', BT, ''),
+ ('Class page', 'When, status, seats, rules in plain words, outcomes, materials, why you cannot join, add to calendar.', 'views/class-detail.js', 'B', BT, ''),
+ ('Calendar file download', 'Downloads an .ics event for the class.', 'views/class-detail.js', 'B', ST, 'File is generated in the browser; not opened in a calendar app.'),
+ ('Get ready page', 'Device test, browser check, pre-class checklist and what happens when you join.', 'views/ready.js', 'B', BT, ''),
+ ('Class summary', 'Outcomes covered, class numbers, recordings, action items, glossary, own attendance.', 'views/class-summary.js', 'B', BT, ''),
+ ('Feedback form', 'Three ratings and a comment after a class.', 'views/feedback.js', 'B', BT, ''),
+ ('Feedback and results page', 'Quiz scores and feedback status for classes the learner joined.', 'views/results.js', 'B', BT, ''),
+ ('My attendance', 'Totals, per-class result with provisional marker, time in class.', 'views/attendance.js', 'B', BT, ''),
+ ('Raise a concern about attendance', 'Sends a written concern to the trainer; shows the plain-word error if one is already open.', 'views/attendance.js', 'B', BT, ''),
+ ('Replays', 'List of recorded classes and a player.', 'views/replays.js', 'B', BT, ''),
+ ('Notifications page', 'All notifications, email copy switch, marks everything read.', 'views/notifications.js', 'B', BT, ''),
+ ('Profile and privacy', 'Display settings, language, two-step sign-in set-up, data requests, what data is kept and why.', 'views/account.js', 'B', BT, 'Data request tested; two-step set-up not tested.'),
+ ('Two-step sign-in set-up', 'Shows the key and checks the first code.', 'views/account.js', 'K', CT, 'Needs a real authenticator app to confirm.'),
+ ('Help and devices', 'Browser report, fixes in plain steps, device test, shortcuts.', 'views/help.js, room/device-test.js', 'B', BT, ''),
+ ('Join with an invitation code', 'Observers and guests paste a code and enter the class.', 'views/join.js', 'B', ST, 'Route wiring checked; no invite redeemed in the browser.'),
+])
+
+add('Trainer screens', [
+ ('Home for trainers', 'Upcoming classes with open buttons, attendance waiting, open incidents, recent classes.', 'views/home.js', 'B', BT, ''),
+ ('Create a class (4 steps)', 'Details, time, rules, review, with validation, clash list in plain words and repeat classes.', 'views/class-create.js', 'B', BT, 'Created a weekly class end to end.'),
+ ('Instant class', 'Start a class now from the wizard.', 'views/class-create.js', 'B', ST, 'Button wired; the test set-up used the same endpoint directly.'),
+ ('Reschedule a class', 'New time and reason; everyone is told.', 'views/class-detail.js', 'B', BT, ''),
+ ('Edit class details', 'Title, description and outcomes.', 'views/class-detail.js', 'B', BT, ''),
+ ('Cancel a class', 'Explains the consequence first, then asks for a reason.', 'views/class-detail.js', 'B', BT, ''),
+ ('Co-trainer and assessor', 'Pick staff from a list of trainers.', 'views/class-detail.js', 'B', ST, 'Needs a second assigned trainer to see an effect.'),
+ ('Substitute trainer request', 'Sends a request for an administrator to approve.', 'views/class-detail.js', 'B', ST, ''),
+ ('Repeat a class', 'Weekly or daily repeats; skipped clashes are counted.', 'views/class-detail.js', 'B', BT, 'Repeat created through the wizard.'),
+ ('Link to timetable', 'Attach a timetable reference and show whether it is confirmed.', 'views/class-detail.js', 'B', ST, ''),
+ ('Invite an observer', 'Creates a one-time code and copies it.', 'views/class-detail.js', 'B', ST, ''),
+ ('Attendance review', 'Pick a class, see results and flags, approve, download CSV.', 'views/attendance.js', 'B', BT, ''),
+ ('Propose a correction', 'Change a result with a written reason; an administrator approves.', 'views/attendance.js', 'B', BT, ''),
+ ('Manual attendance and timeline', 'Add someone after a technical failure; see joins and leaves.', 'views/attendance.js', 'B', ST, ''),
+ ('Answer learner concerns', 'Upheld or not, with a note the learner reads.', 'views/attendance.js', 'B', ST, ''),
+ ('Technical-failure candidates', 'Lists people who look excluded by a technical problem and proposes excusal.', 'views/attendance.js', 'B', ST, ''),
+ ('Class downloads', 'PDF report, attendance CSV, roll sheet, minutes (Word), evidence pack, poll results.', 'views/class-summary.js', 'B', ST, 'Buttons wired; files not opened.'),
+ ('Smart tools page', 'Every extra the backend offers, grouped and searchable, for a class or college-wide.', 'views/tools.js, smartkit.js', 'B', BT, 'Page loads; individual tools not exercised.'),
+])
+
+add('Administration and audit', [
+ ('Admin overview', 'Live numbers, service objectives, security alert banner, college portal link health.', 'views/admin/overview.js', 'B', BT, ''),
+ ('Platform settings', 'Seats (cannot exceed 21), upload size, reminders, file types, library sites, two-step roles, feature switches.', 'views/admin/config.js', 'B', BT, 'Page loads; save not pressed.'),
+ ('Access requests and approvals', 'Recording access requests with a second approver, review of use.', 'views/admin/access.js', 'B', BT, ''),
+ ('Attendance corrections approval', 'Approve or reject trainer corrections.', 'views/admin/access.js', 'B', ST, ''),
+ ('Identity mappings and switching off accounts', 'List people, switch an account off after a clear warning.', 'views/admin/people.js', 'B', BT, 'List tested; switch-off not pressed.'),
+ ('Notification wording editor', 'Change the title and text of six notification types.', 'views/admin/people.js', 'B', ST, ''),
+ ('Privacy requests', 'Answer, download the person\'s data.', 'views/admin/compliance.js', 'B', ST, ''),
+ ('Legal holds', 'Place and release holds on a class.', 'views/admin/compliance.js', 'B', ST, ''),
+ ('Retention, incidents and transfers', 'Run retention, record a privacy incident, record a cross-border transfer.', 'views/admin/compliance.js', 'B', ST, ''),
+ ('Backups', 'Make and verify backups.', 'views/admin/operations.js', 'B', ST, ''),
+ ('Failed jobs and integration conflicts', 'Retry jobs, reconcile with the college portal.', 'views/admin/operations.js', 'B', ST, ''),
+ ('Evidence packs', 'Create a sealed pack with a purpose and see chain of custody.', 'views/admin/operations.js', 'B', ST, ''),
+ ('Security alerts tab', 'Lists alerts with severity.', 'views/admin/overview.js', 'B', BT, ''),
+ ('Reports', 'Date and cohort filters, status and attendance bars, per-class table, recordings, CSV.', 'views/reports.js', 'B', BT, ''),
+ ('Audit ledger (auditor)', 'Verify chain, sign checkpoint, rotate key, browse events.', 'views/audit.js', 'B', BT, 'Page loads for the auditor; verify button not pressed.'),
+ ('Feature register page', 'Backend feature list with status, search and filter.', 'views/register.js', 'B', BT, ''),
+ ('Substitution approval screen', 'Approve a substitute request.', '', 'U', '', 'The backend has no list of pending substitutions to show.'),
+ ('Privacy incident list', 'See recorded incidents.', '', 'U', '', 'The backend only accepts new incidents.'),
+ ('Cohort roster editing', 'Add or remove learners from a cohort.', '', 'U', '', 'No backend endpoint.'),
+])
+
+add('Classroom: entry', [
+ ('Access check and reasons', 'Tells the person in words why they cannot enter.', 'views/classroom.js', 'B', BT, ''),
+ ('Pre-join device test', 'Camera preview, microphone level, test sound, connection check, plain verdicts using the server rules.', 'room/device-test.js', 'B', BT, 'Fake devices only.'),
+ ('Real microphone and speaker verdicts', 'Level, noise and output checks on real hardware.', 'room/device-test.js', 'K', CT, 'Needs real devices.'),
+ ('Display name and recording notice', 'Name field; notice and tick box shown up front when recording is possible.', 'views/classroom.js', 'B', BT, ''),
+ ('Waiting room', 'Learner waits and is admitted live; trainer sees a list with Let in / Not now / Let everyone in.', 'views/classroom.js, room/people.js', 'B', ST, 'Test class used an open door.'),
+ ('Waiting list for a full class', 'Position in line, admitted automatically when a seat frees.', 'views/classroom.js', 'B', ST, 'Needs 21 people to see.'),
+ ('Reload and reconnect', 'Returning to a live class goes straight in; waiting people go back to the waiting room.', 'views/classroom.js', 'B', ST, ''),
+])
+
+add('Classroom: stage and controls', [
+ ('Video grid with layouts', 'Gallery, speaker and tiles; pin, speaking highlight, names.', 'room/stage.js', 'B', BT, 'Two browsers saw each other.'),
+ ('Two-person audio and video', 'Peer connections through the class server; local tile and remote tile.', 'room/stage.js', 'B', BT, 'Fake camera and microphone.'),
+ ('Real-world media quality', 'Many people, real cameras, firewalls, weak mobile networks.', 'room/stage.js', 'K', CT, 'Needs real devices and networks.'),
+ ('Control bar', 'Microphone, camera, screen, hand, reactions, layout, audio only, leave.', 'room/controls.js', 'B', BT, ''),
+ ('Locked-by-trainer states', 'Buttons say when a trainer locked a microphone, camera or screen.', 'room/controls.js', 'B', ST, ''),
+ ('Screen sharing', 'Share and stop; one sharer at a time.', 'room/controls.js, room/stage.js', 'K', CT, 'Headless browser cannot capture a screen.'),
+ ('Audio-only mode', 'One-button switch for weak connections.', 'room/controls.js', 'B', ST, ''),
+ ('Lifecycle buttons for trainers', 'Start, pause, resume, mute everyone, end (with consequence dialog).', 'room/controls.js', 'B', BT, 'Start and end tested.'),
+ ('Connection quality indicator', 'Bars and a word in the header, refreshed every 20 seconds.', 'room/status.js', 'B', BT, ''),
+ ('End-of-class warnings', 'Countdown banner from the server\'s class.ending event.', 'room/status.js', 'B', ST, 'Event not triggered in the test.'),
+ ('Exam and paused banners', 'Tells everyone when chat is off for an exam or the class is paused.', 'room/status.js', 'B', ST, ''),
+ ('In-room shortcuts', 'M, V, H, C keys.', 'views/classroom.js, core/shortcuts.js', 'B', ST, ''),
+])
+
+add('Classroom: tabs', [
+ ('People tab', 'Roster with count against 21, role, speaking, spotlight; waiting room block.', 'room/people.js', 'B', BT, ''),
+ ('Trainer actions on a person', 'Mute, allow speaking, allow screen share, spotlight, suspend, remove (with reasons).', 'room/people.js', 'B', ST, 'Menu present; actions not pressed.'),
+ ('Chat', 'Public and private messages, announcements, pinned message, report, remove, topics of chat mode.', 'room/chat.js', 'B', BT, 'Both ways between two users.'),
+ ('Chat settings and export', 'Everyone / trainers only / off; download chat file.', 'room/chat.js', 'B', ST, ''),
+ ('Hands queue', 'Raise and lower hand; trainer calls on the next person.', 'room/engage.js', 'B', BT, ''),
+ ('Questions', 'Ask, vote, answer with optional text.', 'room/engage.js', 'B', BT, 'Ask and see tested.'),
+ ('Pace signals', 'Go faster, slower, lost, break; trainer sees counts.', 'room/engage.js', 'B', ST, ''),
+ ('Reactions', 'Seven reactions floating up the screen for everyone.', 'room/engage.js, room/controls.js', 'B', BT, ''),
+ ('Quick check', 'One question with answers sent in seconds.', 'room/engage.js', 'B', ST, ''),
+ ('Polls', 'Create, open, answer, close, share results, results bars, Excel and CSV download.', 'room/polls.js', 'B', BT, 'Full cycle tested.'),
+ ('Quizzes', 'Builder, open, attempt with timer and autosave, auto-send at the deadline, results table.', 'room/quiz.js', 'B', BT, 'Full cycle tested except the timer running out.'),
+ ('Whiteboard', 'Pen, box, oval, arrow, text, colours, widths, pages, permission for learners, snapshot, clear, pointer, picture export.', 'room/board.js', 'B', BT, 'Drawing and permission tested.'),
+ ('Files and presenting', 'Upload, versions, who sees a file, open, show a PDF or image page by page to the class.', 'room/materials.js', 'B', BT, 'Upload tested; presenting pages not.'),
+ ('Plan: agenda and timer', 'Agenda with start and done, shared countdown timer, extend the class.', 'room/agenda.js', 'B', BT, ''),
+ ('Plan: outcomes and notes', 'Tick outcomes; shared notes with conflict message; private notes.', 'room/agenda.js', 'B', ST, ''),
+ ('Breakout groups and pairs', 'Trainer makes groups or pairs and brings everyone back; learners see their room.', 'room/agenda.js', 'P', ST, 'No separate audio room for each group; learners stay on the main stage.'),
+ ('Live attendance', 'Learner sees own time; trainer sees everyone so far.', 'room/attendance-panel.js', 'B', BT, ''),
+ ('Recorder', 'Records the stage in the browser, uploads chunks, finalises when stopped or the class ends.', 'room/recording.js', 'B', BT, 'Recording uploaded and played back.'),
+ ('Real recording quality', 'Mixed real voices and screen at class scale.', 'room/recording.js', 'K', CT, 'Needs real devices and a long class.'),
+ ('Replay player', 'Speed, bookmarks, chapters, transcript search, captions, resume, watch time in media seconds.', 'room/replay-player.js', 'B', BT, 'Video loaded; transcript and marks not tried.'),
+ ('Caption upload and correction', 'Upload .vtt, correct lines, mark as checked, make captions.', 'room/replay-player.js', 'B', ST, ''),
+ ('Help tab', 'Report a problem, library links, end-of-class checklist, chat reports.', 'room/help-panel.js', 'B', BT, 'Report sent.'),
+ ('Settings tab', 'Media presets, mute everyone, screen permissions, save and restore room state.', 'room/settings.js', 'B', BT, 'Preset applied.'),
+ ('Insights tab', 'Talk time, engagement, participation, activity, question topics, fair random pick.', 'room/insights.js', 'B', BT, 'Loads; pick not pressed.'),
+ ('More tab', 'Loads every catalog feature and each feature\'s own browser module into the room.', 'room/smart.js, smartkit.js', 'B', BT, 'Tab loads; individual features not exercised.'),
+ ('Live captions while speaking', 'Captions during the class.', '', 'U', '', ''),
+ ('Separate breakout audio', 'Each group talks in its own audio room.', '', 'U', '', ''),
+ ('Drag-and-drop file upload', 'Drop files onto the Files tab.', '', 'U', '', 'Button upload only.'),
+ ('Operating-system push notifications', 'Notifications when the app is closed.', '', 'U', '', ''),
+ ('Automated frontend tests', 'Unit and browser test suite checked into the repo.', '', 'U', '', 'Requested for a later batch.'),
+])

@@ -1,0 +1,111 @@
+/* Printing (FE-022): the study sheet, notes, flashcard lists, results and attendance print as clean black on white
+   with the app chrome removed. Links show their address so a printed page is still useful. */
+@media print {
+  :root {
+    --canvas: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --ink-2: #000;
+    --ink-3: #333;
+    --line: #999;
+    --line-soft: #ccc;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  .skip-link,
+  .topbar,
+  .sidebar,
+  .shell-nav,
+  .bottom-nav,
+  .room-dock,
+  .toast-box,
+  #live,
+  .no-print,
+  .btn:not(.print-keep),
+  .toolbar,
+  .pl-toolbar,
+  .save-state,
+  .back-link,
+  .tabs {
+    display: none !important;
+  }
+  .shell,
+  .main,
+  #main,
+  .outlet {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .card,
+  .metric,
+  .note-row,
+  .rv-card,
+  .badge {
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    background: #fff !important;
+    margin-bottom: 8pt;
+  }
+  .page-head h1 {
+    font-size: 20pt;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: none;
+  }
+  .md a[href^='http']::after,
+  .gl-list a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+  }
+  mark {
+    background: none;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .gl-group {
+    break-inside: avoid;
+  }
+  .gl-list {
+    display: block;
+  }
+  .check-list li.is-done::after {
+    content: ' (covered)';
+    font-size: 9pt;
+  }
+  .heat-cell {
+    border: 1px solid #000 !important;
+  }
+  .heat-cell.is-present {
+    background: #444 !important;
+  }
+  .heat-cell.is-absent {
+    background: #fff !important;
+    background-image: repeating-linear-gradient(45deg, #000 0 1px, #fff 1px 4px) !important;
+  }
+  .qz-option,
+  .rv-opt {
+    border: 1px solid #000 !important;
+  }
+  .rv-opt.is-right::after,
+  .rv-opt.is-missed::after {
+    content: ' ✓';
+  }
+  .rv-opt.is-wrong::after {
+    content: ' ✗';
+  }
+  @page {
+    margin: 16mm;
+  }
+}

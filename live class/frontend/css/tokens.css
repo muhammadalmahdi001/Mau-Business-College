@@ -1,0 +1,192 @@
+/* MAU Business College Live Class — design tokens.
+   Matches the MAU Business College main portal: cream "paper" page, white surfaces, navy for trust and
+   primary actions, gold for the one thing to notice, Fraunces headings and Inter text.
+   Token names (--green, --amber, --mint …) are kept from earlier batches so no screen had to change;
+   only their values now follow the portal. Status always pairs colour with an icon and a word. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Figtree stays available for anything that names it directly (older exports). */
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --green: #1b3a4b; /* portal navy */
+  --green-hover: #122733; /* navy-dark */
+  --green-press: #0c1c25;
+  --amber: #e8a33d; /* portal gold */
+  --amber-deep: #c4832a;
+  --gold-light: #f3c578;
+  --navy-dark: #122733;
+  --navy-light: #2e5468;
+  --graphite: #14181b;
+  --mint: #edeff1; /* navy 8% on white: selected rows, active menu item */
+  --mint-line: #d1d8db;
+  --canvas: #f7f5ef; /* portal paper */
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+
+  /* Text */
+  --ink: #14181b;
+  --ink-2: #55585a;
+  --ink-3: #66696a;
+  --ink-on-green: #ffffff;
+  --link: #1b3a4b;
+
+  /* Lines */
+  --line: #d8d2c4;
+  --line-strong: #b9b1a0;
+  --line-soft: #eef0f0;
+
+  /* Status: text colour / soft fill */
+  --covered: #1e7b4a;
+  --covered-bg: #e5f1ea;
+  --waiting: #8a5300;
+  --waiting-bg: #faebd2;
+  --problem: #b3261e;
+  --problem-bg: #fbe4e2;
+  --problem-solid: #b3261e;
+  --info: #1d5fa8;
+  --info-bg: #e3ecf7;
+
+  /* Type */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fs-h1: 2.25rem;
+  --lh-h1: 2.75rem;
+  --fs-h2: 1.75rem;
+  --lh-h2: 2.25rem;
+  --fs-h3: 1.375rem;
+  --lh-h3: 1.875rem;
+  --fs-body: 1rem;
+  --lh-body: 1.5rem;
+  --fs-small: 0.875rem;
+  --lh-small: 1.25rem;
+
+  /* Shape and spacing */
+  --r-sm: 2px; /* portal buttons and inputs: rounded-sm */
+  --r-md: 6px; /* menu items, pop-overs */
+  --r-lg: 8px; /* cards and dialogs */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --r-pill: 999px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --tap: 44px;
+  --shadow-1: 0 1px 2px rgba(20, 24, 27, 0.04);
+  --shadow-2: 0 8px 28px rgba(20, 24, 27, 0.12);
+  --focus-ring: 0 0 0 2px #1a56db;
+  --sidebar-w: 288px; /* portal sidebar: w-72 */
+  --topbar-h: 64px; /* portal header: h-16 */
+}
+
+/* Dark theme: same hues, lightened. */
+:root[data-theme='dark'] {
+  --green: #8fb8cf;
+  --green-hover: #b0d0e2;
+  --green-press: #c5ddea;
+  --ink-on-green: #121619;
+  --amber: #e8a33d;
+  --amber-deep: #f3c578;
+  --navy-dark: #b0d0e2;
+  --navy-light: #6e9bb6;
+  --graphite: #0c0f11;
+  --mint: #232d33;
+  --mint-line: #34474f;
+  --canvas: #121619;
+  --surface: #1b2125;
+  --surface-raised: #222a2f;
+  --ink: #e8e6e0;
+  --ink-2: #b9b8b3;
+  --ink-3: #93928d;
+  --link: #8fb8cf;
+  --line: #343c42;
+  --line-strong: #4a545b;
+  --line-soft: #252c31;
+  --covered: #6fd09b;
+  --covered-bg: #153326;
+  --waiting: #f0b866;
+  --waiting-bg: #3a2c12;
+  --problem: #ff9a92;
+  --problem-bg: #3d1a17;
+  --problem-solid: #d9483e;
+  --info: #8fb9ee;
+  --info-bg: #14283f;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Larger text preference (A+ button). */
+:root[data-text='large'] {
+  --fs-body: 1.1875rem;
+  --lh-body: 1.8rem;
+  --fs-small: 1rem;
+  --lh-small: 1.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --green: #8fb8cf;
+    --green-hover: #b0d0e2;
+    --green-press: #c5ddea;
+    --ink-on-green: #121619;
+    --amber: #e8a33d;
+    --amber-deep: #f3c578;
+    --navy-dark: #b0d0e2;
+    --navy-light: #6e9bb6;
+    --graphite: #0c0f11;
+    --mint: #232d33;
+    --mint-line: #34474f;
+    --canvas: #121619;
+    --surface: #1b2125;
+    --surface-raised: #222a2f;
+    --ink: #e8e6e0;
+    --ink-2: #b9b8b3;
+    --ink-3: #93928d;
+    --link: #8fb8cf;
+    --line: #343c42;
+    --line-strong: #4a545b;
+    --line-soft: #252c31;
+    --covered: #6fd09b;
+    --covered-bg: #153326;
+    --waiting: #f0b866;
+    --waiting-bg: #3a2c12;
+    --problem: #ff9a92;
+    --problem-bg: #3d1a17;
+    --problem-solid: #d9483e;
+    --info: #8fb9ee;
+    --info-bg: #14283f;
+  }
+}

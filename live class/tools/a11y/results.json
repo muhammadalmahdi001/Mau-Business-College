@@ -1,0 +1,312 @@
+[
+  {
+    "screen": "/",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/schedule",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/results",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/ready",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/progress",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/achievements",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/plan",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/notes",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/quizzes",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/flashcards",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/preferences",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/start",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/glossary",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/week",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/study-timer",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/fix",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/connection",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/my-data",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/dates",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/accessibility",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/find",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/offline",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/study/ses_epgqEuZsW9-7",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF/quiz/qui_jgRQfdnjAj7O",
+    "view": "ST001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/schedule",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/results",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/ready",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/progress",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/achievements",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/plan",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/notes",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/quizzes",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/flashcards",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/preferences",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/start",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/glossary",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/week",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/study-timer",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/fix",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/connection",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/my-data",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/dates",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/accessibility",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/find",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/offline",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/study/ses_epgqEuZsW9-7",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF/quiz/qui_jgRQfdnjAj7O",
+    "view": "ST001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/schedule",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/class/new",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/tools",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/notifications",
+    "view": "TR001 desktop light",
+    "violations": []
+  },
+  {
+    "screen": "/",
+    "view": "TR001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/schedule",
+    "view": "TR001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/class/new",
+    "view": "TR001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/tools",
+    "view": "TR001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/class/ses_9NLUwUpumzHF",
+    "view": "TR001 phone dark",
+    "violations": []
+  },
+  {
+    "screen": "/notifications",
+    "view": "TR001 phone dark",
+    "violations": []
+  }
+]
