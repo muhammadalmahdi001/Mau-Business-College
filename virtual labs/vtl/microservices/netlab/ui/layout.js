@@ -1,6 +1,6 @@
 // Automatic layout: arrange devices in layers by hop distance from the best-connected device, then save the positions.
-import { h, patch, attempt, confirmDialog, toast } from './kit.js';
-import { linksOf, isHost } from './netutil.js';
+import { h, patch, attempt, confirmDialog, toast } from "./kit.js";
+import { linksOf, isHost } from "./netutil.js";
 
 const COLUMN_GAP = 210;
 const ROW_GAP = 120;
@@ -12,12 +12,18 @@ export function computeLayout(topology) {
 
   const neighbours = Object.fromEntries(devices.map((d) => [d.id, new Set()]));
   for (const l of topology.links) {
-    if (neighbours[l.a.dev] && neighbours[l.b.dev]) { neighbours[l.a.dev].add(l.b.dev); neighbours[l.b.dev].add(l.a.dev); }
+    if (neighbours[l.a.dev] && neighbours[l.b.dev]) {
+      neighbours[l.a.dev].add(l.b.dev);
+      neighbours[l.b.dev].add(l.a.dev);
+    }
   }
 
   // Start from the infrastructure device with most cables: that is usually the core.
   const infra = devices.filter((d) => !isHost(d));
-  const rootCandidates = (infra.length ? infra : devices).sort((a, b) => linksOf(topology, b.id).length - linksOf(topology, a.id).length || a.id.localeCompare(b.id));
+  const rootCandidates = (infra.length ? infra : devices).sort(
+    (a, b) =>
+      linksOf(topology, b.id).length - linksOf(topology, a.id).length || a.id.localeCompare(b.id),
+  );
 
   const layer = {};
   const order = [];
@@ -28,7 +34,10 @@ export function computeLayout(topology) {
       const id = queue.shift();
       order.push(id);
       for (const next of [...neighbours[id]].sort()) {
-        if (layer[next] === undefined) { layer[next] = layer[id] + 1; queue.push(next); }
+        if (layer[next] === undefined) {
+          layer[next] = layer[id] + 1;
+          queue.push(next);
+        }
       }
     }
   };
@@ -69,16 +78,30 @@ export function computeLayout(topology) {
 export async function tidyLayout(ctx) {
   const topology = ctx.topology();
   const count = Object.keys(topology.devices).length;
-  if (count < 2) { toast('There is nothing to arrange yet.'); return; }
-  const ok = await confirmDialog('Tidy the layout', `Move all ${count} devices into layers from the best-connected device outwards? Only positions change. Your configuration and cables are untouched.`, { confirmLabel: 'Tidy it' });
+  if (count < 2) {
+    toast("There is nothing to arrange yet.");
+    return;
+  }
+  const ok = await confirmDialog(
+    "Tidy the layout",
+    `Move all ${count} devices into layers from the best-connected device outwards? Only positions change. Your configuration and cables are untouched.`,
+    { confirmLabel: "Tidy it" },
+  );
   if (!ok) return;
   const positions = computeLayout(topology);
   let failed = 0;
   for (const [id, p] of Object.entries(positions)) {
-    const res = await attempt(() => patch(`/projects/${ctx.projectId()}/devices/${encodeURIComponent(id)}`, { x: p.x, y: p.y }), { quiet: true });
+    const res = await attempt(
+      () =>
+        patch(`/projects/${ctx.projectId()}/devices/${encodeURIComponent(id)}`, { x: p.x, y: p.y }),
+      { quiet: true },
+    );
     if (!res) failed += 1;
   }
   await ctx.refresh({ quiet: true });
   ctx.canvas.fit();
-  toast(failed ? `Moved ${count - failed} of ${count} devices` : 'Layout tidied', failed ? 'err' : 'good');
+  toast(
+    failed ? `Moved ${count - failed} of ${count} devices` : "Layout tidied",
+    failed ? "err" : "good",
+  );
 }

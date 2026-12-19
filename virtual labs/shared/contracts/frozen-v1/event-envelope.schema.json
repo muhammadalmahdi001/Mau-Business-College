@@ -3,15 +3,7 @@
   "$id": "mau.event.envelope.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "event_id",
-    "type",
-    "version",
-    "source",
-    "occurred_at",
-    "institution_code",
-    "data"
-  ],
+  "required": ["event_id", "type", "version", "source", "occurred_at", "institution_code", "data"],
   "properties": {
     "event_id": {
       "type": "string",
@@ -40,12 +32,7 @@
       "const": "v1"
     },
     "source": {
-      "enum": [
-        "vbl",
-        "vtl",
-        "portal",
-        "gateway"
-      ]
+      "enum": ["vbl", "vtl", "portal", "gateway"]
     },
     "occurred_at": {
       "type": "string",

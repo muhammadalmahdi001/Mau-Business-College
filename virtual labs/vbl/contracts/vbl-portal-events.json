@@ -1,96 +1,93 @@
 {
- "version": "v1",
- "description": "Wire contract for events VBL sends to the MAU portal (POST /api/integration/v1/webhooks/vbl). Identical copy lives in the portal repo at backend/contracts/. If you change one, change both and bump 'version'.",
- "types": "string | number | boolean | object | string|null | number|null",
- "events": {
-  "assessment.decided": {
-   "required": {
-    "eventId": "string",
-    "eventType": "string",
-    "portalStudentId": "string",
-    "registrationNumber": "string|null",
-    "unitId": "string",
-    "externalAssessmentId": "string",
-    "competencyCode": "string|null",
-    "outcome": "string",
-    "assessorLabUserId": "string",
-    "decidedAt": "string",
-    "attemptNo": "number",
-    "previousExternalAssessmentId": "string|null",
-    "evidence": "object"
-   },
-   "enums": {
-    "outcome": [
-     "COMPETENT",
-     "NOT_YET_COMPETENT"
-    ]
-   },
-   "example": {
-    "eventId": "evt_abc",
-    "eventType": "assessment.decided",
-    "portalStudentId": "stu_1",
-    "registrationNumber": "2026/BM5/000001",
-    "unitId": "unit_1",
-    "externalAssessmentId": "att_1",
-    "competencyCode": "C-1",
-    "outcome": "COMPETENT",
-    "feedback": "",
-    "assessorLabUserId": "u_9",
-    "decidedAt": "2026-09-28T10:00:00+00:00",
-    "attemptNo": 1,
-    "previousExternalAssessmentId": null,
-    "evidence": {
-     "evidenceId": "ev_1",
-     "version": 1,
-     "sourceType": "SCENARIO_ACTIVITY",
-     "sourceRef": "scenario:x",
-     "contentHash": "abc"
+  "version": "v1",
+  "description": "Wire contract for events VBL sends to the MAU portal (POST /api/integration/v1/webhooks/vbl). Identical copy lives in the portal repo at backend/contracts/. If you change one, change both and bump 'version'.",
+  "types": "string | number | boolean | object | string|null | number|null",
+  "events": {
+    "assessment.decided": {
+      "required": {
+        "eventId": "string",
+        "eventType": "string",
+        "portalStudentId": "string",
+        "registrationNumber": "string|null",
+        "unitId": "string",
+        "externalAssessmentId": "string",
+        "competencyCode": "string|null",
+        "outcome": "string",
+        "assessorLabUserId": "string",
+        "decidedAt": "string",
+        "attemptNo": "number",
+        "previousExternalAssessmentId": "string|null",
+        "evidence": "object"
+      },
+      "enums": {
+        "outcome": ["COMPETENT", "NOT_YET_COMPETENT"]
+      },
+      "example": {
+        "eventId": "evt_abc",
+        "eventType": "assessment.decided",
+        "portalStudentId": "stu_1",
+        "registrationNumber": "2026/BM5/000001",
+        "unitId": "unit_1",
+        "externalAssessmentId": "att_1",
+        "competencyCode": "C-1",
+        "outcome": "COMPETENT",
+        "feedback": "",
+        "assessorLabUserId": "u_9",
+        "decidedAt": "2026-09-28T10:00:00+00:00",
+        "attemptNo": 1,
+        "previousExternalAssessmentId": null,
+        "evidence": {
+          "evidenceId": "ev_1",
+          "version": 1,
+          "sourceType": "SCENARIO_ACTIVITY",
+          "sourceRef": "scenario:x",
+          "contentHash": "abc"
+        }
+      },
+      "optional": {
+        "rubricScores": "[{portalCriterionId,labCriterionId,met,points,maxPoints}] (batch 52, VBI027) only when the competency's criteria are mapped",
+        "rubricTotal": "int",
+        "rubricMax": "int",
+        "rubricUnmapped": "[Lab criterion ids with no portal mapping]"
+      }
+    },
+    "simulation.completed": {
+      "required": {
+        "eventId": "string",
+        "eventType": "string",
+        "portalStudentId": "string",
+        "registrationNumber": "string|null",
+        "unitId": "string",
+        "competenciesCompleted": "number",
+        "completedAt": "string"
+      },
+      "example": {
+        "eventId": "evt_abc_sim",
+        "eventType": "simulation.completed",
+        "portalStudentId": "stu_1",
+        "registrationNumber": "2026/BM5/000001",
+        "unitId": "unit_1",
+        "competenciesCompleted": 3,
+        "completedAt": "2026-09-28T10:00:00+00:00"
+      }
+    },
+    "activity.logged": {
+      "required": {
+        "eventId": "string",
+        "eventType": "string",
+        "portalStudentId": "string",
+        "activityType": "string",
+        "activityEntityType": "string",
+        "unitId": "string"
+      },
+      "example": {
+        "eventId": "evt_ev_activity",
+        "eventType": "activity.logged",
+        "portalStudentId": "stu_1",
+        "activityType": "evidence.capture",
+        "activityEntityType": "Evidence",
+        "unitId": "unit_1"
+      }
     }
-   },
-   "optional": {
-    "rubricScores": "[{portalCriterionId,labCriterionId,met,points,maxPoints}] (batch 52, VBI027) only when the competency's criteria are mapped",
-    "rubricTotal": "int",
-    "rubricMax": "int",
-    "rubricUnmapped": "[Lab criterion ids with no portal mapping]"
-   }
-  },
-  "simulation.completed": {
-   "required": {
-    "eventId": "string",
-    "eventType": "string",
-    "portalStudentId": "string",
-    "registrationNumber": "string|null",
-    "unitId": "string",
-    "competenciesCompleted": "number",
-    "completedAt": "string"
-   },
-   "example": {
-    "eventId": "evt_abc_sim",
-    "eventType": "simulation.completed",
-    "portalStudentId": "stu_1",
-    "registrationNumber": "2026/BM5/000001",
-    "unitId": "unit_1",
-    "competenciesCompleted": 3,
-    "completedAt": "2026-09-28T10:00:00+00:00"
-   }
-  },
-  "activity.logged": {
-   "required": {
-    "eventId": "string",
-    "eventType": "string",
-    "portalStudentId": "string",
-    "activityType": "string",
-    "activityEntityType": "string",
-    "unitId": "string"
-   },
-   "example": {
-    "eventId": "evt_ev_activity",
-    "eventType": "activity.logged",
-    "portalStudentId": "stu_1",
-    "activityType": "evidence.capture",
-    "activityEntityType": "Evidence",
-    "unitId": "unit_1"
-   }
   }
- }
 }

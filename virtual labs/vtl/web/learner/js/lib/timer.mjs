@@ -1,17 +1,26 @@
 // Study timer. State survives page reloads (localStorage) and is posted to the server as study
 // time in chunks, so the weekly "minutes studied" goal reflects real time on task.
-import { api } from './api.mjs';
-import { createStore } from './store.mjs';
-import { load, save } from './storage.mjs';
-import { queueable } from './offline.mjs';
+import { api } from "./api.mjs";
+import { createStore } from "./store.mjs";
+import { load, save } from "./storage.mjs";
+import { queueable } from "./offline.mjs";
 
-const KEY = 'timer';
-export const timer = createStore({ running: false, startedAt: 0, banked: 0, featureId: null, unsaved: 0 });
+const KEY = "timer";
+export const timer = createStore({
+  running: false,
+  startedAt: 0,
+  banked: 0,
+  featureId: null,
+  unsaved: 0,
+});
 
 const restore = load(KEY);
-if (restore && typeof restore === 'object') timer.set({ ...restore, running: false, startedAt: 0 });
+if (restore && typeof restore === "object") timer.set({ ...restore, running: false, startedAt: 0 });
 
-const persist = () => { const { running, startedAt, banked, featureId, unsaved } = timer.get(); save(KEY, { running, startedAt, banked, featureId, unsaved }); };
+const persist = () => {
+  const { running, startedAt, banked, featureId, unsaved } = timer.get();
+  save(KEY, { running, startedAt, banked, featureId, unsaved });
+};
 
 export const elapsedSeconds = (now = Date.now()) => {
   const t = timer.get();
@@ -46,7 +55,13 @@ export async function stop() {
   let left = seconds;
   while (left >= 5) {
     const chunk = Math.min(left, 4 * 3600);
-    try { await queueable('time', { seconds: chunk, featureId }, () => api.addTime(chunk, featureId)); sent += chunk; left -= chunk; } catch { break; }
+    try {
+      await queueable("time", { seconds: chunk, featureId }, () => api.addTime(chunk, featureId));
+      sent += chunk;
+      left -= chunk;
+    } catch {
+      break;
+    }
   }
   return sent;
 }
@@ -55,4 +70,8 @@ export function attachTo(featureId) {
   if (!timer.get().featureId) timer.set({ featureId });
 }
 
-window.addEventListener('beforeunload', () => { if (timer.get().running) { pause(); } });
+window.addEventListener("beforeunload", () => {
+  if (timer.get().running) {
+    pause();
+  }
+});

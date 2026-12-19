@@ -3,24 +3,13 @@
   "$id": "mau.data.service.health.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "service",
-    "status"
-  ],
+  "required": ["service", "status"],
   "properties": {
     "service": {
-      "enum": [
-        "vbl",
-        "vtl",
-        "gateway"
-      ]
+      "enum": ["vbl", "vtl", "gateway"]
     },
     "status": {
-      "enum": [
-        "up",
-        "degraded",
-        "down"
-      ]
+      "enum": ["up", "degraded", "down"]
     },
     "detail": {
       "type": "string",

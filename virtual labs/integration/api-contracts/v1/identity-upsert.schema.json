@@ -3,9 +3,7 @@
   "$id": "mau.identity.upsert.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "vbl_user_id"
-  ],
+  "required": ["vbl_user_id"],
   "properties": {
     "vbl_user_id": {
       "type": "string",
@@ -36,18 +34,10 @@
       "pattern": "^[A-Za-z0-9_.:-]+$"
     },
     "account_status": {
-      "enum": [
-        "active",
-        "suspended",
-        "closed"
-      ]
+      "enum": ["active", "suspended", "closed"]
     },
     "vtl_role_override": {
-      "enum": [
-        "student",
-        "trainer",
-        "admin"
-      ]
+      "enum": ["student", "trainer", "admin"]
     },
     "display_name": {
       "type": "string",

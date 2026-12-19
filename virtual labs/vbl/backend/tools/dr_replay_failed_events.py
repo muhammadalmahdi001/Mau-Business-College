@@ -19,6 +19,7 @@ way back to DEAD_LETTER again).
 Usage:
     VBL_DB=vbl.db python3 tools/dr_replay_failed_events.py --actor-user-id <admin-user-id> [--dry-run]
 """
+
 import argparse
 import os
 import sys
@@ -35,20 +36,34 @@ def replay(vbl: VBL, actor: Actor, dry_run: bool = False):
     requeued = []
     for row in events:
         if dry_run:
-            print(f"  [dry-run] would requeue {row['event_id']} ({row['event_type']}, {row['attempts']} attempts, last_error={row['last_error']!r})")
+            print(
+                f"  [dry-run] would requeue {row['event_id']} ({row['event_type']}, {row['attempts']} attempts, last_error={row['last_error']!r})"
+            )
             continue
         vbl.integration.requeue_dead_letter_event(actor, row["event_id"])
         requeued.append(row["event_id"])
         print(f"  requeued {row['event_id']} ({row['event_type']})")
     if not dry_run:
-        print(f"Requeued {len(requeued)} event(s). Run tools/sync_worker.py to deliver them.")
+        print(
+            f"Requeued {len(requeued)} event(s). Run tools/sync_worker.py to deliver them."
+        )
     return requeued
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--actor-user-id", required=True, help="a Lab user id with user.manage permission (e.g. an institution_admin)")
-    parser.add_argument("--dry-run", action="store_true", help="list what would be requeued without changing anything")
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--actor-user-id",
+        required=True,
+        help="a Lab user id with user.manage permission (e.g. an institution_admin)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="list what would be requeued without changing anything",
+    )
     args = parser.parse_args()
 
     db_path = os.environ.get("VBL_DB", "vbl.db")

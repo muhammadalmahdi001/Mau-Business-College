@@ -7,6 +7,7 @@ For each screen, in light and dark colour schemes:
             meant to be reachable is reached by Tab alone.
 Prints one line per finding and exits 1 on any. Skipped (exit 0) without playwright or Chromium. Not covered: screen readers (need a person).
 """
+
 import os
 import sys
 
@@ -61,14 +62,41 @@ def run():
     lab = Lab()
     ids = seed(lab)
     cid = ids["cid"]
-    pages = [("student", "/"), ("student", f"/c/{cid}"), ("student", f"/c/{cid}/accounts"), ("student", f"/c/{cid}/periods"), ("student", f"/c/{cid}/org"),
-             ("student", "/attachments"), ("student", "/security"), ("student", "/learn"), ("trainer", f"/c/{cid}/reports?review=1"), ("admin", "/admin/api-keys"),
-             ("admin", "/admin/users"), ("admin", "/admin/ai"), ("admin", "/admin/curriculum/versions"), ("sup", "/employer"), ("assessor", "/"),
-             # batch 51 screens
-             ("student", "/privacy"), ("admin", "/privacy"), ("student", f"/c/{cid}/roleplay"), ("trainer", "/scenarios/director"), ("trainer", "/scenarios/tools"), ("trainer", "/trainer-dashboard"),
-             ("trainer", "/library/lending"), ("student", "/library/mine"), ("trainer", "/library/catalogue"), ("student", f"/c/{cid}/ledger-tools"), ("trainer", "/assessments/events"),
-             ("assessor", "/assessments/decided"), ("student", "/assessments/decided"), ("admin", "/admin/roster-sync"), ("admin", "/admin/lms/grades"), ("admin", "/admin/security-ops"),
-             ("admin", "/admin/ai-governance")]  # backups and platform tools are for platform administrators: covered in test_batch51_browser.py
+    pages = [
+        ("student", "/"),
+        ("student", f"/c/{cid}"),
+        ("student", f"/c/{cid}/accounts"),
+        ("student", f"/c/{cid}/periods"),
+        ("student", f"/c/{cid}/org"),
+        ("student", "/attachments"),
+        ("student", "/security"),
+        ("student", "/learn"),
+        ("trainer", f"/c/{cid}/reports?review=1"),
+        ("admin", "/admin/api-keys"),
+        ("admin", "/admin/users"),
+        ("admin", "/admin/ai"),
+        ("admin", "/admin/curriculum/versions"),
+        ("sup", "/employer"),
+        ("assessor", "/"),
+        # batch 51 screens
+        ("student", "/privacy"),
+        ("admin", "/privacy"),
+        ("student", f"/c/{cid}/roleplay"),
+        ("trainer", "/scenarios/director"),
+        ("trainer", "/scenarios/tools"),
+        ("trainer", "/trainer-dashboard"),
+        ("trainer", "/library/lending"),
+        ("student", "/library/mine"),
+        ("trainer", "/library/catalogue"),
+        ("student", f"/c/{cid}/ledger-tools"),
+        ("trainer", "/assessments/events"),
+        ("assessor", "/assessments/decided"),
+        ("student", "/assessments/decided"),
+        ("admin", "/admin/roster-sync"),
+        ("admin", "/admin/lms/grades"),
+        ("admin", "/admin/security-ops"),
+        ("admin", "/admin/ai-governance"),
+    ]  # backups and platform tools are for platform administrators: covered in test_batch51_browser.py
     findings = []
     with sync_playwright() as p:
         try:
@@ -78,21 +106,30 @@ def run():
             return 0
         for scheme in ("light", "dark"):
             for who, path in pages:
-                ctx = browser.new_context(viewport={"width": 1100, "height": 900}, color_scheme=scheme)
-                ctx.add_init_script(f"try{{sessionStorage.setItem('vbl.token','{lab.tok[who]}')}}catch(e){{}}")
+                ctx = browser.new_context(
+                    viewport={"width": 1100, "height": 900}, color_scheme=scheme
+                )
+                ctx.add_init_script(
+                    f"try{{sessionStorage.setItem('vbl.token','{lab.tok[who]}')}}catch(e){{}}"
+                )
                 pg = ctx.new_page()
                 tag = f"[{scheme}] {who} {path}"
                 try:
                     pg.goto(f"{lab.base}/app#{path}")
                     pg.wait_for_selector("#page-title", timeout=8000)
-                    pg.wait_for_function("document.querySelectorAll(\"main[aria-busy='true']\").length === 0", timeout=8000)
+                    pg.wait_for_function(
+                        "document.querySelectorAll(\"main[aria-busy='true']\").length === 0",
+                        timeout=8000,
+                    )
                     pg.wait_for_timeout(250)
                 except Exception as e:
                     findings.append(f"{tag}: did not load ({str(e)[:80]})")
                     ctx.close()
                     continue
                 for f in pg.evaluate(CONTRAST_JS):
-                    findings.append(f"{tag}: contrast {f['ratio']}:1 (needs {f['need']}) on <{f['tag']}> \"{f['text']}\"")
+                    findings.append(
+                        f'{tag}: contrast {f["ratio"]}:1 (needs {f["need"]}) on <{f["tag"]}> "{f["text"]}"'
+                    )
                 # keyboard walk
                 total = pg.evaluate(KEYBOARD_JS, FOCUSABLE)
                 reached, first, wraps, after_wrap = set(), None, 0, False
@@ -103,7 +140,9 @@ def run():
                         const ring = (cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0) || (cs.boxShadow && cs.boxShadow !== 'none');
                         const r = e.getBoundingClientRect();
                         return {key: e.tagName + '|' + (e.id || '') + '|' + Math.round(r.top + scrollY) + '|' + Math.round(r.left) + '|' + (e.textContent || e.value || e.getAttribute('aria-label') || '').trim().slice(0, 24), ring: !!ring, tag: e.tagName.toLowerCase(), text: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24), cls: e.className && typeof e.className === 'string' ? e.className.split(' ')[0] : ''}; }""")
-                    if info is None:                                       # focus left the document (the end of the tab cycle); the next Tab starts again at the top
+                    if (
+                        info is None
+                    ):  # focus left the document (the end of the tab cycle); the next Tab starts again at the top
                         wraps += 1
                         after_wrap = True
                         if wraps >= 2:
@@ -116,17 +155,28 @@ def run():
                         continue
                     reached.add(info["key"])
                     if not info["ring"]:
-                        findings.append(f"{tag}: no visible focus indicator on <{info['tag']}.{info['cls']}> \"{info['text']}\"")
-                if first is None or "skip" not in (first["text"] + first["cls"]).lower():
-                    findings.append(f"{tag}: the first Tab stop of the page is not the skip link ({first and first['text']!r})")
+                        findings.append(
+                            f'{tag}: no visible focus indicator on <{info["tag"]}.{info["cls"]}> "{info["text"]}"'
+                        )
+                if (
+                    first is None
+                    or "skip" not in (first["text"] + first["cls"]).lower()
+                ):
+                    findings.append(
+                        f"{tag}: the first Tab stop of the page is not the skip link ({first and first['text']!r})"
+                    )
                 if total and len(reached) < total * 0.9:
-                    findings.append(f"{tag}: Tab reached {len(reached)} of {total} visible controls")
+                    findings.append(
+                        f"{tag}: Tab reached {len(reached)} of {total} visible controls"
+                    )
                 ctx.close()
         browser.close()
     seen = set()
     for f in findings:
         k = f.split(": ", 1)[1]
-        if k in seen:                                                      # the same fault on many screens is reported once, with the first screen it was seen on
+        if (
+            k in seen
+        ):  # the same fault on many screens is reported once, with the first screen it was seen on
             continue
         seen.add(k)
         print("FAIL " + f)

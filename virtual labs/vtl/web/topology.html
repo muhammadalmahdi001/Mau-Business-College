@@ -1,7 +1,51 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VTL topology canvas</title><link rel="stylesheet" href="styles.css"><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="mau-icon.png"><script src="mau.js"></script><link rel="stylesheet" href="mau.css"><link rel="stylesheet" href="mau-pages.css"></head>
-<body><div class="mau-pagebrand"><a href="/platform/"><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo"><span><b>MAU Business College</b><small>Technology Lab</small></span></a></div><div class="wrap"><h2>Network topology canvas <span class="badge">IPL-109</span></h2>
-<p class="mut">Add devices, drag them into place, connect them (select a device, then Shift-click another), and press <b>Analyse</b>: the server finds single points of failure, critical links, diameter and the shortest path. Delete removes the selected device or link.</p>
-<div class="toolbar"><select id="type" aria-label="device type"><option>router</option><option>switch</option><option>firewall</option><option>server</option><option>pc</option></select><button id="add">Add device</button><button class="sec" id="del">Delete selected</button><label>from <select id="from"></select></label><label>to <select id="to"></select></label><button id="go">Analyse</button><button class="sec" id="load">Load example</button><button class="sec" id="clr">Clear</button><span id="st" role="status"></span></div>
-<canvas id="cv" width="980" height="520" tabindex="0" aria-label="topology canvas"></canvas><div id="res"></div></div>
-<script src="topology.js" type="module"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VTL topology canvas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" type="image/png" href="mau-icon.png" />
+    <script src="mau.js"></script>
+    <link rel="stylesheet" href="mau.css" />
+    <link rel="stylesheet" href="mau-pages.css" />
+  </head>
+  <body>
+    <div class="mau-pagebrand">
+      <a href="/platform/"
+        ><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo" /><span
+          ><b>MAU Business College</b><small>Technology Lab</small></span
+        ></a
+      >
+    </div>
+    <div class="wrap">
+      <h2>Network topology canvas <span class="badge">IPL-109</span></h2>
+      <p class="mut">
+        Add devices, drag them into place, connect them (select a device, then Shift-click another),
+        and press <b>Analyse</b>: the server finds single points of failure, critical links,
+        diameter and the shortest path. Delete removes the selected device or link.
+      </p>
+      <div class="toolbar">
+        <select id="type" aria-label="device type">
+          <option>router</option>
+          <option>switch</option>
+          <option>firewall</option>
+          <option>server</option>
+          <option>pc</option></select
+        ><button id="add">Add device</button><button class="sec" id="del">Delete selected</button
+        ><label
+          >from
+          <select id="from"></select></label
+        ><label
+          >to
+          <select id="to"></select></label
+        ><button id="go">Analyse</button><button class="sec" id="load">Load example</button
+        ><button class="sec" id="clr">Clear</button><span id="st" role="status"></span>
+      </div>
+      <canvas id="cv" width="980" height="520" tabindex="0" aria-label="topology canvas"></canvas>
+      <div id="res"></div>
+    </div>
+    <script src="topology.js" type="module"></script>
+  </body>
+</html>

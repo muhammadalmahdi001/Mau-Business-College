@@ -17,6 +17,7 @@ Rules held here, not in the route:
 Delivery uses the institution's own outbox, so the institution's sender, allowed domains, suppression list and hourly cap all apply. When mail
 is not set up, the request still answers normally, the reset is retired at once, and the audit log says it could not be delivered.
 """
+
 import datetime as dt
 import hashlib
 import os
@@ -51,35 +52,89 @@ class PasswordResetService:
         addr = email.strip().lower()
         u = self.db.one("SELECT * FROM users WHERE email=?", (addr,))
         if not u or not u["active"]:
-            record(self.db, None, "auth.reset_requested", detail={"outcome": "no_active_account"})
+            record(
+                self.db,
+                None,
+                "auth.reset_requested",
+                detail={"outcome": "no_active_account"},
+            )
             return {"status": ANSWER}
         t = self.clock()
-        recent = self.db.one("SELECT COUNT(*) n FROM password_resets WHERE user_id=? AND created_at>?", (u["id"], (t - dt.timedelta(hours=1)).isoformat()))["n"]
+        recent = self.db.one(
+            "SELECT COUNT(*) n FROM password_resets WHERE user_id=? AND created_at>?",
+            (u["id"], (t - dt.timedelta(hours=1)).isoformat()),
+        )["n"]
         if recent >= MAX_PER_HOUR:
-            record(self.db, None, "auth.reset_requested", "user", u["id"], {"outcome": "limit_reached"}, institution_id=u["institution_id"])
+            record(
+                self.db,
+                None,
+                "auth.reset_requested",
+                "user",
+                u["id"],
+                {"outcome": "limit_reached"},
+                institution_id=u["institution_id"],
+            )
             return {"status": ANSWER}
         token = secrets.token_urlsafe(32)
         rid = new_id()
         with self.db.tx():
-            self.db.run("UPDATE password_resets SET superseded_at=? WHERE user_id=? AND used_at IS NULL AND superseded_at IS NULL", (t.isoformat(), u["id"]))
-            self.db.insert("password_resets", id=rid, user_id=u["id"], institution_id=u["institution_id"], token_hash=_h(token),
-                           created_at=t.isoformat(), expires_at=(t + dt.timedelta(minutes=TTL_MINUTES)).isoformat())
-        body = ("Someone asked to reset the password for this Virtual Business Lab account.\n\n"
-                f"Open this link within {TTL_MINUTES} minutes to choose a new password:\n{self._link(token)}\n\n"
-                "If you did not ask for this, ignore this message; your password has not changed.")
+            self.db.run(
+                "UPDATE password_resets SET superseded_at=? WHERE user_id=? AND used_at IS NULL AND superseded_at IS NULL",
+                (t.isoformat(), u["id"]),
+            )
+            self.db.insert(
+                "password_resets",
+                id=rid,
+                user_id=u["id"],
+                institution_id=u["institution_id"],
+                token_hash=_h(token),
+                created_at=t.isoformat(),
+                expires_at=(t + dt.timedelta(minutes=TTL_MINUTES)).isoformat(),
+            )
+        body = (
+            "Someone asked to reset the password for this Virtual Business Lab account.\n\n"
+            f"Open this link within {TTL_MINUTES} minutes to choose a new password:\n{self._link(token)}\n\n"
+            "If you did not ask for this, ignore this message; your password has not changed."
+        )
         try:
-            self.email._queue(u["institution_id"], None, u["email"], "Reset your Virtual Business Lab password", body, "password_reset", rid)
+            self.email._queue(
+                u["institution_id"],
+                None,
+                u["email"],
+                "Reset your Virtual Business Lab password",
+                body,
+                "password_reset",
+                rid,
+            )
             outcome = "queued"
-        except VBLError as e:                        # mail not set up, domain not allowed, suppressed, hourly cap: retire the link at once
-            self.db.run("UPDATE password_resets SET superseded_at=? WHERE id=?", (t.isoformat(), rid))
+        except VBLError as e:  # mail not set up, domain not allowed, suppressed, hourly cap: retire the link at once
+            self.db.run(
+                "UPDATE password_resets SET superseded_at=? WHERE id=?",
+                (t.isoformat(), rid),
+            )
             outcome = "undeliverable: " + type(e).__name__
-        record(self.db, None, "auth.reset_requested", "user", u["id"], {"outcome": outcome, "reset": rid}, institution_id=u["institution_id"])
+        record(
+            self.db,
+            None,
+            "auth.reset_requested",
+            "user",
+            u["id"],
+            {"outcome": outcome, "reset": rid},
+            institution_id=u["institution_id"],
+        )
         return {"status": ANSWER}
 
     def complete(self, token, new_password):
-        if not isinstance(token, str) or not token or len(token) > 200 or not isinstance(new_password, str):
+        if (
+            not isinstance(token, str)
+            or not token
+            or len(token) > 200
+            or not isinstance(new_password, str)
+        ):
             raise ValidationFailed(REFUSAL)
-        r = self.db.one("SELECT * FROM password_resets WHERE token_hash=?", (_h(token),))
+        r = self.db.one(
+            "SELECT * FROM password_resets WHERE token_hash=?", (_h(token),)
+        )
         t = self.clock()
         why = None
         if not r:
@@ -90,17 +145,50 @@ class PasswordResetService:
             why = "superseded"
         elif r["expires_at"] <= t.isoformat():
             why = "expired"
-        u = self.db.one("SELECT * FROM users WHERE id=?", (r["user_id"],)) if r else None
+        u = (
+            self.db.one("SELECT * FROM users WHERE id=?", (r["user_id"],))
+            if r
+            else None
+        )
         if not why and (not u or not u["active"]):
             why = "inactive"
         if why:
-            record(self.db, None, "auth.reset_failed", "password_reset", r["id"] if r else None, {"reason": why}, institution_id=r["institution_id"] if r else None)
+            record(
+                self.db,
+                None,
+                "auth.reset_failed",
+                "password_reset",
+                r["id"] if r else None,
+                {"reason": why},
+                institution_id=r["institution_id"] if r else None,
+            )
             raise ValidationFailed(REFUSAL)
-        check_password_policy(new_password)           # after the token check, before it is used up
+        check_password_policy(
+            new_password
+        )  # after the token check, before it is used up
         with self.db.tx():
-            self.db.run("UPDATE users SET pw_hash=?, failed_logins=0, locked_until=NULL WHERE id=?", (hash_password(new_password), u["id"]))
-            self.db.run("UPDATE password_resets SET used_at=? WHERE id=?", (t.isoformat(), r["id"]))
-            self.db.run("UPDATE password_resets SET superseded_at=? WHERE user_id=? AND used_at IS NULL AND superseded_at IS NULL", (t.isoformat(), u["id"]))
+            self.db.run(
+                "UPDATE users SET pw_hash=?, failed_logins=0, locked_until=NULL WHERE id=?",
+                (hash_password(new_password), u["id"]),
+            )
+            self.db.run(
+                "UPDATE password_resets SET used_at=? WHERE id=?",
+                (t.isoformat(), r["id"]),
+            )
+            self.db.run(
+                "UPDATE password_resets SET superseded_at=? WHERE user_id=? AND used_at IS NULL AND superseded_at IS NULL",
+                (t.isoformat(), u["id"]),
+            )
             n = self.platform._revoke_all(u["id"], u["id"], "password reset by link")
-            record(self.db, None, "auth.reset_completed", "user", u["id"], {"sessions_revoked": n, "reset": r["id"]}, institution_id=u["institution_id"])
-        return {"status": "password changed; every session was ended; sign in with the new password"}
+            record(
+                self.db,
+                None,
+                "auth.reset_completed",
+                "user",
+                u["id"],
+                {"sessions_revoked": n, "reset": r["id"]},
+                institution_id=u["institution_id"],
+            )
+        return {
+            "status": "password changed; every session was ended; sign in with the new password"
+        }

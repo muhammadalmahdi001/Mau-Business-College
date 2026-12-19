@@ -1,24 +1,126 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAU platform administration</title><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="/platform/favicon.png"><script src="/platform/mau-config.js"></script><script src="/platform/mau.js"></script><link rel="stylesheet" href="/platform/mau.css"><link rel="stylesheet" href="/platform/platform.css"></head>
-<body>
-<header class="top"><a class="brand" href="/platform/"><img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo"><span class="bn"><b>MAU Business College</b><span>Platform administration</span></span></a><a href="/platform/">Platform home</a></header>
-<main>
-  <h1>Platform administration</h1>
-  <p id="msg" class="msg" role="alert" aria-live="polite"></p>
-  <section class="card"><h2>Health</h2><ul id="health" class="plain"></ul><button id="verify" type="button" class="secondary">Verify audit chain</button> <span id="verifyOut" class="muted"></span></section>
-  <section class="card"><h2>Event delivery</h2><p id="bus" class="muted"></p><h3>Subscriptions</h3><ul id="subs" class="plain"></ul><h3>Dead letters</h3><ul id="dead" class="plain"></ul></section>
-  <section class="card"><h2>VBL publisher</h2><p id="pub" class="muted"></p><button id="pubRun" type="button">Run now</button> <button id="pubRec" type="button" class="secondary">Reconcile</button> <button id="pubBack" type="button" class="secondary">Backfill</button><pre id="pubOut" class="muted"></pre></section>
-  <section class="card"><h2>VTL feed poller</h2><p id="poll" class="muted"></p><button id="pollRun" type="button">Poll now</button><label for="cursor">Repair cursor to</label><input id="cursor" inputmode="numeric" pattern="[0-9]*"><button id="cursorSet" type="button" class="secondary">Set cursor</button></section>
-  <section class="card"><h2>Secrets at rest</h2><p id="sec" class="muted"></p></section>
-  <section class="card"><h2>Identities</h2><ul id="ids" class="plain"></ul></section>
-  <section class="card" id="stepCard" hidden role="dialog" aria-labelledby="h-step"><h2 id="h-step">Confirm it is you</h2><p class="muted">This action needs a recent re-authentication.</p>
-    <label for="stEmail">Email</label><input id="stEmail" type="email" autocomplete="username"><label for="stPass">Password</label><input id="stPass" type="password" autocomplete="current-password"><label for="stCode">Authenticator code (if your account has one)</label><input id="stCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-    <button id="stGo" type="button">Confirm</button> <button id="stCancel" type="button" class="secondary">Cancel</button><p id="stMsg" class="msg" role="alert"></p></section>
-  <section class="card"><h2>Sessions</h2><ul id="sess" class="plain"></ul><label for="revId">End all sessions of (unified id)</label><input id="revId"><button id="revGo" type="button" class="secondary">End sessions</button> <span id="revOut" class="muted"></span></section>
-  <section class="card"><h2>Configuration</h2><p class="muted">Reload secrets and settings from the environment or env file without a restart.</p><button id="reloadGo" type="button">Reload now</button><pre id="reloadOut" class="muted"></pre></section>
-  <section class="card"><h2>Audit export and archive</h2><button id="auditExport" type="button" class="secondary">Download signed export</button> <button id="auditArchive" type="button" class="secondary">Archive entries older than 90 days</button> <button id="auditVerifyArc" type="button" class="secondary">Verify archives</button><pre id="auditOut" class="muted"></pre></section>
-  <section class="card"><h2>One person's data</h2><label for="subId">Unified id</label><input id="subId"><button id="subExport" type="button" class="secondary">Export their data</button> <button id="subErase" type="button" class="secondary">Erase (pseudonymise)</button><pre id="subOut" class="muted"></pre></section>
-</main>
-<script src="/platform/admin.js" type="module"></script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MAU platform administration</title>
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" type="image/png" href="/platform/favicon.png" />
+    <script src="/platform/mau-config.js"></script>
+    <script src="/platform/mau.js"></script>
+    <link rel="stylesheet" href="/platform/mau.css" />
+    <link rel="stylesheet" href="/platform/platform.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/platform/"
+        ><img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo" /><span
+          class="bn"
+          ><b>MAU Business College</b><span>Platform administration</span></span
+        ></a
+      ><a href="/platform/">Platform home</a>
+    </header>
+    <main>
+      <h1>Platform administration</h1>
+      <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+      <section class="card">
+        <h2>Health</h2>
+        <ul id="health" class="plain"></ul>
+        <button id="verify" type="button" class="secondary">Verify audit chain</button>
+        <span id="verifyOut" class="muted"></span>
+      </section>
+      <section class="card">
+        <h2>Event delivery</h2>
+        <p id="bus" class="muted"></p>
+        <h3>Subscriptions</h3>
+        <ul id="subs" class="plain"></ul>
+        <h3>Dead letters</h3>
+        <ul id="dead" class="plain"></ul>
+      </section>
+      <section class="card">
+        <h2>VBL publisher</h2>
+        <p id="pub" class="muted"></p>
+        <button id="pubRun" type="button">Run now</button>
+        <button id="pubRec" type="button" class="secondary">Reconcile</button>
+        <button id="pubBack" type="button" class="secondary">Backfill</button>
+        <pre id="pubOut" class="muted"></pre>
+      </section>
+      <section class="card">
+        <h2>VTL feed poller</h2>
+        <p id="poll" class="muted"></p>
+        <button id="pollRun" type="button">Poll now</button
+        ><label for="cursor">Repair cursor to</label
+        ><input id="cursor" inputmode="numeric" pattern="[0-9]*" /><button
+          id="cursorSet"
+          type="button"
+          class="secondary"
+        >
+          Set cursor
+        </button>
+      </section>
+      <section class="card">
+        <h2>Secrets at rest</h2>
+        <p id="sec" class="muted"></p>
+      </section>
+      <section class="card">
+        <h2>Identities</h2>
+        <ul id="ids" class="plain"></ul>
+      </section>
+      <section class="card" id="stepCard" hidden role="dialog" aria-labelledby="h-step">
+        <h2 id="h-step">Confirm it is you</h2>
+        <p class="muted">This action needs a recent re-authentication.</p>
+        <label for="stEmail">Email</label
+        ><input id="stEmail" type="email" autocomplete="username" /><label for="stPass"
+          >Password</label
+        ><input id="stPass" type="password" autocomplete="current-password" /><label for="stCode"
+          >Authenticator code (if your account has one)</label
+        ><input id="stCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+        <button id="stGo" type="button">Confirm</button>
+        <button id="stCancel" type="button" class="secondary">Cancel</button>
+        <p id="stMsg" class="msg" role="alert"></p>
+      </section>
+      <section class="card">
+        <h2>Sessions</h2>
+        <ul id="sess" class="plain"></ul>
+        <label for="revId">End all sessions of (unified id)</label><input id="revId" /><button
+          id="revGo"
+          type="button"
+          class="secondary"
+        >
+          End sessions
+        </button>
+        <span id="revOut" class="muted"></span>
+      </section>
+      <section class="card">
+        <h2>Configuration</h2>
+        <p class="muted">
+          Reload secrets and settings from the environment or env file without a restart.
+        </p>
+        <button id="reloadGo" type="button">Reload now</button>
+        <pre id="reloadOut" class="muted"></pre>
+      </section>
+      <section class="card">
+        <h2>Audit export and archive</h2>
+        <button id="auditExport" type="button" class="secondary">Download signed export</button>
+        <button id="auditArchive" type="button" class="secondary">
+          Archive entries older than 90 days
+        </button>
+        <button id="auditVerifyArc" type="button" class="secondary">Verify archives</button>
+        <pre id="auditOut" class="muted"></pre>
+      </section>
+      <section class="card">
+        <h2>One person's data</h2>
+        <label for="subId">Unified id</label><input id="subId" /><button
+          id="subExport"
+          type="button"
+          class="secondary"
+        >
+          Export their data
+        </button>
+        <button id="subErase" type="button" class="secondary">Erase (pseudonymise)</button>
+        <pre id="subOut" class="muted"></pre>
+      </section>
+    </main>
+    <script src="/platform/admin.js" type="module"></script>
+  </body>
+</html>

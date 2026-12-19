@@ -1,14 +1,128 @@
-.mau-shell-root{position:fixed;right:16px;bottom:16px;z-index:2147483000;font:14px/1.4 'Inter',system-ui,sans-serif}
-.mau-shell-root *{box-sizing:border-box}
-.mau-fab{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:2px;border:0;background:rgb(var(--c-navy,27 58 75));color:rgb(var(--c-paper,247 245 239));font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.mau-fab:hover{background:rgb(var(--c-navy-dark,18 39 51))}
-.mau-fab:focus-visible,.mau-fab-menu a:focus-visible,.mau-fab-menu button:focus-visible{outline:2px solid rgb(var(--c-gold,232 163 61));outline-offset:2px}
-.mau-fab-badge{background:rgb(var(--c-gold,232 163 61));color:#122733;border-radius:999px;padding:0 .4rem;font-size:11px;font-weight:600}
-.mau-fab-menu{position:absolute;right:0;bottom:calc(100% + 8px);min-width:15rem;background:rgb(var(--c-surface,255 255 255));color:rgb(var(--c-ink,20 24 27));border:1px solid rgb(var(--c-line,216 210 196));padding:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.mau-fab-menu[hidden]{display:none}
-.mau-fab-menu a,.mau-fab-menu button{display:block;width:100%;margin:0;text-align:left;padding:.45rem .6rem;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;text-decoration:none;border-radius:2px;cursor:pointer}
-.mau-fab-menu a:hover,.mau-fab-menu button:hover{background:rgb(var(--c-navy,27 58 75)/.07)}
-.mau-fab-menu .who{padding:.3rem .6rem;color:rgb(var(--c-ink,20 24 27)/.55);font-size:12px;border-bottom:1px solid rgb(var(--c-line,216 210 196));margin-bottom:.25rem}
-.mau-fab-menu .off{opacity:.55}
-.mau-expiry{position:fixed;left:12px;right:12px;top:12px;z-index:2147483001;max-width:32rem;margin:0 auto;background:rgb(var(--c-surface,255 255 255));color:rgb(var(--c-ink,20 24 27));border:1px solid rgb(var(--c-gold-dark,196 131 42));padding:.6rem .8rem;font:14px/1.4 'Inter',system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:.6rem;align-items:center;justify-content:space-between}
-.mau-expiry[hidden]{display:none}.mau-expiry button{padding:.35rem .8rem;border:0;border-radius:2px;background:rgb(var(--c-navy,27 58 75));color:rgb(var(--c-paper,247 245 239));font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;min-height:36px}
+.mau-shell-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  font:
+    14px/1.4 "Inter",
+    system-ui,
+    sans-serif;
+}
+.mau-shell-root * {
+  box-sizing: border-box;
+}
+.mau-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 2px;
+  border: 0;
+  background: rgb(var(--c-navy, 27 58 75));
+  color: rgb(var(--c-paper, 247 245 239));
+  font:
+    500 12px "Inter",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.mau-fab:hover {
+  background: rgb(var(--c-navy-dark, 18 39 51));
+}
+.mau-fab:focus-visible,
+.mau-fab-menu a:focus-visible,
+.mau-fab-menu button:focus-visible {
+  outline: 2px solid rgb(var(--c-gold, 232 163 61));
+  outline-offset: 2px;
+}
+.mau-fab-badge {
+  background: rgb(var(--c-gold, 232 163 61));
+  color: #122733;
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  font-size: 11px;
+  font-weight: 600;
+}
+.mau-fab-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 15rem;
+  background: rgb(var(--c-surface, 255 255 255));
+  color: rgb(var(--c-ink, 20 24 27));
+  border: 1px solid rgb(var(--c-line, 216 210 196));
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.mau-fab-menu[hidden] {
+  display: none;
+}
+.mau-fab-menu a,
+.mau-fab-menu button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.mau-fab-menu a:hover,
+.mau-fab-menu button:hover {
+  background: rgb(var(--c-navy, 27 58 75) / 0.07);
+}
+.mau-fab-menu .who {
+  padding: 0.3rem 0.6rem;
+  color: rgb(var(--c-ink, 20 24 27) / 0.55);
+  font-size: 12px;
+  border-bottom: 1px solid rgb(var(--c-line, 216 210 196));
+  margin-bottom: 0.25rem;
+}
+.mau-fab-menu .off {
+  opacity: 0.55;
+}
+.mau-expiry {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 2147483001;
+  max-width: 32rem;
+  margin: 0 auto;
+  background: rgb(var(--c-surface, 255 255 255));
+  color: rgb(var(--c-ink, 20 24 27));
+  border: 1px solid rgb(var(--c-gold-dark, 196 131 42));
+  padding: 0.6rem 0.8rem;
+  font:
+    14px/1.4 "Inter",
+    system-ui,
+    sans-serif;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.mau-expiry[hidden] {
+  display: none;
+}
+.mau-expiry button {
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(var(--c-navy, 27 58 75));
+  color: rgb(var(--c-paper, 247 245 239));
+  font:
+    500 13px "Inter",
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  min-height: 36px;
+}

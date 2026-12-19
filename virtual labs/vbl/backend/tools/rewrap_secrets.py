@@ -4,7 +4,9 @@ current primary key. Run after upgrading to batch 27, and after rotating VBL_DAT
 second until this has run, then drop it).
     VBL_DATA_KEY=... VBL_SECRET=... VBL_DB=vbl.db python3 tools/rewrap_secrets.py [--check]
 --check only reports counts and exits 1 if any plaintext secret remains."""
+
 import os, sys
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from vbl import crypto
 from vbl.db import Database

@@ -1,12 +1,16 @@
 // RFC 6455 WebSocket over node:net sockets (server handshake + a small client for tests/tools).
 // Differences from core/lib/ws.mjs: binary frames, fragmentation, close codes, heartbeat with dead-peer detection,
 // and `buffered` (bytes queued on the socket) so producers such as a PTY can apply backpressure.
-import crypto from 'node:crypto';
-import http from 'node:http';
-import { EventEmitter } from 'node:events';
+import crypto from "node:crypto";
+import http from "node:http";
+import { EventEmitter } from "node:events";
 
-const GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
-export const acceptKey = (k) => crypto.createHash('sha1').update(k + GUID).digest('base64');
+const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+export const acceptKey = (k) =>
+  crypto
+    .createHash("sha1")
+    .update(k + GUID)
+    .digest("base64");
 
 export function encodeFrame(data, opcode = 1, mask = false) {
   const p = Buffer.isBuffer(data) ? data : Buffer.from(String(data));
@@ -35,15 +39,18 @@ export class WsPeer extends EventEmitter {
     this.alive = true;
     this.pending = [];
     this.hasListener = false;
-    socket.on('data', (d) => this.#onData(d));
-    socket.on('close', () => this.#finish());
-    socket.on('error', () => this.#finish());
+    socket.on("data", (d) => this.#onData(d));
+    socket.on("close", () => this.#finish());
+    socket.on("error", () => this.#finish());
     socket.setNoDelay?.(true);
     if (heartbeatMs) {
       this.hb = setInterval(() => {
-        if (!this.alive) { this.terminate(); return; }
+        if (!this.alive) {
+          this.terminate();
+          return;
+        }
         this.alive = false;
-        this.#raw(encodeFrame('', 9, this.client));
+        this.#raw(encodeFrame("", 9, this.client));
       }, heartbeatMs);
       this.hb.unref();
     }
@@ -52,21 +59,23 @@ export class WsPeer extends EventEmitter {
   // Messages that arrive before a 'message' handler exists are queued and delivered on the first subscription.
   on(ev, fn) {
     super.on(ev, fn);
-    if (ev === 'message' && !this.hasListener) {
+    if (ev === "message" && !this.hasListener) {
       this.hasListener = true;
       const q = this.pending.splice(0);
-      setImmediate(() => q.forEach((m) => this.emit('message', m.data, m.binary)));
+      setImmediate(() => q.forEach((m) => this.emit("message", m.data, m.binary)));
     }
     return this;
   }
 
-  get buffered() { return this.socket.writableLength || 0; }
+  get buffered() {
+    return this.socket.writableLength || 0;
+  }
 
   #finish() {
     if (this.closed) return;
     this.closed = true;
     clearInterval(this.hb);
-    this.emit('close');
+    this.emit("close");
   }
 
   #onData(d) {
@@ -79,15 +88,27 @@ export class WsPeer extends EventEmitter {
       const masked = !!(b[1] & 0x80);
       let len = b[1] & 127;
       let off = 2;
-      if (!this.client && !masked) { this.close(1002, 'client frames must be masked'); return; }
-      if (len === 126) { if (b.length < 4) return; len = b.readUInt16BE(2); off = 4; }
-      else if (len === 127) {
+      if (!this.client && !masked) {
+        this.close(1002, "client frames must be masked");
+        return;
+      }
+      if (len === 126) {
+        if (b.length < 4) return;
+        len = b.readUInt16BE(2);
+        off = 4;
+      } else if (len === 127) {
         if (b.length < 10) return;
-        if (b.readUInt32BE(2) !== 0) { this.close(1009, 'frame too big'); return; }
+        if (b.readUInt32BE(2) !== 0) {
+          this.close(1009, "frame too big");
+          return;
+        }
         len = b.readUInt32BE(6);
         off = 10;
       }
-      if (len > this.maxPayload) { this.close(1009, 'message too big'); return; }
+      if (len > this.maxPayload) {
+        this.close(1009, "message too big");
+        return;
+      }
       const need = off + (masked ? 4 : 0) + len;
       if (b.length < need) return;
       let payload = b.subarray(off + (masked ? 4 : 0), need);
@@ -98,51 +119,91 @@ export class WsPeer extends EventEmitter {
         payload = out;
       } else payload = Buffer.from(payload);
       this.buf = b.subarray(need);
-      if (op === 8) { this.close(1000); return; }
-      if (op === 9) { this.#raw(encodeFrame(payload, 10, this.client)); continue; }
-      if (op === 10) { this.alive = true; continue; }
+      if (op === 8) {
+        this.close(1000);
+        return;
+      }
+      if (op === 9) {
+        this.#raw(encodeFrame(payload, 10, this.client));
+        continue;
+      }
+      if (op === 10) {
+        this.alive = true;
+        continue;
+      }
       if (op === 1 || op === 2) this.frag = { op, parts: [payload], size: payload.length };
-      else if (op === 0 && this.frag) { this.frag.parts.push(payload); this.frag.size += payload.length; }
-      else { this.close(1002, 'bad frame'); return; }
-      if (this.frag.size > this.maxPayload) { this.close(1009, 'message too big'); return; }
+      else if (op === 0 && this.frag) {
+        this.frag.parts.push(payload);
+        this.frag.size += payload.length;
+      } else {
+        this.close(1002, "bad frame");
+        return;
+      }
+      if (this.frag.size > this.maxPayload) {
+        this.close(1009, "message too big");
+        return;
+      }
       if (fin) {
         const all = Buffer.concat(this.frag.parts);
         const binary = this.frag.op === 2;
         this.frag = null;
         this.alive = true;
-        const msg = { data: binary ? all : all.toString('utf8'), binary };
-        if (this.hasListener) this.emit('message', msg.data, binary);
+        const msg = { data: binary ? all : all.toString("utf8"), binary };
+        if (this.hasListener) this.emit("message", msg.data, binary);
         else this.pending.push(msg);
       }
     }
   }
 
-  #raw(buf) { if (!this.closed && !this.socket.destroyed) this.socket.write(buf); }
-  send(text) { this.#raw(encodeFrame(text, 1, this.client)); }
-  sendBinary(buf) { this.#raw(encodeFrame(buf, 2, this.client)); }
-  sendJson(o) { this.send(JSON.stringify(o)); }
-  ping() { this.#raw(encodeFrame('', 9, this.client)); }
-  close(code = 1000, reason = '') {
+  #raw(buf) {
+    if (!this.closed && !this.socket.destroyed) this.socket.write(buf);
+  }
+  send(text) {
+    this.#raw(encodeFrame(text, 1, this.client));
+  }
+  sendBinary(buf) {
+    this.#raw(encodeFrame(buf, 2, this.client));
+  }
+  sendJson(o) {
+    this.send(JSON.stringify(o));
+  }
+  ping() {
+    this.#raw(encodeFrame("", 9, this.client));
+  }
+  close(code = 1000, reason = "") {
     if (this.closed) return;
     const p = Buffer.alloc(2 + Buffer.byteLength(reason));
     p.writeUInt16BE(code);
     p.write(reason, 2);
-    try { this.socket.write(encodeFrame(p, 8, this.client)); } catch { /* socket already gone */ }
+    try {
+      this.socket.write(encodeFrame(p, 8, this.client));
+    } catch {
+      /* socket already gone */
+    }
     this.socket.end();
     setTimeout(() => this.socket.destroy(), 250).unref();
     this.#finish();
   }
-  terminate() { this.socket.destroy(); this.#finish(); }
+  terminate() {
+    this.socket.destroy();
+    this.#finish();
+  }
 }
 
 // Server side: call from server.on('upgrade'). Returns a WsPeer or null (after writing an HTTP error).
 export function acceptUpgrade(req, socket, opts) {
-  const k = req.headers['sec-websocket-key'];
-  if (!k || String(req.headers.upgrade).toLowerCase() !== 'websocket' || req.headers['sec-websocket-version'] !== '13') {
-    socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n');
+  const k = req.headers["sec-websocket-key"];
+  if (
+    !k ||
+    String(req.headers.upgrade).toLowerCase() !== "websocket" ||
+    req.headers["sec-websocket-version"] !== "13"
+  ) {
+    socket.end("HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n");
     return null;
   }
-  socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${acceptKey(k)}\r\n\r\n`);
+  socket.write(
+    `HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${acceptKey(k)}\r\n\r\n`,
+  );
   return new WsPeer(socket, opts);
 }
 
@@ -154,18 +215,37 @@ export const refuse = (socket, code, msg) => {
 export function wsConnect(url, opts = {}) {
   return new Promise((resolve, reject) => {
     const u = new URL(url);
-    const key = crypto.randomBytes(16).toString('base64');
+    const key = crypto.randomBytes(16).toString("base64");
     const req = http.request({
-      host: u.hostname, port: u.port, path: u.pathname + u.search,
-      headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Key': key, 'Sec-WebSocket-Version': '13', ...(opts.headers || {}) },
+      host: u.hostname,
+      port: u.port,
+      path: u.pathname + u.search,
+      headers: {
+        Connection: "Upgrade",
+        Upgrade: "websocket",
+        "Sec-WebSocket-Key": key,
+        "Sec-WebSocket-Version": "13",
+        ...(opts.headers || {}),
+      },
     });
-    req.on('upgrade', (res, socket, head) => {
-      if (res.headers['sec-websocket-accept'] !== acceptKey(key)) { socket.destroy(); reject(new Error('bad Sec-WebSocket-Accept')); return; }
+    req.on("upgrade", (res, socket, head) => {
+      if (res.headers["sec-websocket-accept"] !== acceptKey(key)) {
+        socket.destroy();
+        reject(new Error("bad Sec-WebSocket-Accept"));
+        return;
+      }
       if (head?.length) socket.unshift(head);
       resolve(new WsPeer(socket, { client: true, heartbeatMs: 0, ...opts }));
     });
-    req.on('response', (res) => { reject(Object.assign(new Error(`handshake refused: HTTP ${res.statusCode}`), { status: res.statusCode })); res.resume(); });
-    req.on('error', reject);
+    req.on("response", (res) => {
+      reject(
+        Object.assign(new Error(`handshake refused: HTTP ${res.statusCode}`), {
+          status: res.statusCode,
+        }),
+      );
+      res.resume();
+    });
+    req.on("error", reject);
     req.end();
   });
 }

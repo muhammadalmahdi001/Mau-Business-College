@@ -42,21 +42,44 @@ from .services.coaching import CoachingService
 from .services.ai_assist import AssistService
 from .services.negotiation import NegotiationService
 from .services.lms import LmsService
-from .services.integrations_offline import SisService, StorageService, LearningLinksService
+from .services.integrations_offline import (
+    SisService,
+    StorageService,
+    LearningLinksService,
+)
 from .services.batch45 import Batch45Service, AttachmentPortal
 from .services.personas import PersonaService
-from .services.batch49 import PrivacyErasure, EventMail, FeedbackRelease, RolePlayEvidence
-from .services.batch50 import LiveAttendance, LibraryLending, SisSchedule, LmsGrades, ScenarioDirector
+from .services.batch49 import (
+    PrivacyErasure,
+    EventMail,
+    FeedbackRelease,
+    RolePlayEvidence,
+)
+from .services.batch50 import (
+    LiveAttendance,
+    LibraryLending,
+    SisSchedule,
+    LmsGrades,
+    ScenarioDirector,
+)
 from .services.connectors import Outbound, ConnectorSettings, ModelGateway
 from .services.idp import OidcService, LtiService
-from .services.batch52 import PaymentService, OneRosterService, ProviderAttendance, LibraryFines, CurriculumReferences, PortalRubricMap
+from .services.batch52 import (
+    PaymentService,
+    OneRosterService,
+    ProviderAttendance,
+    LibraryFines,
+    CurriculumReferences,
+    PortalRubricMap,
+)
 
 
 class VBL:
     """Wires the domain services around one database. Both the HTTP layer and the tests use this."""
+
     def __init__(self, db_path=":memory:"):
         self.db = Database(db_path)
-        self.outbound = Outbound()                                                       # batch 52: the only way out to another system
+        self.outbound = Outbound()  # batch 52: the only way out to another system
         self.platform = PlatformService(self.db)
         self.company = CompanyService(self.db)
         self.competency = CompetencyService(self.db)
@@ -66,7 +89,9 @@ class VBL:
         self.subledger = SubledgerService(self.db, self.accounting, self.tax)
         self.banking = BankingService(self.db, self.accounting, self.competency)
         self.inventory = InventoryService(self.db, self.accounting)
-        self.trade = TradeService(self.db, self.accounting, self.subledger, self.inventory, self.tax)
+        self.trade = TradeService(
+            self.db, self.accounting, self.subledger, self.inventory, self.tax
+        )
         self.pettycash = PettyCashService(self.db, self.accounting)
         self.payroll = PayrollService(self.db, self.accounting)
         self.assets = FixedAssetService(self.db, self.accounting)
@@ -75,30 +100,44 @@ class VBL:
         self.assurance = AssuranceService(self.db, self.company, self.accounting)
         self.treasury = TreasuryService(self.db, self.accounting, self.subledger)
         self.journal_workflow = JournalWorkflowService(self.db, self.accounting)
-        self.ledger_controls = LedgerControlsService(self.db, self.accounting, self.journal_workflow)
-        self.procurement = ProcurementService(self.db, self.accounting, self.company, self.trade)
+        self.ledger_controls = LedgerControlsService(
+            self.db, self.accounting, self.journal_workflow
+        )
+        self.procurement = ProcurementService(
+            self.db, self.accounting, self.company, self.trade
+        )
         # Batch 65 — VBI series: MAU main-portal integration
         self.integration = IntegrationService(self.db, self.platform)
         # Batch 20 — generic register engine + read-only analytics
-        self.enterprise = Enterprise23(self.db, self.company, self.accounting, self.subledger, self.inventory)
+        self.enterprise = Enterprise23(
+            self.db, self.company, self.accounting, self.subledger, self.inventory
+        )
         self.analytics = AnalyticsService(self.db, self.company, self.accounting)
         self.enterprise.payroll = self.payroll
         self.enterprise.attach(self.trade, self.subledger, self.competency)
         self.enterprise.attach(self.trade, self.subledger, self.competency)
         # Batch 21 — institution-level registers, settings/API keys
         self.registers = InstRegisters(self.db, self.company, self.competency)
-        self.analytics.registers = self.registers                       # BI014/BI015/BI017 read the institution registers
+        self.analytics.registers = (
+            self.registers
+        )  # BI014/BI015/BI017 read the institution registers
         self.settings = SettingsService(self.db)
         # Batch 24 — printable PDF documents, print log and verification
         self.printing = PrintService(self.db, self)
         # Batch 25 — security controls (MFA, devices, uploads, retention, privacy, exports, backups)
         self.secctl = SecurityControlsService(self.db, self.platform)
         # Batch 26 — accounting errors register / prepared trial balance feedback (AC024)
-        self.errors = AccountingErrorsService(self.db, self.accounting, self.journal_workflow, self.ledger_controls)
+        self.errors = AccountingErrorsService(
+            self.db, self.accounting, self.journal_workflow, self.ledger_controls
+        )
         # Batch 27 — webhook engine (API017)
         self.webhooks = WebhookService(self.db)
-        self.apiread = ApiReadService(self)       # read side of the public API (API003-API016)
-        self.scenario_library = ScenarioLibraryService(self.db, self.registers)   # PA007 / SX013 / TX013 / BM054
+        self.apiread = ApiReadService(
+            self
+        )  # read side of the public API (API003-API016)
+        self.scenario_library = ScenarioLibraryService(
+            self.db, self.registers
+        )  # PA007 / SX013 / TX013 / BM054
         # Batch 28 — team companies, department messaging and interdepartmental requests (VB100-VB102)
         self.team = TeamService(self.db, self.company)
         # Batch 28 — AI governance layer (AI041-AI059, BI016); no model is bundled, providers plug in
@@ -107,8 +146,12 @@ class VBL:
         self.exchange = DataExchangeService(self)
         # Batch 29 — email integration (IN004): outbox, suppression list, SMTP transport
         self.email = EmailService(self.db)
-        self.deadlines = DeadlinesService(self.db, self.enterprise, self.registers)    # batch 41: FE-DASH-02
-        self.pwreset = PasswordResetService(self.db, self.email, self.platform)    # batch 41: forgot password (SXSEC003)
+        self.deadlines = DeadlinesService(
+            self.db, self.enterprise, self.registers
+        )  # batch 41: FE-DASH-02
+        self.pwreset = PasswordResetService(
+            self.db, self.email, self.platform
+        )  # batch 41: forgot password (SXSEC003)
         # Batch 30 — simulated world (AI036-040), hints and difficulty (AI027/028), offline integrations (IN002, IN006-IN008)
         self.sim = SimEngineService(self)
         self.coach = CoachingService(self)

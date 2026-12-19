@@ -2,10 +2,20 @@
 // A pattern is "/c/:cid/journals/:jid"; segments starting with ":" capture one path segment.
 export function compile(pattern) {
   const names = [];
-  const rx = new RegExp("^" + pattern.split("/").map((seg) => {
-    if (seg.startsWith(":")) { names.push(seg.slice(1)); return "([^/]+)"; }
-    return seg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }).join("/") + "/?$");
+  const rx = new RegExp(
+    "^" +
+      pattern
+        .split("/")
+        .map((seg) => {
+          if (seg.startsWith(":")) {
+            names.push(seg.slice(1));
+            return "([^/]+)";
+          }
+          return seg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        })
+        .join("/") +
+      "/?$",
+  );
   return { rx, names };
 }
 
@@ -20,7 +30,8 @@ export function parseHash(hash) {
 
 export function buildHash(path, query = {}) {
   const p = new URLSearchParams();
-  for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== null && v !== "") p.set(k, v);
+  for (const [k, v] of Object.entries(query))
+    if (v !== undefined && v !== null && v !== "") p.set(k, v);
   const s = p.toString();
   return "#" + path + (s ? "?" + s : "");
 }
@@ -32,7 +43,13 @@ export function match(routes, hash) {
     const m = rx.exec(path);
     if (m) {
       const params = {};
-      names.forEach((n, i) => { try { params[n] = decodeURIComponent(m[i + 1]); } catch { params[n] = m[i + 1]; } });
+      names.forEach((n, i) => {
+        try {
+          params[n] = decodeURIComponent(m[i + 1]);
+        } catch {
+          params[n] = m[i + 1];
+        }
+      });
       return { route: r, params, query, path };
     }
   }

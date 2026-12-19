@@ -5,43 +5,22 @@
     {
       "id": "computing",
       "name": "Computing and technology",
-      "areas": [
-        "AILAB",
-        "CYBLAB",
-        "ICTL",
-        "IPLAB",
-        "SDLAB",
-        "AUTLAB",
-        "SIMCORE"
-      ]
+      "areas": ["AILAB", "CYBLAB", "ICTL", "IPLAB", "SDLAB", "AUTLAB", "SIMCORE"]
     },
     {
       "id": "business",
       "name": "Business and finance",
-      "areas": [
-        "BNKLAB",
-        "FSSLAB",
-        "INSLAB",
-        "STATLAB",
-        "PADLAB"
-      ]
+      "areas": ["BNKLAB", "FSSLAB", "INSLAB", "STATLAB", "PADLAB"]
     },
     {
       "id": "office",
       "name": "Office, design and records",
-      "areas": [
-        "OFFLAB",
-        "GDLAB",
-        "RMLAB"
-      ]
+      "areas": ["OFFLAB", "GDLAB", "RMLAB"]
     },
     {
       "id": "placement",
       "name": "Work placement and assessment",
-      "areas": [
-        "ATTLAB",
-        "EVLAB"
-      ]
+      "areas": ["ATTLAB", "EVLAB"]
     }
   ],
   "areas": {
@@ -116,9 +95,7 @@
   },
   "hidden": {
     "about": "System plumbing and developer tools. Never listed, and the gateway refuses to run them for anyone.",
-    "prefixes": [
-      "PTL-"
-    ],
+    "prefixes": ["PTL-"],
     "ids": [
       "SIM-003",
       "SIM-004",
@@ -134,10 +111,7 @@
   },
   "unlisted": {
     "about": "Used by screens such as My portfolio, so they may run, but they are not exercises to browse.",
-    "ids": [
-      "EVL-004",
-      "EVL-010"
-    ]
+    "ids": ["EVL-004", "EVL-010"]
   },
   "tools": {
     "IPL-109": "topology",
@@ -148,14 +122,7 @@
     "submit": "EVL-004",
     "manifest": "EVL-010"
   },
-  "starters": [
-    "STL-005",
-    "STL-006",
-    "IPL-002",
-    "ICTL-002",
-    "CYB-006",
-    "OFF-103"
-  ],
+  "starters": ["STL-005", "STL-006", "IPL-002", "ICTL-002", "CYB-006", "OFF-103"],
   "overrides": {
     "IPL-109": {
       "title": "Network topology designer",

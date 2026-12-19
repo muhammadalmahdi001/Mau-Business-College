@@ -15,6 +15,7 @@ Usage:
     VBL_WEBHOOK_SECRET=... python3 tools/sync_worker.py --once
     # or, left running: python3 tools/sync_worker.py --interval 15
 """
+
 import argparse
 import json
 import os
@@ -39,6 +40,7 @@ def due(row, now_ts):
     if not row["processed_at"] and not row["created_at"]:
         return True
     import datetime
+
     last = row["processed_at"] or row["created_at"]
     try:
         last_ts = datetime.datetime.fromisoformat(last).timestamp()
@@ -60,7 +62,12 @@ def run_once(vbl, portal_url):
             portal_url,
             data=raw_body.encode("utf-8"),
             method="POST",
-            headers={"content-type": "application/json", "x-vbl-timestamp": timestamp, "x-vbl-signature": signature, "x-vbl-key-id": key_id},
+            headers={
+                "content-type": "application/json",
+                "x-vbl-timestamp": timestamp,
+                "x-vbl-signature": signature,
+                "x-vbl-key-id": key_id,
+            },
         )
         try:
             with urllib.request.urlopen(req, timeout=10) as resp:
@@ -68,24 +75,37 @@ def run_once(vbl, portal_url):
                     vbl.integration.mark_outbound_sent(row["id"])
                     sent += 1
                 else:
-                    vbl.integration.mark_outbound_failed(row["id"], row["attempts"] + 1, f"HTTP {resp.status}")
+                    vbl.integration.mark_outbound_failed(
+                        row["id"], row["attempts"] + 1, f"HTTP {resp.status}"
+                    )
                     failed += 1
         except urllib.error.URLError as exc:
-            vbl.integration.mark_outbound_failed(row["id"], row["attempts"] + 1, str(exc))
+            vbl.integration.mark_outbound_failed(
+                row["id"], row["attempts"] + 1, str(exc)
+            )
             failed += 1
     return sent, failed
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--once", action="store_true", help="run a single pass and exit")
-    parser.add_argument("--interval", type=int, default=30, help="seconds between passes when not --once")
+    parser.add_argument(
+        "--once", action="store_true", help="run a single pass and exit"
+    )
+    parser.add_argument(
+        "--interval",
+        type=int,
+        default=30,
+        help="seconds between passes when not --once",
+    )
     args = parser.parse_args()
 
     db_path = os.environ.get("VBL_DB", "vbl.db")
     portal_url = os.environ.get("PORTAL_WEBHOOK_URL")
     if not portal_url:
-        sys.exit("PORTAL_WEBHOOK_URL must be set (e.g. https://portal.example/api/integration/v1/webhooks/vbl)")
+        sys.exit(
+            "PORTAL_WEBHOOK_URL must be set (e.g. https://portal.example/api/integration/v1/webhooks/vbl)"
+        )
     vbl = VBL(db_path)
 
     while True:

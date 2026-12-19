@@ -2,9 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "mau.data.unit.reference.v1",
   "type": "object",
-  "required": [
-    "code"
-  ],
+  "required": ["code"],
   "additionalProperties": false,
   "properties": {
     "code": {
@@ -26,10 +24,7 @@
     "labs": {
       "type": "array",
       "items": {
-        "enum": [
-          "vbl",
-          "vtl"
-        ]
+        "enum": ["vbl", "vtl"]
       }
     },
     "lab_features": {

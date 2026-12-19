@@ -1,50 +1,52 @@
 /* Design tokens. js/lib/theme.mjs resolves the "system" preference to light or dark and sets
    data-theme on <html>, so there is exactly one dark palette to maintain. */
 :root {
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
 
-  --bg: #F7F5EF;
-  --surface: #FFFFFF;
-  --surface-2: #F1EFE8;
-  --surface-3: #E8E4D8;
-  --border: #D8D2C4;
-  --border-strong: #BDB5A3;
-  --text: #14181B;
-  --text-2: #3F464B;
-  --text-3: #6B7176;
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --surface-2: #f1efe8;
+  --surface-3: #e8e4d8;
+  --border: #d8d2c4;
+  --border-strong: #bdb5a3;
+  --text: #14181b;
+  --text-2: #3f464b;
+  --text-3: #6b7176;
 
-  --brand: #1B3A4B;
+  --brand: #1b3a4b;
   --brand-strong: #122733;
-  --brand-soft: #EDF0F1;
-  --brand-text: #F7F5EF;
-  --accent: #E8A33D;
-  --accent-soft: #FBEFD9;
+  --brand-soft: #edf0f1;
+  --brand-text: #f7f5ef;
+  --accent: #e8a33d;
+  --accent-soft: #fbefd9;
 
-  --ok: #2F5233;
-  --ok-soft: #E3ECE3;
-  --warn: #8A5A12;
-  --warn-soft: #FAEBD0;
-  --bad: #B42318;
-  --bad-soft: #FBE4E1;
-  --info: #2E5468;
-  --info-soft: #E2ECF1;
+  --ok: #2f5233;
+  --ok-soft: #e3ece3;
+  --warn: #8a5a12;
+  --warn-soft: #faebd0;
+  --bad: #b42318;
+  --bad-soft: #fbe4e1;
+  --info: #2e5468;
+  --info-soft: #e2ecf1;
 
-  --heat-0: #EDEAE0;
-  --heat-1: #C9D8E0;
-  --heat-2: #8FB0C2;
-  --heat-3: #4E7C94;
-  --heat-4: #1B3A4B;
+  --heat-0: #edeae0;
+  --heat-1: #c9d8e0;
+  --heat-2: #8fb0c2;
+  --heat-3: #4e7c94;
+  --heat-4: #1b3a4b;
 
-  --chart-1: #1B3A4B;
-  --chart-2: #E8A33D;
-  --chart-3: #2F5233;
-  --chart-4: #7B5E9B;
-  --chart-5: #2E7D8C;
-  --chart-6: #B42318;
-  --chart-7: #8A8F3A;
-  --chart-8: #5B6FC4;
+  --chart-1: #1b3a4b;
+  --chart-2: #e8a33d;
+  --chart-3: #2f5233;
+  --chart-4: #7b5e9b;
+  --chart-5: #2e7d8c;
+  --chart-6: #b42318;
+  --chart-7: #8a8f3a;
+  --chart-8: #5b6fc4;
 
   --radius-sm: 2px;
   --radius: 2px;
@@ -80,33 +82,33 @@
 
 :root[data-theme="dark"] {
   --bg: #121619;
-  --surface: #1B2125;
-  --surface-2: #232C32;
-  --surface-3: #2C373E;
-  --border: #343C42;
-  --border-strong: #4A555D;
-  --text: #E8E6E0;
-  --text-2: #B9BCBB;
-  --text-3: #8D9498;
-  --brand: #8FB8CF;
-  --brand-strong: #B0D0E2;
-  --brand-soft: #26353F;
+  --surface: #1b2125;
+  --surface-2: #232c32;
+  --surface-3: #2c373e;
+  --border: #343c42;
+  --border-strong: #4a555d;
+  --text: #e8e6e0;
+  --text-2: #b9bcbb;
+  --text-3: #8d9498;
+  --brand: #8fb8cf;
+  --brand-strong: #b0d0e2;
+  --brand-soft: #26353f;
   --brand-text: #121619;
-  --accent: #F3C578;
-  --accent-soft: #3A2C12;
-  --ok: #7CC48A;
-  --ok-soft: #16301D;
-  --warn: #F3C578;
-  --warn-soft: #382A0C;
-  --bad: #FCA5A5;
-  --bad-soft: #3B1618;
-  --info: #8FB8CF;
-  --info-soft: #14293A;
-  --heat-0: #232C32;
-  --heat-1: #2B4452;
-  --heat-2: #3F6A82;
-  --heat-3: #5F93AE;
-  --heat-4: #8FB8CF;
+  --accent: #f3c578;
+  --accent-soft: #3a2c12;
+  --ok: #7cc48a;
+  --ok-soft: #16301d;
+  --warn: #f3c578;
+  --warn-soft: #382a0c;
+  --bad: #fca5a5;
+  --bad-soft: #3b1618;
+  --info: #8fb8cf;
+  --info-soft: #14293a;
+  --heat-0: #232c32;
+  --heat-1: #2b4452;
+  --heat-2: #3f6a82;
+  --heat-3: #5f93ae;
+  --heat-4: #8fb8cf;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-2: 0 4px 16px rgba(0, 0, 0, 0.5);
   --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.65);
@@ -122,5 +124,9 @@
   scroll-behavior: auto !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,47 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>Virtual Technology Lab · MAU Business College</title>
-<meta name="theme-color" content="#1B3A4B">
-<link rel="icon" href="/vtl/mau-icon.png" type="image/png">
-<script src="/platform/mau-config.js"></script>
-<script src="/vtl/mau.js"></script>
-<link rel="stylesheet" href="/vtl/css/base.css">
-<link rel="stylesheet" href="/vtl/css/vtl.css">
-<link rel="stylesheet" href="/vtl/mau.css">
-<link rel="stylesheet" href="/vtl/mau-lab.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div id="mau-app" class="mau-app">
-  <aside id="mainnav-wrap" class="mau-side" aria-label="Sidebar">
-    <div class="mau-side-brand"><a class="brandlink" href="#/"><img class="mau-logo" src="/vtl/mau-logo.png" alt="MAU Business College logo"></a><p class="mau-side-name">MAU Business College</p><p class="mau-side-role">Technology Lab</p>
-      <button type="button" class="mau-iconbtn mau-side-close" data-mau="close-nav" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="mau-menu-search"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input id="menu-q" type="search" placeholder="Search menu..." autocomplete="off" aria-label="Search menu"></label></div>
-    <nav id="mainnav" class="mau-menu" aria-label="Main"></nav>
-    <div class="mau-side-foot"><a id="back-portal" href="/">&larr; Back to MAU portal</a></div>
-  </aside>
-  <button type="button" class="mau-backdrop" data-mau="close-nav" aria-label="Close menu"></button>
-  <div class="mau-col">
-    <header id="top" class="mau-head">
-      <button id="menu-btn" class="mau-iconbtn menu-btn mau-burger" type="button" aria-expanded="false" aria-controls="mainnav-wrap" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <p class="mau-crumb" aria-label="Breadcrumb"><span class="g">Technology Lab</span><span class="sep">&#8250;</span><span class="p" id="mau-crumb-page">Dashboard</span></p>
-      <span class="mau-spacer"></span>
-      <div class="mau-hsearch"><input type="search" id="head-q" placeholder="Search the Lab..." aria-label="Search the Lab" autocomplete="off"></div>
-      <button type="button" class="mau-iconbtn" id="theme-btn" data-mau="theme" aria-label="Toggle light and dark mode" title="Toggle theme"></button>
-      <span class="mau-iconbtn mau-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
-      <div id="who" class="who"></div>
-    </header>
-    <main id="main" class="mau-main" tabindex="-1" aria-busy="true"><p class="loading">Loading the Lab&hellip;</p></main>
-  </div>
-</div>
-<div id="offline" class="offline" role="status" hidden>You are offline. Results can't be calculated until you reconnect.</div>
-<div id="toasts" class="toasts" aria-label="Messages"></div>
-<div id="live" class="sr-only" role="status" aria-live="polite"></div>
-<noscript><p class="noscript">The Virtual Technology Lab needs JavaScript to run. Enable it in your browser settings and reload.</p></noscript>
-<script type="module" src="/vtl/js/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Virtual Technology Lab · MAU Business College</title>
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" href="/vtl/mau-icon.png" type="image/png" />
+    <script src="/platform/mau-config.js"></script>
+    <script src="/vtl/mau.js"></script>
+    <link rel="stylesheet" href="/vtl/css/base.css" />
+    <link rel="stylesheet" href="/vtl/css/vtl.css" />
+    <link rel="stylesheet" href="/vtl/mau.css" />
+    <link rel="stylesheet" href="/vtl/mau-lab.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="mau-app" class="mau-app">
+      <aside id="mainnav-wrap" class="mau-side" aria-label="Sidebar">
+        <div class="mau-side-brand">
+          <a class="brandlink" href="#/"
+            ><img class="mau-logo" src="/vtl/mau-logo.png" alt="MAU Business College logo"
+          /></a>
+          <p class="mau-side-name">MAU Business College</p>
+          <p class="mau-side-role">Technology Lab</p>
+          <button
+            type="button"
+            class="mau-iconbtn mau-side-close"
+            data-mau="close-nav"
+            aria-label="Close menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="mau-menu-search">
+          <label
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m20 20-4-4" /></svg
+            ><input
+              id="menu-q"
+              type="search"
+              placeholder="Search menu..."
+              autocomplete="off"
+              aria-label="Search menu"
+          /></label>
+        </div>
+        <nav id="mainnav" class="mau-menu" aria-label="Main"></nav>
+        <div class="mau-side-foot"><a id="back-portal" href="/">&larr; Back to MAU portal</a></div>
+      </aside>
+      <button
+        type="button"
+        class="mau-backdrop"
+        data-mau="close-nav"
+        aria-label="Close menu"
+      ></button>
+      <div class="mau-col">
+        <header id="top" class="mau-head">
+          <button
+            id="menu-btn"
+            class="mau-iconbtn menu-btn mau-burger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mainnav-wrap"
+            aria-label="Menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <p class="mau-crumb" aria-label="Breadcrumb">
+            <span class="g">Technology Lab</span><span class="sep">&#8250;</span
+            ><span class="p" id="mau-crumb-page">Dashboard</span>
+          </p>
+          <span class="mau-spacer"></span>
+          <div class="mau-hsearch">
+            <input
+              type="search"
+              id="head-q"
+              placeholder="Search the Lab..."
+              aria-label="Search the Lab"
+              autocomplete="off"
+            />
+          </div>
+          <button
+            type="button"
+            class="mau-iconbtn"
+            id="theme-btn"
+            data-mau="theme"
+            aria-label="Toggle light and dark mode"
+            title="Toggle theme"
+          ></button>
+          <span class="mau-iconbtn mau-bell" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" />
+              <path d="M10 20a2 2 0 0 0 4 0" /></svg
+          ></span>
+          <div id="who" class="who"></div>
+        </header>
+        <main id="main" class="mau-main" tabindex="-1" aria-busy="true">
+          <p class="loading">Loading the Lab&hellip;</p>
+        </main>
+      </div>
+    </div>
+    <div id="offline" class="offline" role="status" hidden>
+      You are offline. Results can't be calculated until you reconnect.
+    </div>
+    <div id="toasts" class="toasts" aria-label="Messages"></div>
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+    <noscript
+      ><p class="noscript">
+        The Virtual Technology Lab needs JavaScript to run. Enable it in your browser settings and
+        reload.
+      </p></noscript
+    >
+    <script type="module" src="/vtl/js/app.js"></script>
+  </body>
 </html>

@@ -1,9 +1,106 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VTL exam seating</title><link rel="stylesheet" href="styles.css">
-<style>.hall{margin:14px 0}.seats{display:inline-grid;gap:3px}.seat{width:48px;height:34px;border:1px solid #8888;border-radius:4px;font-size:10px;display:flex;align-items:center;justify-content:center;color:#111}.seat.x{background:repeating-linear-gradient(45deg,#ccc,#ccc 4px,#eee 4px,#eee 8px);color:#666}.seat.e{background:transparent;color:#999}.legend span{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:12px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #8886}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}textarea{width:100%;min-height:130px;font:12px ui-monospace,monospace}@media print{header,.toolbar,textarea,.noprint{display:none!important}}</style><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="mau-icon.png"><script src="mau.js"></script><link rel="stylesheet" href="mau.css"><link rel="stylesheet" href="mau-pages.css"></head>
-<body><div class="mau-pagebrand"><a href="/platform/"><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo"><span><b>MAU Business College</b><small>Technology Lab</small></span></a></div><div class="wrap"><h2>Exam seating planner <span class="badge">AUT-202</span></h2>
-<p class="mut">Leave candidates empty to use the demo cohort, or paste your own list. Neighbouring seats never share a paper. Admin role required.</p>
-<details open class="noprint"><summary>Input (JSON)</summary><textarea id="inp" aria-label="seating input JSON" spellcheck="false"></textarea></details>
-<div class="toolbar"><button id="gen">Plan seating</button><button class="sec" id="prt">Print hall maps</button><a id="csv" href="#">Download register (CSV)</a><span id="st" role="status"></span></div>
-<div class="legend" id="leg"></div><div id="halls"></div><div id="sum" class="mut"></div></div>
-<script src="seating.js" type="module"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VTL exam seating</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .hall {
+        margin: 14px 0;
+      }
+      .seats {
+        display: inline-grid;
+        gap: 3px;
+      }
+      .seat {
+        width: 48px;
+        height: 34px;
+        border: 1px solid #8888;
+        border-radius: 4px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #111;
+      }
+      .seat.x {
+        background: repeating-linear-gradient(45deg, #ccc, #ccc 4px, #eee 4px, #eee 8px);
+        color: #666;
+      }
+      .seat.e {
+        background: transparent;
+        color: #999;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-right: 10px;
+        font-size: 12px;
+      }
+      .legend i {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+        border: 1px solid #8886;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 10px 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 130px;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      @media print {
+        header,
+        .toolbar,
+        textarea,
+        .noprint {
+          display: none !important;
+        }
+      }
+    </style>
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" type="image/png" href="mau-icon.png" />
+    <script src="mau.js"></script>
+    <link rel="stylesheet" href="mau.css" />
+    <link rel="stylesheet" href="mau-pages.css" />
+  </head>
+  <body>
+    <div class="mau-pagebrand">
+      <a href="/platform/"
+        ><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo" /><span
+          ><b>MAU Business College</b><small>Technology Lab</small></span
+        ></a
+      >
+    </div>
+    <div class="wrap">
+      <h2>Exam seating planner <span class="badge">AUT-202</span></h2>
+      <p class="mut">
+        Leave candidates empty to use the demo cohort, or paste your own list. Neighbouring seats
+        never share a paper. Admin role required.
+      </p>
+      <details open class="noprint">
+        <summary>Input (JSON)</summary>
+        <textarea id="inp" aria-label="seating input JSON" spellcheck="false"></textarea>
+      </details>
+      <div class="toolbar">
+        <button id="gen">Plan seating</button><button class="sec" id="prt">Print hall maps</button
+        ><a id="csv" href="#">Download register (CSV)</a><span id="st" role="status"></span>
+      </div>
+      <div class="legend" id="leg"></div>
+      <div id="halls"></div>
+      <div id="sum" class="mut"></div>
+    </div>
+    <script src="seating.js" type="module"></script>
+  </body>
+</html>

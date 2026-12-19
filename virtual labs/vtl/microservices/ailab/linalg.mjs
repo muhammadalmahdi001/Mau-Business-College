@@ -1,6 +1,6 @@
 // Dense linear algebra on matrices stored as arrays of Float64Array rows, plus the descriptive
 // statistics every estimator needs. Nothing here depends on anything outside this file's folder.
-import { Rng } from './rng.mjs';
+import { Rng } from "./rng.mjs";
 
 // ---------------------------------------------------------------------------------------------
 // Construction and shape helpers
@@ -19,7 +19,8 @@ export const rowsOf = (X) => (X.length ? X[0].length : 0);
 // Coerce an array of arrays (or typed arrays) into an array of Float64Array rows.
 export function toMatrix(X) {
   const out = new Array(X.length);
-  for (let i = 0; i < X.length; i++) out[i] = X[i] instanceof Float64Array ? X[i] : Float64Array.from(X[i]);
+  for (let i = 0; i < X.length; i++)
+    out[i] = X[i] instanceof Float64Array ? X[i] : Float64Array.from(X[i]);
   return out;
 }
 
@@ -49,12 +50,13 @@ export function selectCols(A, cols) {
   });
 }
 
-export const hstack = (A, B) => A.map((r, i) => {
-  const o = new Float64Array(r.length + B[i].length);
-  o.set(r, 0);
-  o.set(B[i], r.length);
-  return o;
-});
+export const hstack = (A, B) =>
+  A.map((r, i) => {
+    const o = new Float64Array(r.length + B[i].length);
+    o.set(r, 0);
+    o.set(B[i], r.length);
+    return o;
+  });
 
 export function isFiniteMatrix(A) {
   for (const r of A) for (let j = 0; j < r.length; j++) if (!Number.isFinite(r[j])) return false;
@@ -199,7 +201,7 @@ export function solveSPD(A, b, jitter = 0) {
     if (L) return { x: choleskySolve(L, b), ridge };
     ridge = ridge === 0 ? scale * 1e-12 : ridge * 10;
   }
-  throw new Error('Matrix is singular even after regularisation');
+  throw new Error("Matrix is singular even after regularisation");
 }
 
 // LU decomposition with partial pivoting. Returns { LU, piv, sign } or throws when singular.
@@ -213,9 +215,12 @@ export function luDecompose(A) {
     let best = Math.abs(LU[k][k]);
     for (let i = k + 1; i < n; i++) {
       const v = Math.abs(LU[i][k]);
-      if (v > best) { best = v; p = i; }
+      if (v > best) {
+        best = v;
+        p = i;
+      }
     }
-    if (best < 1e-300) throw new Error('Matrix is singular');
+    if (best < 1e-300) throw new Error("Matrix is singular");
     if (p !== k) {
       [LU[p], LU[k]] = [LU[k], LU[p]];
       [piv[p], piv[k]] = [piv[k], piv[p]];
@@ -293,7 +298,11 @@ export function qr(A) {
     }
     const nr = norm2(v);
     R[j][j] = nr;
-    if (nr > 1e-12) { for (let i = 0; i < n; i++) v[i] /= nr; } else { v.fill(0); }
+    if (nr > 1e-12) {
+      for (let i = 0; i < n; i++) v[i] /= nr;
+    } else {
+      v.fill(0);
+    }
     Q.push(v);
   }
   return { Q: transpose(Q), R };
@@ -369,7 +378,11 @@ export function svd(A, k = Infinity) {
 }
 
 // Randomised truncated SVD (Halko et al.) for large matrices: range finder with power iterations.
-export function randomizedSvd(A, k, { oversample = 8, powerIters = 3, rng = new Rng('rsvd') } = {}) {
+export function randomizedSvd(
+  A,
+  k,
+  { oversample = 8, powerIters = 3, rng = new Rng("rsvd") } = {},
+) {
   const n = A.length;
   const m = A[0].length;
   const l = Math.min(m, k + oversample);
@@ -423,13 +436,20 @@ export function covariance(X, ddof = 1) {
     }
   }
   const den = Math.max(1, X.length - ddof);
-  for (let i = 0; i < d; i++) for (let j = i; j < d; j++) { C[i][j] /= den; C[j][i] = C[i][j]; }
+  for (let i = 0; i < d; i++)
+    for (let j = i; j < d; j++) {
+      C[i][j] /= den;
+      C[j][i] = C[i][j];
+    }
   return { mean: mu, cov: C };
 }
 
 export function sqDist(a, b) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; }
+  for (let i = 0; i < a.length; i++) {
+    const d = a[i] - b[i];
+    s += d * d;
+  }
   return s;
 }
 
@@ -449,7 +469,11 @@ export function pairwiseSqDist(A, B = A) {
 // ---------------------------------------------------------------------------------------------
 // Descriptive statistics on plain number arrays
 // ---------------------------------------------------------------------------------------------
-export const sum = (a) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; };
+export const sum = (a) => {
+  let s = 0;
+  for (let i = 0; i < a.length; i++) s += a[i];
+  return s;
+};
 export const mean = (a) => (a.length ? sum(a) / a.length : NaN);
 
 export function variance(a, ddof = 1) {
@@ -507,7 +531,10 @@ export function kurtosis(a) {
 export function minMax(a) {
   let lo = Infinity;
   let hi = -Infinity;
-  for (let i = 0; i < a.length; i++) { if (a[i] < lo) lo = a[i]; if (a[i] > hi) hi = a[i]; }
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] < lo) lo = a[i];
+    if (a[i] > hi) hi = a[i];
+  }
   return [lo, hi];
 }
 
@@ -521,7 +548,9 @@ export function pearson(x, y) {
   for (let i = 0; i < n; i++) {
     const a = x[i] - mx;
     const b = y[i] - my;
-    sxy += a * b; sxx += a * a; syy += b * b;
+    sxy += a * b;
+    sxx += a * a;
+    syy += b * b;
   }
   return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0;
 }
@@ -530,7 +559,7 @@ export function pearson(x, y) {
 export function ranks(a) {
   const idx = Array.from({ length: a.length }, (_, i) => i).sort((p, q) => a[p] - a[q]);
   const r = new Float64Array(a.length);
-  for (let i = 0; i < idx.length;) {
+  for (let i = 0; i < idx.length; ) {
     let j = i;
     while (j + 1 < idx.length && a[idx[j + 1]] === a[idx[i]]) j++;
     const avg = (i + j) / 2 + 1;
@@ -542,9 +571,18 @@ export function ranks(a) {
 
 export const spearman = (x, y) => pearson(ranks(x), ranks(y));
 
-export const argmax = (a) => { let b = 0; for (let i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; };
-export const argmin = (a) => { let b = 0; for (let i = 1; i < a.length; i++) if (a[i] < a[b]) b = i; return b; };
-export const argsort = (a, desc = false) => Array.from({ length: a.length }, (_, i) => i).sort((p, q) => (desc ? a[q] - a[p] : a[p] - a[q]));
+export const argmax = (a) => {
+  let b = 0;
+  for (let i = 1; i < a.length; i++) if (a[i] > a[b]) b = i;
+  return b;
+};
+export const argmin = (a) => {
+  let b = 0;
+  for (let i = 1; i < a.length; i++) if (a[i] < a[b]) b = i;
+  return b;
+};
+export const argsort = (a, desc = false) =>
+  Array.from({ length: a.length }, (_, i) => i).sort((p, q) => (desc ? a[q] - a[p] : a[p] - a[q]));
 
 export function logSumExp(a) {
   let mx = -Infinity;
@@ -560,7 +598,10 @@ export function softmax(a) {
   for (let i = 0; i < a.length; i++) if (a[i] > mx) mx = a[i];
   const out = new Float64Array(a.length);
   let s = 0;
-  for (let i = 0; i < a.length; i++) { out[i] = Math.exp(a[i] - mx); s += out[i]; }
+  for (let i = 0; i < a.length; i++) {
+    out[i] = Math.exp(a[i] - mx);
+    s += out[i];
+  }
   for (let i = 0; i < a.length; i++) out[i] /= s;
   return out;
 }
@@ -576,7 +617,10 @@ export function linspace(a, b, n) {
 export function cumsum(a) {
   const out = new Float64Array(a.length);
   let s = 0;
-  for (let i = 0; i < a.length; i++) { s += a[i]; out[i] = s; }
+  for (let i = 0; i < a.length; i++) {
+    s += a[i];
+    out[i] = s;
+  }
   return out;
 }
 

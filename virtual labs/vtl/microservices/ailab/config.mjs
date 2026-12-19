@@ -1,22 +1,22 @@
 // AILAB microservice configuration. Every value can be overridden by an environment variable;
 // the defaults are safe for local development and conservative enough for a shared server.
-import os from 'node:os';
-import path from 'node:path';
+import os from "node:os";
+import path from "node:path";
 
-const num = (v, d) => (v === undefined || v === '' || Number.isNaN(Number(v)) ? d : Number(v));
-const bool = (v, d) => (v === undefined || v === '' ? d : /^(1|true|yes|on)$/i.test(String(v)));
+const num = (v, d) => (v === undefined || v === "" || Number.isNaN(Number(v)) ? d : Number(v));
+const bool = (v, d) => (v === undefined || v === "" ? d : /^(1|true|yes|on)$/i.test(String(v)));
 
 export function loadConfig(env = process.env, overrides = {}) {
-  const production = env.NODE_ENV === 'production';
-  const dataDir = path.resolve(env.AIL_DATA || path.join(process.cwd(), 'ailab-data'));
+  const production = env.NODE_ENV === "production";
+  const dataDir = path.resolve(env.AIL_DATA || path.join(process.cwd(), "ailab-data"));
   const cpus = Math.max(1, os.cpus().length);
   const cfg = {
     production,
     port: num(env.AIL_PORT, 4300),
-    host: env.AIL_HOST || '127.0.0.1',
+    host: env.AIL_HOST || "127.0.0.1",
     dataDir,
-    secret: env.VTL_SECRET || 'dev-secret-change-me',
-    serviceKey: env.AIL_SERVICE_KEY || '',
+    secret: env.VTL_SECRET || "dev-secret-change-me",
+    serviceKey: env.AIL_SERVICE_KEY || "",
 
     // Compute: how many worker threads run training jobs at once, and how long one job may run.
     workers: num(env.AIL_WORKERS, Math.max(1, Math.min(4, cpus - 1))),
@@ -67,7 +67,7 @@ export function loadConfig(env = process.env, overrides = {}) {
 }
 
 export function limitsFor(cfg, role) {
-  const mult = role === 'admin' ? 3 : role === 'trainer' ? 2 : 1;
+  const mult = role === "admin" ? 3 : role === "trainer" ? 2 : 1;
   return {
     role,
     quotaMb: cfg.userQuotaMb * mult,
@@ -78,7 +78,7 @@ export function limitsFor(cfg, role) {
     maxExperiments: cfg.maxExperimentsPerUser * mult,
     maxRows: cfg.maxDatasetRows,
     maxCols: cfg.maxDatasetCols,
-    jobTimeoutSec: cfg.jobTimeoutSec * (role === 'student' ? 1 : 2),
+    jobTimeoutSec: cfg.jobTimeoutSec * (role === "student" ? 1 : 2),
     notebook: cfg.notebook,
   };
 }

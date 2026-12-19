@@ -9,10 +9,24 @@
 // The functions take the storage as an argument so they can be tested without a browser.
 const KEY = "vbl.snap";
 export const MAX_SNAPSHOTS = 8;
-export const MAX_BYTES = 250 * 1024;          // one screen; a very long table is simply not kept
+export const MAX_BYTES = 250 * 1024; // one screen; a very long table is simply not kept
 
-function load(store) { try { const v = JSON.parse(store.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } }
-function save(store, list) { try { store.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; } }
+function load(store) {
+  try {
+    const v = JSON.parse(store.getItem(KEY) || "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+function save(store, list) {
+  try {
+    store.setItem(KEY, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 // The address without its query is the identity of a screen, so ?page=2 replaces ?page=1 rather than piling up.
 export const snapKey = (hash) => String(hash || "#/").split("?")[0];
@@ -20,16 +34,28 @@ export const snapKey = (hash) => String(hash || "#/").split("?")[0];
 export function remember(store, { hash, title, html, now = Date.now() }) {
   if (!store || !html || String(html).length > MAX_BYTES) return false;
   const key = snapKey(hash);
-  if (/^#\/(login|forgot-password|reset-password)/.test(key)) return false;          // never keep the sign-in screens
+  if (/^#\/(login|forgot-password|reset-password)/.test(key)) return false; // never keep the sign-in screens
   const list = load(store).filter((s) => s.key !== key);
   list.push({ key, title: String(title || ""), html: String(html), at: now });
   while (list.length > MAX_SNAPSHOTS) list.shift();
   return save(store, list);
 }
 
-export function recall(store, hash) { return load(store).find((s) => s.key === snapKey(hash)) || null; }
-export function list(store) { return load(store).map(({ key, title, at }) => ({ key, title, at })).reverse(); }
-export function forget(store) { try { store.removeItem(KEY); } catch { /* nothing to clear */ } }
+export function recall(store, hash) {
+  return load(store).find((s) => s.key === snapKey(hash)) || null;
+}
+export function list(store) {
+  return load(store)
+    .map(({ key, title, at }) => ({ key, title, at }))
+    .reverse();
+}
+export function forget(store) {
+  try {
+    store.removeItem(KEY);
+  } catch {
+    /* nothing to clear */
+  }
+}
 
 // Disable every control in a snapshot so nothing looks savable. Done on the text, before it is put back on the page.
 export function readOnly(htmlText) {

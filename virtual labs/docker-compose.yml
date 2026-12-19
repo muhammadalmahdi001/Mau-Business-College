@@ -8,10 +8,10 @@ services:
       VBL_SECRET: ${MAU_VBL_SECRET:?set MAU_VBL_SECRET}
       VBL_DATA_KEY: ${VBL_DATA_KEY:?set VBL_DATA_KEY}
       VBL_TRUST_PROXY: "1"
-      PORTAL_SSO_SECRET: ${MAU_PORTAL_SSO_SECRET:-}                       # only needed for portal-issued sign-in (MAU_LOGIN_MODE=portal|both)
+      PORTAL_SSO_SECRET: ${MAU_PORTAL_SSO_SECRET:-} # only needed for portal-issued sign-in (MAU_LOGIN_MODE=portal|both)
       VBL_DEFAULT_INSTITUTION_CODE: ${VBL_DEFAULT_INSTITUTION_CODE:-}
-    volumes: [ "vbl-data:/data" ]
-    networks: [ internal ]
+    volumes: ["vbl-data:/data"]
+    networks: [internal]
     restart: unless-stopped
   vtl:
     build: { context: ., dockerfile: deployment/docker/vtl.Dockerfile }
@@ -23,12 +23,12 @@ services:
       VTL_PORTAL_ISSUER: ${MAU_SSO_ISSUER:-mau-gateway}
       VTL_PORTAL_AUDIENCE: ${MAU_VTL_AUDIENCE:-virtual-technology-lab}
       VTL_DEV_PASSWORD: ${MAU_VTL_DEV_PASSWORD:?set a random value; VTL built-in dev accounts are not used in production}
-    volumes: [ "vtl-data:/data" ]
-    networks: [ internal ]
+    volumes: ["vtl-data:/data"]
+    networks: [internal]
     restart: unless-stopped
   gateway:
     build: { context: ., dockerfile: deployment/docker/gateway.Dockerfile }
-    depends_on: [ vbl, vtl ]
+    depends_on: [vbl, vtl]
     environment:
       MAU_ENV: production
       MAU_PUBLIC_URL: ${MAU_PUBLIC_URL:?set MAU_PUBLIC_URL (https)}
@@ -86,9 +86,9 @@ services:
       MAU_LOG_FILE: ${MAU_LOG_FILE:-}
       MAU_ACCESS_LOG: ${MAU_ACCESS_LOG:-0}
       MAU_ENV_FILE: ${MAU_ENV_FILE:-}
-    ports: [ "127.0.0.1:8080:8080" ]     # bind to loopback; nginx (deployment/reverse-proxy) terminates TLS in front
-    volumes: [ "gateway-data:/data" ]
-    networks: [ internal ]
+    ports: ["127.0.0.1:8080:8080"] # bind to loopback; nginx (deployment/reverse-proxy) terminates TLS in front
+    volumes: ["gateway-data:/data"]
+    networks: [internal]
     restart: unless-stopped
 volumes: { vbl-data: {}, vtl-data: {}, gateway-data: {} }
 networks: { internal: {} }

@@ -3,12 +3,7 @@
   "$id": "mau.data.attendance.record.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "unified_id",
-    "session_ref",
-    "status",
-    "recorded_at"
-  ],
+  "required": ["unified_id", "session_ref", "status", "recorded_at"],
   "properties": {
     "unified_id": {
       "type": "string",
@@ -23,12 +18,7 @@
       "pattern": "^[A-Za-z0-9_.:@/-]+$"
     },
     "status": {
-      "enum": [
-        "present",
-        "absent",
-        "late",
-        "excused"
-      ]
+      "enum": ["present", "absent", "late", "excused"]
     },
     "recorded_at": {
       "type": "string",

@@ -3,11 +3,7 @@
   "$id": "mau.data.notification.created.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "dedupe_key",
-    "unified_id",
-    "title"
-  ],
+  "required": ["dedupe_key", "unified_id", "title"],
   "properties": {
     "dedupe_key": {
       "type": "string",
@@ -31,11 +27,7 @@
       "maxLength": 4000
     },
     "severity": {
-      "enum": [
-        "info",
-        "warning",
-        "critical"
-      ]
+      "enum": ["info", "warning", "critical"]
     },
     "link": {
       "type": "string",

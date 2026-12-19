@@ -3,11 +3,7 @@
   "$id": "mau.data.identity.provisioned.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "unified_id",
-    "role",
-    "account_status"
-  ],
+  "required": ["unified_id", "role", "account_status"],
   "properties": {
     "unified_id": {
       "type": "string",
@@ -45,11 +41,7 @@
       "pattern": "^[A-Za-z0-9_.:@/-]+$"
     },
     "account_status": {
-      "enum": [
-        "active",
-        "suspended",
-        "closed"
-      ]
+      "enum": ["active", "suspended", "closed"]
     }
   }
 }

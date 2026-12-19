@@ -4,26 +4,92 @@
 // endpoint the gateway advertises (and the other published paths) without credentials with GET and POST, and records what answered. The
 // security test then asserts that nothing outside the short public list answers a stranger with data or a server error.
 //   node tools/quality/attack-surface.mjs [--write]
-import { writeFileSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { startLite } from '../../tests/helpers/lite.mjs';
-import { endpointList } from './docs-check.mjs';
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+import { writeFileSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { startLite } from "../../tests/helpers/lite.mjs";
+import { endpointList } from "./docs-check.mjs";
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // Endpoints that are public BY DESIGN (no session can exist yet, or the data is not personal). Everything else must refuse a stranger.
-export const PUBLIC_BY_DESIGN = new Set(['health', 'roles', 'roles/table', 'contracts', 'auth/mode', 'auth/login', 'auth/portal-sso', 'auth/handoff/redeem', 'auth/oidc/start', 'auth/oidc/callback', 'ingest/vbl', 'events', 'auth/logout', 'services']);   // logout is idempotent; services is the public health summary
+export const PUBLIC_BY_DESIGN = new Set([
+  "health",
+  "roles",
+  "roles/table",
+  "contracts",
+  "auth/mode",
+  "auth/login",
+  "auth/portal-sso",
+  "auth/handoff/redeem",
+  "auth/oidc/start",
+  "auth/oidc/callback",
+  "ingest/vbl",
+  "events",
+  "auth/logout",
+  "services",
+]); // logout is idempotent; services is the public health summary
 export async function probe() {
-  const L = await startLite({ env: { MAU_METRICS_TOKEN: 'm'.repeat(32) } });
+  const L = await startLite({ env: { MAU_METRICS_TOKEN: "m".repeat(32) } });
   try {
-    const rows = [], fill = (e) => e.replace(/\{[a-z]+\}/g, 'x'), targets = [...endpointList(ROOT).map((e) => ({ name: e, url: `/api/v1/integration/${fill(e)}` })), { name: '(root) /metrics', url: '/metrics' }, { name: '(root) /health/live', url: '/health/live' }, { name: '(root) /health/services', url: '/health/services' }, { name: '(root) /api/v1/vbl/auth/me', url: '/api/v1/vbl/auth/me' }, { name: '(root) /api/v1/vtl/workspace', url: '/api/v1/vtl/workspace' }, { name: '(root) /platform/admin.html', url: '/platform/admin.html' }, { name: '(root) /platform/go', url: '/platform/go?lab=vbl' }];
-    for (const t of targets) { const g = await L.call(t.url), p = await L.call(t.url, { method: 'POST', body: {} }); rows.push({ endpoint: t.name, get: g.status, post: p.status, public_by_design: PUBLIC_BY_DESIGN.has(t.name) || t.name.startsWith('(root)') }); }
+    const rows = [],
+      fill = (e) => e.replace(/\{[a-z]+\}/g, "x"),
+      targets = [
+        ...endpointList(ROOT).map((e) => ({ name: e, url: `/api/v1/integration/${fill(e)}` })),
+        { name: "(root) /metrics", url: "/metrics" },
+        { name: "(root) /health/live", url: "/health/live" },
+        { name: "(root) /health/services", url: "/health/services" },
+        { name: "(root) /api/v1/vbl/auth/me", url: "/api/v1/vbl/auth/me" },
+        { name: "(root) /api/v1/vtl/workspace", url: "/api/v1/vtl/workspace" },
+        { name: "(root) /platform/admin.html", url: "/platform/admin.html" },
+        { name: "(root) /platform/go", url: "/platform/go?lab=vbl" },
+      ];
+    for (const t of targets) {
+      const g = await L.call(t.url),
+        p = await L.call(t.url, { method: "POST", body: {} });
+      rows.push({
+        endpoint: t.name,
+        get: g.status,
+        post: p.status,
+        public_by_design: PUBLIC_BY_DESIGN.has(t.name) || t.name.startsWith("(root)"),
+      });
+    }
     return rows;
-  } finally { await L.stop(); }
+  } finally {
+    await L.stop();
+  }
 }
-const PROXIED = (e) => e.startsWith('(root) /api/v1/vbl') || e.startsWith('(root) /api/v1/vtl') || e === '(root) /metrics';   // unmatched/lab paths are forwarded to a lab; with the lab down the gateway answers 503
-export const verdict = (r) => ((r.get >= 500 || r.post >= 500) && !(PROXIED(r.endpoint) && [r.get, r.post].every((x) => x === 503 || x === 401)) ? 'SERVER ERROR' : r.public_by_design ? 'public by design' : [r.get, r.post].every((s) => [401, 403, 404, 405, 429].includes(s)) ? 'refuses a stranger' : 'CHECK');
+const PROXIED = (e) =>
+  e.startsWith("(root) /api/v1/vbl") ||
+  e.startsWith("(root) /api/v1/vtl") ||
+  e === "(root) /metrics"; // unmatched/lab paths are forwarded to a lab; with the lab down the gateway answers 503
+export const verdict = (r) =>
+  (r.get >= 500 || r.post >= 500) &&
+  !(PROXIED(r.endpoint) && [r.get, r.post].every((x) => x === 503 || x === 401))
+    ? "SERVER ERROR"
+    : r.public_by_design
+      ? "public by design"
+      : [r.get, r.post].every((s) => [401, 403, 404, 405, 429].includes(s))
+        ? "refuses a stranger"
+        : "CHECK";
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const rows = await probe(), bad = rows.filter((r) => ['SERVER ERROR', 'CHECK'].includes(verdict(r))); for (const r of bad) console.log(`PROBLEM ${r.endpoint}: GET ${r.get}, POST ${r.post}`); console.log(`${rows.length} endpoints probed without credentials, ${bad.length} problems`);
-  if (process.argv.includes('--write')) writeFileSync(join(ROOT, 'documentation/security/ATTACK_SURFACE_MAP.md'), ['# Attack-surface map (measured)', '', 'Generated by `node tools/quality/attack-surface.mjs --write`: every endpoint was called WITHOUT credentials, GET and POST, against a running gateway. The status codes below are what a stranger gets.', '', '| Endpoint | GET | POST | Verdict |', '|---|---|---|---|', ...rows.map((r) => `| \`${r.endpoint}\` | ${r.get} | ${r.post} | ${verdict(r)} |`), '', 'Published ports: only the gateway. VBL and VTL listen on 127.0.0.1 behind it. Inputs reaching the gateway: browsers (sessions), signed event sources (HMAC + timestamp + replay protection), the VBL webhook (HMAC), the OIDC callback (state + PKCE), the metrics scraper (bearer token).', ''].join('\n'));
+  const rows = await probe(),
+    bad = rows.filter((r) => ["SERVER ERROR", "CHECK"].includes(verdict(r)));
+  for (const r of bad) console.log(`PROBLEM ${r.endpoint}: GET ${r.get}, POST ${r.post}`);
+  console.log(`${rows.length} endpoints probed without credentials, ${bad.length} problems`);
+  if (process.argv.includes("--write"))
+    writeFileSync(
+      join(ROOT, "documentation/security/ATTACK_SURFACE_MAP.md"),
+      [
+        "# Attack-surface map (measured)",
+        "",
+        "Generated by `node tools/quality/attack-surface.mjs --write`: every endpoint was called WITHOUT credentials, GET and POST, against a running gateway. The status codes below are what a stranger gets.",
+        "",
+        "| Endpoint | GET | POST | Verdict |",
+        "|---|---|---|---|",
+        ...rows.map((r) => `| \`${r.endpoint}\` | ${r.get} | ${r.post} | ${verdict(r)} |`),
+        "",
+        "Published ports: only the gateway. VBL and VTL listen on 127.0.0.1 behind it. Inputs reaching the gateway: browsers (sessions), signed event sources (HMAC + timestamp + replay protection), the VBL webhook (HMAC), the OIDC callback (state + PKCE), the metrics scraper (bearer token).",
+        "",
+      ].join("\n"),
+    );
   process.exit(bad.length ? 1 : 0);
 }

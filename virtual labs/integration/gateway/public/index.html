@@ -1,84 +1,439 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1B3A4B">
-<title>MAU Business College · Virtual Practical Platform</title>
-<link rel="icon" type="image/png" href="/platform/favicon.png">
-<script src="/platform/mau-config.js"></script><script src="/platform/mau.js"></script>
-<link rel="stylesheet" href="/platform/mau.css"><link rel="stylesheet" href="/platform/platform.css"></head>
-<body>
-<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
-<div id="envBanner" class="banner" role="status" hidden data-i18n="banner.demo">Demonstration environment: not for real learner data.</div>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1B3A4B" />
+    <title>MAU Business College · Virtual Practical Platform</title>
+    <link rel="icon" type="image/png" href="/platform/favicon.png" />
+    <script src="/platform/mau-config.js"></script>
+    <script src="/platform/mau.js"></script>
+    <link rel="stylesheet" href="/platform/mau.css" />
+    <link rel="stylesheet" href="/platform/platform.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
+    <div id="envBanner" class="banner" role="status" hidden data-i18n="banner.demo">
+      Demonstration environment: not for real learner data.
+    </div>
 
-<div id="signinView">
-  <div id="pubhead"></div>
-  <main id="main" tabindex="-1">
-  <div class="mau-login" id="signinMain">
-    <section class="mau-login-photo" aria-hidden="true"><div><p data-i18n="photo.title">Pick up where you left off.</p><p data-i18n="photo.text">Your practical labs, simulations and evidence are all in your account.</p></div></section>
-    <section class="mau-login-pane">
-      <div id="signin" class="mau-login-card" aria-labelledby="h-signin">
-        <img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo">
-        <div class="mau-kicker" data-i18n="signin.kicker">Student &amp; staff sign in</div>
-        <h1 id="h-signin" class="mau-h1" data-i18n="signin.title">Sign in once</h1>
-        <p class="muted" data-i18n="signin.lead">One account opens both the Virtual Business Lab and the Virtual Technology Lab.</p>
-        <p id="portalRow" hidden><a id="portalLink" class="mau-btn secondary block" href="#" data-i18n="signin.portal">Sign in with the portal</a></p>
-        <div id="noticeBox" class="notice" hidden role="group" aria-labelledby="noticeTitle"><h2 id="noticeTitle" data-i18n="notice.title">Privacy notice</h2><p id="noticeText"></p><label class="check"><input id="noticeAck" type="checkbox"> <span data-i18n="notice.accept">I have read and accept this notice</span></label></div>
-        <form id="loginForm" autocomplete="on" novalidate>
-          <label for="email" data-i18n="field.email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>
-          <label for="password" data-i18n="field.password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-          <div id="codeRow" hidden><label for="code" data-i18n="field.code">Authenticator code</label><input id="code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></div>
-          <button id="submit" type="submit" data-i18n="signin.submit">Sign in</button>
-          <p id="msg" class="msg" role="alert" aria-live="assertive"></p>
-        </form>
-      </div>
-    </section>
-  </div>
-  <section id="home" hidden aria-labelledby="h-home">
-      <h1 id="h-home" class="mau-h1" data-i18n="home.title">Your practical environments</h1>
-      <p id="basis" class="muted"></p>
-      <div class="tiles">
-        <a id="tileVbl" class="tile" href="/app"><h2 data-i18n="tile.vbl.title">Virtual Business Lab</h2><p data-i18n="tile.vbl.text">Accounting, business operations, simulations, assessments, portfolio of evidence.</p><span class="pill" id="pillVbl"></span></a>
-        <a id="tileVtl" class="tile" href="/vtl/"><h2 data-i18n="tile.vtl.title">Virtual Technology Lab</h2><p data-i18n="tile.vtl.text">ICT, networking, cybersecurity, programming and technical assessments.</p><span class="pill" id="pillVtl"></span></a>
-      </div>
-      <p><button id="newTabVbl" class="secondary" type="button" data-i18n="newtab.vbl">Open Business Lab in a new tab</button> <button id="newTabVtl" class="secondary" type="button" data-i18n="newtab.vtl">Open Technology Lab in a new tab</button></p>
-      <section class="card" id="dashCard" aria-labelledby="h-dash"><h2 id="h-dash" data-i18n="dash.title">My progress</h2>
-        <div id="stats" class="stats"></div>
-        <h3 data-i18n="dash.next">Next sessions</h3><ul id="next" class="plain"></ul>
-        <p><button id="ics" class="secondary" type="button" data-i18n="dash.calendar">Download my timetable (.ics)</button></p></section>
-      <section class="card" id="workCard" hidden aria-labelledby="h-work"><h2 id="h-work" data-i18n="work.title">Staff worklist</h2><h3 data-i18n="work.awaiting">Evidence awaiting a decision</h3><ul id="workList" class="plain"></ul><h3 data-i18n="work.resubmit">Awaiting resubmission</h3><ul id="workRe" class="plain"></ul></section>
-      <section class="card" aria-labelledby="h-search"><h2 id="h-search" data-i18n="search.title">Search</h2>
-        <form id="searchForm" role="search"><label for="q" data-i18n="search.label">Search units, competencies, timetable and notifications</label><div class="row"><input id="q" name="q" type="search" maxlength="80" autocomplete="off"><button id="searchGo" type="submit" data-i18n="search.go">Search</button></div></form>
-        <ul id="searchOut" class="plain" aria-live="polite"></ul></section>
-      <section class="card" id="activity" aria-labelledby="h-tl"><h2 id="h-tl" data-i18n="tl.title">Recent activity</h2>
-        <label for="tlKind" data-i18n="tl.filter">Show</label><select id="tlKind"><option value="" data-i18n="tl.all">Everything</option><option value="result" data-i18n="tl.result">Results</option><option value="evidence" data-i18n="tl.evidence">Evidence</option><option value="attendance" data-i18n="tl.attendance">Attendance</option><option value="notification" data-i18n="tl.notification">Notifications</option><option value="timetable" data-i18n="tl.timetable">Timetable</option></select>
-        <ul id="timeline" class="plain"></ul></section>
-      <div class="card" id="results"><h2 data-i18n="res.title">Results</h2><h3 data-i18n="res.official">Official (from the portal)</h3><ul id="resOfficial" class="plain"></ul><h3 data-i18n="res.lab">Practice and lab decisions (not official)</h3><ul id="resLab" class="plain"></ul></div>
-      <div class="card" id="notifications"><h2 data-i18n="notes.title">Notifications</h2><ul id="notes" class="plain"></ul></div>
-      <div class="card" id="platformStatus"><h2 data-i18n="status.title">Platform status</h2><ul id="status" class="plain"></ul></div>
-      <button id="signout" class="secondary" type="button" data-i18n="signout">Sign out of both labs</button>
-    </section>
-  </main>
-</div>
+    <div id="signinView">
+      <div id="pubhead"></div>
+      <main id="main" tabindex="-1">
+        <div class="mau-login" id="signinMain">
+          <section class="mau-login-photo" aria-hidden="true">
+            <div>
+              <p data-i18n="photo.title">Pick up where you left off.</p>
+              <p data-i18n="photo.text">
+                Your practical labs, simulations and evidence are all in your account.
+              </p>
+            </div>
+          </section>
+          <section class="mau-login-pane">
+            <div id="signin" class="mau-login-card" aria-labelledby="h-signin">
+              <img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo" />
+              <div class="mau-kicker" data-i18n="signin.kicker">Student &amp; staff sign in</div>
+              <h1 id="h-signin" class="mau-h1" data-i18n="signin.title">Sign in once</h1>
+              <p class="muted" data-i18n="signin.lead">
+                One account opens both the Virtual Business Lab and the Virtual Technology Lab.
+              </p>
+              <p id="portalRow" hidden>
+                <a
+                  id="portalLink"
+                  class="mau-btn secondary block"
+                  href="#"
+                  data-i18n="signin.portal"
+                  >Sign in with the portal</a
+                >
+              </p>
+              <div id="noticeBox" class="notice" hidden role="group" aria-labelledby="noticeTitle">
+                <h2 id="noticeTitle" data-i18n="notice.title">Privacy notice</h2>
+                <p id="noticeText"></p>
+                <label class="check"
+                  ><input id="noticeAck" type="checkbox" />
+                  <span data-i18n="notice.accept">I have read and accept this notice</span></label
+                >
+              </div>
+              <form id="loginForm" autocomplete="on" novalidate>
+                <label for="email" data-i18n="field.email">Email</label
+                ><input id="email" name="email" type="email" autocomplete="username" required />
+                <label for="password" data-i18n="field.password">Password</label
+                ><input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <div id="codeRow" hidden>
+                  <label for="code" data-i18n="field.code">Authenticator code</label
+                  ><input
+                    id="code"
+                    name="code"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    autocomplete="one-time-code"
+                  />
+                </div>
+                <button id="submit" type="submit" data-i18n="signin.submit">Sign in</button>
+                <p id="msg" class="msg" role="alert" aria-live="assertive"></p>
+              </form>
+            </div>
+          </section>
+        </div>
+        <section id="home" hidden aria-labelledby="h-home">
+          <h1 id="h-home" class="mau-h1" data-i18n="home.title">Your practical environments</h1>
+          <p id="basis" class="muted"></p>
+          <div class="tiles">
+            <a id="tileVbl" class="tile" href="/app"
+              ><h2 data-i18n="tile.vbl.title">Virtual Business Lab</h2>
+              <p data-i18n="tile.vbl.text">
+                Accounting, business operations, simulations, assessments, portfolio of evidence.
+              </p>
+              <span class="pill" id="pillVbl"></span
+            ></a>
+            <a id="tileVtl" class="tile" href="/vtl/"
+              ><h2 data-i18n="tile.vtl.title">Virtual Technology Lab</h2>
+              <p data-i18n="tile.vtl.text">
+                ICT, networking, cybersecurity, programming and technical assessments.
+              </p>
+              <span class="pill" id="pillVtl"></span
+            ></a>
+          </div>
+          <p>
+            <button id="newTabVbl" class="secondary" type="button" data-i18n="newtab.vbl">
+              Open Business Lab in a new tab
+            </button>
+            <button id="newTabVtl" class="secondary" type="button" data-i18n="newtab.vtl">
+              Open Technology Lab in a new tab
+            </button>
+          </p>
+          <section class="card" id="dashCard" aria-labelledby="h-dash">
+            <h2 id="h-dash" data-i18n="dash.title">My progress</h2>
+            <div id="stats" class="stats"></div>
+            <h3 data-i18n="dash.next">Next sessions</h3>
+            <ul id="next" class="plain"></ul>
+            <p>
+              <button id="ics" class="secondary" type="button" data-i18n="dash.calendar">
+                Download my timetable (.ics)
+              </button>
+            </p>
+          </section>
+          <section class="card" id="workCard" hidden aria-labelledby="h-work">
+            <h2 id="h-work" data-i18n="work.title">Staff worklist</h2>
+            <h3 data-i18n="work.awaiting">Evidence awaiting a decision</h3>
+            <ul id="workList" class="plain"></ul>
+            <h3 data-i18n="work.resubmit">Awaiting resubmission</h3>
+            <ul id="workRe" class="plain"></ul>
+          </section>
+          <section class="card" aria-labelledby="h-search">
+            <h2 id="h-search" data-i18n="search.title">Search</h2>
+            <form id="searchForm" role="search">
+              <label for="q" data-i18n="search.label"
+                >Search units, competencies, timetable and notifications</label
+              >
+              <div class="row">
+                <input id="q" name="q" type="search" maxlength="80" autocomplete="off" /><button
+                  id="searchGo"
+                  type="submit"
+                  data-i18n="search.go"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+            <ul id="searchOut" class="plain" aria-live="polite"></ul>
+          </section>
+          <section class="card" id="activity" aria-labelledby="h-tl">
+            <h2 id="h-tl" data-i18n="tl.title">Recent activity</h2>
+            <label for="tlKind" data-i18n="tl.filter">Show</label
+            ><select id="tlKind">
+              <option value="" data-i18n="tl.all">Everything</option>
+              <option value="result" data-i18n="tl.result">Results</option>
+              <option value="evidence" data-i18n="tl.evidence">Evidence</option>
+              <option value="attendance" data-i18n="tl.attendance">Attendance</option>
+              <option value="notification" data-i18n="tl.notification">Notifications</option>
+              <option value="timetable" data-i18n="tl.timetable">Timetable</option>
+            </select>
+            <ul id="timeline" class="plain"></ul>
+          </section>
+          <div class="card" id="results">
+            <h2 data-i18n="res.title">Results</h2>
+            <h3 data-i18n="res.official">Official (from the portal)</h3>
+            <ul id="resOfficial" class="plain"></ul>
+            <h3 data-i18n="res.lab">Practice and lab decisions (not official)</h3>
+            <ul id="resLab" class="plain"></ul>
+          </div>
+          <div class="card" id="notifications">
+            <h2 data-i18n="notes.title">Notifications</h2>
+            <ul id="notes" class="plain"></ul>
+          </div>
+          <div class="card" id="platformStatus">
+            <h2 data-i18n="status.title">Platform status</h2>
+            <ul id="status" class="plain"></ul>
+          </div>
+          <button id="signout" class="secondary" type="button" data-i18n="signout">
+            Sign out of both labs
+          </button>
+        </section>
+      </main>
+    </div>
 
-<div id="appShell" class="mau-app" hidden>
-  <aside class="mau-side" id="sidebar" aria-label="Sidebar">
-    <div class="mau-side-brand"><a class="brandlink" href="/platform/"><img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo"></a><p class="mau-side-name">MAU Business College</p><p class="mau-side-role" data-i18n="role.label">Practical platform</p><button type="button" class="mau-iconbtn mau-side-close" data-mau="close-nav" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="mau-menu-search"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input id="menuQ" type="search" data-i18n-placeholder="menu.search" placeholder="Search menu..." autocomplete="off" aria-label="Search menu"></label></div>
-    <nav class="mau-menu" id="menu" aria-label="Platform"><details class="mau-group" open data-here><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></span><span class="gl" data-i18n="nav.overview">Overview</span><span class="gc">3</span><span class="gv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul><li><a href="#main" aria-current="page" data-i18n="nav.dashboard">Dashboard</a></li><li><a href="#activity" data-i18n="nav.activity">Recent activity</a></li><li><a href="#notifications" data-i18n="nav.notifications">Notifications</a></li></ul></details><details class="mau-group" open data-here><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5v-2h6v2M3.5 13h17"/></svg></span><span class="gl" data-i18n="nav.labs">Practical labs</span><span class="gc">2</span><span class="gv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul><li><a href="/app" data-i18n="tile.vbl.title">Virtual Business Lab</a></li><li><a href="/vtl/" data-i18n="tile.vtl.title">Virtual Technology Lab</a></li></ul></details><details class="mau-group" open><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span class="gl" data-i18n="nav.records">Records</span><span class="gc">2</span><span class="gv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul><li><a href="#results" data-i18n="nav.results">Results</a></li><li><a href="#platformStatus" data-i18n="nav.status">Platform status</a></li></ul></details><details class="mau-group" open><summary><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="gl" data-i18n="nav.help">Help &amp; support</span><span class="gc">1</span><span class="gv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></summary><ul><li><a id="helpLink" href="/platform/help.html" data-i18n="help.link">Help</a></li></ul></details></nav>
-    <div class="mau-side-foot"><a id="backPortal" href="/" data-i18n="nav.back">Back to MAU portal</a></div>
-  </aside>
-  <button type="button" class="mau-backdrop" data-mau="close-nav" aria-label="Close menu"></button>
-  <div class="mau-col">
-    <header class="mau-head">
-      <button type="button" class="mau-iconbtn mau-burger" data-mau="open-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <p class="mau-crumb"><span class="g" data-i18n="role.label">Practical platform</span><span class="sep">&#8250;</span><span class="p" data-i18n="nav.dashboard">Dashboard</span></p>
-      <span class="mau-spacer"></span>
-      <label for="lang" class="sr" data-i18n="lang.label">Language</label><select id="lang"></select>
-      <button type="button" class="mau-iconbtn" id="themeBtn" data-mau="theme" aria-label="Toggle light and dark mode" title="Toggle theme"></button>
-      <span class="mau-iconbtn mau-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
-      <span class="mau-user"><span class="mau-avatar" id="avatar">U</span><span id="who" class="mau-uname who"></span></span>
-      <button type="button" class="mau-textbtn" id="signoutTop" data-i18n="signout.short">Sign out</button>
-    </header>
-  </div>
-</div>
-<script src="/platform/platform.js" type="module"></script>
-</body></html>
+    <div id="appShell" class="mau-app" hidden>
+      <aside class="mau-side" id="sidebar" aria-label="Sidebar">
+        <div class="mau-side-brand">
+          <a class="brandlink" href="/platform/"
+            ><img class="mau-logo" src="/platform/mau-logo.png" alt="MAU Business College logo"
+          /></a>
+          <p class="mau-side-name">MAU Business College</p>
+          <p class="mau-side-role" data-i18n="role.label">Practical platform</p>
+          <button
+            type="button"
+            class="mau-iconbtn mau-side-close"
+            data-mau="close-nav"
+            aria-label="Close menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="mau-menu-search">
+          <label
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m20 20-4-4" /></svg
+            ><input
+              id="menuQ"
+              type="search"
+              data-i18n-placeholder="menu.search"
+              placeholder="Search menu..."
+              autocomplete="off"
+              aria-label="Search menu"
+          /></label>
+        </div>
+        <nav class="mau-menu" id="menu" aria-label="Platform">
+          <details class="mau-group" open data-here>
+            <summary>
+              <span class="gi"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
+                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
+                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
+                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" /></svg></span
+              ><span class="gl" data-i18n="nav.overview">Overview</span><span class="gc">3</span
+              ><span class="gv"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></span>
+            </summary>
+            <ul>
+              <li><a href="#main" aria-current="page" data-i18n="nav.dashboard">Dashboard</a></li>
+              <li><a href="#activity" data-i18n="nav.activity">Recent activity</a></li>
+              <li><a href="#notifications" data-i18n="nav.notifications">Notifications</a></li>
+            </ul>
+          </details>
+          <details class="mau-group" open data-here>
+            <summary>
+              <span class="gi"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3.5" y="7.5" width="17" height="12" rx="2" />
+                  <path d="M9 7.5v-2h6v2M3.5 13h17" /></svg></span
+              ><span class="gl" data-i18n="nav.labs">Practical labs</span><span class="gc">2</span
+              ><span class="gv"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></span>
+            </summary>
+            <ul>
+              <li><a href="/app" data-i18n="tile.vbl.title">Virtual Business Lab</a></li>
+              <li><a href="/vtl/" data-i18n="tile.vtl.title">Virtual Technology Lab</a></li>
+            </ul>
+          </details>
+          <details class="mau-group" open>
+            <summary>
+              <span class="gi"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="m8.5 12 2.5 2.5 4.5-5" /></svg></span
+              ><span class="gl" data-i18n="nav.records">Records</span><span class="gc">2</span
+              ><span class="gv"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></span>
+            </summary>
+            <ul>
+              <li><a href="#results" data-i18n="nav.results">Results</a></li>
+              <li><a href="#platformStatus" data-i18n="nav.status">Platform status</a></li>
+            </ul>
+          </details>
+          <details class="mau-group" open>
+            <summary>
+              <span class="gi"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h16v11H9l-5 4z" /></svg></span
+              ><span class="gl" data-i18n="nav.help">Help &amp; support</span
+              ><span class="gc">1</span
+              ><span class="gv"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 6 6 6-6 6" /></svg
+              ></span>
+            </summary>
+            <ul>
+              <li><a id="helpLink" href="/platform/help.html" data-i18n="help.link">Help</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div class="mau-side-foot">
+          <a id="backPortal" href="/" data-i18n="nav.back">Back to MAU portal</a>
+        </div>
+      </aside>
+      <button
+        type="button"
+        class="mau-backdrop"
+        data-mau="close-nav"
+        aria-label="Close menu"
+      ></button>
+      <div class="mau-col">
+        <header class="mau-head">
+          <button
+            type="button"
+            class="mau-iconbtn mau-burger"
+            data-mau="open-nav"
+            aria-label="Open menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <p class="mau-crumb">
+            <span class="g" data-i18n="role.label">Practical platform</span
+            ><span class="sep">&#8250;</span
+            ><span class="p" data-i18n="nav.dashboard">Dashboard</span>
+          </p>
+          <span class="mau-spacer"></span>
+          <label for="lang" class="sr" data-i18n="lang.label">Language</label
+          ><select id="lang"></select>
+          <button
+            type="button"
+            class="mau-iconbtn"
+            id="themeBtn"
+            data-mau="theme"
+            aria-label="Toggle light and dark mode"
+            title="Toggle theme"
+          ></button>
+          <span class="mau-iconbtn mau-bell" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" />
+              <path d="M10 20a2 2 0 0 0 4 0" /></svg
+          ></span>
+          <span class="mau-user"
+            ><span class="mau-avatar" id="avatar">U</span
+            ><span id="who" class="mau-uname who"></span
+          ></span>
+          <button type="button" class="mau-textbtn" id="signoutTop" data-i18n="signout.short">
+            Sign out
+          </button>
+        </header>
+      </div>
+    </div>
+    <script src="/platform/platform.js" type="module"></script>
+  </body>
+</html>

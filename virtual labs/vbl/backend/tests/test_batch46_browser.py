@@ -5,6 +5,7 @@ Needs `pip install playwright` and a Chromium build; skipped (exit 0) when eithe
 It builds the demo institution in memory, serves it on a free port, signs people in by putting a token in sessionStorage (the sign-in form
 is covered elsewhere) and then uses the buttons and forms the way a person would. Each check prints one line; any failure exits 1.
 """
+
 import json
 import os
 import re
@@ -19,7 +20,7 @@ os.environ.setdefault("VBL_ALLOW_PLAINTEXT_SECRETS", "1")
 
 try:
     from playwright.sync_api import sync_playwright
-except ImportError:                                                       # pragma: no cover
+except ImportError:  # pragma: no cover
     print("SKIP: playwright is not installed")
     sys.exit(0)
 
@@ -45,7 +46,13 @@ class _Quiet(WSGIRequestHandler):
 class Lab:
     def __init__(self):
         self.w = demo_world.build()
-        self.srv = make_server("127.0.0.1", 0, WsgiApp(self.w["v"]), server_class=_Threaded, handler_class=_Quiet)
+        self.srv = make_server(
+            "127.0.0.1",
+            0,
+            WsgiApp(self.w["v"]),
+            server_class=_Threaded,
+            handler_class=_Quiet,
+        )
         self.port = self.srv.server_address[1]
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         self.tok = {}
@@ -58,7 +65,12 @@ class Lab:
         headers = {"Content-Type": "application/json"}
         if who in self.tok:
             headers["Authorization"] = "Bearer " + self.tok[who]
-        req = urllib.request.Request(self.base + "/api/v1" + path, method=method, headers=headers, data=json.dumps(body).encode() if body is not None else None)
+        req = urllib.request.Request(
+            self.base + "/api/v1" + path,
+            method=method,
+            headers=headers,
+            data=json.dumps(body).encode() if body is not None else None,
+        )
         try:
             with urllib.request.urlopen(req) as r:
                 t = r.read().decode()
@@ -68,7 +80,16 @@ class Lab:
             return e.code, (json.loads(t) if t else None)
 
     def login(self, who, email, password=PW, device=None):
-        s, d = self.call(None, "POST", "/auth/login", {"email": email, "password": password, **({"device": device} if device else {})})
+        s, d = self.call(
+            None,
+            "POST",
+            "/auth/login",
+            {
+                "email": email,
+                "password": password,
+                **({"device": device} if device else {}),
+            },
+        )
         assert s == 200, (email, s, d)
         self.tok[who] = d.get("token") or d.get("access_token")
 
@@ -80,27 +101,117 @@ class Lab:
 
 def seed(lab):
     for who in ("admin", "trainer", "assessor", "student", "root"):
-        lab.login(who, f"{who}@demo.test", device="Test laptop" if who == "student" else None)
+        lab.login(
+            who, f"{who}@demo.test", device="Test laptop" if who == "student" else None
+        )
     cid, w = lab.w["cid"], lab.w
-    emp = lab.ok("trainer", "POST", "/institution-records", {"kind": "employer", "data": {"name": "Acme Ltd", "contact_person": "Jo", "email": "jo@acme.test", "sector": "Retail"}})["id"]
-    lab.ok("admin", "POST", f"/institution-records/{emp}/transition", {"to_status": "VERIFIED", "reason": "checked"})
-    sup = lab.ok("trainer", "POST", "/institution-records", {"kind": "supervisor", "data": {"employer": emp, "name": "Sam Super", "email": "sam@acme.test"}})["id"]
-    pid = lab.ok("student", "POST", "/attachments/placements", {"student": w["student"].user_id, "employer": emp, "supervisor": sup, "start_date": "2026-05-01", "end_date": "2026-08-01", "hours_per_week": 40})["id"]
+    emp = lab.ok(
+        "trainer",
+        "POST",
+        "/institution-records",
+        {
+            "kind": "employer",
+            "data": {
+                "name": "Acme Ltd",
+                "contact_person": "Jo",
+                "email": "jo@acme.test",
+                "sector": "Retail",
+            },
+        },
+    )["id"]
+    lab.ok(
+        "admin",
+        "POST",
+        f"/institution-records/{emp}/transition",
+        {"to_status": "VERIFIED", "reason": "checked"},
+    )
+    sup = lab.ok(
+        "trainer",
+        "POST",
+        "/institution-records",
+        {
+            "kind": "supervisor",
+            "data": {"employer": emp, "name": "Sam Super", "email": "sam@acme.test"},
+        },
+    )["id"]
+    pid = lab.ok(
+        "student",
+        "POST",
+        "/attachments/placements",
+        {
+            "student": w["student"].user_id,
+            "employer": emp,
+            "supervisor": sup,
+            "start_date": "2026-05-01",
+            "end_date": "2026-08-01",
+            "hours_per_week": 40,
+        },
+    )["id"]
     lab.ok("trainer", "POST", f"/attachments/placements/{pid}/approve", {})
     lab.ok("trainer", "POST", f"/attachments/placements/{pid}/activate", {})
     # a second placement left proposed, so the approve button has something to act on
-    pid2 = lab.ok("student", "POST", "/attachments/placements", {"student": w["student"].user_id, "employer": emp, "start_date": "2026-09-01", "end_date": "2026-12-01"})["id"]
-    lab.ok("student", "POST", f"/attachments/placements/{pid}/attendance", {"date": "2026-05-04", "hours": 8, "note": "first day"})
-    lab.ok("student", "POST", f"/attachments/placements/{pid}/logbook", {"date": "2026-05-04", "activities": "Learned the till", "learning": "Cash handling"})
-    lab.ok("admin", "POST", f"/attachments/supervisors/{sup}/account", {"password": SUP_PW})
+    pid2 = lab.ok(
+        "student",
+        "POST",
+        "/attachments/placements",
+        {
+            "student": w["student"].user_id,
+            "employer": emp,
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01",
+        },
+    )["id"]
+    lab.ok(
+        "student",
+        "POST",
+        f"/attachments/placements/{pid}/attendance",
+        {"date": "2026-05-04", "hours": 8, "note": "first day"},
+    )
+    lab.ok(
+        "student",
+        "POST",
+        f"/attachments/placements/{pid}/logbook",
+        {
+            "date": "2026-05-04",
+            "activities": "Learned the till",
+            "learning": "Cash handling",
+        },
+    )
+    lab.ok(
+        "admin", "POST", f"/attachments/supervisors/{sup}/account", {"password": SUP_PW}
+    )
     lab.login("sup", "sam@acme.test", SUP_PW)
-    wh = [lab.ok("student", "POST", f"/companies/{cid}/records", {"kind": "warehouse", "data": {"code": code, "name": name}})["id"] for code, name in (("W1", "Main store"), ("W2", "Back store"))]
+    wh = [
+        lab.ok(
+            "student",
+            "POST",
+            f"/companies/{cid}/records",
+            {"kind": "warehouse", "data": {"code": code, "name": name}},
+        )["id"]
+        for code, name in (("W1", "Main store"), ("W2", "Back store"))
+    ]
     prods = lab.ok("student", "GET", f"/companies/{cid}/products?limit=50")["items"]
-    stocked = [x for x in prods if (x.get("stock_qty") or 0) > 1 and x.get("kind", "PRODUCT") == "PRODUCT"][0]
-    w["v"].enterprise.place_stock(w["student"], cid, wh[0], stocked["id"], 10)            # no HTTP route places stock; the Lab's own screens do it through bins
+    stocked = [
+        x
+        for x in prods
+        if (x.get("stock_qty") or 0) > 1 and x.get("kind", "PRODUCT") == "PRODUCT"
+    ][0]
+    w["v"].enterprise.place_stock(
+        w["student"], cid, wh[0], stocked["id"], 10
+    )  # no HTTP route places stock; the Lab's own screens do it through bins
     periods = lab.ok("student", "GET", f"/companies/{cid}/periods?limit=200")["items"]
     # a spare user to change the role of
-    lab.ok("admin", "POST", "/users", {"name": "Pat Learner", "email": "pat@demo.test", "role": "student", "password": PW})
+    lab.ok(
+        "admin",
+        "POST",
+        "/users",
+        {
+            "name": "Pat Learner",
+            "email": "pat@demo.test",
+            "role": "student",
+            "password": PW,
+        },
+    )
     return dict(cid=cid, emp=emp, sup=sup, pid=pid, pid2=pid2, periods=periods)
 
 
@@ -112,6 +223,7 @@ def check(name):
         fn._name = name
         results.append(fn)
         return fn
+
     return deco
 
 
@@ -122,13 +234,15 @@ def run():
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch()
-        except Exception as e:                                           # pragma: no cover
+        except Exception as e:  # pragma: no cover
             print("SKIP: no Chromium build:", str(e).splitlines()[0])
             return 0
 
         def page_for(who):
             ctx = browser.new_context(viewport={"width": 1100, "height": 900})
-            ctx.add_init_script(f"try{{sessionStorage.setItem('vbl.token','{lab.tok[who]}')}}catch(e){{}}")
+            ctx.add_init_script(
+                f"try{{sessionStorage.setItem('vbl.token','{lab.tok[who]}')}}catch(e){{}}"
+            )
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: failures.append(f"page error: {e}"))
             return pg
@@ -139,10 +253,14 @@ def run():
             until(pg, lambda: pg.locator("main[aria-busy='true']").count() == 0)
 
         def opened(pg, form_sel):
-            pg.evaluate("(sel) => { const f = document.querySelector(sel); const d = f && f.closest('details'); if (d) d.open = true; }", form_sel)
+            pg.evaluate(
+                "(sel) => { const f = document.querySelector(sel); const d = f && f.closest('details'); if (d) d.open = true; }",
+                form_sel,
+            )
 
         def until(pg, cond, timeout=6000):
             import time
+
             end = time.time() + timeout / 1000
             while time.time() < end:
                 if cond():
@@ -158,21 +276,41 @@ def run():
             return pg.inner_text("#toasts .toast:last-child")
 
         def say(ok, name, extra=""):
-            print(("PASS " if ok else "FAIL ") + name + (f"  {extra}" if extra and not ok else ""))
+            print(
+                ("PASS " if ok else "FAIL ")
+                + name
+                + (f"  {extra}" if extra and not ok else "")
+            )
             if not ok:
                 failures.append(name)
 
         cid = ids["cid"]
 
         # ---- every new screen opens for the roles that should see it -----------------------------------------------------------------
-        opens = [("student", f"/c/{cid}/periods"), ("student", f"/c/{cid}/inventory-moves"), ("student", "/attachments"), ("student", f"/attachments/{ids['pid']}"),
-                 ("admin", "/admin/api-keys"), ("admin", "/admin/ai"), ("admin", "/admin/users"), ("sup", "/employer"), ("sup", f"/attachments/{ids['pid']}"),
-                 ("trainer", f"/c/{cid}/reports?review=1"), ("student", f"/c/{cid}/org"), ("student", "/security"), ("student", f"/c/{cid}/accounts")]
+        opens = [
+            ("student", f"/c/{cid}/periods"),
+            ("student", f"/c/{cid}/inventory-moves"),
+            ("student", "/attachments"),
+            ("student", f"/attachments/{ids['pid']}"),
+            ("admin", "/admin/api-keys"),
+            ("admin", "/admin/ai"),
+            ("admin", "/admin/users"),
+            ("sup", "/employer"),
+            ("sup", f"/attachments/{ids['pid']}"),
+            ("trainer", f"/c/{cid}/reports?review=1"),
+            ("student", f"/c/{cid}/org"),
+            ("student", "/security"),
+            ("student", f"/c/{cid}/accounts"),
+        ]
         for who, path in opens:
             pg = page_for(who)
             try:
                 goto(pg, path)
-                say(not title(pg).startswith("Problem"), f"{who} opens {path}", title(pg))
+                say(
+                    not title(pg).startswith("Problem"),
+                    f"{who} opens {path}",
+                    title(pg),
+                )
             except Exception as e:
                 say(False, f"{who} opens {path}", str(e)[:200])
             pg.context.close()
@@ -188,7 +326,11 @@ def run():
                 trust.first.click()
                 say("trusted" in toast_text(pg).lower(), "trust a device")
             else:
-                say(False, "a device offers Trust", "no trust button; devices: " + body[:300])
+                say(
+                    False,
+                    "a device offers Trust",
+                    "no trust button; devices: " + body[:300],
+                )
         except Exception as e:
             say(False, "devices", str(e)[:200])
         pg.context.close()
@@ -203,23 +345,44 @@ def run():
             pg.wait_for_selector("#sec-text", timeout=6000)
             secret = pg.inner_text("#sec-text")
             say(len(secret) > 20, "a created key shows its secret", secret)
-            try:                                                           # the secret appears first and the list is redrawn a moment later
-                pg.wait_for_function("document.querySelector('#keys-table') && document.querySelector('#keys-table').innerText.includes('Finance dashboard')", timeout=6000)
+            try:  # the secret appears first and the list is redrawn a moment later
+                pg.wait_for_function(
+                    "document.querySelector('#keys-table') && document.querySelector('#keys-table').innerText.includes('Finance dashboard')",
+                    timeout=6000,
+                )
             except Exception:
                 pass
-            say("Finance dashboard" in pg.inner_text("#keys-table"), "the new key is listed")
+            say(
+                "Finance dashboard" in pg.inner_text("#keys-table"),
+                "the new key is listed",
+            )
             pg.click("button[data-act='key-rotate']")
             pg.wait_for_selector("dialog.confirm", timeout=4000)
             pg.click("dialog.confirm button.btn-primary")
-            until(pg, lambda: pg.locator("#sec-text").count() and pg.inner_text("#sec-text") != secret)
+            until(
+                pg,
+                lambda: (
+                    pg.locator("#sec-text").count()
+                    and pg.inner_text("#sec-text") != secret
+                ),
+            )
             say(True, "rotating shows a different secret")
-            try:                                                           # the new secret shows first; the list is redrawn a moment later
-                pg.wait_for_function("document.querySelector('#keys-table') && document.querySelector('#keys-table').innerText.includes('Revoked')", timeout=8000)
+            try:  # the new secret shows first; the list is redrawn a moment later
+                pg.wait_for_function(
+                    "document.querySelector('#keys-table') && document.querySelector('#keys-table').innerText.includes('Revoked')",
+                    timeout=8000,
+                )
             except Exception:
                 pass
-            say("Revoked" in pg.inner_text("#keys-table"), "the old key shows as revoked")
+            say(
+                "Revoked" in pg.inner_text("#keys-table"),
+                "the old key shows as revoked",
+            )
             snap = pg.evaluate("sessionStorage.getItem('vbl.snap') || ''")
-            say(pg.inner_text("#sec-text") not in snap, "the secret is not kept in the offline copy")
+            say(
+                pg.inner_text("#sec-text") not in snap,
+                "the secret is not kept in the offline copy",
+            )
         except Exception as e:
             say(False, "api keys", str(e)[:300])
         pg.context.close()
@@ -228,7 +391,10 @@ def run():
         pg = page_for("admin")
         try:
             goto(pg, f"/c/{cid}/periods")
-            say(pg.locator("button[data-act='per-close']").count() > 0, "open periods offer Close")
+            say(
+                pg.locator("button[data-act='per-close']").count() > 0,
+                "open periods offer Close",
+            )
             first = [p for p in ids["periods"] if p["status"] == "OPEN"][0]["name"]
             pg.locator(f"button[data-act='per-close'][data-name='{first}']").click()
             pg.click("dialog.confirm button.btn-primary")
@@ -237,15 +403,27 @@ def run():
             pg.locator(f"button[data-act='per-lock'][data-name='{first}']").click()
             pg.fill("#ask-input", "year-end review done")
             pg.click("dialog.confirm button.btn-danger")
-            pg.wait_for_selector(f"button[data-act='per-unlock'][data-name='{first}']", timeout=6000)
+            pg.wait_for_selector(
+                f"button[data-act='per-unlock'][data-name='{first}']", timeout=6000
+            )
             say(True, "lock a period, then Unlock is offered")
             pg.locator(f"button[data-act='per-unlock'][data-name='{first}']").click()
-            pg.click("dialog.confirm button.btn-danger")                          # no reason typed: the dialog must refuse
-            say("Give a reason" in pg.inner_text("dialog.confirm"), "unlock without a reason is refused in the dialog")
+            pg.click(
+                "dialog.confirm button.btn-danger"
+            )  # no reason typed: the dialog must refuse
+            say(
+                "Give a reason" in pg.inner_text("dialog.confirm"),
+                "unlock without a reason is refused in the dialog",
+            )
             pg.fill("#ask-input", "correction needed")
             pg.click("dialog.confirm button.btn-danger")
-            pg.wait_for_selector(f"button[data-act='per-lock'][data-name='{first}']", timeout=6000)
-            say("correction needed" in pg.inner_text("main"), "unlock is on the lock history with its reason")
+            pg.wait_for_selector(
+                f"button[data-act='per-lock'][data-name='{first}']", timeout=6000
+            )
+            say(
+                "correction needed" in pg.inner_text("main"),
+                "unlock is on the lock history with its reason",
+            )
         except Exception as e:
             say(False, "periods", str(e)[:300])
         pg.context.close()
@@ -254,12 +432,24 @@ def run():
         pg = page_for("student")
         try:
             goto(pg, f"/c/{cid}/inventory-moves")
-            prods = lab.ok("student", "GET", f"/companies/{cid}/products?limit=50")["items"]
-            stocked = [x for x in prods if (x.get("stock_qty") or 0) > 1 and x.get("kind", "PRODUCT") == "PRODUCT"]
+            prods = lab.ok("student", "GET", f"/companies/{cid}/products?limit=50")[
+                "items"
+            ]
+            stocked = [
+                x
+                for x in prods
+                if (x.get("stock_qty") or 0) > 1
+                and x.get("kind", "PRODUCT") == "PRODUCT"
+            ]
             say(bool(stocked), "demo company has stocked products")
             if stocked:
                 opened(pg, "#f-tr")
-                pg.fill("#f-tr-product", [o for o in pg.locator("#f-tr-product-list option").all()][0].get_attribute("value"))
+                pg.fill(
+                    "#f-tr-product",
+                    [o for o in pg.locator("#f-tr-product-list option").all()][
+                        0
+                    ].get_attribute("value"),
+                )
                 pg.fill("#f-tr-qty", "1")
                 pg.select_option("#f-tr-from_warehouse", index=0)
                 pg.select_option("#f-tr-to_warehouse", index=1)
@@ -272,7 +462,9 @@ def run():
                 say(True, "send a transfer, then Receive is offered")
                 pg.click("button[data-act='tr-receive']")
                 pg.click("dialog.confirm button.btn-primary")
-                until(pg, lambda: pg.locator("button[data-act='tr-receive']").count() == 0)
+                until(
+                    pg, lambda: pg.locator("button[data-act='tr-receive']").count() == 0
+                )
                 say("Received" in pg.inner_text("main"), "receive a transfer")
         except Exception as e:
             say(False, "inventory transfer", str(e)[:300])
@@ -283,7 +475,10 @@ def run():
         try:
             goto(pg, f"/attachments/{ids['pid2']}")
             pg.click("button[data-act='pl-approve']")
-            say("approved" in toast_text(pg).lower(), "staff approve a proposed placement")
+            say(
+                "approved" in toast_text(pg).lower(),
+                "staff approve a proposed placement",
+            )
         except Exception as e:
             say(False, "approve placement", str(e)[:300])
         pg.context.close()
@@ -308,7 +503,10 @@ def run():
         pg = page_for("sup")
         try:
             goto(pg, "/employer")
-            say(pg.locator("button[data-act='ib-move']").count() >= 2, "the supervisor's inbox lists work waiting")
+            say(
+                pg.locator("button[data-act='ib-move']").count() >= 2,
+                "the supervisor's inbox lists work waiting",
+            )
             before = pg.locator("button[data-act='ib-move']").count()
             pg.locator("button[data-act='ib-move']").first.click()
             until(pg, lambda: pg.locator("button[data-act='ib-move']").count() < before)
@@ -326,7 +524,11 @@ def run():
             pg.wait_for_selector("text=Reliable and quick to learn", timeout=6000)
             say(True, "the supervisor submits feedback")
             nav = pg.inner_text("#mainnav")
-            say("Employer inbox" in nav and "Companies" not in nav, "the supervisor's menu shows the inbox and hides company screens", nav)
+            say(
+                "Employer inbox" in nav and "Companies" not in nav,
+                "the supervisor's menu shows the inbox and hides company screens",
+                nav,
+            )
         except Exception as e:
             say(False, "supervisor attachment", str(e)[:300])
         pg.context.close()
@@ -348,7 +550,11 @@ def run():
         pg = page_for("admin")
         try:
             goto(pg, "/admin/users")
-            pat = [o for o in pg.locator("#rc-user option").all() if "Pat Learner" in o.inner_text()]
+            pat = [
+                o
+                for o in pg.locator("#rc-user option").all()
+                if "Pat Learner" in o.inner_text()
+            ]
             pg.select_option("#rc-user", value=pat[0].get_attribute("value"))
             pg.select_option("#rc-role", "assessor")
             pg.fill("#rc-why", "Moved to marking duties")
@@ -357,8 +563,11 @@ def run():
             say("is now" in toast_text(pg).lower(), "change a user's role")
             goto(pg, "/admin/ai")
             pg.click("button[data-act='ai-off']")
-            pg.click("dialog.confirm button.btn-danger")                          # reason missing
-            say("Give a reason" in pg.inner_text("dialog.confirm"), "switching the assistants off needs a reason")
+            pg.click("dialog.confirm button.btn-danger")  # reason missing
+            say(
+                "Give a reason" in pg.inner_text("dialog.confirm"),
+                "switching the assistants off needs a reason",
+            )
             pg.fill("#ask-input", "Exam week")
             pg.click("dialog.confirm button.btn-danger")
             pg.wait_for_selector("button[data-act='ai-on']", timeout=6000)
@@ -386,7 +595,13 @@ def run():
             pg.select_option("#de-id", label="Browser Check Dept 2")
             pg.click("button[data-act='dept-delete']")
             pg.click("dialog.confirm button.btn-danger")
-            until(pg, lambda: "Browser Check Dept 2" not in " ".join(pg.locator("#de-id option").all_inner_texts()))
+            until(
+                pg,
+                lambda: (
+                    "Browser Check Dept 2"
+                    not in " ".join(pg.locator("#de-id option").all_inner_texts())
+                ),
+            )
             say(True, "delete a department nothing refers to")
         except Exception as e:
             say(False, "org edit", str(e)[:300])
@@ -399,7 +614,10 @@ def run():
             pg.select_option("#so-dec", "CHANGES_REQUESTED")
             pg.fill("#so-note", "Accrue April rent")
             pg.click("#f-so button[type=submit]")
-            say("changes requested" in toast_text(pg).lower(), "a reviewer asks for changes")
+            say(
+                "changes requested" in toast_text(pg).lower(),
+                "a reviewer asks for changes",
+            )
             pg.wait_for_selector("text=Accrue April rent", timeout=6000)
             say(True, "the sign-off appears in the history")
         except Exception as e:

@@ -1,6 +1,7 @@
 """Train and evaluate a model that predicts crop blight.
 Run:  python train.py      (needs: vtl env install ml)
 """
+
 import joblib
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -11,7 +12,9 @@ from sklearn.model_selection import cross_val_score, train_test_split
 df = pd.read_csv("data.csv")
 X, y = df.drop(columns="blight"), df["blight"]
 print(f"{len(df)} rows, {y.mean():.0%} have blight")
-X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.25, random_state=0, stratify=y
+)
 
 models = {
     "logistic regression": LogisticRegression(max_iter=1000),

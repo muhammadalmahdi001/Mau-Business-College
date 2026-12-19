@@ -1,30 +1,33 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VTL AILAB console</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <h1>AILAB <small>deep lab</small></h1>
-  <nav id="tabs"></nav>
-  <div id="conn"><span id="dot"></span><span id="connText">offline</span></div>
-</header>
-<main>
-  <section id="login" hidden>
-    <div class="card">
-      <h3>Connect</h3>
-      <p class="muted">Paste a VTL access token. It stays in this browser and is sent to the lab service with each request.</p>
-      <input id="tokenInput" type="password" placeholder="VTL token" autocomplete="off">
-      <button id="tokenSave" type="button">Connect</button>
-      <p id="loginErr" class="err"></p>
-    </div>
-  </section>
-  <section id="app" hidden></section>
-</main>
-<div id="toast"></div>
-<script src="app.js" type="module"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VTL AILAB console</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AILAB <small>deep lab</small></h1>
+      <nav id="tabs"></nav>
+      <div id="conn"><span id="dot"></span><span id="connText">offline</span></div>
+    </header>
+    <main>
+      <section id="login" hidden>
+        <div class="card">
+          <h3>Connect</h3>
+          <p class="muted">
+            Paste a VTL access token. It stays in this browser and is sent to the lab service with
+            each request.
+          </p>
+          <input id="tokenInput" type="password" placeholder="VTL token" autocomplete="off" />
+          <button id="tokenSave" type="button">Connect</button>
+          <p id="loginErr" class="err"></p>
+        </div>
+      </section>
+      <section id="app" hidden></section>
+    </main>
+    <div id="toast"></div>
+    <script src="app.js" type="module"></script>
+  </body>
 </html>

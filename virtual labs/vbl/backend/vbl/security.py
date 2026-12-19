@@ -1,38 +1,135 @@
 """SEC001 RBAC, SXSEC003 password policy, password hashing, signed session tokens.
 SXSEC002: tokens carry a session id (jti) so PlatformService can track, list, refresh and revoke them."""
+
 import base64, dataclasses, hashlib, hmac, json, os, re, secrets, time
 from .errors import NotConfigured, AuthFailed, Forbidden, ValidationFailed
 
-ROLES = ("platform_admin", "institution_admin", "trainer", "assessor", "qa", "student", "employer_supervisor")
+ROLES = (
+    "platform_admin",
+    "institution_admin",
+    "trainer",
+    "assessor",
+    "qa",
+    "student",
+    "employer_supervisor",
+)
 
 ROLE_PERMISSIONS = {
     "platform_admin": {"*"},
-    "institution_admin": {"user.manage", "programme.manage", "programme.read", "cohort.manage", "company.create", "company.manage",
-                          "company.read_all", "competency.manage", "competency.read", "rubric.manage", "rubric.read",
-                          "audit.read", "evidence.read_all", "assessment.read_all", "role.read", "role.manage", "webhook.manage",
-                          "accounting.post", "accounting.read", "accounting.manage", "accounting.unlock", "trade.approve",
-                          "assurance.perform", "assurance.manage", "assurance.read"},
-    "trainer": {"programme.read", "company.create", "company.manage", "company.read_all", "competency.read", "rubric.read",
-                "evidence.read_all", "assessment.read_all", "cohort.manage",
-                "accounting.post", "accounting.read", "accounting.manage", "trade.approve",
-                "assurance.perform", "assurance.manage", "assurance.read"},
-    "assessor": {"programme.read", "company.read_all", "competency.read", "rubric.read", "evidence.read_all",
-                 "assessment.read_all", "assessment.decide", "accounting.read", "assurance.read"},
-    "qa": {"programme.read", "company.read_all", "competency.read", "rubric.read", "evidence.read_all",
-           "assessment.read_all", "audit.read", "accounting.read", "assurance.read"},
-    "student": {"programme.read", "company.create", "competency.read", "rubric.read", "evidence.create", "assessment.submit",
-                "accounting.post", "accounting.read", "assurance.perform", "assurance.read"},
+    "institution_admin": {
+        "user.manage",
+        "programme.manage",
+        "programme.read",
+        "cohort.manage",
+        "company.create",
+        "company.manage",
+        "company.read_all",
+        "competency.manage",
+        "competency.read",
+        "rubric.manage",
+        "rubric.read",
+        "audit.read",
+        "evidence.read_all",
+        "assessment.read_all",
+        "role.read",
+        "role.manage",
+        "webhook.manage",
+        "accounting.post",
+        "accounting.read",
+        "accounting.manage",
+        "accounting.unlock",
+        "trade.approve",
+        "assurance.perform",
+        "assurance.manage",
+        "assurance.read",
+    },
+    "trainer": {
+        "programme.read",
+        "company.create",
+        "company.manage",
+        "company.read_all",
+        "competency.read",
+        "rubric.read",
+        "evidence.read_all",
+        "assessment.read_all",
+        "cohort.manage",
+        "accounting.post",
+        "accounting.read",
+        "accounting.manage",
+        "trade.approve",
+        "assurance.perform",
+        "assurance.manage",
+        "assurance.read",
+    },
+    "assessor": {
+        "programme.read",
+        "company.read_all",
+        "competency.read",
+        "rubric.read",
+        "evidence.read_all",
+        "assessment.read_all",
+        "assessment.decide",
+        "accounting.read",
+        "assurance.read",
+    },
+    "qa": {
+        "programme.read",
+        "company.read_all",
+        "competency.read",
+        "rubric.read",
+        "evidence.read_all",
+        "assessment.read_all",
+        "audit.read",
+        "accounting.read",
+        "assurance.read",
+    },
+    "student": {
+        "programme.read",
+        "company.create",
+        "competency.read",
+        "rubric.read",
+        "evidence.create",
+        "assessment.submit",
+        "accounting.post",
+        "accounting.read",
+        "assurance.perform",
+        "assurance.read",
+    },
     "employer_supervisor": {"competency.read"},
 }
 
 
 # PA002/PA003 (batch 26): an institution may grant or withhold individual permissions per role. These rails are not editable.
-ALL_PERMISSIONS = frozenset(p for perms in ROLE_PERMISSIONS.values() for p in perms if p != "*")
-LOCKOUT_PROTECTED = {"institution_admin": {"user.manage", "role.manage", "role.read"}}   # an admin cannot remove its own way back in
-FORBIDDEN_GRANTS = {                                                                     # separation of duties: never grantable to these roles
-    "student": {"assessment.decide", "assessment.read_all", "evidence.read_all", "user.manage", "role.manage", "audit.read", "trade.approve"},
-    "employer_supervisor": {"assessment.decide", "assessment.read_all", "evidence.read_all", "user.manage", "role.manage", "audit.read", "trade.approve"},
-    "trainer": {"assessment.decide", "user.manage", "role.manage"},        # trainers teach, assessors decide, admins administer
+ALL_PERMISSIONS = frozenset(
+    p for perms in ROLE_PERMISSIONS.values() for p in perms if p != "*"
+)
+LOCKOUT_PROTECTED = {
+    "institution_admin": {"user.manage", "role.manage", "role.read"}
+}  # an admin cannot remove its own way back in
+FORBIDDEN_GRANTS = {  # separation of duties: never grantable to these roles
+    "student": {
+        "assessment.decide",
+        "assessment.read_all",
+        "evidence.read_all",
+        "user.manage",
+        "role.manage",
+        "audit.read",
+        "trade.approve",
+    },
+    "employer_supervisor": {
+        "assessment.decide",
+        "assessment.read_all",
+        "evidence.read_all",
+        "user.manage",
+        "role.manage",
+        "audit.read",
+        "trade.approve",
+    },
+    "trainer": {
+        "assessment.decide",
+        "user.manage",
+        "role.manage",
+    },  # trainers teach, assessors decide, admins administer
     "qa": {"assessment.decide", "user.manage", "role.manage"},
     "assessor": {"user.manage", "role.manage"},
 }
@@ -45,9 +142,13 @@ class Actor:
     institution_id: str | None
     role: str
     kind: str = "human"  # 'human' | 'ai' | 'system'
-    grants: frozenset = frozenset()      # PA003: institution-level extra permissions for this role (filled by actor_from_token)
-    denies: frozenset = frozenset()      # PA003: institution-level withheld permissions for this role
-    limited: str | None = None           # SXSEC001: 'mfa_enroll' = password-only session that may do nothing except enrol MFA
+    grants: frozenset = frozenset()  # PA003: institution-level extra permissions for this role (filled by actor_from_token)
+    denies: frozenset = (
+        frozenset()
+    )  # PA003: institution-level withheld permissions for this role
+    limited: str | None = (
+        None  # SXSEC001: 'mfa_enroll' = password-only session that may do nothing except enrol MFA
+    )
 
     def can(self, perm):
         if self.limited:
@@ -67,7 +168,9 @@ def require(actor, perm):
 
 def require_institution(actor):
     if getattr(actor, "limited", None):
-        raise Forbidden("this session is limited to MFA enrolment; sign in again with your MFA code")
+        raise Forbidden(
+            "this session is limited to MFA enrolment; sign in again with your MFA code"
+        )
     if actor.institution_id is None:
         raise Forbidden("institution context required")
     return actor.institution_id
@@ -75,10 +178,14 @@ def require_institution(actor):
 
 def check_password_policy(pw):
     problems = []
-    if len(pw) < 10: problems.append("at least 10 characters")
-    if not re.search(r"[a-z]", pw): problems.append("a lowercase letter")
-    if not re.search(r"[A-Z]", pw): problems.append("an uppercase letter")
-    if not re.search(r"\d", pw): problems.append("a digit")
+    if len(pw) < 10:
+        problems.append("at least 10 characters")
+    if not re.search(r"[a-z]", pw):
+        problems.append("a lowercase letter")
+    if not re.search(r"[A-Z]", pw):
+        problems.append("an uppercase letter")
+    if not re.search(r"\d", pw):
+        problems.append("a digit")
     if problems:
         raise ValidationFailed("password needs " + ", ".join(problems))
 
@@ -112,9 +219,13 @@ def new_jti():
 def issue_token(user, ttl=8 * 3600, now=None, jti=None, scope=None):
     """jti (SXSEC002) identifies the session this token belongs to, so it can be listed/revoked later
     without invalidating every token for the user. Callers that don't track sessions may omit it."""
-    claims = {"uid": user["id"], "jti": jti or new_jti(), "exp": int((now or time.time()) + ttl)}
+    claims = {
+        "uid": user["id"],
+        "jti": jti or new_jti(),
+        "exp": int((now or time.time()) + ttl),
+    }
     if scope:
-        claims["scp"] = scope           # SXSEC001: limited-purpose token (see Actor.limited)
+        claims["scp"] = scope  # SXSEC001: limited-purpose token (see Actor.limited)
     body = base64.urlsafe_b64encode(json.dumps(claims).encode()).decode()
     sig = hmac.new(_secret(), body.encode(), hashlib.sha256).hexdigest()
     return f"{body}.{sig}"
@@ -142,7 +253,10 @@ def read_token(token, now=None):
 # token secret never grants portal-integration trust, and vice versa. -----
 def _log_missing(name):
     import logging
-    logging.getLogger("vbl").warning("%s is not set; the feature that needs it answers 503 until it is", name)
+
+    logging.getLogger("vbl").warning(
+        "%s is not set; the feature that needs it answers 503 until it is", name
+    )
 
 
 def _portal_sso_secret():
@@ -160,7 +274,9 @@ def verify_portal_assertion(assertion, now=None):
     without a decoder ring). Returns the claims dict. Does NOT check the
     nonce for replay — call PlatformService.redeem_sso_nonce for that,
     since only it has the database."""
-    secret = _portal_sso_secret()                  # not set up is a 503, and must not be mistaken for a bad assertion below
+    secret = (
+        _portal_sso_secret()
+    )  # not set up is a 503, and must not be mistaken for a bad assertion below
     try:
         encoded, sig = assertion.split(".")
         good = hmac.new(secret, encoded.encode(), hashlib.sha256).hexdigest()
@@ -170,7 +286,10 @@ def verify_portal_assertion(assertion, now=None):
         claims = json.loads(base64.urlsafe_b64decode(encoded + pad))
     except Exception as exc:
         raise AuthFailed(f"invalid SSO assertion: {exc}")
-    if claims.get("iss") != "kvbdtc-portal" or claims.get("aud") != "virtual-business-lab":
+    if (
+        claims.get("iss") != "kvbdtc-portal"
+        or claims.get("aud") != "virtual-business-lab"
+    ):
         raise AuthFailed("SSO assertion has the wrong issuer/audience")
     if claims.get("expiresAt", 0) < (now or time.time()):
         raise AuthFailed("SSO assertion expired")
@@ -192,7 +311,9 @@ def verify_portal_webhook_signature(timestamp, raw_body, signature):
     mental model even though the two directions use different secrets."""
     if not signature:
         return False
-    expected = hmac.new(_portal_webhook_secret(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256).hexdigest()
+    expected = hmac.new(
+        _portal_webhook_secret(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256
+    ).hexdigest()
     try:
         return hmac.compare_digest(expected, signature)
     except Exception:
@@ -209,7 +330,9 @@ def _vbl_webhook_secret():
 
 def sign_vbl_webhook(timestamp, raw_body):
     """Signs an outbound VBL->portal webhook delivery (VBI013)."""
-    return hmac.new(_vbl_webhook_secret(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256).hexdigest()
+    return hmac.new(
+        _vbl_webhook_secret(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256
+    ).hexdigest()
 
 
 def sign_with_secret(secret, timestamp, raw_body):
@@ -217,13 +340,17 @@ def sign_with_secret(secret, timestamp, raw_body):
     verify_portal_webhook_signature, but takes an explicit secret so
     IntegrationService can sign/verify against a rotating DB-backed
     credential instead of only the single static env-var secret."""
-    return hmac.new(secret.encode(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256).hexdigest()
+    return hmac.new(
+        secret.encode(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256
+    ).hexdigest()
 
 
 def verify_with_secret(secret, timestamp, raw_body, signature):
     if not signature:
         return False
-    expected = hmac.new(secret.encode(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256).hexdigest()
+    expected = hmac.new(
+        secret.encode(), f"{timestamp}.{raw_body}".encode(), hashlib.sha256
+    ).hexdigest()
     try:
         return hmac.compare_digest(expected, signature)
     except Exception:

@@ -3,11 +3,7 @@
   "$id": "mau.data.trainer.provisioned.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "unified_id",
-    "role",
-    "account_status"
-  ],
+  "required": ["unified_id", "role", "account_status"],
   "properties": {
     "unified_id": {
       "type": "string",
@@ -34,17 +30,10 @@
       "pattern": "^[A-Za-z0-9_.:@/-]+$"
     },
     "role": {
-      "enum": [
-        "trainer",
-        "assessor"
-      ]
+      "enum": ["trainer", "assessor"]
     },
     "account_status": {
-      "enum": [
-        "active",
-        "suspended",
-        "closed"
-      ]
+      "enum": ["active", "suspended", "closed"]
     }
   }
 }

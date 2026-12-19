@@ -11,9 +11,7 @@
     "strictNullChecks": false,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "maxNodeModuleJsDepth": 0
   },
   "include": [

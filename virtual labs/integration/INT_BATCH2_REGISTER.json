@@ -76,18 +76,10 @@
       "code": "INT-149",
       "name": "Unified learner dashboard",
       "does": "One call returns official vs lab results, competencies, evidence by decision, attendance rate, notifications and next sessions, scoped to the caller.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
-      "files": [
-        "integration/dashboard/dashboard.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/dashboard/dashboard.mjs", "integration/gateway/gateway.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -96,17 +88,10 @@
       "code": "INT-150",
       "name": "Unified activity timeline",
       "does": "Results, evidence, attendance, notifications and timetable merged newest first with kind filter and paging.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
-      "files": [
-        "integration/dashboard/dashboard.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/dashboard/dashboard.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -115,17 +100,10 @@
       "code": "INT-151",
       "name": "Unified search",
       "does": "Searches units, competencies, timetable, notifications and own results; ranked; terms are data never SQL; access-scoped.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
-      "files": [
-        "integration/dashboard/dashboard.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/dashboard/dashboard.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -134,13 +112,9 @@
       "code": "INT-152",
       "name": "Timetable calendar feed (.ics)",
       "does": "Standards-conforming iCalendar: CRLF, 75-octet folding, escaping, UTC, cohort filter, cancelled status.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
-      "files": [
-        "integration/dashboard/dashboard.mjs"
-      ],
+      "files": ["integration/dashboard/dashboard.mjs"],
       "tests": [
         "tests/unit/batch2-units.test.mjs",
         "tests/integration/batch2-api.test.mjs",
@@ -154,13 +128,9 @@
       "code": "INT-153",
       "name": "Staff worklist",
       "does": "Evidence awaiting a decision (latest version only), stale ones flagged, resubmissions, per-unit counts, recent decisions; staff only.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
-      "files": [
-        "integration/dashboard/dashboard.mjs"
-      ],
+      "files": ["integration/dashboard/dashboard.mjs"],
       "tests": [
         "tests/unit/batch2-units.test.mjs",
         "tests/integration/batch2-api.test.mjs",
@@ -174,14 +144,9 @@
       "code": "INT-154",
       "name": "Contextual lab switching (deep links)",
       "does": "Unit, VTL service or VBL page becomes a relative deep link; /platform/go redirects; only /app and /vtl targets can be produced.",
-      "prd": [
-        "PRD-UXA-06"
-      ],
+      "prd": ["PRD-UXA-06"],
       "status": "green",
-      "files": [
-        "integration/links/links.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
+      "files": ["integration/links/links.mjs", "integration/gateway/gateway.mjs"],
       "tests": [
         "tests/unit/batch2-units.test.mjs",
         "tests/integration/batch2-api.test.mjs",
@@ -196,19 +161,14 @@
       "code": "INT-155",
       "name": "Platform home v2",
       "does": "Progress cards, next sessions, timeline, search, calendar download, staff worklist, language switcher on the home page.",
-      "prd": [
-        "(new)"
-      ],
+      "prd": ["(new)"],
       "status": "green",
       "files": [
         "integration/gateway/public/index.html",
         "integration/gateway/public/platform.js",
         "integration/gateway/public/platform.css"
       ],
-      "tests": [
-        "tests/browser/batch2-ui.test.mjs",
-        "tests/browser/a11y-perf.test.mjs"
-      ],
+      "tests": ["tests/browser/batch2-ui.test.mjs", "tests/browser/a11y-perf.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -217,17 +177,10 @@
       "code": "INT-156",
       "name": "English and Kiswahili",
       "does": "All platform strings externalised; switcher; remembered; browser language decides by default; completeness and placeholders checked.",
-      "prd": [
-        "PRD-UXA-05"
-      ],
+      "prd": ["PRD-UXA-05"],
       "status": "yellow",
-      "files": [
-        "integration/gateway/public/i18n.js",
-        "integration/gateway/public/help.html"
-      ],
-      "tests": [
-        "tests/browser/batch2-ui.test.mjs"
-      ],
+      "files": ["integration/gateway/public/i18n.js", "integration/gateway/public/help.html"],
+      "tests": ["tests/browser/batch2-ui.test.mjs"],
       "evidence": [],
       "unproven": "The Kiswahili wording has not been reviewed by a native speaker (a decision item: translations review).",
       "black": ""
@@ -236,19 +189,14 @@
       "code": "INT-157",
       "name": "Help and onboarding pages",
       "does": "Learner, trainer and administrator guides in both languages, linked from the platform home and from the lab menu.",
-      "prd": [
-        "PRD-UXA-07"
-      ],
+      "prd": ["PRD-UXA-07"],
       "status": "green",
       "files": [
         "integration/gateway/public/help.html",
         "integration/gateway/public/help.js",
         "integration/gateway/public/shell.js"
       ],
-      "tests": [
-        "tests/browser/batch2-ui.test.mjs",
-        "tests/browser/a11y-perf.test.mjs"
-      ],
+      "tests": ["tests/browser/batch2-ui.test.mjs", "tests/browser/a11y-perf.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -257,18 +205,10 @@
       "code": "INT-158",
       "name": "Privacy notice before sign-in",
       "does": "Configurable notice shown before sign-in; optional enforcement (428 without the version); acceptance recorded in the audit log.",
-      "prd": [
-        "PRD-DAT-04"
-      ],
+      "prd": ["PRD-DAT-04"],
       "status": "green",
-      "files": [
-        "integration/gateway/gateway.mjs",
-        "integration/gateway/public/platform.js"
-      ],
-      "tests": [
-        "tests/integration/batch2-api.test.mjs",
-        "tests/browser/batch2-ui.test.mjs"
-      ],
+      "files": ["integration/gateway/gateway.mjs", "integration/gateway/public/platform.js"],
+      "tests": ["tests/integration/batch2-api.test.mjs", "tests/browser/batch2-ui.test.mjs"],
       "evidence": [],
       "unproven": "The wording is the institution's decision; no text ships by default.",
       "black": ""
@@ -277,18 +217,14 @@
       "code": "INT-159",
       "name": "VBL webhook enrichment",
       "does": "A verified VBL webhook about assessments/evidence triggers an immediate fetch through the service accounts and publishes contract events; raw webhook kept; coalesced per institution.",
-      "prd": [
-        "PRD-FLW-03"
-      ],
+      "prd": ["PRD-FLW-03"],
       "status": "green",
       "files": [
         "integration/publishers/webhook-enrich.mjs",
         "integration/publishers/vbl-publisher.mjs",
         "integration/gateway/gateway.mjs"
       ],
-      "tests": [
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "tests": ["tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "Service-account policy (read-only scope) is a decision item; real VBL webhook delivery worker to the gateway was simulated with a signed request.",
       "black": ""
@@ -297,17 +233,10 @@
       "code": "INT-160",
       "name": "VBL notification bridge",
       "does": "Reads a signed-in person's VBL notifications with their own token and relays each once as notification.created (dedupe); token never stored.",
-      "prd": [
-        "PRD-FLW-06"
-      ],
+      "prd": ["PRD-FLW-06"],
       "status": "yellow",
-      "files": [
-        "integration/publishers/vbl-notifications.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/publishers/vbl-notifications.mjs", "integration/gateway/gateway.mjs"],
+      "tests": ["tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "The demo VBL has no notifications to read, so the field mapping (title/subject/message, severity, created_at) is inferred and tested with canned items, not with real VBL notification data.",
       "black": ""
@@ -316,13 +245,9 @@
       "code": "INT-161",
       "name": "VTL evidence bridge (contract-ready)",
       "does": "When VTL emits the FULL 64-hex hash with task and version, relays it as evidence.reference owned by the learner.",
-      "prd": [
-        "PRD-FLW-04"
-      ],
+      "prd": ["PRD-FLW-04"],
       "status": "black",
-      "files": [
-        "integration/event-bus/bus.mjs"
-      ],
+      "files": ["integration/event-bus/bus.mjs"],
       "tests": [],
       "evidence": [],
       "unproven": "Real VTL emits only a 12-character prefix today, so nothing flows. Needs approval of an original-file change (PRD-ORG-01).",
@@ -332,14 +257,9 @@
       "code": "INT-162",
       "name": "Admin step-up",
       "does": "MAU_STEPUP=1: dangerous admin actions need a recent password (and MFA code) re-confirmation; signed stateless grant bound to one administrator.",
-      "prd": [
-        "PRD-SEC-10"
-      ],
+      "prd": ["PRD-SEC-10"],
       "status": "green",
-      "files": [
-        "integration/security/stepup.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
+      "files": ["integration/security/stepup.mjs", "integration/gateway/gateway.mjs"],
       "tests": [
         "tests/unit/batch2-units.test.mjs",
         "tests/integration/batch2-api.test.mjs",
@@ -353,18 +273,10 @@
       "code": "INT-163",
       "name": "Abuse protection",
       "does": "Size classes, slow-body deadline (408), source address allow-lists, per-institution ingest quota.",
-      "prd": [
-        "PRD-SEC-11"
-      ],
+      "prd": ["PRD-SEC-11"],
       "status": "green",
-      "files": [
-        "integration/security/abuse.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-protect.test.mjs"
-      ],
+      "files": ["integration/security/abuse.mjs", "integration/gateway/gateway.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-protect.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -373,14 +285,9 @@
       "code": "INT-164",
       "name": "Replay and clock-skew policy",
       "does": "Nonce store hard cap (fails closed, 503), sender clock-skew hint on stale timestamps, reject-reason metrics, clock-skew gauge per lab.",
-      "prd": [
-        "PRD-SEC-09"
-      ],
+      "prd": ["PRD-SEC-09"],
       "status": "green",
-      "files": [
-        "integration/event-bus/bus.mjs",
-        "integration/health/health.mjs"
-      ],
+      "files": ["integration/event-bus/bus.mjs", "integration/health/health.mjs"],
       "tests": [
         "tests/integration/batch2-protect.test.mjs",
         "tests/integration/batch2-monitoring.test.mjs"
@@ -393,18 +300,10 @@
       "code": "INT-165",
       "name": "Shared rate limiter",
       "does": "MAU_RATE_STORE=sqlite: gateways sharing one database share rate limits (atomic fixed window).",
-      "prd": [
-        "PRD-SEC-02"
-      ],
+      "prd": ["PRD-SEC-02"],
       "status": "green",
-      "files": [
-        "integration/security/ratestore.mjs",
-        "integration/identity-mapping/store.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-protect.test.mjs"
-      ],
+      "files": ["integration/security/ratestore.mjs", "integration/identity-mapping/store.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-protect.test.mjs"],
       "evidence": [],
       "unproven": "Two gateways on two HOSTS sharing a network database file were not tested (two on one machine were).",
       "black": ""
@@ -413,17 +312,10 @@
       "code": "INT-166",
       "name": "Session administration and instant revocation",
       "does": "List and end a person's sessions; an ended token is refused on every replica at once (read from the shared table, not a cache).",
-      "prd": [
-        "PRD-SEC-03"
-      ],
+      "prd": ["PRD-SEC-03"],
       "status": "green",
-      "files": [
-        "integration/sso/sso.mjs",
-        "integration/gateway/gateway.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/sso/sso.mjs", "integration/gateway/gateway.mjs"],
+      "tests": ["tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "Short-lived tokens with silent refresh were not added.",
       "black": ""
@@ -432,10 +324,7 @@
       "code": "INT-167",
       "name": "Live configuration and secret reload",
       "does": "SIGHUP, POST /admin/reload or MAU_ENV_FILE swap secrets and limits in a running gateway without dropping a connection; refuses invalid configuration.",
-      "prd": [
-        "PRD-OPS-08",
-        "PRD-SEC-13"
-      ],
+      "prd": ["PRD-OPS-08", "PRD-SEC-13"],
       "status": "green",
       "files": [
         "integration/ops/reload.mjs",
@@ -455,9 +344,7 @@
       "code": "INT-168",
       "name": "Request ids, scrubbed JSON logs, rotation",
       "does": "X-Request-Id on every response and to the labs; e-mail/token scrubbing; size-rotated log file; hashed addresses in access logs.",
-      "prd": [
-        "PRD-OPS-03"
-      ],
+      "prd": ["PRD-OPS-03"],
       "status": "green",
       "files": [
         "shared/utilities/scrub.mjs",
@@ -478,17 +365,10 @@
       "code": "INT-169",
       "name": "SQLite tuning and index review",
       "does": "busy_timeout, WAL settings, 10 new indexes, range query instead of LIKE; query-plan guard fails on any full scan of a hot query; old databases upgrade in place.",
-      "prd": [
-        "PRD-PRF-03"
-      ],
+      "prd": ["PRD-PRF-03"],
       "status": "green",
-      "files": [
-        "integration/identity-mapping/store.mjs",
-        "integration/data-exchange/exchange.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-ops.test.mjs"
-      ],
+      "files": ["integration/identity-mapping/store.mjs", "integration/data-exchange/exchange.mjs"],
+      "tests": ["tests/unit/batch2-ops.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -497,16 +377,10 @@
       "code": "INT-170",
       "name": "Proxy keep-alive pooling",
       "does": "Pooled connections gateway to labs; request id carried; one safe retry for GET/HEAD when a pooled socket was just closed.",
-      "prd": [
-        "PRD-PRF-02"
-      ],
+      "prd": ["PRD-PRF-02"],
       "status": "green",
-      "files": [
-        "integration/gateway/gateway.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-protect.test.mjs"
-      ],
+      "files": ["integration/gateway/gateway.mjs"],
+      "tests": ["tests/integration/batch2-protect.test.mjs"],
       "evidence": [],
       "unproven": "The latency gain on a real campus network was not measured (loopback only).",
       "black": ""
@@ -515,16 +389,10 @@
       "code": "INT-171",
       "name": "Backup and restore of all three stores",
       "does": "Consistent snapshots (VACUUM INTO, VTL copy-until-stable), manifest with SHA-256, optional HMAC signature, verify, restore with checks.",
-      "prd": [
-        "PRD-OPS-04"
-      ],
+      "prd": ["PRD-OPS-04"],
       "status": "green",
-      "files": [
-        "tools/ops/backup.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-ops.test.mjs"
-      ],
+      "files": ["tools/ops/backup.mjs"],
+      "tests": ["tests/unit/batch2-ops.test.mjs"],
       "evidence": [],
       "unproven": "Sealed (encrypted) VBL databases are copied as is, not opened; cross-store atomicity needs the labs' write path paused (the manifest reports the window).",
       "black": ""
@@ -533,18 +401,10 @@
       "code": "INT-172",
       "name": "Signed audit export with offline verifier",
       "does": "Ed25519-signed, filterable export of the audit chain; verify with only the file and the public key; per-row hashes catch an already-tampered log.",
-      "prd": [
-        "PRD-DAT-06"
-      ],
+      "prd": ["PRD-DAT-06"],
       "status": "green",
-      "files": [
-        "integration/governance/auditexport.mjs",
-        "tools/ops/audit-export.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/governance/auditexport.mjs", "tools/ops/audit-export.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -553,17 +413,10 @@
       "code": "INT-173",
       "name": "Audit archive segments",
       "does": "Contiguous signed segments written to disk and registered append-only; verification checks files, signatures, continuity and agreement with the live chain.",
-      "prd": [
-        "PRD-OPS-10"
-      ],
+      "prd": ["PRD-OPS-10"],
       "status": "yellow",
-      "files": [
-        "integration/governance/auditexport.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/governance/auditexport.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "The live log is never pruned (append-only triggers); retention pruning after archival is not provided and is a policy decision.",
       "black": ""
@@ -572,18 +425,10 @@
       "code": "INT-174",
       "name": "Data-subject export",
       "does": "One person's identity, records, events, audit lines and pointers to what each lab holds, with an integrity hash.",
-      "prd": [
-        "PRD-DAT-03"
-      ],
+      "prd": ["PRD-DAT-03"],
       "status": "green",
-      "files": [
-        "integration/governance/subject.mjs",
-        "tools/ops/subject-export.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/governance/subject.mjs", "tools/ops/subject-export.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -592,17 +437,10 @@
       "code": "INT-175",
       "name": "Erasure by pseudonymisation",
       "does": "Removes direct identifiers, closes the account, ends sessions, redacts notification text and lab-event copies, records the erasure; the audit chain still verifies.",
-      "prd": [
-        "PRD-DAT-02"
-      ],
+      "prd": ["PRD-DAT-02"],
       "status": "yellow",
-      "files": [
-        "integration/governance/subject.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs",
-        "tests/integration/batch2-api.test.mjs"
-      ],
+      "files": ["integration/governance/subject.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs", "tests/integration/batch2-api.test.mjs"],
       "evidence": [],
       "unproven": "Notification text inside the append-only event log is retained (events cannot be rewritten); retention policy is a decision item.",
       "black": ""
@@ -611,20 +449,11 @@
       "code": "INT-176",
       "name": "Personal-data inventory",
       "does": "Declared classification of every table and column, checked against the live schema; generated Markdown and JSON.",
-      "prd": [
-        "PRD-DAT-01"
-      ],
+      "prd": ["PRD-DAT-01"],
       "status": "green",
-      "files": [
-        "integration/governance/inventory.mjs",
-        "tools/compliance/inventory.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-units.test.mjs"
-      ],
-      "evidence": [
-        "documentation/compliance/PERSONAL_DATA_INVENTORY.md"
-      ],
+      "files": ["integration/governance/inventory.mjs", "tools/compliance/inventory.mjs"],
+      "tests": ["tests/unit/batch2-units.test.mjs"],
+      "evidence": ["documentation/compliance/PERSONAL_DATA_INVENTORY.md"],
       "unproven": "Legal review and lawful basis are the controller's decisions.",
       "black": ""
     },
@@ -632,19 +461,14 @@
       "code": "INT-177",
       "name": "Alert rules, dashboard and examples",
       "does": "14 Prometheus rules, a 14-panel Grafana dashboard, scrape and Alertmanager examples generated from one list.",
-      "prd": [
-        "PRD-OPS-02"
-      ],
+      "prd": ["PRD-OPS-02"],
       "status": "yellow",
       "files": [
         "tools/ops/alerts.mjs",
         "deployment/monitoring/prometheus-alerts.yml",
         "deployment/monitoring/grafana-dashboard.json"
       ],
-      "tests": [
-        "tests/integration/batch2-monitoring.test.mjs",
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "tests": ["tests/integration/batch2-monitoring.test.mjs", "tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Verified: YAML parses, every referenced metric exists in a live /metrics, and in simulated incidents the watched metric crosses the threshold. NOT verified: Prometheus loading the rules and actually firing/notifying, Grafana importing the dashboard.",
       "black": ""
@@ -653,13 +477,9 @@
       "code": "INT-178",
       "name": "Metrics v2",
       "does": "Reject reasons, rate-limited, abuse refusals, step-up, OIDC, reloads, clock skew, audit-chain-ok, replay store size, sign-in queue; no personal data in labels.",
-      "prd": [
-        "PRD-OPS-01"
-      ],
+      "prd": ["PRD-OPS-01"],
       "status": "green",
-      "files": [
-        "integration/gateway/gateway.mjs"
-      ],
+      "files": ["integration/gateway/gateway.mjs"],
       "tests": [
         "tests/integration/batch2-protect.test.mjs",
         "tests/integration/batch2-monitoring.test.mjs",
@@ -673,17 +493,10 @@
       "code": "INT-179",
       "name": "systemd units",
       "does": "Gateway, VBL, VTL, VBL webhook worker and a target: ordering, restart policy, limits, sandboxing, reload; verified with systemd-analyze.",
-      "prd": [
-        "PRD-OPS-06"
-      ],
+      "prd": ["PRD-OPS-06"],
       "status": "yellow",
-      "files": [
-        "tools/ops/systemd.mjs",
-        "deployment/systemd/mau-gateway.service"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/ops/systemd.mjs", "deployment/systemd/mau-gateway.service"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Verified by systemd-analyze (found and fixed a misplaced StartLimit setting). NOT verified: installing the units, surviving a reboot, resource limits enforced on a real host.",
       "black": ""
@@ -692,17 +505,10 @@
       "code": "INT-180",
       "name": "VBL worker supervision",
       "does": "MAU_VBL_WORKERS selects webhooks/email/sync/sis; each starts only when its prerequisites are set; every skipped worker says why; default unchanged.",
-      "prd": [
-        "PRD-OPS-11"
-      ],
+      "prd": ["PRD-OPS-11"],
       "status": "yellow",
-      "files": [
-        "launcher/workers.mjs",
-        "launcher/platform.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["launcher/workers.mjs", "launcher/platform.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Each worker was started once against a real VBL database (--once) and exited cleanly. Real SMTP delivery, a real portal sync target and a real roster drop folder were not exercised.",
       "black": ""
@@ -711,18 +517,10 @@
       "code": "INT-181",
       "name": "Load test suite with budgets",
       "does": "Login storm, event ingest, mixed lab traffic and WebSocket collaboration against real VBL/VTL with pass/fail budgets.",
-      "prd": [
-        "PRD-PRF-01"
-      ],
+      "prd": ["PRD-PRF-01"],
       "status": "green",
-      "files": [
-        "tools/load/load.mjs",
-        "tools/load/run-local.mjs",
-        "tools/load/budgets.json"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/load/load.mjs", "tools/load/run-local.mjs", "tools/load/budgets.json"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [
         "tests/results/load-report-300-signins.json",
         "documentation/operations/LOAD_AND_SOAK_RESULTS.md"
@@ -734,19 +532,11 @@
       "code": "INT-182",
       "name": "Soak harness",
       "does": "Steady traffic with sampling of memory, heap, descriptors and event-loop delay; trend fit; fails on a climb.",
-      "prd": [
-        "PRD-PRF-05"
-      ],
+      "prd": ["PRD-PRF-05"],
       "status": "yellow",
-      "files": [
-        "tools/load/soak.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
-      "evidence": [
-        "tests/results/soak-report.json"
-      ],
+      "files": ["tools/load/soak.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
+      "evidence": ["tests/results/soak-report.json"],
       "unproven": "A 3-minute run: 294,443 requests, 0 errors, flat memory. The 24-hour soak required for production has NOT been executed.",
       "black": ""
     },
@@ -754,19 +544,11 @@
       "code": "INT-183",
       "name": "Capacity measurement",
       "does": "Seeds N learners through the real bus and reports ingest rate, database size per 1,000 learners, memory and read-view latency.",
-      "prd": [
-        "PRD-OPS-09"
-      ],
+      "prd": ["PRD-OPS-09"],
       "status": "green",
-      "files": [
-        "tools/load/capacity.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
-      "evidence": [
-        "documentation/operations/CAPACITY_PLAN.md"
-      ],
+      "files": ["tools/load/capacity.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
+      "evidence": ["documentation/operations/CAPACITY_PLAN.md"],
       "unproven": "Measured on the build machine; re-run on the target host.",
       "black": ""
     },
@@ -774,16 +556,10 @@
       "code": "INT-184",
       "name": "Static security scan",
       "does": "Eleven security rules and a syntax check over everything the project owns; zero high findings; scan-ok for accepted lines.",
-      "prd": [
-        "PRD-SEC-07"
-      ],
+      "prd": ["PRD-SEC-07"],
       "status": "green",
-      "files": [
-        "tools/quality/static-scan.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/static-scan.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Not a substitute for a commercial SAST tool or code review.",
       "black": ""
@@ -792,17 +568,10 @@
       "code": "INT-185",
       "name": "SBOM and supply-chain audit",
       "does": "CycloneDX SBOM; proves zero third-party packages in the gateway; reports VBL optional Python packages and that they are unpinned; pinned lock file provided.",
-      "prd": [
-        "PRD-SEC-06"
-      ],
+      "prd": ["PRD-SEC-06"],
       "status": "green",
-      "files": [
-        "tools/quality/sbom.mjs",
-        "deployment/vbl-requirements.lock.txt"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/sbom.mjs", "deployment/vbl-requirements.lock.txt"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [
         "documentation/security/SBOM.cdx.json",
         "documentation/security/SUPPLY_CHAIN_AUDIT.md"
@@ -814,16 +583,10 @@
       "code": "INT-186",
       "name": "Fuzz and property tests",
       "does": "Seeded: validator, JWT, HMAC, ID-token, CIDR, scrubber, role table, deep links, calendar writer and the router (thousands of cases each).",
-      "prd": [
-        "PRD-SEC-08"
-      ],
+      "prd": ["PRD-SEC-08"],
       "status": "green",
-      "files": [
-        "tests/security/batch2-fuzz.test.mjs"
-      ],
-      "tests": [
-        "tests/security/batch2-fuzz.test.mjs"
-      ],
+      "files": ["tests/security/batch2-fuzz.test.mjs"],
+      "tests": ["tests/security/batch2-fuzz.test.mjs"],
       "evidence": [],
       "unproven": "Thousands of cases per target, not millions; no coverage-guided fuzzer.",
       "black": ""
@@ -832,20 +595,11 @@
       "code": "INT-187",
       "name": "Mutation testing of security rules",
       "does": "Breaks 30 security rules one at a time in a scratch copy and requires a test to fail for each; found and closed 3 gaps in the tests.",
-      "prd": [
-        "PRD-VER-10"
-      ],
+      "prd": ["PRD-VER-10"],
       "status": "green",
-      "files": [
-        "tools/quality/mutate.mjs",
-        "tests/security/batch2-rules.test.mjs"
-      ],
-      "tests": [
-        "tests/security/batch2-rules.test.mjs"
-      ],
-      "evidence": [
-        "tests/results/mutation-report.json"
-      ],
+      "files": ["tools/quality/mutate.mjs", "tests/security/batch2-rules.test.mjs"],
+      "tests": ["tests/security/batch2-rules.test.mjs"],
+      "evidence": ["tests/results/mutation-report.json"],
       "unproven": "30 hand-chosen mutations of the new and exchange rules; not every gateway rule (for example the proxy and the original suites).",
       "black": ""
     },
@@ -853,16 +607,10 @@
       "code": "INT-188",
       "name": "Kill -9 durability test",
       "does": "Gateway killed mid-load three times: nothing lost or duplicated, audit chain intact, delivery resumes, only in-flight events can be delivered twice (at-least-once).",
-      "prd": [
-        "PRD-VER-08"
-      ],
+      "prd": ["PRD-VER-08"],
       "status": "green",
-      "files": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
+      "files": ["tests/integration/batch2-resilience.test.mjs"],
+      "tests": ["tests/integration/batch2-resilience.test.mjs"],
       "evidence": [],
       "unproven": "Gateway only. VBL and VTL data durability under kill -9 depends on their own stores; the demo VBL is in memory.",
       "black": ""
@@ -871,16 +619,10 @@
       "code": "INT-189",
       "name": "Chaos journey",
       "does": "Random kills/restarts of VBL and VTL during a scripted journey: no 500s, only the affected lab degrades, event ingest unaffected, full recovery, chain intact.",
-      "prd": [
-        "PRD-QLT-05"
-      ],
+      "prd": ["PRD-QLT-05"],
       "status": "green",
-      "files": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
+      "files": ["tests/integration/batch2-resilience.test.mjs"],
+      "tests": ["tests/integration/batch2-resilience.test.mjs"],
       "evidence": [],
       "unproven": "Seeded, 14 rounds, not in CI; network partitions and disk-full were not simulated.",
       "black": ""
@@ -889,9 +631,7 @@
       "code": "INT-190",
       "name": "OpenID Connect sign-in",
       "does": "Authorisation code + PKCE, ID-token validation (RS256/ES256 only, issuer, audience, expiry, nonce, signature, key rollover), mapped into the portal assertion.",
-      "prd": [
-        "PRD-PRT-03"
-      ],
+      "prd": ["PRD-PRT-03"],
       "status": "green",
       "files": [
         "integration/portal/oidc.mjs",
@@ -912,19 +652,14 @@
       "code": "INT-191",
       "name": "Per-lab host names",
       "does": "vbl.* and vtl.* host names: \"/\" goes to the lab, session handed over with a one-time code between hosts; behind a switch.",
-      "prd": [
-        "PRD-PRT-08"
-      ],
+      "prd": ["PRD-PRT-08"],
       "status": "green",
       "files": [
         "integration/gateway/gateway.mjs",
         "integration/gateway/public/platform.js",
         "deployment/reverse-proxy/nginx-lab-hosts.conf.example"
       ],
-      "tests": [
-        "tests/integration/batch2-api.test.mjs",
-        "tests/browser/batch2-ui.test.mjs"
-      ],
+      "tests": ["tests/integration/batch2-api.test.mjs", "tests/browser/batch2-ui.test.mjs"],
       "evidence": [],
       "unproven": "Browser-tested with *.localhost names only. Real DNS, TLS certificates and the nginx example were not tested.",
       "black": ""
@@ -933,9 +668,7 @@
       "code": "INT-192",
       "name": "Role-name reconciliation table",
       "does": "One table for portal, VBL, neutral and VTL roles; override by environment; default-deny; both directions tested.",
-      "prd": [
-        "PRD-PRT-10"
-      ],
+      "prd": ["PRD-PRT-10"],
       "status": "green",
       "files": [
         "integration/authentication/role-table.mjs",
@@ -954,16 +687,10 @@
       "code": "INT-193",
       "name": "Mono-repo merge kit",
       "does": "Dry-run merge into a skeleton portal repo: workspace entry, namespaced scripts, CI workflow, checklist; proves preservation and that all variables are MAU_ namespaced.",
-      "prd": [
-        "PRD-PRT-09"
-      ],
+      "prd": ["PRD-PRT-09"],
       "status": "green",
-      "files": [
-        "tools/release/monorepo-merge.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/release/monorepo-merge.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Merged into a skeleton, not the real portal repository (its structure is a decision item).",
       "black": ""
@@ -972,9 +699,7 @@
       "code": "INT-194",
       "name": "Contract compatibility and versioning",
       "does": "Frozen v1 contracts with a breaking-change checker, a migration registry and compatibility tests that keep v1 clients working when a v2 exists.",
-      "prd": [
-        "PRD-QLT-03"
-      ],
+      "prd": ["PRD-QLT-03"],
       "status": "green",
       "files": [
         "shared/schemas/compat.mjs",
@@ -982,9 +707,7 @@
         "tools/quality/contracts.mjs",
         "shared/contracts/frozen-v1"
       ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -993,17 +716,10 @@
       "code": "INT-195",
       "name": "Pre-merge preservation gate",
       "does": "Blocks a change to vbl/ or vtl/ unless approved, and independently re-checks the tree against the original manifests.",
-      "prd": [
-        "PRD-QLT-02"
-      ],
+      "prd": ["PRD-QLT-02"],
       "status": "green",
-      "files": [
-        "tools/quality/preservation-gate.mjs",
-        "tools/quality/preservation-lib.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/preservation-gate.mjs", "tools/quality/preservation-lib.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -1012,17 +728,10 @@
       "code": "INT-196",
       "name": "Upstream-update procedure",
       "does": "Given a newer VBL/VTL archive: exactly what changed against the preserved manifests and whether any of 14 integration touchpoints disappeared.",
-      "prd": [
-        "PRD-QLT-07"
-      ],
+      "prd": ["PRD-QLT-07"],
       "status": "green",
-      "files": [
-        "tools/release/upstream-diff.mjs",
-        "tools/release/touchpoints.json"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/release/upstream-diff.mjs", "tools/release/touchpoints.json"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -1031,17 +740,10 @@
       "code": "INT-197",
       "name": "Release builder",
       "does": "Version stamp, SHA-256 manifest, Ed25519 signature, changelog from the register, reproducible zip (two builds identical); verify command.",
-      "prd": [
-        "PRD-QLT-06"
-      ],
+      "prd": ["PRD-QLT-06"],
       "status": "green",
-      "files": [
-        "tools/release/build-release.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs",
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/release/build-release.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs", "tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -1050,18 +752,10 @@
       "code": "INT-198",
       "name": "CI pipeline definitions",
       "does": "GitHub Actions and GitLab CI files running the gates, tests, coverage and release; a checker proves every command referenced exists.",
-      "prd": [
-        "PRD-QLT-01"
-      ],
+      "prd": ["PRD-QLT-01"],
       "status": "black",
-      "files": [
-        ".github/workflows/ci.yml",
-        ".gitlab-ci.yml",
-        "tools/quality/ci-check.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": [".github/workflows/ci.yml", ".gitlab-ci.yml", "tools/quality/ci-check.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "The pipelines have never run on a CI service.",
       "black": "There is no CI service in the build environment. Only the references (files, npm scripts, required steps) are checked, not that the pipeline runs green."
@@ -1070,17 +764,10 @@
       "code": "INT-199",
       "name": "Coverage floor",
       "does": "Node built-in coverage of integration/ and shared/ over the in-process suites with an enforced floor.",
-      "prd": [
-        "PRD-QLT-04"
-      ],
+      "prd": ["PRD-QLT-04"],
       "status": "green",
-      "files": [
-        "tools/quality/coverage.mjs",
-        "tools/quality/coverage-floor.json"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/coverage.mjs", "tools/quality/coverage-floor.json"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Measured 89.5% average line coverage over the in-process suites; the proxy and lab-process paths are covered by the integration suites but not counted.",
       "black": ""
@@ -1089,17 +776,10 @@
       "code": "INT-200",
       "name": "Documentation completeness checks",
       "does": "Generated environment and endpoint references (stale = failure), every variable described, links resolve, ```sh doc-test examples executed.",
-      "prd": [
-        "PRD-QLT-08"
-      ],
+      "prd": ["PRD-QLT-08"],
       "status": "green",
-      "files": [
-        "tools/quality/docs-check.mjs",
-        "tools/quality/env-descriptions.json"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/docs-check.mjs", "tools/quality/env-descriptions.json"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [
         "documentation/deployment/ENVIRONMENT_REFERENCE.md",
         "documentation/api/INTEGRATION_ENDPOINTS.md"
@@ -1111,17 +791,10 @@
       "code": "INT-201",
       "name": "Type check of the new modules",
       "does": "TypeScript checkJs over 34 batch-2 modules (opt-in per file, nothing compiled): zero errors.",
-      "prd": [
-        "PRD-QLT-09"
-      ],
+      "prd": ["PRD-QLT-09"],
       "status": "yellow",
-      "files": [
-        "tools/quality/typecheck.mjs",
-        "tsconfig.check.json"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
+      "files": ["tools/quality/typecheck.mjs", "tsconfig.check.json"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
       "evidence": [],
       "unproven": "Only the new modules are type-checked; the gateway file was not split or typed (a large refactor with regression risk).",
       "black": ""
@@ -1130,21 +803,15 @@
       "code": "INT-202",
       "name": "Measured attack-surface map and pen-test kit",
       "does": "Every endpoint probed without credentials (GET and POST), the result published; external-tester checklist and report template.",
-      "prd": [
-        "PRD-SEC-12"
-      ],
+      "prd": ["PRD-SEC-12"],
       "status": "green",
       "files": [
         "tools/quality/attack-surface.mjs",
         "documentation/security/PENTEST_CHECKLIST.md",
         "documentation/security/PENTEST_REPORT_TEMPLATE.md"
       ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
-      "evidence": [
-        "documentation/security/ATTACK_SURFACE_MAP.md"
-      ],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
+      "evidence": ["documentation/security/ATTACK_SURFACE_MAP.md"],
       "unproven": "An external penetration test has not been performed (needs a third party).",
       "black": ""
     },
@@ -1152,20 +819,11 @@
       "code": "INT-203",
       "name": "Secret rotation runbook and checker",
       "does": "16 secrets with sharing, method, impact and verification; strength, uniqueness and must-be-equal checks that never print a value; hot rotation exercised on a running gateway.",
-      "prd": [
-        "PRD-SEC-13"
-      ],
+      "prd": ["PRD-SEC-13"],
       "status": "green",
-      "files": [
-        "tools/ops/rotation.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs",
-        "tests/integration/batch2-monitoring.test.mjs"
-      ],
-      "evidence": [
-        "documentation/security/SECRET_ROTATION_RUNBOOK.md"
-      ],
+      "files": ["tools/ops/rotation.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs", "tests/integration/batch2-monitoring.test.mjs"],
+      "evidence": ["documentation/security/SECRET_ROTATION_RUNBOOK.md"],
       "unproven": "Coordinated rotations that also need VBL/VTL restarts were not exercised end to end.",
       "black": ""
     },
@@ -1173,18 +831,10 @@
       "code": "INT-204",
       "name": "Accessibility audit",
       "does": "Automated structure, names, labels, contrast in light and dark, focus rings, keyboard order and 44 px touch targets on every page; defects found and fixed.",
-      "prd": [
-        "PRD-UXA-01",
-        "PRD-UXA-02"
-      ],
+      "prd": ["PRD-UXA-01", "PRD-UXA-02"],
       "status": "yellow",
-      "files": [
-        "tests/browser/a11y-perf.test.mjs",
-        "integration/gateway/public/platform.css"
-      ],
-      "tests": [
-        "tests/browser/a11y-perf.test.mjs"
-      ],
+      "files": ["tests/browser/a11y-perf.test.mjs", "integration/gateway/public/platform.css"],
+      "tests": ["tests/browser/a11y-perf.test.mjs"],
       "evidence": [],
       "unproven": "Automated only. A screen-reader pass with a person (NVDA/VoiceOver) and a manual WCAG 2.2 AA review have NOT been done.",
       "black": ""
@@ -1193,17 +843,10 @@
       "code": "INT-205",
       "name": "Weight and speed budget",
       "does": "Home page: 5 requests, 36 KB, interactive in about 1.2 s on a throttled phone profile (CPU x4, 1.6 Mbps, 150 ms RTT); shell under 10 KB; enforced.",
-      "prd": [
-        "PRD-PRF-04"
-      ],
+      "prd": ["PRD-PRF-04"],
       "status": "green",
-      "files": [
-        "tests/browser/a11y-perf.test.mjs",
-        "tools/quality/budgets.json"
-      ],
-      "tests": [
-        "tests/browser/a11y-perf.test.mjs"
-      ],
+      "files": ["tests/browser/a11y-perf.test.mjs", "tools/quality/budgets.json"],
+      "tests": ["tests/browser/a11y-perf.test.mjs"],
       "evidence": [],
       "unproven": "Emulated throttling in headless Chromium, not a physical low-end phone.",
       "black": ""
@@ -1212,18 +855,10 @@
       "code": "INT-206",
       "name": "Browser suite v2",
       "does": "Home v2, Kiswahili, notice, OIDC click-through, per-lab hand-over, deep links, admin step-up and the staff worklist in real Chromium.",
-      "prd": [
-        "PRD-VER-01",
-        "PRD-VER-02",
-        "PRD-VER-03"
-      ],
+      "prd": ["PRD-VER-01", "PRD-VER-02", "PRD-VER-03"],
       "status": "yellow",
-      "files": [
-        "tests/browser/batch2-ui.test.mjs"
-      ],
-      "tests": [
-        "tests/browser/batch2-ui.test.mjs"
-      ],
+      "files": ["tests/browser/batch2-ui.test.mjs"],
+      "tests": ["tests/browser/batch2-ui.test.mjs"],
       "evidence": [],
       "unproven": "Chromium only (not Firefox/Safari); not wired into a CI job; screenshots are not stored.",
       "black": ""
@@ -1232,10 +867,7 @@
       "code": "INT-207",
       "name": "Docker Compose and nginx pass-through",
       "does": "Every new setting passed through docker-compose.yml and .env.example; nginx example for per-lab host names, request id and metrics restriction.",
-      "prd": [
-        "PRD-VER-05",
-        "PRD-VER-06"
-      ],
+      "prd": ["PRD-VER-05", "PRD-VER-06"],
       "status": "black",
       "files": [
         "docker-compose.yml",
@@ -1251,17 +883,10 @@
       "code": "INT-208",
       "name": "Administration console v2",
       "does": "Step-up prompt, sessions list and end, live reload, audit export/archive/verify, subject export and erasure from the console.",
-      "prd": [
-        "PRD-UXA-08"
-      ],
+      "prd": ["PRD-UXA-08"],
       "status": "green",
-      "files": [
-        "integration/gateway/public/admin.html",
-        "integration/gateway/public/admin.js"
-      ],
-      "tests": [
-        "tests/browser/batch2-ui.test.mjs"
-      ],
+      "files": ["integration/gateway/public/admin.html", "integration/gateway/public/admin.js"],
+      "tests": ["tests/browser/batch2-ui.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -1270,21 +895,15 @@
       "code": "INT-209",
       "name": "Sign-in admission control",
       "does": "Queues sign-in calls to VBL (8 at a time, 2000 waiting) so a burst is served in order; found by the 300-user load test (84% failed before, 0% after).",
-      "prd": [
-        "PRD-PRF-01"
-      ],
+      "prd": ["PRD-PRF-01"],
       "status": "green",
       "files": [
         "integration/security/gate.mjs",
         "integration/sso/sso.mjs",
         "integration/portal/portal-sso.mjs"
       ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
-      "evidence": [
-        "tests/results/load-report-300-signins.json"
-      ],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
+      "evidence": ["tests/results/load-report-300-signins.json"],
       "unproven": "VBL's own speed (about 19 sign-ins/s here) is unchanged, so the last of 300 simultaneous sign-ins still waits about 15 s; VBL's per-address limit (VBL_LOGIN_IP_RATE) must be raised for a campus behind one NAT.",
       "black": ""
     },
@@ -1292,16 +911,10 @@
       "code": "INT-210",
       "name": "MFA through the unified sign-in",
       "does": "Enrolled user needs the code; a role under an MFA policy gets a LIMITED session (no VTL, no platform data) until enrolled; after enrolment the sign-in is complete.",
-      "prd": [
-        "PRD-VER-04"
-      ],
+      "prd": ["PRD-VER-04"],
       "status": "green",
-      "files": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
-      "tests": [
-        "tests/integration/batch2-resilience.test.mjs"
-      ],
+      "files": ["tests/integration/batch2-resilience.test.mjs"],
+      "tests": ["tests/integration/batch2-resilience.test.mjs"],
       "evidence": [],
       "unproven": "",
       "black": ""
@@ -1310,19 +923,11 @@
       "code": "INT-211",
       "name": "Timed disaster-recovery drill",
       "does": "Scripted: build and verify a release, back up three stores, destroy, restore, start, check; steps timed; runbook with proposed RPO/RTO.",
-      "prd": [
-        "PRD-OPS-05"
-      ],
+      "prd": ["PRD-OPS-05"],
       "status": "yellow",
-      "files": [
-        "tools/ops/dr-drill.mjs"
-      ],
-      "tests": [
-        "tests/unit/batch2-tools.test.mjs"
-      ],
-      "evidence": [
-        "documentation/operations/DISASTER_RECOVERY.md"
-      ],
+      "files": ["tools/ops/dr-drill.mjs"],
+      "tests": ["tests/unit/batch2-tools.test.mjs"],
+      "evidence": ["documentation/operations/DISASTER_RECOVERY.md"],
       "unproven": "Rebuilding a whole HOST (OS, Docker, TLS, DNS) and a drill by the people who will do it were not done.",
       "black": ""
     }
@@ -1991,11 +1596,7 @@
       "Checking the audit chain by opening the backed-up database ran the schema on it and modified the very file being hashed.",
       "The chain is now verified on a scratch copy."
     ],
-    [
-      "Tooling",
-      "Node swallowed a --env-file flag meant for my script.",
-      "Flag renamed --envfile."
-    ],
+    ["Tooling", "Node swallowed a --env-file flag meant for my script.", "Flag renamed --envfile."],
     [
       "Test environment",
       "Batch 1 browser tests were silently skipped here because Playwright was looked up in the wrong place; a Chromium was available all along.",

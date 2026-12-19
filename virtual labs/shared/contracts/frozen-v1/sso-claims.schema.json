@@ -2,22 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "mau.sso.claims.v1",
   "type": "object",
-  "required": [
-    "iss",
-    "aud",
-    "sub",
-    "exp",
-    "role"
-  ],
+  "required": ["iss", "aud", "sub", "exp", "role"],
   "properties": {
     "iss": {
       "type": "string"
     },
     "aud": {
-      "type": [
-        "string",
-        "array"
-      ]
+      "type": ["string", "array"]
     },
     "sub": {
       "type": "string",

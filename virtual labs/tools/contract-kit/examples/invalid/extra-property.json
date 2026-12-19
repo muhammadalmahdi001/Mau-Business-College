@@ -9,12 +9,8 @@
     "code": "ICT-U01",
     "title": "Install network cabling",
     "programme_code": "PROG-ICT",
-    "labs": [
-      "vtl"
-    ],
-    "lab_features": [
-      "NET-101"
-    ],
+    "labs": ["vtl"],
+    "lab_features": ["NET-101"],
     "surprise": true
   }
 }

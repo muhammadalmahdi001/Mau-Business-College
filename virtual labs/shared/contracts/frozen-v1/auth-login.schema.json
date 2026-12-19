@@ -3,10 +3,7 @@
   "$id": "mau.auth.login.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "email",
-    "password"
-  ],
+  "required": ["email", "password"],
   "properties": {
     "email": {
       "type": "string",

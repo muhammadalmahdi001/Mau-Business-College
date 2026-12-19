@@ -1,9 +1,20 @@
 // Derives a learner's statistics, streaks, XP and level from data the platform already records:
 // the run log (new) and the platform's own `attempt:<ID>` records (older history). Nothing here is
 // stored: it is recomputed on demand so it can never drift from the underlying evidence.
-import { addDays, clamp, dayKey, daysBetween, weekStart } from './util.mjs';
+import { addDays, clamp, dayKey, daysBetween, weekStart } from "./util.mjs";
 
-export const XP = Object.freeze({ firstRun: 20, repeatDay: 5, repeatDayCap: 15, trackComplete: 50, taskAccepted: 100, taskOnTimeBonus: 20, review: 3, reviewDayCap: 15, quizPass: 30, quizPerfect: 10 });
+export const XP = Object.freeze({
+  firstRun: 20,
+  repeatDay: 5,
+  repeatDayCap: 15,
+  trackComplete: 50,
+  taskAccepted: 100,
+  taskOnTimeBonus: 20,
+  review: 3,
+  reviewDayCap: 15,
+  quizPass: 30,
+  quizPerfect: 10,
+});
 
 /** XP needed to *reach* level n (level 1 needs 0): 50·n·(n−1). */
 export const xpForLevel = (n) => 50 * n * (n - 1);
@@ -13,7 +24,15 @@ export function levelFromXp(xp) {
   while (xpForLevel(n + 1) <= xp) n++;
   const base = xpForLevel(n);
   const next = xpForLevel(n + 1);
-  return { level: n, xp, base, next, intoLevel: xp - base, span: next - base, pct: Math.round(((xp - base) / (next - base)) * 100) };
+  return {
+    level: n,
+    xp,
+    base,
+    next,
+    intoLevel: xp - base,
+    span: next - base,
+    pct: Math.round(((xp - base) / (next - base)) * 100),
+  };
 }
 
 /**
@@ -27,7 +46,8 @@ export function activityEvents(runs, attempts) {
   for (const [id, a] of attempts) {
     const lab = a.lab || null;
     for (const h of a.history || []) {
-      if (!firstLogged || h.at < firstLogged) events.push({ featureId: id, at: h.at, ok: h.ok !== false, lab, legacy: true });
+      if (!firstLogged || h.at < firstLogged)
+        events.push({ featureId: id, at: h.at, ok: h.ok !== false, lab, legacy: true });
     }
   }
   return events.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));
@@ -48,7 +68,11 @@ export function streaks(days, today, rest = []) {
     let joined = false;
     if (prev) {
       joined = true;
-      for (let x = addDays(prev, 1); x < d; x = addDays(x, 1)) if (!off.has(x)) { joined = false; break; }
+      for (let x = addDays(prev, 1); x < d; x = addDays(x, 1))
+        if (!off.has(x)) {
+          joined = false;
+          break;
+        }
     }
     run = joined ? run + 1 : 1;
     longest = Math.max(longest, run);
@@ -57,12 +81,12 @@ export function streaks(days, today, rest = []) {
   // current streak: today may still be empty, and rest days are skipped
   let day = today;
   if (!act.has(day)) day = addDays(day, -1);
-  while (off.has(day) && day > '1970-01-02') day = addDays(day, -1);
+  while (off.has(day) && day > "1970-01-02") day = addDays(day, -1);
   let current = 0;
   while (act.has(day)) {
     current++;
     day = addDays(day, -1);
-    while (off.has(day) && day > '1970-01-02') day = addDays(day, -1);
+    while (off.has(day) && day > "1970-01-02") day = addDays(day, -1);
   }
   return { current, longest, activeToday: act.has(today) };
 }
@@ -76,7 +100,14 @@ export function streaks(days, today, rest = []) {
  * @param {Date}   p.now
  * @param {object} p.extra        { tasksAccepted, tasksOnTime, tracksComplete, reviews:[{at}], notes }
  */
-export function computeStats({ runs, attempts, registry, tzOffsetMin = 0, now = new Date(), extra = {} }) {
+export function computeStats({
+  runs,
+  attempts,
+  registry,
+  tzOffsetMin = 0,
+  now = new Date(),
+  extra = {},
+}) {
   const today = dayKey(now.toISOString(), tzOffsetMin);
   const events = activityEvents(runs, attempts);
 
@@ -103,7 +134,7 @@ export function computeStats({ runs, attempts, registry, tzOffsetMin = 0, now = 
 
   const labs = {};
   for (const s of registry.values()) {
-    if (s.actor !== 'student') continue;
+    if (s.actor !== "student") continue;
     const L = (labs[s.lab] ||= { lab: s.lab, total: 0, tried: 0, runs: 0 });
     L.total++;
     if (tried.has(s.id)) L.tried++;
@@ -138,10 +169,12 @@ export function computeStats({ runs, attempts, registry, tzOffsetMin = 0, now = 
     firstRuns: firstDayPerFeature.size * XP.firstRun,
     repeats: repeatXp,
     tracks: (extra.tracksComplete || 0) * XP.trackComplete,
-    tasks: (extra.tasksAccepted || 0) * XP.taskAccepted + (extra.tasksOnTime || 0) * XP.taskOnTimeBonus,
+    tasks:
+      (extra.tasksAccepted || 0) * XP.taskAccepted + (extra.tasksOnTime || 0) * XP.taskOnTimeBonus,
     reviews: reviewXp,
     challenges: (extra.challengeDays || 0) * 10,
-    quizzes: (extra.quizzesPassed || 0) * XP.quizPass + (extra.quizzesPerfect || 0) * XP.quizPerfect,
+    quizzes:
+      (extra.quizzesPassed || 0) * XP.quizPass + (extra.quizzesPerfect || 0) * XP.quizPerfect,
   };
   const baseXp = Object.values(xpParts).reduce((x, y) => x + y, 0);
 
@@ -158,7 +191,12 @@ export function computeStats({ runs, attempts, registry, tzOffsetMin = 0, now = 
   }
 
   const hours = new Array(24).fill(0);
-  for (const e of events) hours[Math.floor((((Date.parse(e.at) - tzOffsetMin * 60000) % 86400000) + 86400000) % 86400000 / 3600000)]++;
+  for (const e of events)
+    hours[
+      Math.floor(
+        ((((Date.parse(e.at) - tzOffsetMin * 60000) % 86400000) + 86400000) % 86400000) / 3600000,
+      )
+    ]++;
 
   return {
     today,
@@ -194,12 +232,16 @@ export function computeStats({ runs, attempts, registry, tzOffsetMin = 0, now = 
 /** Activity grid for the heat-map: last `days` days ending today, oldest first. */
 export function activityGrid(events, tzOffsetMin, today, days = 140) {
   const counts = new Map();
-  for (const e of events) counts.set(dayKey(e.at, tzOffsetMin), (counts.get(dayKey(e.at, tzOffsetMin)) || 0) + 1);
+  for (const e of events)
+    counts.set(dayKey(e.at, tzOffsetMin), (counts.get(dayKey(e.at, tzOffsetMin)) || 0) + 1);
   const out = [];
   for (let i = days - 1; i >= 0; i--) {
     const d = addDays(today, -i);
     out.push({ day: d, count: counts.get(d) || 0 });
   }
   const max = Math.max(1, ...out.map((c) => c.count));
-  return out.map((c) => ({ ...c, level: c.count === 0 ? 0 : clamp(Math.ceil((c.count / max) * 4), 1, 4) }));
+  return out.map((c) => ({
+    ...c,
+    level: c.count === 0 ? 0 : clamp(Math.ceil((c.count / max) * 4), 1, 4),
+  }));
 }

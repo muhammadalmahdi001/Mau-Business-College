@@ -1,9 +1,92 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VTL timetable</title><link rel="stylesheet" href="styles.css">
-<style>.tt{border-collapse:collapse;width:100%;table-layout:fixed}.tt th,.tt td{border:1px solid #8886;padding:4px;font-size:12px;vertical-align:top;min-height:42px;height:46px}.tt th{background:#8881}.cell{border-radius:4px;padding:3px 5px;color:#111}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}textarea{width:100%;min-height:150px;font:12px ui-monospace,monospace}@media print{header,.toolbar,textarea,.noprint{display:none!important}}</style><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="mau-icon.png"><script src="mau.js"></script><link rel="stylesheet" href="mau.css"><link rel="stylesheet" href="mau-pages.css"></head>
-<body><div class="mau-pagebrand"><a href="/platform/"><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo"><span><b>MAU Business College</b><small>Technology Lab</small></span></a></div><div class="wrap"><h2>Timetable generator <span class="badge">AUT-201</span></h2>
-<p class="mut">Edit the constraints below (days, rooms, groups, sessions, lecturer blocked slots), press <b>Generate</b> for a clash-free timetable, then <b>Publish</b> to save it as the official one. Admin role required.</p>
-<details open class="noprint"><summary>Input (JSON)</summary><textarea id="inp" aria-label="timetable input JSON" spellcheck="false"></textarea></details>
-<div class="toolbar"><button id="gen">Generate</button><button class="sec" id="pub">Generate and publish</button><select id="view" aria-label="view"><option value="groupTimetables">By student group</option><option value="lecturerTimetables">By lecturer</option></select><select id="who" aria-label="entity"></select><button class="sec" id="prt">Print</button><span id="st" role="status"></span></div>
-<div id="grid"></div><div id="sum" class="mut"></div></div>
-<script src="timetable.js" type="module"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VTL timetable</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .tt {
+        border-collapse: collapse;
+        width: 100%;
+        table-layout: fixed;
+      }
+      .tt th,
+      .tt td {
+        border: 1px solid #8886;
+        padding: 4px;
+        font-size: 12px;
+        vertical-align: top;
+        min-height: 42px;
+        height: 46px;
+      }
+      .tt th {
+        background: #8881;
+      }
+      .cell {
+        border-radius: 4px;
+        padding: 3px 5px;
+        color: #111;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 10px 0;
+      }
+      textarea {
+        width: 100%;
+        min-height: 150px;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      @media print {
+        header,
+        .toolbar,
+        textarea,
+        .noprint {
+          display: none !important;
+        }
+      }
+    </style>
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" type="image/png" href="mau-icon.png" />
+    <script src="mau.js"></script>
+    <link rel="stylesheet" href="mau.css" />
+    <link rel="stylesheet" href="mau-pages.css" />
+  </head>
+  <body>
+    <div class="mau-pagebrand">
+      <a href="/platform/"
+        ><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo" /><span
+          ><b>MAU Business College</b><small>Technology Lab</small></span
+        ></a
+      >
+    </div>
+    <div class="wrap">
+      <h2>Timetable generator <span class="badge">AUT-201</span></h2>
+      <p class="mut">
+        Edit the constraints below (days, rooms, groups, sessions, lecturer blocked slots), press
+        <b>Generate</b> for a clash-free timetable, then <b>Publish</b> to save it as the official
+        one. Admin role required.
+      </p>
+      <details open class="noprint">
+        <summary>Input (JSON)</summary>
+        <textarea id="inp" aria-label="timetable input JSON" spellcheck="false"></textarea>
+      </details>
+      <div class="toolbar">
+        <button id="gen">Generate</button><button class="sec" id="pub">Generate and publish</button
+        ><select id="view" aria-label="view">
+          <option value="groupTimetables">By student group</option>
+          <option value="lecturerTimetables">By lecturer</option></select
+        ><select id="who" aria-label="entity"></select
+        ><button class="sec" id="prt">Print</button><span id="st" role="status"></span>
+      </div>
+      <div id="grid"></div>
+      <div id="sum" class="mut"></div>
+    </div>
+    <script src="timetable.js" type="module"></script>
+  </body>
+</html>

@@ -111,10 +111,7 @@
   "dependencies": [
     {
       "ref": "vbl",
-      "dependsOn": [
-        "pypi-cryptography",
-        "pypi-reportlab"
-      ]
+      "dependsOn": ["pypi-cryptography", "pypi-reportlab"]
     }
   ]
 }

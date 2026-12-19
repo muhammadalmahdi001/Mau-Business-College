@@ -1,11 +1,11 @@
 // Small helpers shared by the learner modules. No dependencies.
-import { VErr } from '../util.mjs';
-import { randomBytes } from 'node:crypto';
+import { VErr } from "../util.mjs";
+import { randomBytes } from "node:crypto";
 
 export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
 /** Short random id, URL safe. */
-export const uid = (prefix = '') => prefix + randomBytes(6).toString('base64url');
+export const uid = (prefix = "") => prefix + randomBytes(6).toString("base64url");
 
 /**
  * Local calendar day (YYYY-MM-DD) of an ISO timestamp for a learner whose
@@ -13,7 +13,7 @@ export const uid = (prefix = '') => prefix + randomBytes(6).toString('base64url'
  * so Nairobi, UTC+3, reports -180).
  */
 export function dayKey(iso, tzOffsetMin = 0) {
-  const t = typeof iso === 'number' ? iso : Date.parse(iso);
+  const t = typeof iso === "number" ? iso : Date.parse(iso);
   if (!Number.isFinite(t)) throw new VErr(`Not a timestamp: ${iso}`);
   return new Date(t - tzOffsetMin * 60000).toISOString().slice(0, 10);
 }
@@ -36,8 +36,10 @@ export function weekStart(day) {
   return d.toISOString().slice(0, 10);
 }
 
-export function cleanText(s, max, label = 'text') {
-  const v = String(s ?? '').replace(/\u0000/g, '').trim();
+export function cleanText(s, max, label = "text") {
+  const v = String(s ?? "")
+    .replace(/\u0000/g, "")
+    .trim();
   if (v.length > max) throw new VErr(`${label} is too long (max ${max} characters)`);
   return v;
 }
@@ -49,10 +51,15 @@ export function requireText(s, max, label) {
 }
 
 export function cleanTags(tags, { max = 8, len = 24 } = {}) {
-  const arr = Array.isArray(tags) ? tags : String(tags ?? '').split(',');
+  const arr = Array.isArray(tags) ? tags : String(tags ?? "").split(",");
   const out = [];
   for (const t of arr) {
-    const v = String(t).toLowerCase().replace(/[^a-z0-9 _-]/g, '').trim().replace(/\s+/g, '-').slice(0, len);
+    const v = String(t)
+      .toLowerCase()
+      .replace(/[^a-z0-9 _-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .slice(0, len);
     if (v && !out.includes(v)) out.push(v);
     if (out.length >= max) break;
   }
@@ -62,7 +69,8 @@ export function cleanTags(tags, { max = 8, len = 24 } = {}) {
 export const isFeatureId = (s) => /^[A-Z]+-\d{2,4}$/.test(String(s));
 
 export function needFeature(registry, id) {
-  if (!isFeatureId(id) || !registry.has(id)) throw new VErr(`Unknown feature: ${id}`, undefined, 404);
+  if (!isFeatureId(id) || !registry.has(id))
+    throw new VErr(`Unknown feature: ${id}`, undefined, 404);
   return registry.get(id);
 }
 
@@ -87,9 +95,12 @@ export function upsertBy(arr, pred, item) {
 
 /** Case-insensitive, accent-insensitive substring search over several fields. */
 export function matches(q, ...fields) {
-  const needle = String(q || '').normalize('NFKD').toLowerCase().trim();
+  const needle = String(q || "")
+    .normalize("NFKD")
+    .toLowerCase()
+    .trim();
   if (!needle) return true;
-  const hay = fields.join(' ').normalize('NFKD').toLowerCase();
+  const hay = fields.join(" ").normalize("NFKD").toLowerCase();
   return needle.split(/\s+/).every((w) => hay.includes(w));
 }
 

@@ -11,7 +11,9 @@ not from the registry's own prose:
   tested     number of backing methods / kinds referenced by name in tests/
   printable  the document types (PrintService) that serve the code, directly or through the register record sheet
 Every IMPL entry is verified: a renamed/removed method makes this tool fail loudly instead of silently rotting."""
+
 import csv, glob, inspect, json, os, re, sys
+
 sys.path[:0] = [".", "tests"]
 os.environ.setdefault("VBL_SECRET", "audit")
 from vbl.container import VBL
@@ -19,7 +21,18 @@ from vbl import audit as audit_mod
 from vbl.services import enterprise_kinds as ek, registers as rg
 from vbl.services.printing import REPORTS, RECORD_SHEET_CODES
 
-GENERIC = {"create", "get", "list", "update", "transition", "add_comment", "list_comments", "history", "expiring", "attach"}
+GENERIC = {
+    "create",
+    "get",
+    "list",
+    "update",
+    "transition",
+    "add_comment",
+    "list_comments",
+    "history",
+    "expiring",
+    "attach",
+}
 
 
 def expand(spec):
@@ -410,28 +423,78 @@ VBI037-VBI047: integration.dashboard integration.mark_outbound_sent integration.
 """
 
 # domains whose features are runtime/engineering behaviour (auth, rate limits, sync protocols, test harnesses), not documents someone prints
-PRINT_NA_DOMAINS = {"Security", "Security Expansion", "API & Integration", "External System Integration", "Testing & Engineering", "AI Simulation",
-                    "Virtual Business Lab Integration (MAU main portal)"}
+PRINT_NA_DOMAINS = {
+    "Security",
+    "Security Expansion",
+    "API & Integration",
+    "External System Integration",
+    "Testing & Engineering",
+    "AI Simulation",
+    "Virtual Business Lab Integration (MAU main portal)",
+}
 
-TEST_CODES = {"VBI048": "tests/test_contract.py contracts/vbl-portal-events.json", "VBI049": "tests/test_sync_worker_e2e.py", "VBI050": "tools/dr_replay_failed_events.py",
-              "TE001": "tests/*.py", "TE006": "tests/test_accounting.py tests/test_subledger.py", "TE007": "tests/test_security.py",
-              "TE008": "tests/test_evidence_assessment.py", "TE009": "tests/test_evidence_assessment.py", "TE012": "tests/test_tenancy.py", "TE016": "tests/test_batch25.py", "TE017": "tests/test_batch25.py",
-              "TE003": "tests/test_batch26_http.py", "TE018": "tests/test_batch26_http.py contracts/vbl-portal-events.json", "API018": "tests/test_batch26_http.py", "API020": "tests/test_batch26_http.py",
-              "SXSEC009": "tests/test_batch27_http.py", "TE005": "tests/test_batch27_http.py", "TE010": "tests/test_determinism.py", "TE013": "tests/test_batch27_http.py",
-              "TE014": "tests/test_batch27_http.py tools/loadtest.py", "TE004": "tests/test_batch32_app.py tests/js/unit.test.mjs tests/js/integration.test.mjs", "TE019": "tests/test_accessibility.py tests/test_batch32_app.py", "TE020": "tests/test_batch27_http.py tools/smoke_test.py",
-              "TE011": "tests/test_ai_regression.py tools/ai_regression.py tests/data/ai_corpus.json",
-              "TE002": "tests/httpkit.py tests/test_batch26_http.py tests/test_batch27_http.py tests/test_batch31_http.py", "TE015": "tests/test_security.py tests/test_batch27_http.py tests/test_batch31_http.py"}
+TEST_CODES = {
+    "VBI048": "tests/test_contract.py contracts/vbl-portal-events.json",
+    "VBI049": "tests/test_sync_worker_e2e.py",
+    "VBI050": "tools/dr_replay_failed_events.py",
+    "TE001": "tests/*.py",
+    "TE006": "tests/test_accounting.py tests/test_subledger.py",
+    "TE007": "tests/test_security.py",
+    "TE008": "tests/test_evidence_assessment.py",
+    "TE009": "tests/test_evidence_assessment.py",
+    "TE012": "tests/test_tenancy.py",
+    "TE016": "tests/test_batch25.py",
+    "TE017": "tests/test_batch25.py",
+    "TE003": "tests/test_batch26_http.py",
+    "TE018": "tests/test_batch26_http.py contracts/vbl-portal-events.json",
+    "API018": "tests/test_batch26_http.py",
+    "API020": "tests/test_batch26_http.py",
+    "SXSEC009": "tests/test_batch27_http.py",
+    "TE005": "tests/test_batch27_http.py",
+    "TE010": "tests/test_determinism.py",
+    "TE013": "tests/test_batch27_http.py",
+    "TE014": "tests/test_batch27_http.py tools/loadtest.py",
+    "TE004": "tests/test_batch32_app.py tests/js/unit.test.mjs tests/js/integration.test.mjs",
+    "TE019": "tests/test_accessibility.py tests/test_batch32_app.py",
+    "TE020": "tests/test_batch27_http.py tools/smoke_test.py",
+    "TE011": "tests/test_ai_regression.py tools/ai_regression.py tests/data/ai_corpus.json",
+    "TE002": "tests/httpkit.py tests/test_batch26_http.py tests/test_batch27_http.py tests/test_batch31_http.py",
+    "TE015": "tests/test_security.py tests/test_batch27_http.py tests/test_batch31_http.py",
+}
 
 
 # kinds that carry no "# CODE" tag in their definitions -> the codes they implement (every kind named here is checked to exist)
 KIND_EXTRA = {
-    "lead": "SL001-SL003", "price_list_item": "SL022 SL023", "customer_contract": "SL015 SL016", "supplier_contract": "PR006 PR007", "batch": "WH005 WH006 WH007",
-    "cycle_count": "WH016 WH017", "project": "PM001 PM006 PM010", "project_task": "PM003 PM005", "document": "DM001 DM003 DM004 DM007 DM008",
-    "channel_post": "CO001 CO002", "meeting": "CO007 CO009", "decision": "BM072 BM073", "management_problem": "BM071", "subscription": "SL017 SL018",
-    "rfq_quote": "BM021", "business_process": "EO012", "workflow_definition": "EO014", "workflow_instance": "EO014", "continuity_plan": "EO020",
-    "continuity_drill": "EO020", "internal_control": "AC130 AC131 AC132 AC133", "control_scenario": "AC135", "control_scenario_response": "AC135",
-    "policy_ack": "EO009", "progress_item": "LM007 LM008", "employer": "ATX001 ATX002 AT003", "workplace_evidence": "ATX008 ATX009",
-    "assessment_event": "AXA001-AXA010", "scenario_template": "SX014 SX017 SX018 SX001", "scenario_run": "SX017 SX018 SX005",
+    "lead": "SL001-SL003",
+    "price_list_item": "SL022 SL023",
+    "customer_contract": "SL015 SL016",
+    "supplier_contract": "PR006 PR007",
+    "batch": "WH005 WH006 WH007",
+    "cycle_count": "WH016 WH017",
+    "project": "PM001 PM006 PM010",
+    "project_task": "PM003 PM005",
+    "document": "DM001 DM003 DM004 DM007 DM008",
+    "channel_post": "CO001 CO002",
+    "meeting": "CO007 CO009",
+    "decision": "BM072 BM073",
+    "management_problem": "BM071",
+    "subscription": "SL017 SL018",
+    "rfq_quote": "BM021",
+    "business_process": "EO012",
+    "workflow_definition": "EO014",
+    "workflow_instance": "EO014",
+    "continuity_plan": "EO020",
+    "continuity_drill": "EO020",
+    "internal_control": "AC130 AC131 AC132 AC133",
+    "control_scenario": "AC135",
+    "control_scenario_response": "AC135",
+    "policy_ack": "EO009",
+    "progress_item": "LM007 LM008",
+    "employer": "ATX001 ATX002 AT003",
+    "workplace_evidence": "ATX008 ATX009",
+    "assessment_event": "AXA001-AXA010",
+    "scenario_template": "SX014 SX017 SX018 SX001",
+    "scenario_run": "SX017 SX018 SX005",
 }
 
 
@@ -450,7 +513,11 @@ def load_kind_codes():
         for part in spec.split():
             for c in expand(part):
                 codes.setdefault(c, set()).add(k)
-    for fn in ("vbl/services/enterprise_kinds.py", "vbl/services/enterprise_kinds21.py", "vbl/services/registers.py"):
+    for fn in (
+        "vbl/services/enterprise_kinds.py",
+        "vbl/services/enterprise_kinds21.py",
+        "vbl/services/registers.py",
+    ):
         last = None
         for line in open(fn):
             m = re.match(r'\s*"([a-z_0-9]+)":\s*[KPR]\(', line)
@@ -466,10 +533,20 @@ def load_kind_codes():
 def kind_behaviour(v, kind, _seen=()):
     """WIRED when the kind has a hook, is read by a service method beyond the generic engine, or is referenced (ref:) by a kind that has a validate hook."""
     for other, spec in {**ek.KINDS, **rg.KINDS}.items():
-        if any(isinstance(t, str) and t.rstrip("!") == f"ref:{kind}" for t in spec["fields"].values()):
-            if any(hasattr(o, f"_{p}_{other}") for o in (v.enterprise, v.registers) for p in "vtd"):
+        if any(
+            isinstance(t, str) and t.rstrip("!") == f"ref:{kind}"
+            for t in spec["fields"].values()
+        ):
+            if any(
+                hasattr(o, f"_{p}_{other}")
+                for o in (v.enterprise, v.registers)
+                for p in "vtd"
+            ):
                 return "WIRED"
-            if other not in _seen and kind_behaviour(v, other, _seen + (kind,)) == "WIRED":      # e.g. wh_location -> wh_bin -> bin_put
+            if (
+                other not in _seen
+                and kind_behaviour(v, other, _seen + (kind,)) == "WIRED"
+            ):  # e.g. wh_location -> wh_bin -> bin_put
                 return "WIRED"
     hooks = [f"_{p}_{kind}" for p in "tvcd"] + [f"_on_{kind}", f"_after_{kind}"]
     owner_objs = (v.enterprise, v.registers)
@@ -479,7 +556,10 @@ def kind_behaviour(v, kind, _seen=()):
     ref = re.compile(r"[\"']" + re.escape(kind) + r"[\"']")
     for fn in glob.glob("vbl/services/*.py"):
         base = os.path.basename(fn)
-        if base.startswith("enterprise_kinds") or base in ("printing.py", "printing_reports.py"):
+        if base.startswith("enterprise_kinds") or base in (
+            "printing.py",
+            "printing_reports.py",
+        ):
             continue
         src = open(fn).read()
         n = len(ref.findall(src))
@@ -498,6 +578,7 @@ def main(write=False):
     services = {n: o for n, o in vars(v).items() if n != "db"}
     services["audit"] = audit_mod
     from vbl.gateway import Gateway
+
     services["gateway"] = Gateway(v)
     bad_kinds = [k for k in KIND_EXTRA if k not in {**ek.KINDS, **rg.KINDS}]
     assert not bad_kinds, f"KIND_EXTRA names unknown kinds: {bad_kinds}"
@@ -514,11 +595,16 @@ def main(write=False):
         for c in r["covers"]:
             printable_by_code.setdefault(c, set()).add(r["name"])
     rows = []
-    for code in sorted(status, key=lambda c: (list(reg).index(c) if c in reg else 9999)):
+    for code in sorted(status, key=lambda c: list(reg).index(c) if c in reg else 9999):
         st = status[code]["status"]
         if st == "unbuilt":
             continue
-        ms = [m for m in impl.get(code, []) if m.split(".")[0] in services and hasattr(services[m.split(".")[0]], m.split(".", 1)[1])]
+        ms = [
+            m
+            for m in impl.get(code, [])
+            if m.split(".")[0] in services
+            and hasattr(services[m.split(".")[0]], m.split(".", 1)[1])
+        ]
         ks = sorted(kcodes.get(code, []))
         if ms:
             backing = "DEDICATED"
@@ -532,35 +618,79 @@ def main(write=False):
         if ks:
             bs = [kind_behaviour(v, k) for k in ks]
             beh = "WIRED" if "WIRED" in bs else "CRUD"
-        tfiles = [f for pat in TEST_CODES.get(code, "").split() for f in glob.glob(os.path.join("..", pat) if pat.startswith("contracts") else pat)]
+        tfiles = [
+            f
+            for pat in TEST_CODES.get(code, "").split()
+            for f in glob.glob(
+                os.path.join("..", pat) if pat.startswith("contracts") else pat
+            )
+        ]
         if code in TEST_CODES and not tfiles:
-            backing = "NONE"            # the evidence files this code claims are not in the tree
-        tested = len(tfiles) + sum(1 for m in ms if re.search(r"\b" + re.escape(m.split(".", 1)[1]) + r"\b", test_src)) + sum(1 for k in ks if f'"{k}"' in test_src)
+            backing = "NONE"  # the evidence files this code claims are not in the tree
+        tested = (
+            len(tfiles)
+            + sum(
+                1
+                for m in ms
+                if re.search(r"\b" + re.escape(m.split(".", 1)[1]) + r"\b", test_src)
+            )
+            + sum(1 for k in ks if f'"{k}"' in test_src)
+        )
         pr = set(printable_by_code.get(code, set()))
         if code in RECORD_SHEET_CODES:
             pr.add("record_sheet")
         if ks and any(k in kinds_all for k in ks):
             pr.add("record_sheet")
             pr.add("register_report")
-        rows.append(dict(code=code, title=reg.get(code, {}).get("title", ""), registry_status=st, backing=backing, methods=" ".join(ms), kinds=" ".join(ks),
-                         behaviour=beh, tested=tested, printable="YES" if pr else ("N/A" if reg.get(code, {}).get("domain") in PRINT_NA_DOMAINS else "NO"), printable_via=" ".join(sorted(pr))))
+        rows.append(
+            dict(
+                code=code,
+                title=reg.get(code, {}).get("title", ""),
+                registry_status=st,
+                backing=backing,
+                methods=" ".join(ms),
+                kinds=" ".join(ks),
+                behaviour=beh,
+                tested=tested,
+                printable="YES"
+                if pr
+                else (
+                    "N/A"
+                    if reg.get(code, {}).get("domain") in PRINT_NA_DOMAINS
+                    else "NO"
+                ),
+                printable_via=" ".join(sorted(pr)),
+            )
+        )
     summ = {}
     for r in rows:
         key = r["backing"] + ("/" + r["behaviour"] if r["behaviour"] else "")
         summ[key] = summ.get(key, 0) + 1
-    print(f"audited {len(rows)} built/partial codes; unverifiable impl references: {missing}")
+    print(
+        f"audited {len(rows)} built/partial codes; unverifiable impl references: {missing}"
+    )
     print("backing:", dict(sorted(summ.items())))
     pc = {k: sum(1 for r in rows if r["printable"] == k) for k in ("YES", "N/A", "NO")}
     print("printable:", pc)
-    print("untested (backing found but never referenced in tests):", sum(1 for r in rows if r["backing"] != "NONE" and r["tested"] == 0))
+    print(
+        "untested (backing found but never referenced in tests):",
+        sum(1 for r in rows if r["backing"] != "NONE" and r["tested"] == 0),
+    )
     gaps = [r["code"] for r in rows if r["backing"] == "NONE"]
-    crud = [r["code"] for r in rows if r["behaviour"] == "CRUD" and r["backing"] == "REGISTER"]
+    crud = [
+        r["code"]
+        for r in rows
+        if r["behaviour"] == "CRUD" and r["backing"] == "REGISTER"
+    ]
     nopr = [r["code"] for r in rows if r["printable"] == "NO"]
-    print("NO BACKING:", gaps); print("CRUD ONLY:", crud); print("NOT PRINTABLE:", nopr)
+    print("NO BACKING:", gaps)
+    print("CRUD ONLY:", crud)
+    print("NOT PRINTABLE:", nopr)
     if write:
         with open("../registry/wiring_matrix.csv", "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader(); w.writerows(rows)
+            w.writeheader()
+            w.writerows(rows)
         print("wrote ../registry/wiring_matrix.csv")
     return rows, missing
 

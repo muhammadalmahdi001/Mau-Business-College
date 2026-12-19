@@ -2,18 +2,10 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "mau.health.report.v1",
   "type": "object",
-  "required": [
-    "status",
-    "services",
-    "checked_at"
-  ],
+  "required": ["status", "services", "checked_at"],
   "properties": {
     "status": {
-      "enum": [
-        "up",
-        "degraded",
-        "down"
-      ]
+      "enum": ["up", "degraded", "down"]
     },
     "checked_at": {
       "type": "string",

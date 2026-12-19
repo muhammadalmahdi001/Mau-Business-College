@@ -14,8 +14,11 @@ export function depthScore(runs, total) {
 }
 
 export function compositeSkill({ coverage, depth, quiz }) {
-  const parts = [['coverage', coverage], ['depth', depth]];
-  if (quiz !== null && quiz !== undefined) parts.push(['quiz', quiz]);
+  const parts = [
+    ["coverage", coverage],
+    ["depth", depth],
+  ];
+  if (quiz !== null && quiz !== undefined) parts.push(["quiz", quiz]);
   const wsum = parts.reduce((n, [k]) => n + WEIGHTS[k], 0);
   return Math.round(parts.reduce((n, [k, v]) => n + WEIGHTS[k] * v, 0) / wsum);
 }
@@ -24,20 +27,42 @@ export function compositeSkill({ coverage, depth, quiz }) {
 export function quizByLab(quizzes) {
   const sums = {};
   for (const q of quizzes) {
-    if (q.kind !== 'track' || q.best === null) continue;
+    if (q.kind !== "track" || q.best === null) continue;
     for (const lab of q.labs) (sums[lab] ||= []).push(q.best);
   }
-  return Object.fromEntries(Object.entries(sums).map(([lab, v]) => [lab, v.reduce((a, b) => a + b, 0) / v.length]));
+  return Object.fromEntries(
+    Object.entries(sums).map(([lab, v]) => [lab, v.reduce((a, b) => a + b, 0) / v.length]),
+  );
 }
 
 export function skillRows(labs, quizzes) {
   const qb = quizByLab(quizzes);
-  return labs.map((l) => {
-    const coverage = l.total ? (l.tried / l.total) * 100 : 0;
-    const depth = depthScore(l.runs, l.total);
-    const quiz = qb[l.lab] ?? null;
-    return { lab: l.lab, total: l.total, tried: l.tried, runs: l.runs, coverage, depth, quiz, score: compositeSkill({ coverage, depth, quiz }) };
-  }).sort((a, b) => b.score - a.score || a.lab.localeCompare(b.lab));
+  return labs
+    .map((l) => {
+      const coverage = l.total ? (l.tried / l.total) * 100 : 0;
+      const depth = depthScore(l.runs, l.total);
+      const quiz = qb[l.lab] ?? null;
+      return {
+        lab: l.lab,
+        total: l.total,
+        tried: l.tried,
+        runs: l.runs,
+        coverage,
+        depth,
+        quiz,
+        score: compositeSkill({ coverage, depth, quiz }),
+      };
+    })
+    .sort((a, b) => b.score - a.score || a.lab.localeCompare(b.lab));
 }
 
-export const band = (score) => (score >= 80 ? 'Strong' : score >= 55 ? 'Solid' : score >= 25 ? 'Developing' : score > 0 ? 'Started' : 'Not started');
+export const band = (score) =>
+  score >= 80
+    ? "Strong"
+    : score >= 55
+      ? "Solid"
+      : score >= 25
+        ? "Developing"
+        : score > 0
+          ? "Started"
+          : "Not started";

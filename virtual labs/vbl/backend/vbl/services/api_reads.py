@@ -10,6 +10,7 @@ Everything is institution-scoped by the services; nothing here takes an institut
 Data minimisation: student lists carry id, name, cohorts - no e-mail unless the caller may manage users; no password or MFA data ever.
 List methods return plain lists; the HTTP layer paginates them (limit/offset) in one place.
 """
+
 from ..errors import NotFound, ValidationFailed
 from ..security import require, require_institution
 
@@ -25,33 +26,65 @@ class ApiReadService:
     def students(self, actor, cohort_id=None):
         require(actor, "assessment.read_all")
         inst = require_institution(actor)
-        q, a = "SELECT u.id,u.name,u.active FROM users u WHERE u.institution_id=? AND u.role='student'", [inst]
+        q, a = (
+            "SELECT u.id,u.name,u.active FROM users u WHERE u.institution_id=? AND u.role='student'",
+            [inst],
+        )
         if cohort_id:
-            q += " AND u.id IN (SELECT user_id FROM cohort_members WHERE cohort_id=?)"; a.append(cohort_id)
+            q += " AND u.id IN (SELECT user_id FROM cohort_members WHERE cohort_id=?)"
+            a.append(cohort_id)
         rows = self.db.all(q + " ORDER BY u.name", tuple(a))
         for r in rows:
-            r["cohort_ids"] = [c["cohort_id"] for c in self.db.all("SELECT cohort_id FROM cohort_members WHERE user_id=? ORDER BY cohort_id", (r["id"],))]
+            r["cohort_ids"] = [
+                c["cohort_id"]
+                for c in self.db.all(
+                    "SELECT cohort_id FROM cohort_members WHERE user_id=? ORDER BY cohort_id",
+                    (r["id"],),
+                )
+            ]
         return rows
 
     def student(self, actor, student_id):
         inst = require_institution(actor)
         if student_id != actor.user_id:
             require(actor, "assessment.read_all")
-        u = self.db.one("SELECT id,name,email,active FROM users WHERE id=? AND institution_id=? AND role='student'", (student_id, inst))
+        u = self.db.one(
+            "SELECT id,name,email,active FROM users WHERE id=? AND institution_id=? AND role='student'",
+            (student_id, inst),
+        )
         if not u:
             raise NotFound("student")
         if not actor.can("user.manage") and student_id != actor.user_id:
             u.pop("email")
-        u["cohort_ids"] = [c["cohort_id"] for c in self.db.all("SELECT cohort_id FROM cohort_members WHERE user_id=?", (student_id,))]
-        u["companies"] = self.db.one("SELECT COUNT(*) n FROM companies WHERE institution_id=? AND owner_id=?", (inst, student_id))["n"]
+        u["cohort_ids"] = [
+            c["cohort_id"]
+            for c in self.db.all(
+                "SELECT cohort_id FROM cohort_members WHERE user_id=?", (student_id,)
+            )
+        ]
+        u["companies"] = self.db.one(
+            "SELECT COUNT(*) n FROM companies WHERE institution_id=? AND owner_id=?",
+            (inst, student_id),
+        )["n"]
         port = self.v.competency.portfolio(actor, student_id)
-        u["competencies"] = [{"code": p["competency"]["code"], "title": p["competency"]["title"], "status": p["status"], "evidence": len(p["evidence"])} for p in port]
+        u["competencies"] = [
+            {
+                "code": p["competency"]["code"],
+                "title": p["competency"]["title"],
+                "status": p["status"],
+                "evidence": len(p["evidence"]),
+            }
+            for p in port
+        ]
         return u
 
     def cohorts(self, actor):
         require(actor, "programme.read")
         inst = require_institution(actor)
-        return self.db.all("SELECT c.id,c.name,c.programme_id,(SELECT COUNT(*) FROM cohort_members m WHERE m.cohort_id=c.id) members FROM cohorts c WHERE c.institution_id=? ORDER BY c.name", (inst,))
+        return self.db.all(
+            "SELECT c.id,c.name,c.programme_id,(SELECT COUNT(*) FROM cohort_members m WHERE m.cohort_id=c.id) members FROM cohorts c WHERE c.institution_id=? ORDER BY c.name",
+            (inst,),
+        )
 
     # ---- company (API004) -------------------------------------------------------------------------------------------
     def companies(self, actor):
@@ -59,9 +92,31 @@ class ApiReadService:
 
     def company(self, actor, company_id):
         c = self.v.company._company(actor, company_id)
-        n = lambda t: self.db.one(f"SELECT COUNT(*) n FROM {t} WHERE company_id=?", (company_id,))["n"]          # noqa: E731 - fixed table names
-        return {**{k: c[k] for k in ("id", "name", "industry", "currency", "status", "owner_id", "created_at", "parent_company_id")},
-                "counts": {"employees": n("employees"), "customers": n("customers"), "suppliers": n("suppliers"), "products": n("products"), "journals": n("journals")}}
+        n = lambda t: self.db.one(
+            f"SELECT COUNT(*) n FROM {t} WHERE company_id=?", (company_id,)
+        )["n"]  # noqa: E731 - fixed table names
+        return {
+            **{
+                k: c[k]
+                for k in (
+                    "id",
+                    "name",
+                    "industry",
+                    "currency",
+                    "status",
+                    "owner_id",
+                    "created_at",
+                    "parent_company_id",
+                )
+            },
+            "counts": {
+                "employees": n("employees"),
+                "customers": n("customers"),
+                "suppliers": n("suppliers"),
+                "products": n("products"),
+                "journals": n("journals"),
+            },
+        }
 
     def org(self, actor, company_id):
         return self.v.company.org_structure(actor, company_id)
@@ -89,12 +144,17 @@ class ApiReadService:
         return self.v.accounting.balance_sheet(actor, company_id, as_at)
 
     def ledger(self, actor, company_id, account_code, from_date=None, to_date=None):
-        return self.v.accounting.ledger(actor, company_id, account_code, from_date, to_date)
+        return self.v.accounting.ledger(
+            actor, company_id, account_code, from_date, to_date
+        )
 
     # ---- sales (API006) ---------------------------------------------------------------------------------------------
     def customers(self, actor, company_id):
         self.v.accounting._co(actor, company_id)
-        return self.db.all("SELECT id,name,credit_limit_minor,balance_minor,payment_terms_days,status FROM customers WHERE company_id=? ORDER BY name", (company_id,))
+        return self.db.all(
+            "SELECT id,name,credit_limit_minor,balance_minor,payment_terms_days,status FROM customers WHERE company_id=? ORDER BY name",
+            (company_id,),
+        )
 
     def sales_documents(self, actor, company_id, kind):
         if kind not in TRADE_SALES:
@@ -110,11 +170,16 @@ class ApiReadService:
     # ---- procurement (API007) ---------------------------------------------------------------------------------------
     def suppliers(self, actor, company_id):
         self.v.accounting._co(actor, company_id)
-        return self.db.all("SELECT id,name,payment_terms_days,lead_time_days,status FROM suppliers WHERE company_id=? ORDER BY name", (company_id,))
+        return self.db.all(
+            "SELECT id,name,payment_terms_days,lead_time_days,status FROM suppliers WHERE company_id=? ORDER BY name",
+            (company_id,),
+        )
 
     def procurement_documents(self, actor, company_id, kind):
         if kind not in TRADE_PROCUREMENT:
-            raise ValidationFailed("kind must be one of " + ", ".join(TRADE_PROCUREMENT))
+            raise ValidationFailed(
+                "kind must be one of " + ", ".join(TRADE_PROCUREMENT)
+            )
         return self.v.trade.list_documents(actor, company_id, kind)
 
     def payables(self, actor, company_id, party_id=None):
@@ -132,7 +197,10 @@ class ApiReadService:
     # ---- inventory (API008) -----------------------------------------------------------------------------------------
     def products(self, actor, company_id):
         self.v.accounting._co(actor, company_id)
-        return self.db.all("SELECT id,sku,name,kind,price_minor,cost_minor,stock_qty,stock_value_minor,reorder_level,reorder_qty FROM products WHERE company_id=? ORDER BY sku", (company_id,))
+        return self.db.all(
+            "SELECT id,sku,name,kind,price_minor,cost_minor,stock_qty,stock_value_minor,reorder_level,reorder_qty FROM products WHERE company_id=? ORDER BY sku",
+            (company_id,),
+        )
 
     def stock_valuation(self, actor, company_id):
         return self.v.inventory.valuation(actor, company_id)
@@ -146,7 +214,10 @@ class ApiReadService:
     # ---- hr (API009) ------------------------------------------------------------------------------------------------
     def employees(self, actor, company_id):
         self.v.accounting._co(actor, company_id)
-        return self.db.all("SELECT e.id,e.name,e.department_id,e.position_id,e.salary_minor,e.status FROM employees e WHERE e.company_id=? ORDER BY e.name", (company_id,))
+        return self.db.all(
+            "SELECT e.id,e.name,e.department_id,e.position_id,e.salary_minor,e.status FROM employees e WHERE e.company_id=? ORDER BY e.name",
+            (company_id,),
+        )
 
     def payroll_runs(self, actor, company_id):
         return self.v.payroll.list_runs(actor, company_id)
@@ -191,8 +262,13 @@ class ApiReadService:
             require(actor, "assessment.read_all")
         if outcome and outcome not in ("COMPETENT", "NOT_YET_COMPETENT"):
             raise ValidationFailed("outcome must be COMPETENT or NOT_YET_COMPETENT")
-        q, a = ("SELECT a.id attempt_id,a.student_id,a.competency_id,a.attempt_no,a.submitted_at,d.outcome,d.decided_at FROM assessment_attempts a "
-                "JOIN assessment_decisions d ON d.attempt_id=a.id WHERE a.institution_id=?"), [inst]
+        q, a = (
+            (
+                "SELECT a.id attempt_id,a.student_id,a.competency_id,a.attempt_no,a.submitted_at,d.outcome,d.decided_at FROM assessment_attempts a "
+                "JOIN assessment_decisions d ON d.attempt_id=a.id WHERE a.institution_id=?"
+            ),
+            [inst],
+        )
         if student_id:
             q, a = q + " AND a.student_id=?", a + [student_id]
         if outcome:
@@ -204,7 +280,10 @@ class ApiReadService:
         inst = require_institution(actor)
         if status and status not in ("SUBMITTED", "IN_REVIEW", "DECIDED"):
             raise ValidationFailed("status must be SUBMITTED, IN_REVIEW or DECIDED")
-        q, a = "SELECT id,evidence_id,student_id,competency_id,attempt_no,status,submitted_at FROM assessment_attempts WHERE institution_id=?", [inst]
+        q, a = (
+            "SELECT id,evidence_id,student_id,competency_id,attempt_no,status,submitted_at FROM assessment_attempts WHERE institution_id=?",
+            [inst],
+        )
         if status:
             q, a = q + " AND status=?", a + [status]
         return self.db.all(q + " ORDER BY submitted_at, id", tuple(a))
@@ -214,15 +293,33 @@ class ApiReadService:
         return self.v.registers.list(actor, "placement", status)
 
     def placement_records(self, actor, kind, placement_id):
-        if kind not in ("attendance_log", "logbook_entry", "placement_task", "supervisor_assessment", "placement_incident", "employer_feedback", "workplace_evidence", "placement_competency"):   # batch 51: the competencies a placement is mapped to, so a student can pick one to promote evidence under
+        if (
+            kind
+            not in (
+                "attendance_log",
+                "logbook_entry",
+                "placement_task",
+                "supervisor_assessment",
+                "placement_incident",
+                "employer_feedback",
+                "workplace_evidence",
+                "placement_competency",
+            )
+        ):  # batch 51: the competencies a placement is mapped to, so a student can pick one to promote evidence under
             raise ValidationFailed("kind is not a placement record kind")
         return self.v.registers.list(actor, kind, None, {"placement": placement_id})
 
     def employers(self, actor):
         rows = self.v.registers.list(actor, "employer")
-        if not actor.can("user.manage"):                    # contact details are personal data: administrators only
+        if not actor.can(
+            "user.manage"
+        ):  # contact details are personal data: administrators only
             for r in rows:
-                r["data"] = {k: x for k, x in r["data"].items() if k not in ("email", "contact_person")}
+                r["data"] = {
+                    k: x
+                    for k, x in r["data"].items()
+                    if k not in ("email", "contact_person")
+                }
         return rows
 
     # ---- scenario (API014) ------------------------------------------------------------------------------------------
@@ -230,7 +327,12 @@ class ApiReadService:
         return self.v.registers.list(actor, "scenario_template", status)
 
     def scenario_runs(self, actor, status=None, student_id=None):
-        return self.v.registers.list(actor, "scenario_run", status, {"student": student_id} if student_id else None)
+        return self.v.registers.list(
+            actor,
+            "scenario_run",
+            status,
+            {"student": student_id} if student_id else None,
+        )
 
     def scenario_library(self, actor, domain=None, difficulty=None, q=None):
         return self.v.registers.scenario_library(actor, domain, difficulty, q)

@@ -3,12 +3,7 @@
   "$id": "mau.data.assessment.result.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "unified_id",
-    "source_assessment_id",
-    "result_kind",
-    "official"
-  ],
+  "required": ["unified_id", "source_assessment_id", "result_kind", "official"],
   "properties": {
     "unified_id": {
       "type": "string",
@@ -23,12 +18,7 @@
       "pattern": "^[A-Za-z0-9_.:@/-]+$"
     },
     "result_kind": {
-      "enum": [
-        "practice",
-        "formative",
-        "summative",
-        "competency_decision"
-      ]
+      "enum": ["practice", "formative", "summative", "competency_decision"]
     },
     "unit_ref": {
       "type": "string",
@@ -50,13 +40,7 @@
       "minimum": 0
     },
     "outcome": {
-      "enum": [
-        "competent",
-        "not_yet_competent",
-        "pass",
-        "fail",
-        "pending"
-      ]
+      "enum": ["competent", "not_yet_competent", "pass", "fail", "pending"]
     },
     "assessor_unified_id": {
       "type": "string",

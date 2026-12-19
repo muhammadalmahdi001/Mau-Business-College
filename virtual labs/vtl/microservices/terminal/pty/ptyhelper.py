@@ -15,6 +15,7 @@ Node cannot allocate a pseudo-terminal without a native addon, so this tiny help
 
 The helper exits with the child's exit status (128+N when the child died from signal N).
 """
+
 import errno
 import fcntl
 import os
@@ -28,8 +29,14 @@ import time
 
 CTL_FD = 3
 SIGNALS = {
-    "INT": signal.SIGINT, "TERM": signal.SIGTERM, "HUP": signal.SIGHUP, "QUIT": signal.SIGQUIT,
-    "KILL": signal.SIGKILL, "STOP": signal.SIGSTOP, "CONT": signal.SIGCONT, "TSTP": signal.SIGTSTP,
+    "INT": signal.SIGINT,
+    "TERM": signal.SIGTERM,
+    "HUP": signal.SIGHUP,
+    "QUIT": signal.SIGQUIT,
+    "KILL": signal.SIGKILL,
+    "STOP": signal.SIGSTOP,
+    "CONT": signal.SIGCONT,
+    "TSTP": signal.SIGTSTP,
 }
 
 
@@ -60,11 +67,13 @@ def parse_args(argv):
     while i < len(argv):
         a = argv[i]
         if a == "--":
-            return cols, rows, argv[i + 1:]
+            return cols, rows, argv[i + 1 :]
         if a == "--cols":
-            cols = int(argv[i + 1]); i += 2
+            cols = int(argv[i + 1])
+            i += 2
         elif a == "--rows":
-            rows = int(argv[i + 1]); i += 2
+            rows = int(argv[i + 1])
+            i += 2
         else:
             break
     return cols, rows, argv[i:]
@@ -188,7 +197,7 @@ def main():
                     except BlockingIOError:
                         select.select([], [master], [], 0.5)
                     except OSError:
-                        view = view[len(view):]
+                        view = view[len(view) :]
             elif fd == CTL_FD:
                 try:
                     chunk = os.read(CTL_FD, 4096)

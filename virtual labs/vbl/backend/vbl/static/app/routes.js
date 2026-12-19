@@ -41,7 +41,13 @@ export const ROUTES = [
   { path: "/login", view: login, public: true },
   { path: "/forgot-password", view: b41.forgotPassword, public: true },
   { path: "/reset-password", view: b41.resetPassword, public: true },
-  { path: "/", view: async (ctx) => (ctx.me.role === "employer_supervisor" ? (ctx.nav("#/employer"), { title: "Employer inbox", nav: "employer", body: "" }) : home.dashboard(ctx)) },          // supervisors have no dashboard: their inbox is home
+  {
+    path: "/",
+    view: async (ctx) =>
+      ctx.me.role === "employer_supervisor"
+        ? (ctx.nav("#/employer"), { title: "Employer inbox", nav: "employer", body: "" })
+        : home.dashboard(ctx),
+  }, // supervisors have no dashboard: their inbox is home
   { path: "/companies", view: home.companies },
   { path: "/companies/new", view: home.newCompany },
   { path: "/companies/create", view: manage.companyManual },
@@ -57,7 +63,7 @@ export const ROUTES = [
   { path: "/c/:cid/assets", view: books.assets, company: true },
   { path: "/c/:cid/assets/:aid", view: books.asset, company: true },
   { path: "/c/:cid/budgets", view: books.budgets, company: true },
-  { path: "/c/:cid/budgets/cash", view: b47.cashBudget, company: true },                       // before :bid, or "cash" would be read as a budget id
+  { path: "/c/:cid/budgets/cash", view: b47.cashBudget, company: true }, // before :bid, or "cash" would be read as a budget id
   { path: "/c/:cid/budgets/:bid", view: books.budget, company: true },
   { path: "/c/:cid/tax", view: books.tax, company: true },
   { path: "/c/:cid/bank", view: books.bank, company: true },
@@ -210,7 +216,7 @@ export const ROUTES = [
   { path: "/scenarios/editor", view: b44.scenarioEditor },
   { path: "/scenarios/library", view: sys.library },
   { path: "/scenarios/tools", view: b51c.scenarioTools },
-  { path: "/scenarios/director", view: b51.director },                                  // before :id, or "director" would be read as a scenario id
+  { path: "/scenarios/director", view: b51.director }, // before :id, or "director" would be read as a scenario id
   { path: "/scenarios/:id", view: scen.scenario },
   { path: "/runs/:id", view: scen.run },
   { path: "/reading", view: study.reading },

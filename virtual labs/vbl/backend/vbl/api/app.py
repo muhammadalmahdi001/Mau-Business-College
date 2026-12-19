@@ -11,6 +11,7 @@ namespace). Same caveat applies: this sandbox still has no network, so
 these routes are exercised by tests/test_integration.py calling
 IntegrationService directly, NOT by an actual HTTP request through this
 file — the FastAPI wiring itself remains unverified end-to-end."""
+
 import os
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.responses import JSONResponse
@@ -24,7 +25,9 @@ from ..api_version import CURRENT_API_VERSION, VERSION_HEADER, negotiate
 
 app = FastAPI(title="Virtual Business Lab", version="0.1.0")
 vbl = VBL(os.environ.get("VBL_DB", "vbl.db"))
-gateway = Gateway(vbl)      # batch 24: admission (token / API key, scopes, rate limits, error log)
+gateway = Gateway(
+    vbl
+)  # batch 24: admission (token / API key, scopes, rate limits, error log)
 
 
 @app.middleware("http")
@@ -33,8 +36,11 @@ async def _integration_version(request: Request, call_next):
     if request.url.path.startswith("/integration/"):
         ok, message = negotiate(request.headers.get("accept-version"))
         if not ok:
-            return JSONResponse(status_code=400, content={"error": "UnsupportedVersion", "detail": message},
-                                headers={VERSION_HEADER: CURRENT_API_VERSION})
+            return JSONResponse(
+                status_code=400,
+                content={"error": "UnsupportedVersion", "detail": message},
+                headers={VERSION_HEADER: CURRENT_API_VERSION},
+            )
         response = await call_next(request)
         response.headers[VERSION_HEADER] = CURRENT_API_VERSION
         return response
@@ -43,14 +49,17 @@ async def _integration_version(request: Request, call_next):
 
 @app.exception_handler(VBLError)
 async def _vbl_error(_: Request, exc: VBLError):
-    return JSONResponse(status_code=exc.status, content={"error": type(exc).__name__, "detail": str(exc)})
+    return JSONResponse(
+        status_code=exc.status,
+        content={"error": type(exc).__name__, "detail": str(exc)},
+    )
 
 
 def actor(request: Request):
     p = gateway.authenticate(dict(request.headers))
     if p.kind != "user":
         raise AuthFailed("this route needs a signed-in user")
-    if p.actor.limited:      # batch 26: an MFA-enrolment-only session; the MFA routes live in the WSGI adapter (vbl/api/wsgi.py)
+    if p.actor.limited:  # batch 26: an MFA-enrolment-only session; the MFA routes live in the WSGI adapter (vbl/api/wsgi.py)
         raise Forbidden("this session is limited to MFA enrolment")
     return p.actor
 
@@ -64,7 +73,7 @@ async def _unexpected(request: Request, exc: Exception):
 class Login(BaseModel):
     email: str
     password: str
-    code: str | None = None       # batch 26: TOTP code when MFA is enabled
+    code: str | None = None  # batch 26: TOTP code when MFA is enabled
     device: str | None = None
 
 
@@ -91,20 +100,31 @@ class Decision(BaseModel):
 @app.post("/api/v1/auth/login")
 def login(body: Login, request: Request):
     gateway.throttle_login(request.client.host if request.client else None, body.email)
-    tok = vbl.secctl.login(body.email, body.password, code=body.code, device=body.device)    # MFA is enforced inside PlatformService.login
+    tok = vbl.secctl.login(
+        body.email, body.password, code=body.code, device=body.device
+    )  # MFA is enforced inside PlatformService.login
     return {"token": tok, "limited": bool(read_token(tok).get("scp"))}
 
 
 @app.get("/api/v1/companies")
 def list_companies(a=Depends(actor), limit: int = 100, offset: int = 0):
-    rows = vbl.company.list_companies(a)                      # batch 27: same {items,total,limit,offset} envelope as the WSGI adapter
+    rows = vbl.company.list_companies(
+        a
+    )  # batch 27: same {items,total,limit,offset} envelope as the WSGI adapter
     limit = min(max(limit, 1), 500)
-    return {"items": rows[offset:offset + limit], "total": len(rows), "limit": limit, "offset": max(offset, 0)}
+    return {
+        "items": rows[offset : offset + limit],
+        "total": len(rows),
+        "limit": limit,
+        "offset": max(offset, 0),
+    }
 
 
 @app.post("/api/v1/companies/generate")
 def generate(body: GenerateCompany, a=Depends(actor)):
-    return {"id": vbl.company.generate_company(a, body.seed, body.industry, body.currency)}
+    return {
+        "id": vbl.company.generate_company(a, body.seed, body.industry, body.currency)
+    }
 
 
 @app.get("/api/v1/companies/{company_id}/org")
@@ -135,7 +155,11 @@ def pending(a=Depends(actor)):
 
 @app.post("/api/v1/assessments/{attempt_id}/decision")
 def decide(attempt_id: str, body: Decision, a=Depends(actor)):
-    return {"outcome": vbl.assessment.decide(a, attempt_id, body.criteria_results, body.feedback)}
+    return {
+        "outcome": vbl.assessment.decide(
+            a, attempt_id, body.criteria_results, body.feedback
+        )
+    }
 
 
 @app.get("/api/v1/portfolio/{student_id}")
@@ -192,8 +216,11 @@ async def portal_webhook(request: Request):
     signature = request.headers.get("x-portal-signature")
     key_id = request.headers.get("x-portal-key-id")
     import json as _json
+
     event = _json.loads(raw_body) if raw_body else {}
-    return vbl.integration.handle_portal_event(timestamp, raw_body, signature, event, key_id_hint=key_id)
+    return vbl.integration.handle_portal_event(
+        timestamp, raw_body, signature, event, key_id_hint=key_id
+    )
 
 
 @app.get("/integration/v1/outbox")
@@ -203,6 +230,7 @@ def integration_outbox(a=Depends(actor)):
     underlying mapping, then re-run tools/sync_worker.py, which will pick
     the same PENDING rows back up)."""
     from ..security import require
+
     require(a, "user.manage")
     return vbl.integration.pending_outbound(limit=100)
 
@@ -214,7 +242,9 @@ def integration_dashboard(a=Depends(actor)):
 
 
 @app.post("/integration/v1/resync/decisions")
-def integration_resync_decisions(portal_student_id: str | None = None, a=Depends(actor)):
+def integration_resync_decisions(
+    portal_student_id: str | None = None, a=Depends(actor)
+):
     """VBI039 — send events for decisions made before the student/unit was mapped."""
     return {"sent": vbl.assessment.resync_unsent_decisions(a, portal_student_id)}
 
@@ -236,8 +266,16 @@ def integration_requeue(event_id: str, a=Depends(actor)):
 @app.post("/integration/v1/courses")
 def map_course(body: CourseMapping, a=Depends(actor)):
     """VBI003 — admin-facing course (Unit) mapping."""
-    return {"id": vbl.integration.create_course_mapping(a, body.portal_unit_id, body.portal_unit_code,
-                                                        body.programme_id, body.lab_unit_id, body.cohort_id)}
+    return {
+        "id": vbl.integration.create_course_mapping(
+            a,
+            body.portal_unit_id,
+            body.portal_unit_code,
+            body.programme_id,
+            body.lab_unit_id,
+            body.cohort_id,
+        )
+    }
 
 
 class IssueCredential(BaseModel):
@@ -284,10 +322,21 @@ def print_catalogue(a=Depends(actor)):
 
 
 @app.post("/api/v1/print/{doc_type}")
-def print_document(doc_type: str, params: dict | None = None, company_id: str | None = None, a=Depends(actor)):
+def print_document(
+    doc_type: str,
+    params: dict | None = None,
+    company_id: str | None = None,
+    a=Depends(actor),
+):
     out = vbl.printing.render(a, doc_type, company_id, **(params or {}))
-    return Response(content=out["pdf"], media_type="application/pdf",
-                    headers={"Content-Disposition": f'inline; filename="{out["filename"]}"', "X-Verification": out["verification"]})
+    return Response(
+        content=out["pdf"],
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'inline; filename="{out["filename"]}"',
+            "X-Verification": out["verification"],
+        },
+    )
 
 
 @app.get("/api/v1/print/log/list")
@@ -304,4 +353,8 @@ def print_verify(code: str, a=Depends(actor)):
 def public_health(request: Request):
     """API-key route (scope platform-level read via analytics:read): proves key auth + scope + rate limit end to end."""
     p = gateway.authenticate(dict(request.headers), scope="analytics:read")
-    return {"status": "ok", "institution_id": p.institution_id, "remaining": p.remaining}
+    return {
+        "status": "ok",
+        "institution_id": p.institution_id,
+        "remaining": p.remaining,
+    }

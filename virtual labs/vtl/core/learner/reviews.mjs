@@ -1,16 +1,26 @@
 // Spaced review using the SM-2 algorithm (Wozniak, 1990), so a learner is reminded to revisit
 // features just before they are likely to forget how to use them.
-import { VErr } from '../util.mjs';
-import { addDays, clamp, dayKey } from './util.mjs';
+import { VErr } from "../util.mjs";
+import { addDays, clamp, dayKey } from "./util.mjs";
 
-export const newCard = (featureId, day) => ({ featureId, ease: 2.5, interval: 0, reps: 0, due: day, lapses: 0, last: null, history: [] });
+export const newCard = (featureId, day) => ({
+  featureId,
+  ease: 2.5,
+  interval: 0,
+  reps: 0,
+  due: day,
+  lapses: 0,
+  last: null,
+  history: [],
+});
 
 /**
  * SM-2 update. `quality` is the learner's self-rating, 0..5:
  * 0-2 = could not do it (reset), 3 = barely, 4 = good, 5 = easy.
  */
 export function sm2(card, quality, today) {
-  if (!Number.isInteger(quality) || quality < 0 || quality > 5) throw new VErr('quality must be a whole number from 0 to 5');
+  if (!Number.isInteger(quality) || quality < 0 || quality > 5)
+    throw new VErr("quality must be a whole number from 0 to 5");
   let { ease, interval, reps, lapses } = card;
   if (quality < 3) {
     reps = 0;
@@ -34,11 +44,13 @@ export function sm2(card, quality, today) {
 }
 
 export function dueCards(cards, today) {
-  return cards.filter((c) => c.due <= today).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.ease - b.ease));
+  return cards
+    .filter((c) => c.due <= today)
+    .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.ease - b.ease));
 }
 
 export function readStore(S) {
-  return S.get('reviews') || { cards: [], log: [] };
+  return S.get("reviews") || { cards: [], log: [] };
 }
 
 /** Add a card the first time a learner successfully runs a feature (idempotent). */
@@ -47,7 +59,7 @@ export function ensureCard(S, featureId, now, tzOffsetMin = 0) {
   if (st.cards.some((c) => c.featureId === featureId)) return false;
   const today = dayKey(now.toISOString(), tzOffsetMin);
   st.cards.push(newCard(featureId, addDays(today, 1)));
-  S.put('reviews', st);
+  S.put("reviews", st);
   return true;
 }
 
@@ -55,10 +67,11 @@ export function rate(S, featureId, quality, now, tzOffsetMin = 0) {
   const st = readStore(S);
   const today = dayKey(now.toISOString(), tzOffsetMin);
   const i = st.cards.findIndex((c) => c.featureId === featureId);
-  if (i < 0) throw new VErr('That feature is not in your review queue. Run it once first.', undefined, 404);
+  if (i < 0)
+    throw new VErr("That feature is not in your review queue. Run it once first.", undefined, 404);
   st.cards[i] = sm2(st.cards[i], quality, today);
   st.log = [...st.log, { at: now.toISOString(), featureId, quality }].slice(-500);
-  S.put('reviews', st);
+  S.put("reviews", st);
   return st.cards[i];
 }
 

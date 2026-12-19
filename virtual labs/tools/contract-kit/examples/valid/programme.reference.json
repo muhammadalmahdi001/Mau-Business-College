@@ -8,8 +8,6 @@
   "data": {
     "code": "PROG-ICT",
     "title": "ICT Technician",
-    "cohort_codes": [
-      "COH-2026-A"
-    ]
+    "cohort_codes": ["COH-2026-A"]
   }
 }

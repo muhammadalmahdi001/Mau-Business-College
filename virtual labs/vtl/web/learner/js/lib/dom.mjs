@@ -1,17 +1,38 @@
 // Tiny DOM helpers. Everything is built with createElement/textContent, so user-supplied text can
 // never become markup. The only sanctioned way to insert markup is setSafeSvg() (see sanitize.mjs).
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const BOOL_PROPS = new Set(['disabled', 'checked', 'selected', 'readOnly', 'required', 'multiple', 'autofocus', 'open', 'hidden', 'draggable']);
-const PROP_ATTRS = new Set(['value', 'checked', 'selected', 'disabled', 'readOnly', 'indeterminate']);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const BOOL_PROPS = new Set([
+  "disabled",
+  "checked",
+  "selected",
+  "readOnly",
+  "required",
+  "multiple",
+  "autofocus",
+  "open",
+  "hidden",
+  "draggable",
+]);
+const PROP_ATTRS = new Set([
+  "value",
+  "checked",
+  "selected",
+  "disabled",
+  "readOnly",
+  "indeterminate",
+]);
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 function classNames(v) {
-  if (!v) return '';
-  if (typeof v === 'string') return v;
-  if (Array.isArray(v)) return v.map(classNames).filter(Boolean).join(' ');
-  return Object.entries(v).filter(([, on]) => on).map(([k]) => k).join(' ');
+  if (!v) return "";
+  if (typeof v === "string") return v;
+  if (Array.isArray(v)) return v.map(classNames).filter(Boolean).join(" ");
+  return Object.entries(v)
+    .filter(([, on]) => on)
+    .map(([k]) => k)
+    .join(" ");
 }
 
 function applyProps(el, props, isSvg) {
@@ -20,16 +41,19 @@ function applyProps(el, props, isSvg) {
       if (BOOL_PROPS.has(key) && key in el) el[key] = false;
       continue;
     }
-    if (key === 'class' || key === 'className') el.setAttribute('class', classNames(val));
-    else if (key === 'style') {
-      if (typeof val === 'string') el.setAttribute('style', val);
-      else for (const [k, v] of Object.entries(val)) k.startsWith('--') ? el.style.setProperty(k, v) : (el.style[k] = v);
-    } else if (key === 'dataset') Object.assign(el.dataset, val);
-    else if (key.startsWith('on') && typeof val === 'function') el.addEventListener(key.slice(2).toLowerCase(), val);
-    else if (key === 'ref' && typeof val === 'function') val(el);
+    if (key === "class" || key === "className") el.setAttribute("class", classNames(val));
+    else if (key === "style") {
+      if (typeof val === "string") el.setAttribute("style", val);
+      else
+        for (const [k, v] of Object.entries(val))
+          k.startsWith("--") ? el.style.setProperty(k, v) : (el.style[k] = v);
+    } else if (key === "dataset") Object.assign(el.dataset, val);
+    else if (key.startsWith("on") && typeof val === "function")
+      el.addEventListener(key.slice(2).toLowerCase(), val);
+    else if (key === "ref" && typeof val === "function") val(el);
     else if (!isSvg && PROP_ATTRS.has(key)) el[key] = val;
-    else if (BOOL_PROPS.has(key)) el.setAttribute(key, '');
-    else el.setAttribute(key, val === true ? '' : String(val));
+    else if (BOOL_PROPS.has(key)) el.setAttribute(key, "");
+    else el.setAttribute(key, val === true ? "" : String(val));
   }
 }
 
@@ -73,7 +97,7 @@ export function mount(root, ...nodes) {
   return root;
 }
 
-export const text = (s2) => document.createTextNode(String(s2 ?? ''));
+export const text = (s2) => document.createTextNode(String(s2 ?? ""));
 
 /** Event delegation: handler runs for events whose target is inside an element matching `sel`. */
 export function delegate(root, type, sel, handler) {
@@ -100,11 +124,11 @@ export function setBusy(btn, busy, label) {
   if (busy) {
     btn.dataset.label = btn.textContent;
     btn.disabled = true;
-    btn.setAttribute('aria-busy', 'true');
+    btn.setAttribute("aria-busy", "true");
     if (label) btn.textContent = label;
   } else {
     btn.disabled = false;
-    btn.removeAttribute('aria-busy');
+    btn.removeAttribute("aria-busy");
     if (btn.dataset.label !== undefined) {
       btn.textContent = btn.dataset.label;
       delete btn.dataset.label;

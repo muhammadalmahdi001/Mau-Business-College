@@ -1,8 +1,8 @@
 // Addressing helpers for NETLAB: IPv4 arithmetic, MAC addresses, Cisco-style interface names, VLAN lists, route summarisation.
 // The raw IPv4 primitives (ip2n, n2ip, maskOf, maskLen) are the VTL core ones so there is exactly one implementation of them.
-import crypto from 'node:crypto';
-import { ip2n, n2ip, maskOf, maskLen } from '../../core/util.mjs';
-import { HttpError } from '../_common/http.mjs';
+import crypto from "node:crypto";
+import { ip2n, n2ip, maskOf, maskLen } from "../../core/util.mjs";
+import { HttpError } from "../_common/http.mjs";
 
 export { ip2n, n2ip, maskOf, maskLen };
 
@@ -12,18 +12,18 @@ export const need = (cond, message, details) => {
   if (!cond) throw nerr(message, details);
 };
 
-export const BROADCAST_MAC = 'ff:ff:ff:ff:ff:ff';
+export const BROADCAST_MAC = "ff:ff:ff:ff:ff:ff";
 export const ZERO_IP = 0;
 
 // ---------------------------------------------------------------- IPv4
 
 export const isIp = (s) => {
-  if (typeof s !== 'string') return false;
-  const p = s.trim().split('.');
+  if (typeof s !== "string") return false;
+  const p = s.trim().split(".");
   return p.length === 4 && p.every((x) => /^\d{1,3}$/.test(x) && Number(x) <= 255);
 };
 
-export const parseIp = (s, what = 'address') => {
+export const parseIp = (s, what = "address") => {
   need(isIp(s), `Invalid IPv4 ${what}: ${JSON.stringify(s)}`);
   return ip2n(s);
 };
@@ -35,19 +35,21 @@ export const prefixMask = (len) => {
 
 export const networkOf = (ip, len) => (ip & prefixMask(len)) >>> 0;
 export const broadcastOf = (ip, len) => (networkOf(ip, len) | (~prefixMask(len) >>> 0)) >>> 0;
-export const inSubnet = (ip, net, len) => ((ip & prefixMask(len)) >>> 0) === ((net & prefixMask(len)) >>> 0);
-export const wildcardOf = (len) => (~prefixMask(len)) >>> 0;
+export const inSubnet = (ip, net, len) =>
+  (ip & prefixMask(len)) >>> 0 === (net & prefixMask(len)) >>> 0;
+export const wildcardOf = (len) => ~prefixMask(len) >>> 0;
 export const hostCount = (len) => (len >= 31 ? 2 ** (32 - len) : 2 ** (32 - len) - 2);
 export const firstHost = (net, len) => (len >= 31 ? net : net + 1) >>> 0;
-export const lastHost = (net, len) => (len >= 31 ? broadcastOf(net, len) : broadcastOf(net, len) - 1) >>> 0;
+export const lastHost = (net, len) =>
+  (len >= 31 ? broadcastOf(net, len) : broadcastOf(net, len) - 1) >>> 0;
 
 // "10.1.2.0/24" -> {net, len, mask, bcast}; also accepts "10.1.2.0 255.255.255.0" and "10.1.2.0 0.0.0.255" is NOT accepted here.
-export const parseCidrStr = (s, what = 'prefix') => {
+export const parseCidrStr = (s, what = "prefix") => {
   const text = String(s).trim();
   let ipPart;
   let len;
-  if (text.includes('/')) {
-    const [a, l] = text.split('/');
+  if (text.includes("/")) {
+    const [a, l] = text.split("/");
     need(/^\d{1,2}$/.test(l) && Number(l) <= 32, `Invalid ${what}: ${text}`);
     ipPart = a;
     len = Number(l);
@@ -69,24 +71,29 @@ export const cidrText = (net, len) => `${n2ip(net)}/${len}`;
 export const maskToLen = (m) => {
   need(isIp(m), `Invalid subnet mask: ${m}`);
   const v = ip2n(m);
-  const inv = (~v) >>> 0;
+  const inv = ~v >>> 0;
   need((inv & (inv + 1)) === 0, `Subnet mask ${m} is not contiguous`);
   return 32 - Math.log2(inv + 1);
 };
 export const lenToMask = (len) => n2ip(prefixMask(len));
 
 // Wildcard matching as used by ACLs and OSPF network statements: bits set to 1 in the wildcard are "don't care".
-export const wildMatch = (ip, base, wild) => (((ip ^ base) & ~wild) >>> 0) === 0;
+export const wildMatch = (ip, base, wild) => ((ip ^ base) & ~wild) >>> 0 === 0;
 
 export const classify = (ip) => {
   const a = ip >>> 24;
-  if (a === 0) return 'this-network';
-  if (a === 127) return 'loopback';
-  if (a >= 224 && a <= 239) return 'multicast';
-  if (a >= 240) return 'reserved';
-  if (a === 10 || (a === 172 && ((ip >>> 16) & 255) >= 16 && ((ip >>> 16) & 255) <= 31) || (a === 192 && ((ip >>> 16) & 255) === 168)) return 'private';
-  if (a === 169 && ((ip >>> 16) & 255) === 254) return 'link-local';
-  return 'public';
+  if (a === 0) return "this-network";
+  if (a === 127) return "loopback";
+  if (a >= 224 && a <= 239) return "multicast";
+  if (a >= 240) return "reserved";
+  if (
+    a === 10 ||
+    (a === 172 && ((ip >>> 16) & 255) >= 16 && ((ip >>> 16) & 255) <= 31) ||
+    (a === 192 && ((ip >>> 16) & 255) === 168)
+  )
+    return "private";
+  if (a === 169 && ((ip >>> 16) & 255) === 254) return "link-local";
+  return "public";
 };
 
 export const isUsableHost = (ip, net, len) => {
@@ -110,7 +117,10 @@ export const aggregate = (list) => {
     // drop covered
     const kept = [];
     for (const c of cur) {
-      if (kept.some((k) => k.len <= c.len && inSubnet(c.net, k.net, k.len))) { changed = true; continue; }
+      if (kept.some((k) => k.len <= c.len && inSubnet(c.net, k.net, k.len))) {
+        changed = true;
+        continue;
+      }
       kept.push(c);
     }
     cur = kept;
@@ -123,7 +133,9 @@ export const aggregate = (list) => {
       let merged = false;
       if (a.len > 0) {
         const sib = (a.net ^ (1 << (32 - a.len))) >>> 0;
-        const j = cur.findIndex((b, k) => k !== i && !used.has(k) && b.len === a.len && b.net === sib);
+        const j = cur.findIndex(
+          (b, k) => k !== i && !used.has(k) && b.len === a.len && b.net === sib,
+        );
         if (j >= 0) {
           used.add(j);
           out.push({ net: networkOf(a.net, a.len - 1), len: a.len - 1 });
@@ -140,7 +152,7 @@ export const aggregate = (list) => {
 
 // The single smallest prefix that contains every given prefix (may include extra address space).
 export const supernet = (list) => {
-  need(list.length > 0, 'Nothing to summarise');
+  need(list.length > 0, "Nothing to summarise");
   let lo = Infinity;
   let hi = -1;
   for (const c of list) {
@@ -164,37 +176,49 @@ export const isMulticastMac = (m) => (parseInt(m.slice(0, 2), 16) & 1) === 1;
 
 // Accepts aa:bb:cc:dd:ee:ff, aa-bb-cc-dd-ee-ff and aabb.ccdd.eeff; returns the canonical lower-case colon form.
 export const normMac = (s) => {
-  const hex = String(s).trim().toLowerCase().replace(/[^0-9a-f]/g, '');
-  need(hex.length === 12 && /^[0-9a-f]{12}$/.test(String(s).trim().toLowerCase().replace(/[.:-]/g, '')), `Invalid MAC address: ${s}`);
-  return hex.match(/../g).join(':');
+  const hex = String(s)
+    .trim()
+    .toLowerCase()
+    .replace(/[^0-9a-f]/g, "");
+  need(
+    hex.length === 12 &&
+      /^[0-9a-f]{12}$/.test(String(s).trim().toLowerCase().replace(/[.:-]/g, "")),
+    `Invalid MAC address: ${s}`,
+  );
+  return hex.match(/../g).join(":");
 };
 export const ciscoMac = (m) => {
-  const h = m.replace(/:/g, '');
+  const h = m.replace(/:/g, "");
   return `${h.slice(0, 4)}.${h.slice(4, 8)}.${h.slice(8, 12)}`;
 };
 
 // Deterministic, locally administered unicast MAC for (project, device, interface): stable across restarts and exports.
 export const macFor = (scope, device, ifName) => {
-  const h = crypto.createHash('sha1').update(`${scope}|${device}|${ifName}`).digest();
+  const h = crypto.createHash("sha1").update(`${scope}|${device}|${ifName}`).digest();
   const b = [0x02, h[0], h[1], h[2], h[3], h[4]]; // 0x02: locally administered, unicast
-  return b.map((x) => x.toString(16).padStart(2, '0')).join(':');
+  return b.map((x) => x.toString(16).padStart(2, "0")).join(":");
 };
 
-export const macToBytes = (m) => Buffer.from(m.replace(/:/g, ''), 'hex');
-export const bytesToMac = (b, off = 0) => Array.from(b.subarray(off, off + 6), (x) => x.toString(16).padStart(2, '0')).join(':');
+export const macToBytes = (m) => Buffer.from(m.replace(/:/g, ""), "hex");
+export const bytesToMac = (b, off = 0) =>
+  Array.from(b.subarray(off, off + 6), (x) => x.toString(16).padStart(2, "0")).join(":");
 
 // ---------------------------------------------------------------- interface names
 
 const IF_FAMILIES = [
-  { re: /^(gigabitethernet|gigabit|gigethernet|gi|gig|g)(?=[\d/])/i, full: 'GigabitEthernet', short: 'Gi' },
-  { re: /^(fastethernet|fast|fa|f)(?=[\d/])/i, full: 'FastEthernet', short: 'Fa' },
-  { re: /^(tengigabitethernet|tengig|te)(?=[\d/])/i, full: 'TenGigabitEthernet', short: 'Te' },
-  { re: /^(ethernet|eth|e)(?=[\d/])/i, full: 'Ethernet', short: 'Eth' },
-  { re: /^(serial|ser|se|s)(?=[\d/])/i, full: 'Serial', short: 'Se' },
-  { re: /^(loopback|loop|lo)(?=[\d/])/i, full: 'Loopback', short: 'Lo' },
-  { re: /^(vlan|vl)(?=[\d/])/i, full: 'Vlan', short: 'Vl' },
-  { re: /^(port-channel|portchannel|po)(?=[\d/])/i, full: 'Port-channel', short: 'Po' },
-  { re: /^(tunnel|tu)(?=[\d/])/i, full: 'Tunnel', short: 'Tu' },
+  {
+    re: /^(gigabitethernet|gigabit|gigethernet|gi|gig|g)(?=[\d/])/i,
+    full: "GigabitEthernet",
+    short: "Gi",
+  },
+  { re: /^(fastethernet|fast|fa|f)(?=[\d/])/i, full: "FastEthernet", short: "Fa" },
+  { re: /^(tengigabitethernet|tengig|te)(?=[\d/])/i, full: "TenGigabitEthernet", short: "Te" },
+  { re: /^(ethernet|eth|e)(?=[\d/])/i, full: "Ethernet", short: "Eth" },
+  { re: /^(serial|ser|se|s)(?=[\d/])/i, full: "Serial", short: "Se" },
+  { re: /^(loopback|loop|lo)(?=[\d/])/i, full: "Loopback", short: "Lo" },
+  { re: /^(vlan|vl)(?=[\d/])/i, full: "Vlan", short: "Vl" },
+  { re: /^(port-channel|portchannel|po)(?=[\d/])/i, full: "Port-channel", short: "Po" },
+  { re: /^(tunnel|tu)(?=[\d/])/i, full: "Tunnel", short: "Tu" },
 ];
 
 export const normIfName = (s) => {
@@ -211,7 +235,8 @@ export const normIfName = (s) => {
 };
 
 export const shortIf = (name) => {
-  for (const fam of IF_FAMILIES) if (name.startsWith(fam.full)) return fam.short + name.slice(fam.full.length);
+  for (const fam of IF_FAMILIES)
+    if (name.startsWith(fam.full)) return fam.short + name.slice(fam.full.length);
   return name;
 };
 
@@ -223,7 +248,14 @@ export const splitSubIf = (name) => {
 export const ifSortKey = (name) => {
   const m = /^([A-Za-z-]+)([\d/]*)(?:\.(\d+))?$/.exec(name);
   if (!m) return [name, [0]];
-  return [m[1], m[2].split('/').filter(Boolean).map(Number).concat(m[3] ? [Number(m[3])] : [])];
+  return [
+    m[1],
+    m[2]
+      .split("/")
+      .filter(Boolean)
+      .map(Number)
+      .concat(m[3] ? [Number(m[3])] : []),
+  ];
 };
 export const compareIf = (a, b) => {
   const [fa, na] = ifSortKey(a);
@@ -240,7 +272,7 @@ export const compareIf = (a, b) => {
 
 export const parseVlanList = (text) => {
   const out = new Set();
-  for (const part of String(text).split(',')) {
+  for (const part of String(text).split(",")) {
     const p = part.trim();
     if (!p) continue;
     const m = /^(\d{1,4})(?:-(\d{1,4}))?$/.exec(p);
@@ -256,23 +288,40 @@ export const parseVlanList = (text) => {
 export const formatVlanList = (list) => {
   const v = [...new Set(list)].sort((x, y) => x - y);
   const parts = [];
-  for (let i = 0; i < v.length;) {
+  for (let i = 0; i < v.length; ) {
     let j = i;
     while (j + 1 < v.length && v[j + 1] === v[j] + 1) j++;
     parts.push(j > i ? `${v[i]}-${v[j]}` : String(v[i]));
     i = j + 1;
   }
-  return parts.join(',');
+  return parts.join(",");
 };
 
 // ---------------------------------------------------------------- ports and protocols
 
 export const PORT_NAMES = {
-  ftp: 21, ssh: 22, telnet: 23, smtp: 25, domain: 53, dns: 53, bootps: 67, bootpc: 68, tftp: 69, www: 80, http: 80, pop3: 110,
-  ntp: 123, imap: 143, snmp: 161, bgp: 179, https: 443, syslog: 514, ldap: 389,
+  ftp: 21,
+  ssh: 22,
+  telnet: 23,
+  smtp: 25,
+  domain: 53,
+  dns: 53,
+  bootps: 67,
+  bootpc: 68,
+  tftp: 69,
+  www: 80,
+  http: 80,
+  pop3: 110,
+  ntp: 123,
+  imap: 143,
+  snmp: 161,
+  bgp: 179,
+  https: 443,
+  syslog: 514,
+  ldap: 389,
 };
 export const portNumber = (p) => {
-  if (typeof p === 'number') {
+  if (typeof p === "number") {
     need(Number.isInteger(p) && p >= 0 && p <= 65535, `Invalid port ${p}`);
     return p;
   }
@@ -281,11 +330,30 @@ export const portNumber = (p) => {
   need(PORT_NAMES[s] !== undefined, `Unknown port name "${p}"`);
   return PORT_NAMES[s];
 };
-const PORT_LABELS = { 21: 'ftp', 22: 'ssh', 23: 'telnet', 25: 'smtp', 53: 'domain', 67: 'bootps', 68: 'bootpc', 69: 'tftp', 80: 'www', 110: 'pop3', 123: 'ntp', 143: 'imap', 161: 'snmp', 179: 'bgp', 389: 'ldap', 443: 'https', 514: 'syslog' };
+const PORT_LABELS = {
+  21: "ftp",
+  22: "ssh",
+  23: "telnet",
+  25: "smtp",
+  53: "domain",
+  67: "bootps",
+  68: "bootpc",
+  69: "tftp",
+  80: "www",
+  110: "pop3",
+  123: "ntp",
+  143: "imap",
+  161: "snmp",
+  179: "bgp",
+  389: "ldap",
+  443: "https",
+  514: "syslog",
+};
 export const portName = (n) => PORT_LABELS[n] ?? String(n);
 
 export const PROTO_NUM = { icmp: 1, tcp: 6, udp: 17, ospf: 89, eigrp: 88, gre: 47, esp: 50 };
-export const protoName = (n) => Object.entries(PROTO_NUM).find(([, v]) => v === n)?.[0] ?? String(n);
+export const protoName = (n) =>
+  Object.entries(PROTO_NUM).find(([, v]) => v === n)?.[0] ?? String(n);
 
 // ---------------------------------------------------------------- misc
 
@@ -299,11 +367,13 @@ export const round = (x, d = 3) => {
 
 // Small deterministic generator (xorshift32); the same seed always produces the same loss/jitter pattern.
 export const makeRng = (seed = 1) => {
-  let s = (seed >>> 0) || 1;
+  let s = seed >>> 0 || 1;
   const next = () => {
-    s ^= s << 13; s >>>= 0;
+    s ^= s << 13;
+    s >>>= 0;
     s ^= s >>> 17;
-    s ^= s << 5; s >>>= 0;
+    s ^= s << 5;
+    s >>>= 0;
     return s / 4294967296;
   };
   next.state = () => s;

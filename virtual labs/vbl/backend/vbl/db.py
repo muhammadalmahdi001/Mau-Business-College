@@ -1,6 +1,7 @@
 """SQLite persistence (batch 1). The schema is plain SQL so it ports to PostgreSQL.
 Immutability of audit, evidence versions and assessment decisions is enforced by
 database triggers, not only by application code."""
+
 import atexit, contextlib, datetime, json, os, sqlite3, threading, time, uuid
 
 SCHEMA_VERSION = 1
@@ -360,7 +361,6 @@ CREATE TABLE IF NOT EXISTS integration_competency_mappings(id TEXT PRIMARY KEY, 
 """
 
 
-
 BATCH20_SCHEMA = """
 CREATE TABLE IF NOT EXISTS ent_records(id TEXT PRIMARY KEY, institution_id TEXT NOT NULL, company_id TEXT NOT NULL REFERENCES companies(id),
   kind TEXT NOT NULL, ref TEXT, data TEXT NOT NULL, status TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1,
@@ -407,8 +407,11 @@ CREATE TABLE IF NOT EXISTS wh_bin_stock(company_id TEXT NOT NULL REFERENCES comp
   product_id TEXT NOT NULL REFERENCES products(id), qty INTEGER NOT NULL CHECK(qty>=0), PRIMARY KEY(bin_id,product_id));
 """
 
+
 def now():
-    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="microseconds")
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(
+        timespec="microseconds"
+    )
 
 
 def new_id():
@@ -940,7 +943,11 @@ CREATE TRIGGER IF NOT EXISTS statement_signoffs_no_delete BEFORE DELETE ON state
 """
 
 
-NO_ID_TABLES = {"oidc_states", "external_identities", "lti_nonces"}            # keyed by their own columns
+NO_ID_TABLES = {
+    "oidc_states",
+    "external_identities",
+    "lti_nonces",
+}  # keyed by their own columns
 BATCH52_SCHEMA = """
 CREATE TABLE IF NOT EXISTS connector_settings(institution_id TEXT NOT NULL, kind TEXT NOT NULL, config TEXT NOT NULL, secrets TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1,
   updated_by TEXT, updated_at TEXT NOT NULL, PRIMARY KEY(institution_id, kind));
@@ -980,11 +987,21 @@ class Database:
     """SQLite. With VBL_DB_SEALED=1 (batch 52, SXSEC008) the working copy lives in memory and the only file on disk is `<path>.sealed`: the whole database,
     encrypted with the data key, rewritten atomically every VBL_DB_SEAL_INTERVAL seconds (default 15) when something changed, and on exit. The cost is
     honest: a crash can lose up to one interval of writes, and the database must fit in memory."""
+
     def __init__(self, path=":memory:", sealed=None):
         sealed = (os.environ.get("VBL_DB_SEALED") == "1") if sealed is None else sealed
         self.sealed_path = (path + ".sealed") if sealed and path != ":memory:" else None
-        self._saved_changes, self.last_sealed_at, self.last_sealed_bytes, self._stop = -1, None, 0, threading.Event()
-        self.conn = sqlite3.connect(":memory:" if self.sealed_path else path, check_same_thread=False, isolation_level=None)
+        self._saved_changes, self.last_sealed_at, self.last_sealed_bytes, self._stop = (
+            -1,
+            None,
+            0,
+            threading.Event(),
+        )
+        self.conn = sqlite3.connect(
+            ":memory:" if self.sealed_path else path,
+            check_same_thread=False,
+            isolation_level=None,
+        )
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys=ON")
         self.lock = threading.RLock()
@@ -1032,33 +1049,45 @@ class Database:
         self._migrate50()
 
         if not self.one("SELECT version FROM schema_meta"):
-            self.conn.execute("INSERT INTO schema_meta(version) VALUES (?)", (SCHEMA_VERSION,))
+            self.conn.execute(
+                "INSERT INTO schema_meta(version) VALUES (?)", (SCHEMA_VERSION,)
+            )
         if self.sealed_path:
             self.sealed_save(force=True)
-            threading.Thread(target=self._sealer, daemon=True, name="vbl-db-sealer").start()
+            threading.Thread(
+                target=self._sealer, daemon=True, name="vbl-db-sealer"
+            ).start()
             atexit.register(self._seal_at_exit)
 
     # ---- batch 52 (SXSEC008): the sealed database file -----------------------------------------------------------------
     def _open_sealed(self):
         from . import crypto
+
         if crypto.plaintext_mode():
-            raise RuntimeError("VBL_DB_SEALED=1 needs the 'cryptography' package and a data key; it would otherwise write the database in the clear")
+            raise RuntimeError(
+                "VBL_DB_SEALED=1 needs the 'cryptography' package and a data key; it would otherwise write the database in the clear"
+            )
         if not hasattr(self.conn, "deserialize"):
-            raise RuntimeError("VBL_DB_SEALED=1 needs Python 3.11 or newer (sqlite3 serialize/deserialize)")
-        crypto.seal_bytes(b"probe")                                                       # fails early when no key is configured
+            raise RuntimeError(
+                "VBL_DB_SEALED=1 needs Python 3.11 or newer (sqlite3 serialize/deserialize)"
+            )
+        crypto.seal_bytes(b"probe")  # fails early when no key is configured
         if os.path.exists(self.sealed_path):
             with open(self.sealed_path, "rb") as f:
                 raw = f.read()
             if not crypto.is_sealed_bytes(raw):
-                raise RuntimeError(self.sealed_path + " is not a sealed database; refusing to open it")
+                raise RuntimeError(
+                    self.sealed_path + " is not a sealed database; refusing to open it"
+                )
             self.conn.deserialize(crypto.unseal_bytes(raw))
 
     def sealed_save(self, force=False):
         if not self.sealed_path:
             return False
         from . import crypto
+
         with self.lock:
-            if self._depth:                                                               # never snapshot in the middle of a transaction
+            if self._depth:  # never snapshot in the middle of a transaction
                 return False
             ch = self.conn.total_changes
             if not force and ch == self._saved_changes:
@@ -1071,13 +1100,19 @@ class Database:
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp, self.sealed_path)
-            self._saved_changes, self.last_sealed_at, self.last_sealed_bytes = ch, now(), len(blob)
+            self._saved_changes, self.last_sealed_at, self.last_sealed_bytes = (
+                ch,
+                now(),
+                len(blob),
+            )
         return True
 
     def _seal_at_exit(self):
         try:
             self.sealed_save(force=True)
-        except OSError:                                                                   # the directory is gone (a test, a removed volume): nothing to protect
+        except (
+            OSError
+        ):  # the directory is gone (a test, a removed volume): nothing to protect
             pass
 
     def close(self):
@@ -1092,38 +1127,66 @@ class Database:
         while not self._stop.wait(interval):
             try:
                 self.sealed_save()
-            except Exception:                                                             # noqa: BLE001 - keep trying; status shows the last good save
+            except Exception:  # noqa: BLE001 - keep trying; status shows the last good save
                 pass
 
     def sealed_status(self):
-        return {"sealed": bool(self.sealed_path), "file": self.sealed_path, "last_sealed_at": self.last_sealed_at, "bytes": self.last_sealed_bytes,
-                "unsaved_changes": bool(self.sealed_path) and self.conn.total_changes != self._saved_changes,
-                "max_loss_seconds": float(os.environ.get("VBL_DB_SEAL_INTERVAL", "15")) if self.sealed_path else 0}
+        return {
+            "sealed": bool(self.sealed_path),
+            "file": self.sealed_path,
+            "last_sealed_at": self.last_sealed_at,
+            "bytes": self.last_sealed_bytes,
+            "unsaved_changes": bool(self.sealed_path)
+            and self.conn.total_changes != self._saved_changes,
+            "max_loss_seconds": float(os.environ.get("VBL_DB_SEAL_INTERVAL", "15"))
+            if self.sealed_path
+            else 0,
+        }
 
     def _migrate45(self):
         """Adds the columns that let a person flag an AI answer into the existing review queue (idempotent; no CHECK is touched)."""
-        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(ai_reviews)").fetchall()}
+        cols = {
+            r[1] for r in self.conn.execute("PRAGMA table_info(ai_reviews)").fetchall()
+        }
         if "source" not in cols:
-            self.conn.execute("ALTER TABLE ai_reviews ADD COLUMN source TEXT NOT NULL DEFAULT 'AUTO'")
+            self.conn.execute(
+                "ALTER TABLE ai_reviews ADD COLUMN source TEXT NOT NULL DEFAULT 'AUTO'"
+            )
         if "flagged_by" not in cols:
             self.conn.execute("ALTER TABLE ai_reviews ADD COLUMN flagged_by TEXT")
 
     def _migrate48(self):
         """Batch 48: a cash budget plans the movement in cash, which can be a fall. Older files carry CHECK(amount_minor>=0) on budget_lines; SQLite cannot drop
         a CHECK, so the table is rebuilt once (rows, ids and the lock triggers kept). The rule moves to two triggers: only a CASH budget may hold a negative line."""
-        row = self.conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='budget_lines'").fetchone()
+        row = self.conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name='budget_lines'"
+        ).fetchone()
         if not row or "amount_minor>=0" not in row[0].replace(" ", ""):
             return
-        trig = [r[0] for r in self.conn.execute("SELECT sql FROM sqlite_master WHERE type='trigger' AND tbl_name='budget_lines'").fetchall()]
-        names = [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='budget_lines'").fetchall()]
+        trig = [
+            r[0]
+            for r in self.conn.execute(
+                "SELECT sql FROM sqlite_master WHERE type='trigger' AND tbl_name='budget_lines'"
+            ).fetchall()
+        ]
+        names = [
+            r[0]
+            for r in self.conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='budget_lines'"
+            ).fetchall()
+        ]
         self.conn.execute("PRAGMA foreign_keys=OFF")
         try:
             for n in names:
                 self.conn.execute(f"DROP TRIGGER IF EXISTS {n}")
             self.conn.execute("ALTER TABLE budget_lines RENAME TO budget_lines_old48")
-            self.conn.execute("CREATE TABLE budget_lines(id TEXT PRIMARY KEY, budget_id TEXT NOT NULL REFERENCES budgets(id), account_id TEXT NOT NULL REFERENCES accounts(id),"
-                              " amount_minor INTEGER NOT NULL, UNIQUE(budget_id,account_id))")
-            self.conn.execute("INSERT INTO budget_lines(id,budget_id,account_id,amount_minor) SELECT id,budget_id,account_id,amount_minor FROM budget_lines_old48")
+            self.conn.execute(
+                "CREATE TABLE budget_lines(id TEXT PRIMARY KEY, budget_id TEXT NOT NULL REFERENCES budgets(id), account_id TEXT NOT NULL REFERENCES accounts(id),"
+                " amount_minor INTEGER NOT NULL, UNIQUE(budget_id,account_id))"
+            )
+            self.conn.execute(
+                "INSERT INTO budget_lines(id,budget_id,account_id,amount_minor) SELECT id,budget_id,account_id,amount_minor FROM budget_lines_old48"
+            )
             self.conn.execute("DROP TABLE budget_lines_old48")
             for sql in trig:
                 self.conn.execute(sql)
@@ -1134,22 +1197,40 @@ class Database:
     def _migrate49(self):
         """Batch 49 (IN011): an employee gets a number that is unique within the company, so a roster can be exported, edited and imported back as an update.
         Older files gain the column and every existing employee is numbered E0001... in creation order; new rows are numbered by a trigger."""
-        cols = [r[1] for r in self.conn.execute("PRAGMA table_info(employees)").fetchall()]
+        cols = [
+            r[1] for r in self.conn.execute("PRAGMA table_info(employees)").fetchall()
+        ]
         if "employee_no" not in cols:
             self.conn.execute("ALTER TABLE employees ADD COLUMN employee_no TEXT")
-        self.conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS emp_no_unique ON employees(company_id, employee_no)")
-        self.conn.execute("CREATE TRIGGER IF NOT EXISTS emp_no_auto AFTER INSERT ON employees WHEN NEW.employee_no IS NULL BEGIN UPDATE employees SET employee_no="
-                          "'E'||printf('%04d',(SELECT COALESCE(MAX(CAST(SUBSTR(employee_no,2) AS INTEGER)),0)+1 FROM employees WHERE company_id=NEW.company_id AND employee_no GLOB 'E[0-9]*')) "
-                          "WHERE id=NEW.id; END")
-        for r in self.conn.execute("SELECT id,company_id FROM employees WHERE employee_no IS NULL ORDER BY rowid").fetchall():
-            n = self.conn.execute("SELECT COALESCE(MAX(CAST(SUBSTR(employee_no,2) AS INTEGER)),0)+1 FROM employees WHERE company_id=? AND employee_no GLOB 'E[0-9]*'", (r[1],)).fetchone()[0]
-            self.conn.execute("UPDATE employees SET employee_no=? WHERE id=?", (f"E{n:04d}", r[0]))
+        self.conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS emp_no_unique ON employees(company_id, employee_no)"
+        )
+        self.conn.execute(
+            "CREATE TRIGGER IF NOT EXISTS emp_no_auto AFTER INSERT ON employees WHEN NEW.employee_no IS NULL BEGIN UPDATE employees SET employee_no="
+            "'E'||printf('%04d',(SELECT COALESCE(MAX(CAST(SUBSTR(employee_no,2) AS INTEGER)),0)+1 FROM employees WHERE company_id=NEW.company_id AND employee_no GLOB 'E[0-9]*')) "
+            "WHERE id=NEW.id; END"
+        )
+        for r in self.conn.execute(
+            "SELECT id,company_id FROM employees WHERE employee_no IS NULL ORDER BY rowid"
+        ).fetchall():
+            n = self.conn.execute(
+                "SELECT COALESCE(MAX(CAST(SUBSTR(employee_no,2) AS INTEGER)),0)+1 FROM employees WHERE company_id=? AND employee_no GLOB 'E[0-9]*'",
+                (r[1],),
+            ).fetchone()[0]
+            self.conn.execute(
+                "UPDATE employees SET employee_no=? WHERE id=?", (f"E{n:04d}", r[0])
+            )
 
     def _migrate50(self):
         """Batch 50 (SXSEC008): a backup can be stored encrypted; older files gain the flag (existing rows are plain copies)."""
-        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(backup_records)").fetchall()}
+        cols = {
+            r[1]
+            for r in self.conn.execute("PRAGMA table_info(backup_records)").fetchall()
+        }
         if "encrypted" not in cols:
-            self.conn.execute("ALTER TABLE backup_records ADD COLUMN encrypted INTEGER NOT NULL DEFAULT 0")
+            self.conn.execute(
+                "ALTER TABLE backup_records ADD COLUMN encrypted INTEGER NOT NULL DEFAULT 0"
+            )
 
     @contextlib.contextmanager
     def tx(self):
@@ -1187,5 +1268,8 @@ class Database:
         if table not in NO_ID_TABLES:
             vals.setdefault("id", new_id())
         cols = ",".join(vals)
-        self.run(f"INSERT INTO {table}({cols}) VALUES ({','.join('?' * len(vals))})", tuple(vals.values()))
+        self.run(
+            f"INSERT INTO {table}({cols}) VALUES ({','.join('?' * len(vals))})",
+            tuple(vals.values()),
+        )
         return vals.get("id")

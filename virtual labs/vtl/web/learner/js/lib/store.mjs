@@ -5,7 +5,7 @@ export function createStore(initial = {}) {
   return {
     get: () => state,
     set(patch) {
-      const next = typeof patch === 'function' ? patch(state) : patch;
+      const next = typeof patch === "function" ? patch(state) : patch;
       const merged = { ...state, ...next };
       const changed = Object.keys(next).filter((k) => !Object.is(state[k], merged[k]));
       if (!changed.length) return state;
@@ -23,10 +23,20 @@ export function createStore(initial = {}) {
       let last = sel(state);
       return this.subscribe((s2) => {
         const v = sel(s2);
-        if (!Object.is(v, last)) { last = v; cb(v); }
+        if (!Object.is(v, last)) {
+          last = v;
+          cb(v);
+        }
       });
     },
   };
 }
 
-export const app = createStore({ user: null, profile: null, unread: 0, dueReviews: 0, route: null, online: true });
+export const app = createStore({
+  user: null,
+  profile: null,
+  unread: 0,
+  dueReviews: 0,
+  route: null,
+  online: true,
+});

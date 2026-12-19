@@ -12,18 +12,21 @@ first, run rewrap, then drop the old one). Without VBL_DATA_KEY a key is derived
 'derived' and the deployment checklist (README) says to set a dedicated key: a key derived from the token secret means one leak exposes both.
 Generate a key:  python3 -c "from vbl.crypto import generate_key; print(generate_key())"
 """
+
 import base64
 import hashlib
 import os
+
 try:
     from cryptography.fernet import Fernet, InvalidToken, MultiFernet
+
     AVAILABLE = True
-except ImportError:                                                        # pragma: no cover - exercised by tests through the AVAILABLE flag
+except ImportError:  # pragma: no cover - exercised by tests through the AVAILABLE flag
     Fernet = InvalidToken = MultiFernet = None
     AVAILABLE = False
 
 PREFIX = "enc1:"
-ALLOW_PLAINTEXT = "VBL_ALLOW_PLAINTEXT_SECRETS"      # =1: store secrets unencrypted when `cryptography` is not installed (development, Termux). Never the default.
+ALLOW_PLAINTEXT = "VBL_ALLOW_PLAINTEXT_SECRETS"  # =1: store secrets unencrypted when `cryptography` is not installed (development, Termux). Never the default.
 
 
 class CryptoError(Exception):
@@ -37,24 +40,36 @@ def plaintext_mode():
 
 def generate_key():
     if not AVAILABLE:
-        raise CryptoError("the 'cryptography' package is not installed (pip install cryptography)")
+        raise CryptoError(
+            "the 'cryptography' package is not installed (pip install cryptography)"
+        )
     return Fernet.generate_key().decode()
 
 
 def _keys():
     if not AVAILABLE:
-        raise CryptoError(f"the 'cryptography' package is required to encrypt stored secrets (pip install cryptography); set {ALLOW_PLAINTEXT}=1 to store them unencrypted")
+        raise CryptoError(
+            f"the 'cryptography' package is required to encrypt stored secrets (pip install cryptography); set {ALLOW_PLAINTEXT}=1 to store them unencrypted"
+        )
     raw = os.environ.get("VBL_DATA_KEY", "").strip()
     if raw:
         keys = [k.strip() for k in raw.split(",") if k.strip()]
         try:
             return [Fernet(k.encode()) for k in keys], "configured"
-        except Exception as exc:                                       # noqa: BLE001
-            raise CryptoError("VBL_DATA_KEY is not a valid Fernet key (urlsafe base64, 32 bytes)") from exc
+        except Exception as exc:  # noqa: BLE001
+            raise CryptoError(
+                "VBL_DATA_KEY is not a valid Fernet key (urlsafe base64, 32 bytes)"
+            ) from exc
     secret = os.environ.get("VBL_SECRET")
     if not secret:
         raise CryptoError("neither VBL_DATA_KEY nor VBL_SECRET is set")
-    return [Fernet(base64.urlsafe_b64encode(hashlib.sha256(b"vbl-data-key/v1:" + secret.encode()).digest()))], "derived"
+    return [
+        Fernet(
+            base64.urlsafe_b64encode(
+                hashlib.sha256(b"vbl-data-key/v1:" + secret.encode()).digest()
+            )
+        )
+    ], "derived"
 
 
 def key_source():
@@ -72,7 +87,7 @@ def seal(plaintext):
     if not isinstance(plaintext, str):
         raise CryptoError("only strings are sealed")
     if is_sealed(plaintext) or plaintext_mode():
-        return plaintext                                              # never double-encrypt; plaintext mode is the operator's explicit choice
+        return plaintext  # never double-encrypt; plaintext mode is the operator's explicit choice
     fernets, _ = _keys()
     return PREFIX + fernets[0].encrypt(plaintext.encode()).decode()
 
@@ -83,16 +98,20 @@ def unseal(stored):
         return stored
     fernets, _ = _keys()
     try:
-        return MultiFernet(fernets).decrypt(stored[len(PREFIX):].encode()).decode()
+        return MultiFernet(fernets).decrypt(stored[len(PREFIX) :].encode()).decode()
     except InvalidToken as exc:
-        raise CryptoError("cannot decrypt a stored secret: wrong or missing VBL_DATA_KEY") from exc
+        raise CryptoError(
+            "cannot decrypt a stored secret: wrong or missing VBL_DATA_KEY"
+        ) from exc
 
 
 BPREFIX = b"VBLENC1:"
 
 
 def is_sealed_bytes(data):
-    return isinstance(data, (bytes, bytearray)) and bytes(data[:len(BPREFIX)]) == BPREFIX
+    return (
+        isinstance(data, (bytes, bytearray)) and bytes(data[: len(BPREFIX)]) == BPREFIX
+    )
 
 
 def seal_bytes(data):
@@ -111,13 +130,19 @@ def unseal_bytes(stored):
         return bytes(stored)
     fernets, _ = _keys()
     try:
-        return MultiFernet(fernets).decrypt(bytes(stored[len(BPREFIX):]))
+        return MultiFernet(fernets).decrypt(bytes(stored[len(BPREFIX) :]))
     except InvalidToken as exc:
-        raise CryptoError("cannot decrypt stored bytes: wrong or missing VBL_DATA_KEY") from exc
+        raise CryptoError(
+            "cannot decrypt stored bytes: wrong or missing VBL_DATA_KEY"
+        ) from exc
 
 
 # (table, key column, secret column)
-SECRET_COLUMNS = (("mfa_factors", "user_id", "secret"), ("integration_credentials", "id", "secret"), ("webhook_subscriptions", "id", "secret"))
+SECRET_COLUMNS = (
+    ("mfa_factors", "user_id", "secret"),
+    ("integration_credentials", "id", "secret"),
+    ("webhook_subscriptions", "id", "secret"),
+)
 
 
 def rewrap(db):
@@ -140,5 +165,8 @@ def inventory(db):
     out = {}
     for table, key, col in SECRET_COLUMNS:
         rows = db.all(f"SELECT {col} v FROM {table}")
-        out[table] = {"sealed": sum(1 for r in rows if is_sealed(r["v"])), "plaintext": sum(1 for r in rows if not is_sealed(r["v"]))}
+        out[table] = {
+            "sealed": sum(1 for r in rows if is_sealed(r["v"])),
+            "plaintext": sum(1 for r in rows if not is_sealed(r["v"])),
+        }
     return out

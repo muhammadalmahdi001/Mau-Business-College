@@ -1,1 +1,8 @@
-{ "title": "Empty project with Git", "summary": "A README, .gitignore and a first commit. Start any language from here.", "needs": [], "run": "git log --oneline", "tags": ["git"], "git": true }
+{
+  "title": "Empty project with Git",
+  "summary": "A README, .gitignore and a first commit. Start any language from here.",
+  "needs": [],
+  "run": "git log --oneline",
+  "tags": ["git"],
+  "git": true
+}

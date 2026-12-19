@@ -6,6 +6,7 @@ would withdraw many entries is held for an administrator.
     VBL_DB=vbl.db VBL_SECRET=... VBL_SIS_DROP_DIR=/srv/vbl/sis python3 tools/sis_worker.py --once
     python3 tools/sis_worker.py --interval 900
 """
+
 import argparse, json, os, sys, time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -20,7 +21,12 @@ def main():
     v = VBL(os.environ.get("VBL_DB", "vbl.db"))
     while True:
         for r in v.sis_schedule.run_due():
-            print("sis_worker:", json.dumps({k: r.get(k) for k in ("institution_id", "status", "detail")}))
+            print(
+                "sis_worker:",
+                json.dumps(
+                    {k: r.get(k) for k in ("institution_id", "status", "detail")}
+                ),
+            )
         if a.once:
             return
         time.sleep(max(60, a.interval))

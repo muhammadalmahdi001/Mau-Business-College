@@ -23,7 +23,7 @@ tests:
   artifacts: { paths: [tests/results], when: always }
 release:
   stage: release
-  rules: [{ if: '$CI_COMMIT_TAG =~ /^v/' }]
+  rules: [{ if: "$CI_COMMIT_TAG =~ /^v/" }]
   script:
     - node tools/release/build-release.mjs --out release
   artifacts: { paths: [release] }

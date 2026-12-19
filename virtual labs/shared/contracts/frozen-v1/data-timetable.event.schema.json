@@ -3,13 +3,7 @@
   "$id": "mau.data.timetable.event.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "timetable_id",
-    "title",
-    "starts_at",
-    "ends_at",
-    "status"
-  ],
+  "required": ["timetable_id", "title", "starts_at", "ends_at", "status"],
   "properties": {
     "timetable_id": {
       "type": "string",
@@ -47,17 +41,10 @@
       "maxLength": 200
     },
     "lab": {
-      "enum": [
-        "vbl",
-        "vtl"
-      ]
+      "enum": ["vbl", "vtl"]
     },
     "status": {
-      "enum": [
-        "scheduled",
-        "cancelled",
-        "moved"
-      ]
+      "enum": ["scheduled", "cancelled", "moved"]
     }
   }
 }

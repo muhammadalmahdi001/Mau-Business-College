@@ -1,18 +1,18 @@
 // NETLAB microservice configuration. Every value can be overridden by an environment variable (NET_*); defaults are safe for
 // local development and conservative enough for a shared server.
-import path from 'node:path';
+import path from "node:path";
 
-const num = (v, d) => (v === undefined || v === '' || Number.isNaN(Number(v)) ? d : Number(v));
+const num = (v, d) => (v === undefined || v === "" || Number.isNaN(Number(v)) ? d : Number(v));
 
 export function loadConfig(env = process.env, overrides = {}) {
-  const production = env.NODE_ENV === 'production';
+  const production = env.NODE_ENV === "production";
   const cfg = {
     production,
     port: num(env.NET_PORT, 4400),
-    host: env.NET_HOST || '127.0.0.1',
-    dataDir: path.resolve(env.NET_DATA || path.join(process.cwd(), 'netlab-data')),
-    secret: env.VTL_SECRET || 'dev-secret-change-me',
-    serviceKey: env.NET_SERVICE_KEY || '',
+    host: env.NET_HOST || "127.0.0.1",
+    dataDir: path.resolve(env.NET_DATA || path.join(process.cwd(), "netlab-data")),
+    secret: env.VTL_SECRET || "dev-secret-change-me",
+    serviceKey: env.NET_SERVICE_KEY || "",
 
     // Storage limits per learner.
     userQuotaMb: num(env.NET_USER_QUOTA_MB, 128),
@@ -38,6 +38,7 @@ export function loadConfig(env = process.env, overrides = {}) {
     wsMaxSubsPerSocket: num(env.NET_WS_MAX_SUBS, 20),
     ...overrides,
   };
-  if (production && (!env.VTL_SECRET || env.VTL_SECRET === 'dev-secret-change-me')) throw new Error('Refusing to run NETLAB in production without a strong VTL_SECRET');
+  if (production && (!env.VTL_SECRET || env.VTL_SECRET === "dev-secret-change-me"))
+    throw new Error("Refusing to run NETLAB in production without a strong VTL_SECRET");
   return cfg;
 }

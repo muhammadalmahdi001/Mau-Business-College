@@ -3,13 +3,7 @@
   "$id": "mau.data.evidence.reference.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "unified_id",
-    "source_evidence_id",
-    "version",
-    "sha256",
-    "submitted_at"
-  ],
+  "required": ["unified_id", "source_evidence_id", "version", "sha256", "submitted_at"],
   "properties": {
     "unified_id": {
       "type": "string",
@@ -48,12 +42,7 @@
       "pattern": "^[A-Za-z0-9_.:-]+$"
     },
     "decision": {
-      "enum": [
-        "pending",
-        "accepted",
-        "rejected",
-        "resubmit"
-      ]
+      "enum": ["pending", "accepted", "rejected", "resubmit"]
     },
     "assessor_unified_id": {
       "type": "string",

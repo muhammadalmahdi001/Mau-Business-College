@@ -1,9 +1,9 @@
 // Integration store: the ONLY database the integration layer owns. VBL's SQLite file and VTL's JSON store are never
 // touched from here; this holds the identity map, event log, deliveries, exchange records and the audit chain.
 // Uses node:sqlite (built in to Node >= 22.5), so no third-party dependency is added.
-import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { DatabaseSync } from "node:sqlite";
+import { mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 
 const SCHEMA = `
 PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL; PRAGMA wal_autocheckpoint=1000;
@@ -69,23 +69,56 @@ CREATE TABLE IF NOT EXISTS oidc_pending(state_hash TEXT PRIMARY KEY, nonce TEXT 
 `;
 
 export class Store {
-  constructor(path = ':memory:') {
-    if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
-    this.db = new DatabaseSync(path); this.db.exec(SCHEMA);
+  constructor(path = ":memory:") {
+    if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
+    this.db = new DatabaseSync(path);
+    this.db.exec(SCHEMA);
   }
-  run(sql, ...p) { return this.db.prepare(sql).run(...p); }
-  get(sql, ...p) { return this.db.prepare(sql).get(...p); }
-  all(sql, ...p) { return this.db.prepare(sql).all(...p); }
+  run(sql, ...p) {
+    return this.db.prepare(sql).run(...p);
+  }
+  get(sql, ...p) {
+    return this.db.prepare(sql).get(...p);
+  }
+  all(sql, ...p) {
+    return this.db.prepare(sql).all(...p);
+  }
   tx(fn) {
     // re-entrant: the outermost call is a real transaction, nested calls are savepoints (audit.record inside identity creation, etc.)
-    const depth = this.depth || 0, sp = `sp${depth}`; this.depth = depth + 1;
-    this.db.exec(depth === 0 ? 'BEGIN IMMEDIATE' : `SAVEPOINT ${sp}`);
-    try { const r = fn(); this.db.exec(depth === 0 ? 'COMMIT' : `RELEASE ${sp}`); return r; }
-    catch (e) { try { this.db.exec(depth === 0 ? 'ROLLBACK' : `ROLLBACK TO ${sp}; RELEASE ${sp}`); } catch { /* already rolled back */ } throw e; }
-    finally { this.depth = depth; }
+    const depth = this.depth || 0,
+      sp = `sp${depth}`;
+    this.depth = depth + 1;
+    this.db.exec(depth === 0 ? "BEGIN IMMEDIATE" : `SAVEPOINT ${sp}`);
+    try {
+      const r = fn();
+      this.db.exec(depth === 0 ? "COMMIT" : `RELEASE ${sp}`);
+      return r;
+    } catch (e) {
+      try {
+        this.db.exec(depth === 0 ? "ROLLBACK" : `ROLLBACK TO ${sp}; RELEASE ${sp}`);
+      } catch {
+        /* already rolled back */
+      }
+      throw e;
+    } finally {
+      this.depth = depth;
+    }
   }
   // INT-169: EXPLAIN QUERY PLAN rows as plain text, used by the plan guard test and by the capacity report
-  plan(sql, ...p) { return this.db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all(...p).map((r) => r.detail); }
-  checkpoint() { return this.db.prepare('PRAGMA wal_checkpoint(TRUNCATE)').get(); }
-  close() { try { this.db.close(); } catch { /* closed */ } }
+  plan(sql, ...p) {
+    return this.db
+      .prepare(`EXPLAIN QUERY PLAN ${sql}`)
+      .all(...p)
+      .map((r) => r.detail);
+  }
+  checkpoint() {
+    return this.db.prepare("PRAGMA wal_checkpoint(TRUNCATE)").get();
+  }
+  close() {
+    try {
+      this.db.close();
+    } catch {
+      /* closed */
+    }
+  }
 }

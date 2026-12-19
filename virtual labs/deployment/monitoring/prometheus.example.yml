@@ -7,6 +7,6 @@ scrape_configs:
       type: Bearer
       credentials_file: /etc/prometheus/mau-metrics.token
     static_configs:
-      - targets: ['vbl.mau.ac.ke']
+      - targets: ["vbl.mau.ac.ke"]
 rule_files:
   - /etc/prometheus/mau-alerts.yml

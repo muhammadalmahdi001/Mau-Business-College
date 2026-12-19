@@ -1,20 +1,23 @@
 // Seeded pseudo-random number generator (xoshiro128**) with the distributions the lab needs.
 // Every stochastic algorithm in AILAB takes an Rng so that a run is reproducible from its seed.
-import crypto from 'node:crypto';
+import crypto from "node:crypto";
 
 const rotl = (x, k) => (x << k) | (x >>> (32 - k));
 
 function seedWords(seed) {
-  const key = typeof seed === 'number' && Number.isFinite(seed) ? `n:${seed}` : String(seed);
-  const h = crypto.createHash('sha256').update(key).digest();
+  const key = typeof seed === "number" && Number.isFinite(seed) ? `n:${seed}` : String(seed);
+  const h = crypto.createHash("sha256").update(key).digest();
   return [h.readInt32LE(0), h.readInt32LE(4), h.readInt32LE(8), h.readInt32LE(12)];
 }
 
 export class Rng {
-  constructor(seed = 'ailab') {
+  constructor(seed = "ailab") {
     this.seed = seed;
     const [a, b, c, d] = seedWords(seed);
-    this.s0 = a; this.s1 = b; this.s2 = c; this.s3 = d;
+    this.s0 = a;
+    this.s1 = b;
+    this.s2 = c;
+    this.s3 = d;
     if (!(a | b | c | d)) this.s0 = 1;
     this.spare = null;
     for (let i = 0; i < 12; i++) this.next32();
@@ -39,18 +42,29 @@ export class Rng {
     return (hi * 67108864 + lo) / 9007199254740992;
   }
 
-  uniform(lo = 0, hi = 1) { return lo + (hi - lo) * this.random(); }
+  uniform(lo = 0, hi = 1) {
+    return lo + (hi - lo) * this.random();
+  }
 
   // Integer in [lo, hi] inclusive.
   int(lo, hi) {
-    if (hi === undefined) { hi = lo - 1; lo = 0; }
+    if (hi === undefined) {
+      hi = lo - 1;
+      lo = 0;
+    }
     return lo + Math.floor(this.random() * (hi - lo + 1));
   }
 
-  bernoulli(p) { return this.random() < p; }
+  bernoulli(p) {
+    return this.random() < p;
+  }
 
   norm(mean = 0, sd = 1) {
-    if (this.spare !== null) { const s = this.spare; this.spare = null; return mean + sd * s; }
+    if (this.spare !== null) {
+      const s = this.spare;
+      this.spare = null;
+      return mean + sd * s;
+    }
     let u = 0;
     while (u === 0) u = this.random();
     const v = this.random();
@@ -76,7 +90,10 @@ export class Rng {
     for (;;) {
       let x;
       let v;
-      do { x = this.norm(); v = 1 + c * x; } while (v <= 0);
+      do {
+        x = this.norm();
+        v = 1 + c * x;
+      } while (v <= 0);
       v = v * v * v;
       const u = this.random();
       if (u < 1 - 0.0331 * x * x * x * x) return d * v * theta;
@@ -102,7 +119,10 @@ export class Rng {
     const L = Math.exp(-lambda);
     let k = 0;
     let p = 1;
-    do { k++; p *= this.random(); } while (p > L);
+    do {
+      k++;
+      p *= this.random();
+    } while (p > L);
     return k - 1;
   }
 
@@ -119,13 +139,17 @@ export class Rng {
     return weights.length - 1;
   }
 
-  choice(arr) { return arr[this.int(0, arr.length - 1)]; }
+  choice(arr) {
+    return arr[this.int(0, arr.length - 1)];
+  }
 
   // In-place Fisher-Yates shuffle (works for arrays and typed arrays).
   shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = this.int(0, i);
-      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      const t = arr[i];
+      arr[i] = arr[j];
+      arr[j] = t;
     }
     return arr;
   }
@@ -155,11 +179,18 @@ export class Rng {
     return idx;
   }
 
-  fork(label) { return new Rng(`${this.seed}/${label}/${this.next32()}`); }
+  fork(label) {
+    return new Rng(`${this.seed}/${label}/${this.next32()}`);
+  }
 
-  state() { return [this.s0, this.s1, this.s2, this.s3, this.spare]; }
+  state() {
+    return [this.s0, this.s1, this.s2, this.s3, this.spare];
+  }
 
-  setState(s) { [this.s0, this.s1, this.s2, this.s3, this.spare] = s; return this; }
+  setState(s) {
+    [this.s0, this.s1, this.s2, this.s3, this.spare] = s;
+    return this;
+  }
 }
 
-export const makeRng = (seed) => (seed instanceof Rng ? seed : new Rng(seed ?? 'ailab'));
+export const makeRng = (seed) => (seed instanceof Rng ? seed : new Rng(seed ?? "ailab"));

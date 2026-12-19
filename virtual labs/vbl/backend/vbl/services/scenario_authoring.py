@@ -5,6 +5,7 @@
 `preview` shows what a given seed produces - the drawn variables and the events of the first stage - using exactly the same random streams as a real
 run, so a preview is what the student with that seed will see (tests compare the two).
 """
+
 import random
 
 MAX_PATHS = 2000
@@ -15,12 +16,18 @@ def draw(variables, seed):
     rng, out = random.Random(seed), {}
     for n in sorted(variables or {}):
         sp = variables[n]
-        out[n] = rng.choice(sp["choices"]) if sp.get("choices") else rng.randint(sp["min"], sp["max"])
+        out[n] = (
+            rng.choice(sp["choices"])
+            if sp.get("choices")
+            else rng.randint(sp["min"], sp["max"])
+        )
     return out
 
 
 def _targets(stage):
-    return [c["goto"] for c in stage.get("choices", []) if c.get("goto")] + [n["goto"] for n in stage.get("next", []) if n.get("goto")]
+    return [c["goto"] for c in stage.get("choices", []) if c.get("goto")] + [
+        n["goto"] for n in stage.get("next", []) if n.get("goto")
+    ]
 
 
 def analyse(definition, problems=()):
@@ -30,7 +37,17 @@ def analyse(definition, problems=()):
     warnings = list(definition.get("_warnings", []))
     by = {s.get("id"): s for s in stages if isinstance(s, dict)}
     if problems or not stages:
-        return {"problems": list(problems), "warnings": warnings, "stages": len(stages), "paths": 0, "score_min": None, "score_max": None, "shortest": None, "longest": None, "has_loop": False}
+        return {
+            "problems": list(problems),
+            "warnings": warnings,
+            "stages": len(stages),
+            "paths": 0,
+            "score_min": None,
+            "score_max": None,
+            "shortest": None,
+            "longest": None,
+            "has_loop": False,
+        }
     var_names = set((definition.get("variables") or {}).keys())
     used = set()
     for s in stages:
@@ -44,13 +61,21 @@ def analyse(definition, problems=()):
             for fx in c.get("effects", []):
                 used.add(fx["var"])
     for v in sorted(used - var_names):
-        warnings.append(f"variable {v!r} is used but not defined, so conditions on it can never be true")
+        warnings.append(
+            f"variable {v!r} is used but not defined, so conditions on it can never be true"
+        )
     for v in sorted(var_names - used):
         warnings.append(f"variable {v!r} is defined but never used")
     for s in stages:
         ch = s.get("choices", [])
-        if len(ch) > 1 and len({c.get("score", 0) for c in ch}) == 1 and len({c.get("goto") for c in ch}) == 1:
-            warnings.append(f"{s['id']}: all choices score and lead the same way, so the decision does not matter")
+        if (
+            len(ch) > 1
+            and len({c.get("score", 0) for c in ch}) == 1
+            and len({c.get("goto") for c in ch}) == 1
+        ):
+            warnings.append(
+                f"{s['id']}: all choices score and lead the same way, so the decision does not matter"
+            )
         if ch and any("score" not in c for c in ch):
             warnings.append(f"{s['id']}: some choices have no score (counted as 0)")
         if not s.get("end") and not s.get("time_limit_minutes"):
@@ -67,21 +92,37 @@ def analyse(definition, problems=()):
                 truncated = True
                 break
             continue
-        outs = [(c["goto"], c.get("score", 0)) for c in s.get("choices", []) if c.get("goto")] + [(n["goto"], 0) for n in s.get("next", []) if n.get("goto")]
+        outs = [
+            (c["goto"], c.get("score", 0))
+            for c in s.get("choices", [])
+            if c.get("goto")
+        ] + [(n["goto"], 0) for n in s.get("next", []) if n.get("goto")]
         for g, sc in outs:
             if g in seen:
                 loop = True
                 continue
             stack.append((g, score + sc, length + 1, seen + (g,)))
     if loop:
-        warnings.append("the scenario contains a loop; a student could revisit a stage (the analysis counts loop-free paths only)")
+        warnings.append(
+            "the scenario contains a loop; a student could revisit a stage (the analysis counts loop-free paths only)"
+        )
     if truncated:
-        warnings.append(f"more than {MAX_PATHS} paths; score range is for the first {MAX_PATHS} found")
+        warnings.append(
+            f"more than {MAX_PATHS} paths; score range is for the first {MAX_PATHS} found"
+        )
     if not paths:
         warnings.append("no loop-free path reaches an end stage")
-    return {"problems": [], "warnings": warnings, "stages": len(stages), "paths": len(paths), "score_min": min((p[0] for p in paths), default=None),
-            "score_max": max((p[0] for p in paths), default=None), "shortest": min((p[1] for p in paths), default=None),
-            "longest": max((p[1] for p in paths), default=None), "has_loop": loop}
+    return {
+        "problems": [],
+        "warnings": warnings,
+        "stages": len(stages),
+        "paths": len(paths),
+        "score_min": min((p[0] for p in paths), default=None),
+        "score_max": max((p[0] for p in paths), default=None),
+        "shortest": min((p[1] for p in paths), default=None),
+        "longest": max((p[1] for p in paths), default=None),
+        "has_loop": loop,
+    }
 
 
 def preview(definition, seed):
@@ -99,7 +140,17 @@ def preview(definition, seed):
         if c:
             v = variables.get(c["var"])
             from .registers import OPS
-            ok = (v == c["value"]) if c["op"] == "EQ" else (isinstance(v, (int, float)) and OPS[c["op"]](v, c["value"]))
+
+            ok = (
+                (v == c["value"])
+                if c["op"] == "EQ"
+                else (isinstance(v, (int, float)) and OPS[c["op"]](v, c["value"]))
+            )
         if ok and (ev.get("probability") is None or roll < ev["probability"]):
             events.append(ev["text"])
-    return {"seed": seed, "variables": variables, "first_stage": first["id"], "events": events}
+    return {
+        "seed": seed,
+        "variables": variables,
+        "first_stage": first["id"],
+        "events": events,
+    }

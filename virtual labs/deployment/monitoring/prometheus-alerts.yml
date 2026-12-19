@@ -17,7 +17,7 @@ groups:
         annotations:
           summary: "{{ $labels.service }} has failed its health probe for 2 minutes."
       - alert: MauDeadLetters
-        expr: "mau_deliveries{state=\"dead\"} > 0"
+        expr: 'mau_deliveries{state="dead"} > 0'
         for: 5m
         labels:
           severity: warning
@@ -66,7 +66,7 @@ groups:
         annotations:
           summary: "The VBL decision publisher has failed 5 times in a row."
       - alert: MauServerErrors
-        expr: "sum(rate(mau_http_requests_total{status=~\"5..\"}[5m])) > 0.1"
+        expr: 'sum(rate(mau_http_requests_total{status=~"5.."}[5m])) > 0.1'
         for: 10m
         labels:
           severity: warning

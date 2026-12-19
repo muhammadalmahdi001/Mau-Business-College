@@ -3,12 +3,7 @@
   "$id": "mau.event.subscription.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "name",
-    "url",
-    "secret",
-    "types"
-  ],
+  "required": ["name", "url", "secret", "types"],
   "properties": {
     "name": {
       "type": "string",

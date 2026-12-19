@@ -4,7 +4,14 @@
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" };
 export const esc = (v) => String(v ?? "").replace(/[&<>"'`]/g, (c) => ESC[c]);
 
-class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
+class Safe {
+  constructor(s) {
+    this.s = s;
+  }
+  toString() {
+    return this.s;
+  }
+}
 export const raw = (s) => new Safe(String(s ?? ""));
 export const isSafe = (v) => v instanceof Safe;
 

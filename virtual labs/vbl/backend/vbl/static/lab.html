@@ -1,98 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Virtual Business Lab</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #1a1a2e; }
-  h1 { font-size: 1.25rem; }
-  .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-  .err { color: #b00020; }
-  ul { padding-left: 1.1rem; }
-  small { color: #595959; }
-</style>
-</head>
-<body>
-<main>
-<h1>Virtual Business Lab</h1>
-<div id="status" role="status" aria-live="polite">Signing you in&hellip;</div>
-<div id="content"></div>
-<small>
-  This page receives the sign-in from MAU and opens the Lab web app. If your browser blocks
-  session storage it shows a short summary here instead, and you can open the app from /app.
-</small>
-</main>
-<script>
-// Everything that comes from the server is inserted with textContent, never as HTML: company names and ids are user-controlled.
-function card(title, items, emptyText) {
-  const div = document.createElement("div");
-  div.className = "card";
-  const h = document.createElement("h2");
-  h.textContent = title;
-  const ul = document.createElement("ul");
-  if (items.length) {
-    for (const text of items) { const li = document.createElement("li"); li.textContent = text; ul.appendChild(li); }
-  } else {
-    const li = document.createElement("li"); li.textContent = emptyText; ul.appendChild(li);
-  }
-  div.append(h, ul);
-  return div;
-}
-function showError(el, message) {
-  el.textContent = "";
-  const span = document.createElement("span");
-  span.className = "err";
-  span.textContent = message;
-  el.appendChild(span);
-}
-async function main() {
-  const params = new URLSearchParams(window.location.search);
-  const assertion = params.get("assertion");
-  const statusEl = document.getElementById("status");
-  const contentEl = document.getElementById("content");
-  if (!assertion) {
-    showError(statusEl, 'No SSO assertion in the URL. Open this page from the "Launch Virtual Business Lab" button in MAU.');
-    return;
-  }
-  try {
-    const ssoRes = await fetch("/integration/v1/sso", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ assertion }),
-    });
-    if (!ssoRes.ok) throw new Error((await ssoRes.json()).detail || ssoRes.statusText);
-    const { token } = await ssoRes.json();
-    statusEl.textContent = "Signed in.";
-    // Hand the session to the web app (same tab storage key as app/api.js). If the browser blocks storage, fall through to the summary below.
-    try { sessionStorage.setItem("vbl.token", token); statusEl.textContent = "Signed in. Opening the Lab\u2026"; window.location.replace("/app"); return; } catch (e) { /* storage blocked: show the summary */ }
-    // Show whichever of these the token's role can actually reach: companies for a student, pending assessments for an assessor.
-    // A 403 on one is expected and simply skipped. List routes return {items, total, limit, offset} (batch 27); /assessments/pending is a plain list.
-    const auth = { Authorization: `Bearer ${token}` };
-    const [companiesRes, pendingRes] = await Promise.all([
-      fetch("/api/v1/companies", { headers: auth }),
-      fetch("/api/v1/assessments/pending", { headers: auth }),
-    ]);
-    let shown = 0;
-    if (companiesRes.ok) {
-      const companies = (await companiesRes.json()).items || [];
-      contentEl.appendChild(card("Your companies", companies.map(c => c.name || c.id), "None yet.")); shown++;
-    }
-    if (pendingRes.ok) {
-      const pending = await pendingRes.json();
-      contentEl.appendChild(card("Assessments awaiting your decision", pending.map(p => p.id), "None right now.")); shown++;
-    }
-    if (!shown) {
-      const div = document.createElement("div");
-      div.className = "card";
-      div.textContent = "Signed in — no dashboard data available for this role yet.";
-      contentEl.appendChild(div);
-    }
-  } catch (err) {
-    showError(statusEl, "Could not open the Virtual Business Lab: " + String(err.message || err));
-  }
-}
-main();
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual Business Lab</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #1a1a2e;
+      }
+      h1 {
+        font-size: 1.25rem;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      .err {
+        color: #b00020;
+      }
+      ul {
+        padding-left: 1.1rem;
+      }
+      small {
+        color: #595959;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Virtual Business Lab</h1>
+      <div id="status" role="status" aria-live="polite">Signing you in&hellip;</div>
+      <div id="content"></div>
+      <small>
+        This page receives the sign-in from MAU and opens the Lab web app. If your browser blocks
+        session storage it shows a short summary here instead, and you can open the app from /app.
+      </small>
+    </main>
+    <script>
+      // Everything that comes from the server is inserted with textContent, never as HTML: company names and ids are user-controlled.
+      function card(title, items, emptyText) {
+        const div = document.createElement("div");
+        div.className = "card";
+        const h = document.createElement("h2");
+        h.textContent = title;
+        const ul = document.createElement("ul");
+        if (items.length) {
+          for (const text of items) {
+            const li = document.createElement("li");
+            li.textContent = text;
+            ul.appendChild(li);
+          }
+        } else {
+          const li = document.createElement("li");
+          li.textContent = emptyText;
+          ul.appendChild(li);
+        }
+        div.append(h, ul);
+        return div;
+      }
+      function showError(el, message) {
+        el.textContent = "";
+        const span = document.createElement("span");
+        span.className = "err";
+        span.textContent = message;
+        el.appendChild(span);
+      }
+      async function main() {
+        const params = new URLSearchParams(window.location.search);
+        const assertion = params.get("assertion");
+        const statusEl = document.getElementById("status");
+        const contentEl = document.getElementById("content");
+        if (!assertion) {
+          showError(
+            statusEl,
+            'No SSO assertion in the URL. Open this page from the "Launch Virtual Business Lab" button in MAU.',
+          );
+          return;
+        }
+        try {
+          const ssoRes = await fetch("/integration/v1/sso", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ assertion }),
+          });
+          if (!ssoRes.ok) throw new Error((await ssoRes.json()).detail || ssoRes.statusText);
+          const { token } = await ssoRes.json();
+          statusEl.textContent = "Signed in.";
+          // Hand the session to the web app (same tab storage key as app/api.js). If the browser blocks storage, fall through to the summary below.
+          try {
+            sessionStorage.setItem("vbl.token", token);
+            statusEl.textContent = "Signed in. Opening the Lab\u2026";
+            window.location.replace("/app");
+            return;
+          } catch (e) {
+            /* storage blocked: show the summary */
+          }
+          // Show whichever of these the token's role can actually reach: companies for a student, pending assessments for an assessor.
+          // A 403 on one is expected and simply skipped. List routes return {items, total, limit, offset} (batch 27); /assessments/pending is a plain list.
+          const auth = { Authorization: `Bearer ${token}` };
+          const [companiesRes, pendingRes] = await Promise.all([
+            fetch("/api/v1/companies", { headers: auth }),
+            fetch("/api/v1/assessments/pending", { headers: auth }),
+          ]);
+          let shown = 0;
+          if (companiesRes.ok) {
+            const companies = (await companiesRes.json()).items || [];
+            contentEl.appendChild(
+              card(
+                "Your companies",
+                companies.map((c) => c.name || c.id),
+                "None yet.",
+              ),
+            );
+            shown++;
+          }
+          if (pendingRes.ok) {
+            const pending = await pendingRes.json();
+            contentEl.appendChild(
+              card(
+                "Assessments awaiting your decision",
+                pending.map((p) => p.id),
+                "None right now.",
+              ),
+            );
+            shown++;
+          }
+          if (!shown) {
+            const div = document.createElement("div");
+            div.className = "card";
+            div.textContent = "Signed in — no dashboard data available for this role yet.";
+            contentEl.appendChild(div);
+          }
+        } catch (err) {
+          showError(
+            statusEl,
+            "Could not open the Virtual Business Lab: " + String(err.message || err),
+          );
+        }
+      }
+      main();
+    </script>
+  </body>
 </html>

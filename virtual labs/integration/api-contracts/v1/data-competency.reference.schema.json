@@ -3,17 +3,11 @@
   "$id": "mau.data.competency.reference.v1",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "competency_ref",
-    "source_system",
-    "source_code"
-  ],
+  "required": ["competency_ref", "source_system", "source_code"],
   "properties": {
     "competency_ref": {
       "type": "object",
-      "required": [
-        "code"
-      ],
+      "required": ["code"],
       "additionalProperties": false,
       "properties": {
         "code": {
@@ -41,11 +35,7 @@
       }
     },
     "source_system": {
-      "enum": [
-        "vbl",
-        "vtl",
-        "portal"
-      ]
+      "enum": ["vbl", "vtl", "portal"]
     },
     "source_code": {
       "type": "string",

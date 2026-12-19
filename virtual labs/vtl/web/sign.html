@@ -1,18 +1,173 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign attachment logbook</title>
-<style>:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--line:#d0d0d0;--acc:#0b5fff}@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#eee;--mut:#aaa;--line:#333;--acc:#6ea0ff}}
-body{font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:46rem;margin:0 auto;padding:1rem}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
-input[type=text]{width:100%;padding:.5rem;font-size:1rem;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px}button{padding:.7rem 1.2rem;font-size:1rem;border:0;border-radius:6px;background:var(--acc);color:#fff}.err{color:#c0392b}.ok{color:#1a8a4a}.box{overflow-x:auto}label{display:block;margin:.8rem 0 .2rem}small{color:var(--mut)}</style><meta name="theme-color" content="#1B3A4B"><link rel="icon" type="image/png" href="mau-icon.png"><script src="mau.js"></script><link rel="stylesheet" href="mau.css"><link rel="stylesheet" href="mau-pages.css"></head><body><div class="mau-pagebrand"><a href="/platform/"><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo"><span><b>MAU Business College</b><small>Technology Lab</small></span></a></div>
-<h1>Confirm attachment logbook</h1><div id="msg">Loading…</div><div id="doc" hidden><p id="who"></p><div class="box"><table id="t"></table></div><p id="stmt"></p>
-<label for="otp">One-time code (sent to your phone)</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
-<label for="name">Type your full name exactly as shown above</label><input id="name" type="text" autocomplete="name">
-<label><input id="agree" type="checkbox"> I have read the entries and agree with the statement above.</label><p><button id="go">Sign logbook</button></p><p id="res" role="status"></p></div>
-<script>
-const token=decodeURIComponent(location.hash.slice(1)||new URLSearchParams(location.search).get('t')||''),api='api/v1/public/esign/'+encodeURIComponent(token),$=(i)=>document.getElementById(i);
-const esc=(s)=>String(s??'').replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch(api).then(async(r)=>{const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);$('msg').hidden=true;$('doc').hidden=false;
-$('who').innerHTML='Student: <b>'+esc(j.student)+'</b> · Period: <b>'+esc(j.period)+'</b> · Signer: <b>'+esc(j.employerName)+'</b>';
-const cols=[...new Set(j.entries.flatMap((e)=>Object.keys(e)))];$('t').innerHTML='<tr>'+cols.map((c)=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+j.entries.map((e)=>'<tr>'+cols.map((c)=>'<td>'+esc(e[c])+'</td>').join('')+'</tr>').join('');$('stmt').textContent=j.statement;
-}).catch((e)=>{$('msg').className='err';$('msg').textContent=e.message;});
-$('go').onclick=async()=>{$('res').textContent='';const r=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({otp:$('otp').value.trim(),typedName:$('name').value,agree:$('agree').checked})}),j=await r.json();
-if(r.ok){$('res').className='ok';$('res').textContent='Signed. Reference '+j.requestId+'. You can close this page.';$('go').disabled=true;}else{$('res').className='err';$('res').textContent=j.error||'Could not sign';}};
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign attachment logbook</title>
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #1a1a1a;
+        --mut: #555;
+        --line: #d0d0d0;
+        --acc: #0b5fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14161a;
+          --fg: #eee;
+          --mut: #aaa;
+          --line: #333;
+          --acc: #6ea0ff;
+        }
+      }
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 1rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      td,
+      th {
+        border: 1px solid var(--line);
+        padding: 0.3rem 0.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 0.5rem;
+        font-size: 1rem;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: inherit;
+        border-radius: 6px;
+      }
+      button {
+        padding: 0.7rem 1.2rem;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 6px;
+        background: var(--acc);
+        color: #fff;
+      }
+      .err {
+        color: #c0392b;
+      }
+      .ok {
+        color: #1a8a4a;
+      }
+      .box {
+        overflow-x: auto;
+      }
+      label {
+        display: block;
+        margin: 0.8rem 0 0.2rem;
+      }
+      small {
+        color: var(--mut);
+      }
+    </style>
+    <meta name="theme-color" content="#1B3A4B" />
+    <link rel="icon" type="image/png" href="mau-icon.png" />
+    <script src="mau.js"></script>
+    <link rel="stylesheet" href="mau.css" />
+    <link rel="stylesheet" href="mau-pages.css" />
+  </head>
+  <body>
+    <div class="mau-pagebrand">
+      <a href="/platform/"
+        ><img class="mau-logo" src="mau-logo.png" alt="MAU Business College logo" /><span
+          ><b>MAU Business College</b><small>Technology Lab</small></span
+        ></a
+      >
+    </div>
+    <h1>Confirm attachment logbook</h1>
+    <div id="msg">Loading…</div>
+    <div id="doc" hidden>
+      <p id="who"></p>
+      <div class="box"><table id="t"></table></div>
+      <p id="stmt"></p>
+      <label for="otp">One-time code (sent to your phone)</label
+      ><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" />
+      <label for="name">Type your full name exactly as shown above</label
+      ><input id="name" type="text" autocomplete="name" />
+      <label
+        ><input id="agree" type="checkbox" /> I have read the entries and agree with the statement
+        above.</label
+      >
+      <p><button id="go">Sign logbook</button></p>
+      <p id="res" role="status"></p>
+    </div>
+    <script>
+      const token = decodeURIComponent(
+          location.hash.slice(1) || new URLSearchParams(location.search).get("t") || "",
+        ),
+        api = "api/v1/public/esign/" + encodeURIComponent(token),
+        $ = (i) => document.getElementById(i);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      fetch(api)
+        .then(async (r) => {
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.error || r.status);
+          $("msg").hidden = true;
+          $("doc").hidden = false;
+          $("who").innerHTML =
+            "Student: <b>" +
+            esc(j.student) +
+            "</b> · Period: <b>" +
+            esc(j.period) +
+            "</b> · Signer: <b>" +
+            esc(j.employerName) +
+            "</b>";
+          const cols = [...new Set(j.entries.flatMap((e) => Object.keys(e)))];
+          $("t").innerHTML =
+            "<tr>" +
+            cols.map((c) => "<th>" + esc(c) + "</th>").join("") +
+            "</tr>" +
+            j.entries
+              .map((e) => "<tr>" + cols.map((c) => "<td>" + esc(e[c]) + "</td>").join("") + "</tr>")
+              .join("");
+          $("stmt").textContent = j.statement;
+        })
+        .catch((e) => {
+          $("msg").className = "err";
+          $("msg").textContent = e.message;
+        });
+      $("go").onclick = async () => {
+        $("res").textContent = "";
+        const r = await fetch(api, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              otp: $("otp").value.trim(),
+              typedName: $("name").value,
+              agree: $("agree").checked,
+            }),
+          }),
+          j = await r.json();
+        if (r.ok) {
+          $("res").className = "ok";
+          $("res").textContent = "Signed. Reference " + j.requestId + ". You can close this page.";
+          $("go").disabled = true;
+        } else {
+          $("res").className = "err";
+          $("res").textContent = j.error || "Could not sign";
+        }
+      };
+    </script>
+  </body>
+</html>

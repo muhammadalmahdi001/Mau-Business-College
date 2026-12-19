@@ -1,1 +1,7 @@
-{ "title": "Static website", "summary": "HTML, CSS and JavaScript page with a working to-do list. Run `vtl serve`, then press Preview.", "needs": [], "run": "vtl serve", "tags": ["web", "html"] }
+{
+  "title": "Static website",
+  "summary": "HTML, CSS and JavaScript page with a working to-do list. Run `vtl serve`, then press Preview.",
+  "needs": [],
+  "run": "vtl serve",
+  "tags": ["web", "html"]
+}

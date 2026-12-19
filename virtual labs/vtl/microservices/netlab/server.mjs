@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Standalone entry point: `node server.mjs`. Configuration comes from NET_* environment variables (see config.mjs).
-import { createNetlabApp } from './app.mjs';
+import { createNetlabApp } from "./app.mjs";
 
 const app = await createNetlabApp();
 const { cfg, server } = app;
@@ -10,7 +10,7 @@ server.listen(cfg.port, cfg.host, () => {
 });
 
 let stopping = false;
-for (const sig of ['SIGINT', 'SIGTERM']) {
+for (const sig of ["SIGINT", "SIGTERM"]) {
   process.on(sig, async () => {
     if (stopping) return;
     stopping = true;

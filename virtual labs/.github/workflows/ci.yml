@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
+        with: { python-version: "3.12" }
       - run: pip install cryptography reportlab
       - run: npx --yes playwright install --with-deps chromium
       - run: npm run test:regression
@@ -43,6 +43,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/release/build-release.mjs --out release
-        env: { MAU_RELEASE_KEY: '${{ secrets.MAU_RELEASE_KEY }}' }
+        env: { MAU_RELEASE_KEY: "${{ secrets.MAU_RELEASE_KEY }}" }
       - uses: actions/upload-artifact@v4
         with: { name: release, path: release }

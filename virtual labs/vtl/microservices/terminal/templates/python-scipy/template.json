@@ -1,1 +1,7 @@
-{ "title": "Statistics with SciPy", "summary": "Hypothesis tests, curve fitting and a chart on sample exam scores.", "needs": ["data-science"], "run": "python analysis.py", "tags": ["python", "statistics"] }
+{
+  "title": "Statistics with SciPy",
+  "summary": "Hypothesis tests, curve fitting and a chart on sample exam scores.",
+  "needs": ["data-science"],
+  "run": "python analysis.py",
+  "tags": ["python", "statistics"]
+}

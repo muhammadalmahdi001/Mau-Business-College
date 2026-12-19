@@ -56,18 +56,14 @@
       "what": "source authority matrix ignored",
       "file": "integration/data-exchange/exchange.mjs",
       "status": "killed",
-      "failing": [
-        "RULE: a source may only publish the event types it is the authority for"
-      ]
+      "failing": ["RULE: a source may only publish the event types it is the authority for"]
     },
     {
       "id": "M07",
       "what": "cross-institution exchange allowed",
       "file": "integration/data-exchange/exchange.mjs",
       "status": "killed",
-      "failing": [
-        "RULE: unknown identities and identities of another institution are refused"
-      ]
+      "failing": ["RULE: unknown identities and identities of another institution are refused"]
     },
     {
       "id": "M08",
@@ -121,9 +117,7 @@
       "what": "slow-request deadline disabled",
       "file": "integration/gateway/gateway.mjs",
       "status": "killed",
-      "failing": [
-        "tests/integration/batch2-protect.test.mjs"
-      ]
+      "failing": ["tests/integration/batch2-protect.test.mjs"]
     },
     {
       "id": "M14",
@@ -149,18 +143,14 @@
       "what": "step-up grant not bound to the administrator",
       "file": "integration/security/stepup.mjs",
       "status": "killed",
-      "failing": [
-        "INT-162: step-up grants are bound to one identity, expire, and cannot be forged"
-      ]
+      "failing": ["INT-162: step-up grants are bound to one identity, expire, and cannot be forged"]
     },
     {
       "id": "M17",
       "what": "step-up grant never expires",
       "file": "integration/security/stepup.mjs",
       "status": "killed",
-      "failing": [
-        "INT-162: step-up grants are bound to one identity, expire, and cannot be forged"
-      ]
+      "failing": ["INT-162: step-up grants are bound to one identity, expire, and cannot be forged"]
     },
     {
       "id": "M18",
@@ -277,9 +267,7 @@
       "what": "unknown identities accepted in events",
       "file": "integration/data-exchange/exchange.mjs",
       "status": "killed",
-      "failing": [
-        "RULE: unknown identities and identities of another institution are refused"
-      ]
+      "failing": ["RULE: unknown identities and identities of another institution are refused"]
     }
   ]
 }

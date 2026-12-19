@@ -4,35 +4,220 @@
 // drift from the metrics the gateway really exports (tests/integration/batch2-monitoring.test.mjs scrapes a live gateway and fails if any
 // metric named here does not exist). Thresholds are starting points; tune them to the institution's traffic.
 //   node tools/ops/alerts.mjs [--write]   (writes deployment/monitoring/*)
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const NONCE_CAP = 200000;
 export const RULES = [
-  { alert: 'MauGatewayAbsent', expr: 'absent(mau_service_up)', for: '3m', severity: 'critical', summary: 'The gateway is not being scraped (down, or the metrics token is wrong).', metrics: ['mau_service_up'] },
-  { alert: 'MauLabDown', expr: 'mau_service_up == 0', for: '2m', severity: 'critical', summary: '{{ $labels.service }} has failed its health probe for 2 minutes.', metrics: ['mau_service_up'] },
-  { alert: 'MauDeadLetters', expr: 'mau_deliveries{state="dead"} > 0', for: '5m', severity: 'warning', summary: 'Events could not be delivered after all retries (dead letters). Review them in the administration console.', metrics: ['mau_deliveries'] },
-  { alert: 'MauEventLagHigh', expr: 'mau_event_lag_seconds > 300', for: '10m', severity: 'warning', summary: 'The oldest pending event delivery is more than 5 minutes old.', metrics: ['mau_event_lag_seconds'] },
-  { alert: 'MauLoginFailureSpike', expr: 'increase(mau_login_denied[10m]) > 50', for: '0m', severity: 'warning', summary: 'More than 50 denied sign-ins in 10 minutes: possible credential stuffing.', metrics: ['mau_login_denied'] },
-  { alert: 'MauAuditChainBroken', expr: 'mau_audit_chain_ok == 0', for: '1m', severity: 'critical', summary: 'The audit hash chain does not verify: the audit log was altered or corrupted. Restore from backup and investigate.', metrics: ['mau_audit_chain_ok'] },
-  { alert: 'MauClockSkew', expr: 'abs(mau_clock_skew_seconds) > 150', for: '5m', severity: 'warning', summary: 'The gateway clock differs from {{ $labels.service }} by more than 150 s; signed events will start to be refused at 300 s. Check NTP.', metrics: ['mau_clock_skew_seconds'] },
-  { alert: 'MauPollerFailing', expr: 'mau_vtl_poller_consecutive_failures >= 5', for: '5m', severity: 'warning', summary: 'The VTL event poller has failed 5 times in a row.', metrics: ['mau_vtl_poller_consecutive_failures'] },
-  { alert: 'MauPublisherFailing', expr: 'mau_publisher_vbl_consecutive_failures >= 5', for: '5m', severity: 'warning', summary: 'The VBL decision publisher has failed 5 times in a row.', metrics: ['mau_publisher_vbl_consecutive_failures'] },
-  { alert: 'MauServerErrors', expr: 'sum(rate(mau_http_requests_total{status=~"5.."}[5m])) > 0.1', for: '10m', severity: 'warning', summary: 'The gateway is answering with 5xx errors.', metrics: ['mau_http_requests_total'] },
-  { alert: 'MauRateLimiting', expr: 'sum(rate(mau_rate_limited_total[5m])) > 5', for: '5m', severity: 'warning', summary: 'Requests are being rate limited at more than 5 per second: abuse, or limits set too low.', metrics: ['mau_rate_limited_total'] },
-  { alert: 'MauEventsRejected', expr: 'sum(increase(mau_event_rejected_total[10m])) > 20', for: '0m', severity: 'warning', summary: 'More than 20 signed events refused in 10 minutes (bad signature, replay or clock skew; see the reason label).', metrics: ['mau_event_rejected_total'] },
-  { alert: 'MauReplayStoreFilling', expr: `mau_replay_nonces > ${Math.round(NONCE_CAP * 0.8)}`, for: '10m', severity: 'warning', summary: 'The replay-protection store is over 80% of MAU_NONCE_MAX; at 100% new events are refused with 503.', metrics: ['mau_replay_nonces'] },
-  { alert: 'MauAbuseRefusals', expr: 'sum(increase(mau_abuse_refused_total[10m])) > 50', for: '0m', severity: 'info', summary: 'Oversized, too-slow or wrong-address requests are being refused (see the kind label).', metrics: ['mau_abuse_refused_total'] },
+  {
+    alert: "MauGatewayAbsent",
+    expr: "absent(mau_service_up)",
+    for: "3m",
+    severity: "critical",
+    summary: "The gateway is not being scraped (down, or the metrics token is wrong).",
+    metrics: ["mau_service_up"],
+  },
+  {
+    alert: "MauLabDown",
+    expr: "mau_service_up == 0",
+    for: "2m",
+    severity: "critical",
+    summary: "{{ $labels.service }} has failed its health probe for 2 minutes.",
+    metrics: ["mau_service_up"],
+  },
+  {
+    alert: "MauDeadLetters",
+    expr: 'mau_deliveries{state="dead"} > 0',
+    for: "5m",
+    severity: "warning",
+    summary:
+      "Events could not be delivered after all retries (dead letters). Review them in the administration console.",
+    metrics: ["mau_deliveries"],
+  },
+  {
+    alert: "MauEventLagHigh",
+    expr: "mau_event_lag_seconds > 300",
+    for: "10m",
+    severity: "warning",
+    summary: "The oldest pending event delivery is more than 5 minutes old.",
+    metrics: ["mau_event_lag_seconds"],
+  },
+  {
+    alert: "MauLoginFailureSpike",
+    expr: "increase(mau_login_denied[10m]) > 50",
+    for: "0m",
+    severity: "warning",
+    summary: "More than 50 denied sign-ins in 10 minutes: possible credential stuffing.",
+    metrics: ["mau_login_denied"],
+  },
+  {
+    alert: "MauAuditChainBroken",
+    expr: "mau_audit_chain_ok == 0",
+    for: "1m",
+    severity: "critical",
+    summary:
+      "The audit hash chain does not verify: the audit log was altered or corrupted. Restore from backup and investigate.",
+    metrics: ["mau_audit_chain_ok"],
+  },
+  {
+    alert: "MauClockSkew",
+    expr: "abs(mau_clock_skew_seconds) > 150",
+    for: "5m",
+    severity: "warning",
+    summary:
+      "The gateway clock differs from {{ $labels.service }} by more than 150 s; signed events will start to be refused at 300 s. Check NTP.",
+    metrics: ["mau_clock_skew_seconds"],
+  },
+  {
+    alert: "MauPollerFailing",
+    expr: "mau_vtl_poller_consecutive_failures >= 5",
+    for: "5m",
+    severity: "warning",
+    summary: "The VTL event poller has failed 5 times in a row.",
+    metrics: ["mau_vtl_poller_consecutive_failures"],
+  },
+  {
+    alert: "MauPublisherFailing",
+    expr: "mau_publisher_vbl_consecutive_failures >= 5",
+    for: "5m",
+    severity: "warning",
+    summary: "The VBL decision publisher has failed 5 times in a row.",
+    metrics: ["mau_publisher_vbl_consecutive_failures"],
+  },
+  {
+    alert: "MauServerErrors",
+    expr: 'sum(rate(mau_http_requests_total{status=~"5.."}[5m])) > 0.1',
+    for: "10m",
+    severity: "warning",
+    summary: "The gateway is answering with 5xx errors.",
+    metrics: ["mau_http_requests_total"],
+  },
+  {
+    alert: "MauRateLimiting",
+    expr: "sum(rate(mau_rate_limited_total[5m])) > 5",
+    for: "5m",
+    severity: "warning",
+    summary:
+      "Requests are being rate limited at more than 5 per second: abuse, or limits set too low.",
+    metrics: ["mau_rate_limited_total"],
+  },
+  {
+    alert: "MauEventsRejected",
+    expr: "sum(increase(mau_event_rejected_total[10m])) > 20",
+    for: "0m",
+    severity: "warning",
+    summary:
+      "More than 20 signed events refused in 10 minutes (bad signature, replay or clock skew; see the reason label).",
+    metrics: ["mau_event_rejected_total"],
+  },
+  {
+    alert: "MauReplayStoreFilling",
+    expr: `mau_replay_nonces > ${Math.round(NONCE_CAP * 0.8)}`,
+    for: "10m",
+    severity: "warning",
+    summary:
+      "The replay-protection store is over 80% of MAU_NONCE_MAX; at 100% new events are refused with 503.",
+    metrics: ["mau_replay_nonces"],
+  },
+  {
+    alert: "MauAbuseRefusals",
+    expr: "sum(increase(mau_abuse_refused_total[10m])) > 50",
+    for: "0m",
+    severity: "info",
+    summary:
+      "Oversized, too-slow or wrong-address requests are being refused (see the kind label).",
+    metrics: ["mau_abuse_refused_total"],
+  },
 ];
 const q = (s) => JSON.stringify(s);
-export function rulesYaml() { return ['# Generated by tools/ops/alerts.mjs: do not edit by hand.', 'groups:', '  - name: mau-platform', '    rules:', ...RULES.flatMap((r) => [`      - alert: ${r.alert}`, `        expr: ${q(r.expr)}`, `        for: ${r.for}`, '        labels:', `          severity: ${r.severity}`, '        annotations:', `          summary: ${q(r.summary)}`])].join('\n') + '\n'; }
-export function dashboard() {
-  const panel = (id, title, expr, x, y, unit = 'short', type = 'timeseries') => ({ id, title, type, datasource: { type: 'prometheus', uid: '${DS_PROMETHEUS}' }, gridPos: { h: 8, w: 12, x, y }, fieldConfig: { defaults: { unit }, overrides: [] }, targets: [{ expr, legendFormat: '{{service}}{{state}}{{reason}}{{limiter}}{{kind}}', refId: 'A' }] });
-  const P = [['Lab health (1 = up)', 'mau_service_up'], ['Delivery state', 'mau_deliveries'], ['Event lag (s)', 'mau_event_lag_seconds', 's'], ['Requests by status', 'sum by (status) (rate(mau_http_requests_total[5m]))', 'reqps'], ['Latency p95 (s)', 'histogram_quantile(0.95, sum by (le) (rate(mau_http_request_duration_seconds_bucket[5m])))', 's'], ['Denied sign-ins (10 min)', 'increase(mau_login_denied[10m])'], ['Events refused by reason', 'sum by (reason) (increase(mau_event_rejected_total[10m]))'], ['Rate limited by limiter', 'sum by (limiter) (rate(mau_rate_limited_total[5m]))'], ['Abuse refusals by kind', 'sum by (kind) (increase(mau_abuse_refused_total[10m]))'], ['Clock skew vs labs (s)', 'mau_clock_skew_seconds', 's'], ['Audit chain OK (1 = yes)', 'mau_audit_chain_ok'], ['Replay store entries', 'mau_replay_nonces'], ['Poller / publisher failures', 'mau_vtl_poller_consecutive_failures or mau_publisher_vbl_consecutive_failures'], ['Uptime (s)', 'mau_uptime_seconds', 's']];
-  return { title: 'MAU Virtual Practical Platform', uid: 'mau-platform', schemaVersion: 39, version: 1, refresh: '30s', time: { from: 'now-6h', to: 'now' }, templating: { list: [{ name: 'DS_PROMETHEUS', type: 'datasource', query: 'prometheus', label: 'Data source' }] }, panels: P.map(([t, e, u], i) => panel(i + 1, t, e, (i % 2) * 12, Math.floor(i / 2) * 8, u)), tags: ['mau'] };
+export function rulesYaml() {
+  return (
+    [
+      "# Generated by tools/ops/alerts.mjs: do not edit by hand.",
+      "groups:",
+      "  - name: mau-platform",
+      "    rules:",
+      ...RULES.flatMap((r) => [
+        `      - alert: ${r.alert}`,
+        `        expr: ${q(r.expr)}`,
+        `        for: ${r.for}`,
+        "        labels:",
+        `          severity: ${r.severity}`,
+        "        annotations:",
+        `          summary: ${q(r.summary)}`,
+      ]),
+    ].join("\n") + "\n"
+  );
 }
-export const scrapeExample = () => `# Example Prometheus scrape job. The metrics token is MAU_METRICS_TOKEN (the endpoint is disabled in production without one).\nscrape_configs:\n  - job_name: mau-gateway\n    metrics_path: /metrics\n    scheme: https\n    authorization:\n      type: Bearer\n      credentials_file: /etc/prometheus/mau-metrics.token\n    static_configs:\n      - targets: ['vbl.mau.ac.ke']\nrule_files:\n  - /etc/prometheus/mau-alerts.yml\n`;
-export const alertmanagerExample = () => `# Example Alertmanager routing: critical to the on-call phone, the rest to e-mail.\nroute:\n  receiver: ops-email\n  group_by: [alertname]\n  routes:\n    - matchers: ['severity="critical"']\n      receiver: ops-pager\nreceivers:\n  - name: ops-email\n    email_configs:\n      - to: ops@example.ac.ke\n  - name: ops-pager\n    webhook_configs:\n      - url: https://pager.example.ac.ke/hook\n`;
+export function dashboard() {
+  const panel = (id, title, expr, x, y, unit = "short", type = "timeseries") => ({
+    id,
+    title,
+    type,
+    datasource: { type: "prometheus", uid: "${DS_PROMETHEUS}" },
+    gridPos: { h: 8, w: 12, x, y },
+    fieldConfig: { defaults: { unit }, overrides: [] },
+    targets: [
+      { expr, legendFormat: "{{service}}{{state}}{{reason}}{{limiter}}{{kind}}", refId: "A" },
+    ],
+  });
+  const P = [
+    ["Lab health (1 = up)", "mau_service_up"],
+    ["Delivery state", "mau_deliveries"],
+    ["Event lag (s)", "mau_event_lag_seconds", "s"],
+    ["Requests by status", "sum by (status) (rate(mau_http_requests_total[5m]))", "reqps"],
+    [
+      "Latency p95 (s)",
+      "histogram_quantile(0.95, sum by (le) (rate(mau_http_request_duration_seconds_bucket[5m])))",
+      "s",
+    ],
+    ["Denied sign-ins (10 min)", "increase(mau_login_denied[10m])"],
+    ["Events refused by reason", "sum by (reason) (increase(mau_event_rejected_total[10m]))"],
+    ["Rate limited by limiter", "sum by (limiter) (rate(mau_rate_limited_total[5m]))"],
+    ["Abuse refusals by kind", "sum by (kind) (increase(mau_abuse_refused_total[10m]))"],
+    ["Clock skew vs labs (s)", "mau_clock_skew_seconds", "s"],
+    ["Audit chain OK (1 = yes)", "mau_audit_chain_ok"],
+    ["Replay store entries", "mau_replay_nonces"],
+    [
+      "Poller / publisher failures",
+      "mau_vtl_poller_consecutive_failures or mau_publisher_vbl_consecutive_failures",
+    ],
+    ["Uptime (s)", "mau_uptime_seconds", "s"],
+  ];
+  return {
+    title: "MAU Virtual Practical Platform",
+    uid: "mau-platform",
+    schemaVersion: 39,
+    version: 1,
+    refresh: "30s",
+    time: { from: "now-6h", to: "now" },
+    templating: {
+      list: [
+        { name: "DS_PROMETHEUS", type: "datasource", query: "prometheus", label: "Data source" },
+      ],
+    },
+    panels: P.map(([t, e, u], i) => panel(i + 1, t, e, (i % 2) * 12, Math.floor(i / 2) * 8, u)),
+    tags: ["mau"],
+  };
+}
+export const scrapeExample = () =>
+  `# Example Prometheus scrape job. The metrics token is MAU_METRICS_TOKEN (the endpoint is disabled in production without one).\nscrape_configs:\n  - job_name: mau-gateway\n    metrics_path: /metrics\n    scheme: https\n    authorization:\n      type: Bearer\n      credentials_file: /etc/prometheus/mau-metrics.token\n    static_configs:\n      - targets: ['vbl.mau.ac.ke']\nrule_files:\n  - /etc/prometheus/mau-alerts.yml\n`;
+export const alertmanagerExample = () =>
+  `# Example Alertmanager routing: critical to the on-call phone, the rest to e-mail.\nroute:\n  receiver: ops-email\n  group_by: [alertname]\n  routes:\n    - matchers: ['severity="critical"']\n      receiver: ops-pager\nreceivers:\n  - name: ops-email\n    email_configs:\n      - to: ops@example.ac.ke\n  - name: ops-pager\n    webhook_configs:\n      - url: https://pager.example.ac.ke/hook\n`;
 export const referencedMetrics = () => [...new Set(RULES.flatMap((r) => r.metrics))].sort();
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv.includes('--write')) { const d = join(ROOT, 'deployment/monitoring'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, 'prometheus-alerts.yml'), rulesYaml()); writeFileSync(join(d, 'grafana-dashboard.json'), JSON.stringify(dashboard(), null, 2)); writeFileSync(join(d, 'prometheus.example.yml'), scrapeExample()); writeFileSync(join(d, 'alertmanager.example.yml'), alertmanagerExample()); console.log(`wrote ${RULES.length} alert rules, a ${dashboard().panels.length}-panel dashboard and example configs to ${d}`); }
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url) &&
+  process.argv.includes("--write")
+) {
+  const d = join(ROOT, "deployment/monitoring");
+  mkdirSync(d, { recursive: true });
+  writeFileSync(join(d, "prometheus-alerts.yml"), rulesYaml());
+  writeFileSync(join(d, "grafana-dashboard.json"), JSON.stringify(dashboard(), null, 2));
+  writeFileSync(join(d, "prometheus.example.yml"), scrapeExample());
+  writeFileSync(join(d, "alertmanager.example.yml"), alertmanagerExample());
+  console.log(
+    `wrote ${RULES.length} alert rules, a ${dashboard().panels.length}-panel dashboard and example configs to ${d}`,
+  );
+}

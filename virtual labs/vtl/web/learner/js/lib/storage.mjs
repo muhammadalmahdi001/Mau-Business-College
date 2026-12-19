@@ -1,11 +1,11 @@
 // localStorage wrapper that never throws (private mode, quota, blocked storage) and namespaces keys.
-const NS = 'vtl.learner.';
+const NS = "vtl.learner.";
 const memory = new Map();
 
 function backend() {
   try {
     const k = `${NS}__probe`;
-    window.localStorage.setItem(k, '1');
+    window.localStorage.setItem(k, "1");
     window.localStorage.removeItem(k);
     return window.localStorage;
   } catch {
@@ -38,15 +38,23 @@ export function remove(key) {
   try {
     if (ls) ls.removeItem(NS + key);
     else memory.delete(NS + key);
-  } catch { /* nothing to do */ }
+  } catch {
+    /* nothing to do */
+  }
 }
 
-export function keys(prefix = '') {
+export function keys(prefix = "") {
   const out = [];
   try {
-    if (ls) for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith(NS + prefix)) out.push(k.slice(NS.length)); }
+    if (ls)
+      for (let i = 0; i < ls.length; i++) {
+        const k = ls.key(i);
+        if (k && k.startsWith(NS + prefix)) out.push(k.slice(NS.length));
+      }
     else for (const k of memory.keys()) if (k.startsWith(NS + prefix)) out.push(k.slice(NS.length));
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   return out;
 }
 
@@ -57,7 +65,10 @@ export const drafts = {
   clear: (id) => remove(`draft.${id}`),
   prune(maxAgeDays = 30) {
     const cutoff = Date.now() - maxAgeDays * 86400000;
-    for (const k of keys('draft.')) { const d = load(k); if (!d || d.at < cutoff) remove(k); }
+    for (const k of keys("draft.")) {
+      const d = load(k);
+      if (!d || d.at < cutoff) remove(k);
+    }
   },
 };
 
@@ -65,9 +76,12 @@ export const drafts = {
 export const recents = {
   list: (name) => load(`recent.${name}`, []),
   add(name, term, max = 8) {
-    const t = String(term || '').trim();
+    const t = String(term || "").trim();
     if (t.length < 2) return;
-    save(`recent.${name}`, [t, ...this.list(name).filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, max));
+    save(
+      `recent.${name}`,
+      [t, ...this.list(name).filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, max),
+    );
   },
   clear: (name) => remove(`recent.${name}`),
 };

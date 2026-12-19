@@ -2,7 +2,9 @@
 """Webhook delivery worker (API017). Turns new audit events into deliveries and sends what is due, in a loop.
     VBL_SECRET=... VBL_DATA_KEY=... VBL_DB=vbl.db python3 tools/webhook_worker.py [--interval 5] [--once]
 Safe to run more than one copy: a delivery is claimed before it is sent, so each event goes out once. Stop with Ctrl-C / SIGTERM (finishes the current pass)."""
+
 import argparse, os, signal, sys, time
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from vbl.container import VBL
 

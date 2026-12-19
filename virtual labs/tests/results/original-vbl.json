@@ -12,8 +12,6 @@
     "problems": 0
   },
   "seconds": 86,
-  "not_executed": [
-    "--browser Chromium/playwright screens (needs playwright + a browser)"
-  ],
+  "not_executed": ["--browser Chromium/playwright screens (needs playwright + a browser)"],
   "finished_at": "2026-12-17T20:16:15.020Z"
 }
