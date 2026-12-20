@@ -107,7 +107,10 @@ export class PgClient {
       const r = await new Promise(res => sock.once('data', res));
       if (r[0] !== 83) throw new Error('server_refused_tls');
       sock = await new Promise((res, rej) => {
-        const t = tls.connect({ socket: sock, servername: this.o.host }, () => res(t));
+        // LC_PG_CA_B64: base64 PEM of the CA the server's certificate chains to (verified, preferred).
+        // LC_PG_TLS_VERIFY=0: encrypt but do not verify the server certificate (what libpq's sslmode=require does).
+        const ca = process.env.LC_PG_CA_B64 ? Buffer.from(process.env.LC_PG_CA_B64, 'base64').toString('utf8') : undefined;
+        const t = tls.connect({ socket: sock, servername: this.o.host, ca, rejectUnauthorized: process.env.LC_PG_TLS_VERIFY !== '0' }, () => res(t));
         t.once('error', rej);
       });
     }
