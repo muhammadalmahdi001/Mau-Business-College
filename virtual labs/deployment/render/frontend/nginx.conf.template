@@ -1,0 +1,55 @@
+# MAU Virtual Labs: FRONTEND service.
+# Serves the unified MAU labs shell (platform home and sign-in, look and feel, injected navigation, help, admin console) from
+# this service, and reverse-proxies the two lab applications and every API to the labs BACKEND, so the browser sees ONE origin
+# (sessions, deep links and the portal's signed sign-in links all keep working). Same pattern as the main portal's web service.
+map $http_upgrade $mau_connection_upgrade { default upgrade; '' ''; }
+map $http_x_forwarded_proto $mau_proto { default $http_x_forwarded_proto; '' $scheme; }
+
+gzip on;
+gzip_comp_level 5;
+gzip_min_length 512;
+gzip_vary on;
+gzip_types text/plain text/css application/json application/javascript text/javascript image/svg+xml application/manifest+json;
+
+server {
+    listen 10000;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    absolute_redirect off;                     # behind Render's TLS edge a redirect must never fall back to http://
+    client_max_body_size 25m;
+
+    # --- the shell, served from here -------------------------------------------------------------------------------
+    location = / {
+        try_files /platform/index.html =404;
+        include /etc/nginx/snippets/mau-shell-headers.conf;
+    }
+    location = /platform { return 301 /platform/; }
+    location = /platform/ {
+        try_files /platform/index.html =404;
+        include /etc/nginx/snippets/mau-shell-headers.conf;
+    }
+    location = /platform/healthz.txt {         # Render health check for THIS service (does not wake the backend)
+        default_type text/plain;
+        add_header Cache-Control "no-store" always;
+        return 200 "ok\n";
+    }
+    location = /platform/go {                  # deep links are resolved by the gateway
+        include /etc/nginx/snippets/mau-proxy.conf;
+        proxy_pass ${LABS_API_SCHEME}://${LABS_API_UPSTREAM};
+    }
+    location /platform/ {
+        try_files $uri =404;
+        include /etc/nginx/snippets/mau-shell-headers.conf;
+    }
+
+    # --- everything else belongs to the labs backend ---------------------------------------------------------------
+    #   /app, /lab, /integration/v1/*, /api/v1/*   Virtual Business Lab
+    #   /vtl/*                                     Virtual Technology Lab (incl. WebSocket)
+    #   /api/v1/integration/*                      unified sign-in, identities, events, audit
+    #   /health/*, /metrics                        status
+    location / {
+        include /etc/nginx/snippets/mau-proxy.conf;
+        proxy_pass ${LABS_API_SCHEME}://${LABS_API_UPSTREAM};
+    }
+}
