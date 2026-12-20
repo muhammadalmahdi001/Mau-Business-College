@@ -1,0 +1,207 @@
+import { bool, date, json, list, num, op, on, panel, sel, text, when } from "../../kit/dsl";
+const G = "Automation";
+export const AUTOMATION = [
+  panel(
+    "POE-AUTO-002",
+    G,
+    "Preview a schedule",
+    "Shows the next run times for a cron expression in the institution time zone, honouring downtime windows and the misfire policy.",
+    [
+      text("cron", "Cron expression", {
+        required: true,
+        default: "*/30 8-17 * * 1-5",
+        help: "Five fields: minute hour day-of-month month day-of-week.",
+      }),
+      when("fromIso", "Start from", { required: true, default: "2026-10-22T06:00" }),
+      num("count", "How many runs", { default: 8, min: 1, max: 100 }),
+      sel("misfire", "If a run was missed", ["fire_once", "skip"]),
+    ],
+  ),
+  panel(
+    "POE-AUTO-003",
+    G,
+    "Auto-assign an assessor",
+    "Picks the assessor with capacity, matching programme, no conflict of interest and no leave, then creates the review with its due date. Shows who was rejected and why.",
+    [
+      text("portfolioId", "Portfolio", { required: true, default: "P1" }),
+      num("reviewBusinessDays", "Review due in business days", { default: 10, min: 1, max: 60 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-004",
+    G,
+    "Sweep overdue reviews",
+    "Escalates reviews through the ladder (reminder → supervisor → coordinator) based on how much of the service level has been used.",
+    [num("slaBusinessHours", "Service level (business hours)", { default: 80, min: 1 })],
+    { confirm: "This sends escalation notifications to staff. Continue?" },
+  ),
+  panel(
+    "POE-AUTO-005",
+    G,
+    "Send deadline reminders",
+    "Queues reminders before and after deadlines, once per person per offset, respecting quiet hours.",
+    [json("offsets", "Days before the deadline", [7, 3, 1])],
+    { confirm: "This queues reminder messages to learners and staff. Continue?" },
+  ),
+  panel(
+    "POE-AUTO-006",
+    G,
+    "Select decisions for verification sampling",
+    "Draws a reproducible stratified sample of final decisions for internal verification and assigns verifiers who did not assess them.",
+    [
+      num("ratePct", "Sample rate (%)", { default: 20, min: 1, max: 100 }),
+      text("periodKey", "Period key", {
+        help: "Same key, same sample. Leave blank for the current week.",
+      }),
+      num("newAssessorCount", "New assessors (boosted)", { min: 0 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-007",
+    G,
+    "Run portfolio lifecycle rules",
+    "Moves dormant portfolios, closes completed ones and reports each proposed transition with its reason.",
+    [
+      text("portfolioId", "Only this portfolio", { help: "Leave blank to examine all." }),
+      num("dormantAfterDays", "Dormant after (days)", { default: 60, min: 1 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-008",
+    G,
+    "Propose retention disposals",
+    "Finds records past retention and proposes disposal. It never deletes: it opens a request that needs two approvers and is blocked by legal holds.",
+    [
+      num("retentionYears", "Retention (years)", { required: true, default: 7, min: 1 }),
+      date("asOf", "As of"),
+    ],
+    { confirm: "This creates disposal proposals for approval. Continue?" },
+  ),
+  panel(
+    "POE-AUTO-009",
+    G,
+    "Back up now",
+    "Writes a consistent backup of all portfolio data, verifies it by reading it back, and rotates old copies.",
+    [bool("verify", "Verify after writing", { default: true })],
+  ),
+  panel(
+    "POE-AUTO-010",
+    G,
+    "Re-check readiness to submit",
+    "Recomputes whether a portfolio is ready and notifies the learner only when readiness flips.",
+    [
+      text("portfolioId", "Portfolio", { required: true, default: "P1" }),
+      num("debounceSec", "Debounce (seconds)", { default: 0, min: 0 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-011",
+    G,
+    "Handle a rejected upload",
+    "Notifies the learner and quality staff, counts repeat offences and opens a corrective action after repeated problems.",
+    [
+      text("evidenceId", "Evidence", { required: true, default: "E1" }),
+      text("reason", "Reason", { required: true, default: "file was unreadable" }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-012",
+    G,
+    "Triage a failed job",
+    "Classifies a failed job (transient, bad input, poison), redrives or reports it, and disables a schedule that keeps poisoning the queue.",
+    [
+      text("jobId", "Job id", { required: true }),
+      num("maxRedrives", "Max redrives", { default: 3, min: 0 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-013",
+    G,
+    "Expire out-of-date evidence",
+    "Marks evidence past its validity date as expired and warns assessors about evidence about to expire.",
+    [num("warnDays", "Warn this many days ahead", { default: 14, min: 0 })],
+  ),
+  panel(
+    "POE-AUTO-014",
+    G,
+    "Build the daily digest",
+    "One digest per assessor or verifier summarising what is waiting. People with nothing pending get nothing.",
+    [date("date", "Digest date")],
+  ),
+  panel(
+    "POE-AUTO-017",
+    G,
+    "Scan data quality",
+    "Looks for orphaned evidence, unmapped criteria, reviews without portfolios and missing blob files.",
+    [bool("checkBlobs", "Also check blob files exist", { default: true })],
+  ),
+  panel(
+    "POE-AUTO-018",
+    G,
+    "Evaluate subsystem health",
+    "Checks queue age, disk space, blob integrity samples and schedule lateness; flips the status and trips breakers.",
+    [
+      num("blobSample", "Blobs to sample", { default: 5, min: 0 }),
+      num("minFreeDiskPct", "Minimum free disk (%)", { default: 10 }),
+      num("maxQueueAgeSec", "Max queue age (s)", { default: 900 }),
+    ],
+    { autorun: true },
+  ),
+  panel(
+    "POE-AUTO-019",
+    G,
+    "Circuit breaker",
+    "Inspect or drive the circuit breaker for an external integration.",
+    [
+      op(["status", "check", "record", "reset"]),
+      text("integration", "Integration", { required: true, default: "gradebook" }),
+      on("record", bool("ok", "Call succeeded", { default: true })),
+      on("record", text("errorKind", "Error kind", { placeholder: "timeout, 5xx, dns…" })),
+    ],
+  ),
+  panel(
+    "POE-AUTO-020",
+    G,
+    "Build an export package job",
+    "Computes which evidence is exportable and enqueues a packaging job with its manifest.",
+    [text("portfolioId", "Portfolio", { required: true, default: "P1" })],
+  ),
+  panel(
+    "POE-AUTO-021",
+    G,
+    "Dispatch queued notifications",
+    "Sends pending notifications with quiet hours, per-recipient rate caps and retry limits.",
+    [
+      num("batch", "Batch size", { default: 100, min: 1 }),
+      num("perRecipientPerHour", "Per recipient per hour", { default: 5, min: 1 }),
+      num("quietFrom", "Quiet from (hour)", { default: 21, min: 0, max: 23 }),
+      num("quietTo", "Quiet until (hour)", { default: 7, min: 0, max: 23 }),
+    ],
+    { confirm: "This sends messages now. Continue?" },
+  ),
+  panel(
+    "POE-AUTO-022",
+    G,
+    "Token bucket check",
+    "Tests a rate-limit bucket: whether a call is allowed and how long to wait if not.",
+    [
+      num("capacity", "Capacity", { required: true, default: 10, min: 1 }),
+      num("refillPerSec", "Refill per second", { required: true, default: 1, min: 0 }),
+      num("cost", "Cost", { default: 1 }),
+      num("nowMs", "Now (ms)", { required: true, default: 1_000_000 }),
+      json("bucket", "Bucket state", { tokens: 3, at: 999_000 }),
+    ],
+  ),
+  panel(
+    "POE-AUTO-025",
+    G,
+    "Portfolio timeline",
+    "Everything that happened to a portfolio in order, with internal-only entries hidden from learners.",
+    [
+      text("portfolioId", "Portfolio", { required: true, default: "P1" }),
+      num("limit", "Latest N", { default: 50, min: 1, max: 500 }),
+    ],
+    { autorun: false },
+  ),
+];
+void list;

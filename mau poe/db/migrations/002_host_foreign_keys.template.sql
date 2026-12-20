@@ -1,0 +1,6 @@
+-- TEMPLATE - adapt table/column names to the real MEASUR LMS schema, then run. Not applied automatically.
+-- ALTER TABLE poe.portfolio ADD CONSTRAINT poe_portfolio_learner_fk FOREIGN KEY (learner_id) REFERENCES <host_users_or_students>(<id>) NOT VALID;
+-- ALTER TABLE poe.portfolio ADD CONSTRAINT poe_portfolio_programme_fk FOREIGN KEY (programme_id) REFERENCES <host_programmes>(<id>) NOT VALID;
+-- ALTER TABLE poe.portfolio_unit ADD CONSTRAINT poe_portfolio_unit_fk FOREIGN KEY (unit_id) REFERENCES <host_units>(<id>) NOT VALID;
+-- ALTER TABLE poe.decision ADD CONSTRAINT poe_decision_by_fk FOREIGN KEY (decided_by) REFERENCES <host_users>(<id>) NOT VALID;
+-- Then: ALTER TABLE ... VALIDATE CONSTRAINT <name>;

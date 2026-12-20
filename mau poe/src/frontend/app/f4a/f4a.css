@@ -1,0 +1,522 @@
+/* Learner dashboards (batch F4, stream A). Tokens only. */
+
+/* ---- hero */
+.poe-f4a-hero {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .poe-f4a-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+.poe-f4a-hero__ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.poe-f4a-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.poe-f4a-hero__title {
+  font: 600 var(--fs-h2) / var(--lh-h2) var(--font-display);
+  margin: 0;
+}
+.poe-f4a-hero__hint {
+  margin: 0;
+  color: var(--ink-2);
+}
+.poe-f4a-hero__chips {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.poe-f4a-hero__actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+/* ---- next steps */
+.poe-f4a-next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-next__row {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.poe-f4a-next__icon {
+  color: var(--brand-text);
+  display: inline-flex;
+  margin-top: 2px;
+}
+.poe-f4a-next__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.poe-f4a-next__title {
+  font-weight: 600;
+}
+.poe-f4a-next__text {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-next__go {
+  align-self: center;
+}
+.poe-f4a-more {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  margin: var(--sp-2) 0 0;
+}
+
+/* ---- deadlines */
+.poe-f4a-dls,
+.poe-f4a-agenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-dl {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+}
+.poe-f4a-dl.is-overdue {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+}
+.poe-f4a-dl.is-soon {
+  border-color: var(--warning-line);
+  background: var(--warning-bg);
+}
+.poe-f4a-dl__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  line-height: 1.1;
+}
+.poe-f4a-dl__day {
+  font: 600 1.25rem/1 var(--font-display);
+}
+.poe-f4a-dl__mon {
+  font-size: var(--fs-caption);
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.poe-f4a-dl__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.poe-f4a-dl__title {
+  font-weight: 600;
+}
+.poe-f4a-dl__when {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-dl__flag {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--danger);
+}
+.poe-f4a-agenda__row {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f4a-agenda__row:last-child {
+  border-bottom: 0;
+}
+.poe-f4a-agenda__row.is-due {
+  font-weight: 500;
+}
+.poe-f4a-agenda__row.is-overdue {
+  color: var(--danger);
+}
+.poe-f4a-agenda__sub {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-cal__legend {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  margin-top: var(--sp-3);
+}
+
+/* ---- feedback */
+.poe-f4a-fb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-fb__row {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  align-items: flex-start;
+}
+.poe-f4a-fb__row.is-returned {
+  border-color: var(--warning-line);
+  background: var(--warning-bg);
+}
+.poe-f4a-fb__text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.poe-f4a-fb__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-fb__next {
+  align-self: center;
+}
+
+/* ---- results */
+.poe-f4a-res {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.poe-f4a-res__crit {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f4a-res__crit:last-child {
+  border-bottom: 0;
+}
+.poe-f4a-res__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.poe-f4a-unit__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.poe-f4a-crits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.poe-f4a-crit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f4a-crit:last-child {
+  border-bottom: 0;
+}
+.poe-f4a-crit__head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.poe-f4a-crit__code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-right: var(--sp-2);
+}
+.poe-f4a-crit__text {
+  font-weight: 500;
+}
+.poe-f4a-crit__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-crit__why {
+  margin: var(--sp-1) 0 0;
+  padding-left: var(--sp-3);
+  border-left: 3px solid var(--line);
+  color: var(--ink-2);
+}
+.poe-f4a-hist {
+  list-style: none;
+  margin: var(--sp-2) 0 0;
+  padding: 0 0 0 var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-hist__top {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--fs-small);
+}
+.poe-f4a-hist__why {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+.poe-f4a-hist .is-corrected {
+  text-decoration: line-through;
+  color: var(--ink-2);
+}
+
+/* ---- achievements */
+.poe-f4a-ach {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.poe-f4a-ach__note {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  margin: 0;
+}
+.poe-f4a-badgegrid {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.poe-f4a-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  text-align: center;
+  padding: var(--sp-4) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.poe-f4a-badge.is-earned {
+  border-color: var(--success-line);
+  background: var(--success-bg);
+}
+.poe-f4a-badge__icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--neutral-bg);
+  color: var(--ink-2);
+}
+.poe-f4a-badge.is-earned .poe-f4a-badge__icon {
+  background: var(--success);
+  color: var(--on-accent);
+}
+.poe-f4a-badge__t {
+  font-weight: 600;
+}
+.poe-f4a-badgecard {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+}
+.poe-f4a-badgecard__icon {
+  display: inline-flex;
+  color: var(--brand-text);
+}
+.poe-f4a-badgecard__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---- timeline */
+.poe-f4a-tl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.poe-f4a-tl__day {
+  font: 600 var(--fs-small) / 1.2 var(--font-ui);
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+.poe-f4a-tl__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.poe-f4a-tl__item {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f4a-tl__item:last-child {
+  border-bottom: 0;
+}
+.poe-f4a-tl__icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--neutral-bg);
+  color: var(--ink-2);
+  flex: none;
+}
+.poe-f4a-tl__icon.is-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.poe-f4a-tl__icon.is-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.poe-f4a-tl__icon.is-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.poe-f4a-tl__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---- skills */
+.poe-f4a-skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-skill {
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.poe-f4a-skill.is-single {
+  border-color: var(--warning-line);
+}
+.poe-f4a-skill__head {
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.poe-f4a-skill__meta {
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}
+.poe-f4a-kinds {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.poe-f4a-kind {
+  display: inline-flex;
+  gap: var(--sp-1);
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--neutral-bg);
+  font-size: var(--fs-small);
+}
+.poe-f4a-reco {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f4a-reco__code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.poe-f4a-reco__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- goals */
+.poe-f4a-goalpick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: var(--w-read);
+}
+.poe-f4a-goalpick__actions {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.poe-f4a-goalweek {
+  display: flex;
+  gap: var(--sp-5);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.poe-f4a-goalweek .is-on {
+  color: var(--success);
+  font-weight: 600;
+}

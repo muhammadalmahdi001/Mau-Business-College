@@ -1,0 +1,785 @@
+Code,Namespace,Feature,Box,Status,Gaps to blue,Service file,Passing tests,Failure evidence
+POE-CORE-001,CORE,Create a portfolio for each learner and applicable programme,🟦,DONE (blue),,src/backend/services/core/POE-CORE-001.ts,4,business-rule
+POE-CORE-002,CORE,Support multiple portfolios per learner when required by programme or assessment rules,🟦,DONE (blue),,src/backend/services/core/POE-CORE-002.ts,4,business-rule
+POE-CORE-003,CORE,Assign globally unique portfolio identifiers,🟦,DONE (blue),,src/backend/services/core/POE-CORE-003.ts,3,business-rule
+POE-CORE-004,CORE,Associate portfolios with student registration numbers,🟦,DONE (blue),,src/backend/services/core/POE-CORE-004.ts,4,business-rule
+POE-CORE-005,CORE,Associate portfolios with programme and qualification identifiers,🟦,DONE (blue),,src/backend/services/core/POE-CORE-005.ts,5,business-rule
+POE-CORE-006,CORE,Associate portfolios with qualification level and curriculum version,🟦,DONE (blue),,src/backend/services/core/POE-CORE-006.ts,4,business-rule
+POE-CORE-007,CORE,Associate portfolios with units or modules of competency,🟦,DONE (blue),,src/backend/services/core/POE-CORE-007.ts,4,business-rule
+POE-CORE-008,CORE,Support portfolio creation from approved programme templates,🟦,DONE (blue),,src/backend/services/core/POE-CORE-008.ts,4,business-rule
+POE-CORE-009,CORE,Support controlled portfolio template versioning,🟦,DONE (blue),,src/backend/services/core/POE-CORE-009.ts,5,business-rule
+POE-CORE-010,CORE,Maintain portfolio lifecycle states,🟦,DONE (blue),,src/backend/services/core/POE-CORE-010.ts,1,business-rule
+POE-CORE-011,CORE,"Support draft, active, submitted, under-review, returned, verified, archived and withdrawn states as applicable",🟦,DONE (blue),,src/backend/services/core/POE-CORE-011.ts,3,business-rule
+POE-CORE-012,CORE,Enforce valid state transitions,🟦,DONE (blue),,src/backend/services/core/POE-CORE-012.ts,3,business-rule
+POE-CORE-013,CORE,Record portfolio creation and modification history,🟦,DONE (blue),,src/backend/services/core/POE-CORE-013.ts,2,business-rule
+POE-CORE-014,CORE,Maintain learner ownership and authorised institutional access,🟦,DONE (blue),,src/backend/services/core/POE-CORE-014.ts,4,business-rule
+POE-CORE-015,CORE,Support portfolio cloning from templates without copying another learner's private evidence,🟦,DONE (blue),,src/backend/services/core/POE-CORE-015.ts,4,business-rule
+POE-CORE-016,CORE,Support programme transfers with authorised portfolio reassignment,🟦,DONE (blue),,src/backend/services/core/POE-CORE-016.ts,4,business-rule
+POE-CORE-017,CORE,Preserve historical evidence when programme requirements change,🟦,DONE (blue),,src/backend/services/core/POE-CORE-017.ts,5,business-rule
+POE-CORE-018,CORE,Support portfolio closure and controlled reopening,🟦,DONE (blue),,src/backend/services/core/POE-CORE-018.ts,4,business-rule
+POE-CORE-019,CORE,Support portfolio completeness indicators,🟦,DONE (blue),,src/backend/services/core/POE-CORE-019.ts,4,business-rule
+POE-CORE-020,CORE,Support portfolio-level audit summaries,🟦,DONE (blue),,src/backend/services/core/POE-CORE-020.ts,5,business-rule
+POE-ID-001,ID,Capture the learner's official names,🟦,DONE (blue),,src/backend/services/id/POE-ID-001.ts,4,business-rule
+POE-ID-002,ID,Link the learner to the institutional student record,🟦,DONE (blue),,src/backend/services/id/POE-ID-002.ts,4,business-rule
+POE-ID-003,ID,Store the relevant registration or candidate number,🟦,DONE (blue),,src/backend/services/id/POE-ID-003.ts,4,business-rule
+POE-ID-004,ID,Link the approved qualification and course codes,🟦,DONE (blue),,src/backend/services/id/POE-ID-004.ts,4,business-rule
+POE-ID-005,ID,Link the relevant competency-unit identifiers,🟦,DONE (blue),,src/backend/services/id/POE-ID-005.ts,4,business-rule
+POE-ID-006,ID,Support an approved learner photograph where required,🟦,DONE (blue),,src/backend/services/id/POE-ID-006.ts,4,business-rule
+POE-ID-007,ID,Support applicable assessment-centre identification,🟦,DONE (blue),,src/backend/services/id/POE-ID-007.ts,4,business-rule
+POE-ID-008,ID,Capture portfolio opening and submission dates,🟦,DONE (blue),,src/backend/services/id/POE-ID-008.ts,3,business-rule
+POE-ID-009,ID,Generate a configurable portfolio title page,🟦,DONE (blue),,src/backend/services/id/POE-ID-009.ts,3,business-rule
+POE-ID-010,ID,Validate required identity fields before submission,🟦,DONE (blue),,src/backend/services/id/POE-ID-010.ts,3,business-rule
+POE-ID-011,ID,Support authorised correction of identity information,🟦,DONE (blue),,src/backend/services/id/POE-ID-011.ts,3,business-rule
+POE-ID-012,ID,Preserve the history of identity corrections,🟦,DONE (blue),,src/backend/services/id/POE-ID-012.ts,4,business-rule
+POE-ID-013,ID,Prevent unauthorised alteration of candidate identifiers,🟦,DONE (blue),,src/backend/services/id/POE-ID-013.ts,3,business-rule
+POE-ID-014,ID,Support approved candidate-number changes with complete audit history,🟦,DONE (blue),,src/backend/services/id/POE-ID-014.ts,4,business-rule
+POE-ID-015,ID,Minimise personal information in exported portfolio copies,🟦,DONE (blue),,src/backend/services/id/POE-ID-015.ts,3,business-rule
+POE-MAP-001,MAP,Maintain a qualification registry,🟦,DONE (blue),,src/backend/services/map/POE-MAP-001.ts,4,business-rule
+POE-MAP-002,MAP,Maintain a programme and curriculum registry,🟦,DONE (blue),,src/backend/services/map/POE-MAP-002.ts,4,business-rule
+POE-MAP-003,MAP,Maintain units or modules of competency,🟦,DONE (blue),,src/backend/services/map/POE-MAP-003.ts,4,business-rule
+POE-MAP-004,MAP,Maintain learning outcomes,🟦,DONE (blue),,src/backend/services/map/POE-MAP-004.ts,4,business-rule
+POE-MAP-005,MAP,Maintain occupational standards and their versions,🟦,DONE (blue),,src/backend/services/map/POE-MAP-005.ts,4,business-rule
+POE-MAP-006,MAP,Maintain elements of competency where applicable,🟦,DONE (blue),,src/backend/services/map/POE-MAP-006.ts,4,business-rule
+POE-MAP-007,MAP,Maintain performance criteria,🟦,DONE (blue),,src/backend/services/map/POE-MAP-007.ts,4,business-rule
+POE-MAP-008,MAP,Maintain required knowledge and understanding,🟦,DONE (blue),,src/backend/services/map/POE-MAP-008.ts,4,business-rule
+POE-MAP-009,MAP,Maintain required practical skills,🟦,DONE (blue),,src/backend/services/map/POE-MAP-009.ts,4,business-rule
+POE-MAP-010,MAP,Maintain critical aspects of competence,🟦,DONE (blue),,src/backend/services/map/POE-MAP-010.ts,4,business-rule
+POE-MAP-011,MAP,Maintain required assessment conditions,🟦,DONE (blue),,src/backend/services/map/POE-MAP-011.ts,4,business-rule
+POE-MAP-012,MAP,Maintain evidence guides and evidence requirements,🟦,DONE (blue),,src/backend/services/map/POE-MAP-012.ts,3,business-rule
+POE-MAP-013,MAP,Map each evidence item to one or more applicable criteria,🟦,DONE (blue),,src/backend/services/map/POE-MAP-013.ts,4,business-rule
+POE-MAP-014,MAP,Support many-to-many evidence-to-criterion relationships,🟦,DONE (blue),,src/backend/services/map/POE-MAP-014.ts,2,business-rule
+POE-MAP-015,MAP,Identify performance criteria with no supporting evidence,🟦,DONE (blue),,src/backend/services/map/POE-MAP-015.ts,3,business-rule
+POE-MAP-016,MAP,Identify evidence items that have no valid competency mapping,🟦,DONE (blue),,src/backend/services/map/POE-MAP-016.ts,3,business-rule
+POE-MAP-017,MAP,Support clustered units where permitted,🟦,DONE (blue),,src/backend/services/map/POE-MAP-017.ts,4,business-rule
+POE-MAP-018,MAP,Prevent unintended omission of required units,🟦,DONE (blue),,src/backend/services/map/POE-MAP-018.ts,3,business-rule
+POE-MAP-019,MAP,Track curriculum version against each portfolio,🟦,DONE (blue),,src/backend/services/map/POE-MAP-019.ts,4,business-rule
+POE-MAP-020,MAP,Support approved mapping changes with historical preservation,🟦,DONE (blue),,src/backend/services/map/POE-MAP-020.ts,4,business-rule
+POE-MAP-021,MAP,Support configurable competency coverage thresholds,🟦,DONE (blue),,src/backend/services/map/POE-MAP-021.ts,3,business-rule
+POE-MAP-022,MAP,Distinguish coverage from verified competence,🟦,DONE (blue),,src/backend/services/map/POE-MAP-022.ts,3,business-rule
+POE-MAP-023,MAP,Display a competency coverage matrix,🟦,DONE (blue),,src/backend/services/map/POE-MAP-023.ts,3,business-rule
+POE-MAP-024,MAP,Generate unit-by-unit evidence coverage reports,🟦,DONE (blue),,src/backend/services/map/POE-MAP-024.ts,3,business-rule
+POE-MAP-025,MAP,Generate programme-level competency completion reports,🟦,DONE (blue),,src/backend/services/map/POE-MAP-025.ts,4,business-rule
+POE-MAP-026,MAP,Support mapping imports from validated CSV or spreadsheet templates,🟦,DONE (blue),,src/backend/services/map/POE-MAP-026.ts,4,business-rule
+POE-MAP-027,MAP,Validate imported curriculum codes and relationships,🟦,DONE (blue),,src/backend/services/map/POE-MAP-027.ts,4,business-rule
+POE-MAP-028,MAP,Maintain mapping approval and change history,🟦,DONE (blue),,src/backend/services/map/POE-MAP-028.ts,4,business-rule
+POE-EVID-001,EVID,Upload documents as evidence,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-001.ts,2,business-rule
+POE-EVID-002,EVID,Upload photographs and image sequences,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-002.ts,4,business-rule
+POE-EVID-003,EVID,Upload video evidence,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-003.ts,4,business-rule
+POE-EVID-004,EVID,Upload audio evidence,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-004.ts,4,business-rule
+POE-EVID-005,EVID,Upload spreadsheets and structured data,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-005.ts,4,business-rule
+POE-EVID-006,EVID,Upload source files and digital work products,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-006.ts,4,business-rule
+POE-EVID-007,EVID,Record physical artefacts that cannot be uploaded,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-007.ts,4,business-rule
+POE-EVID-008,EVID,Record where physical artefacts are securely held,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-008.ts,3,business-rule
+POE-EVID-009,EVID,Record demonstrations performed in approved practical environments,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-009.ts,4,business-rule
+POE-EVID-010,EVID,Capture trainer-observed practical activities,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-010.ts,4,business-rule
+POE-EVID-011,EVID,Capture assessor-observed practical activities,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-011.ts,4,business-rule
+POE-EVID-012,EVID,Capture workplace supervisor observations,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-012.ts,4,business-rule
+POE-EVID-013,EVID,Capture third-party evidence and testimonials,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-013.ts,4,business-rule
+POE-EVID-014,EVID,Capture project reports and completed assignments,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-014.ts,4,business-rule
+POE-EVID-015,EVID,Capture relevant written assessment scripts,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-015.ts,4,business-rule
+POE-EVID-016,EVID,Capture completed observation checklists,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-016.ts,4,business-rule
+POE-EVID-017,EVID,Capture completed product checklists,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-017.ts,4,business-rule
+POE-EVID-018,EVID,Capture relevant marked scripts and feedback,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-018.ts,4,business-rule
+POE-EVID-019,EVID,Capture approved VBL activity records,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-019.ts,4,business-rule
+POE-EVID-020,EVID,Capture approved simulation outputs,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-020.ts,4,business-rule
+POE-EVID-021,EVID,Capture live-session practical evidence where permitted,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-021.ts,4,business-rule
+POE-EVID-022,EVID,Capture workplace logs and activity records,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-022.ts,4,business-rule
+POE-EVID-023,EVID,Capture scanned signed documents,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-023.ts,4,business-rule
+POE-EVID-024,EVID,Support multiple evidence items for one criterion,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-024.ts,4,business-rule
+POE-EVID-025,EVID,Support one evidence item mapped to multiple criteria,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-025.ts,4,business-rule
+POE-EVID-026,EVID,Add an evidence title and description,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-026.ts,3,business-rule
+POE-EVID-027,EVID,Record the evidence creation date,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-027.ts,4,business-rule
+POE-EVID-028,EVID,Record the evidence collection date,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-028.ts,3,business-rule
+POE-EVID-029,EVID,Record the relevant activity and context,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-029.ts,3,business-rule
+POE-EVID-030,EVID,Record the learner's contribution to team work,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-030.ts,3,business-rule
+POE-EVID-031,EVID,Record the evidence creator and source,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-031.ts,3,business-rule
+POE-EVID-032,EVID,Record the collection method,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-032.ts,3,business-rule
+POE-EVID-033,EVID,Record supporting instructions and assessment conditions,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-033.ts,4,business-rule
+POE-EVID-034,EVID,Support evidence annotations,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-034.ts,3,business-rule
+POE-EVID-035,EVID,Support evidence captions and transcripts,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-035.ts,3,business-rule
+POE-EVID-036,EVID,Support accessible descriptions for images and media,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-036.ts,3,business-rule
+POE-EVID-037,EVID,Validate allowed file types and sizes,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-037.ts,3,business-rule
+POE-EVID-038,EVID,Support resumable uploads where technically feasible,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-038.ts,3,business-rule
+POE-EVID-039,EVID,Support upload progress and recoverable failures,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-039.ts,1,business-rule
+POE-EVID-040,EVID,Support evidence drafts and staged submissions,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-040.ts,4,business-rule
+POE-EVID-041,EVID,Prevent accidental replacement of previously submitted evidence,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-041.ts,3,business-rule
+POE-EVID-042,EVID,Support withdrawal and resubmission under controlled rules,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-042.ts,4,business-rule
+POE-EVID-043,EVID,Record evidence submission timestamps,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-043.ts,3,business-rule
+POE-EVID-044,EVID,Record the submitter and applicable identity,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-044.ts,3,business-rule
+POE-EVID-045,EVID,Generate a unique evidence identifier,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-045.ts,3,business-rule
+POE-EVID-046,EVID,Support evidence grouping by unit and folio,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-046.ts,3,business-rule
+POE-EVID-047,EVID,Support evidence tagging,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-047.ts,4,business-rule
+POE-EVID-048,EVID,Support evidence search and filtering,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-048.ts,3,business-rule
+POE-EVID-049,EVID,Support evidence download according to permissions,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-049.ts,3,business-rule
+POE-EVID-050,EVID,Support evidence export with its metadata,🟦,DONE (blue),,src/backend/services/evid/POE-EVID-050.ts,4,business-rule
+POE-QUAL-001,QUAL,Assess evidence validity against mapped requirements,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-001.ts,3,business-rule
+POE-QUAL-002,QUAL,Assess evidence sufficiency against configured criteria,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-002.ts,4,business-rule
+POE-QUAL-003,QUAL,Assess evidence currency against applicable rules,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-003.ts,4,business-rule
+POE-QUAL-004,QUAL,Assess evidence authenticity,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-004.ts,3,business-rule
+POE-QUAL-005,QUAL,Record the assessor's reasoning for evidence-quality decisions,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-005.ts,4,business-rule
+POE-QUAL-006,QUAL,Provide configurable evidence-quality checklists,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-006.ts,4,business-rule
+POE-QUAL-007,QUAL,Support manual authenticity verification,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-007.ts,4,business-rule
+POE-QUAL-008,QUAL,Support authorised identity confirmation,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-008.ts,4,business-rule
+POE-QUAL-009,QUAL,Detect duplicate file hashes within authorised scopes,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-009.ts,3,business-rule
+POE-QUAL-010,QUAL,Flag potentially duplicated submissions for human review,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-010.ts,3,business-rule
+POE-QUAL-011,QUAL,Support metadata consistency checks,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-011.ts,3,business-rule
+POE-QUAL-012,QUAL,Record original source and provenance,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-012.ts,4,business-rule
+POE-QUAL-013,QUAL,Record whether evidence was produced individually or collaboratively,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-013.ts,2,business-rule
+POE-QUAL-014,QUAL,Require contribution statements for applicable team projects,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-014.ts,3,business-rule
+POE-QUAL-015,QUAL,Support employer or supervisor confirmation,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-015.ts,4,business-rule
+POE-QUAL-016,QUAL,Support assessor questioning to confirm learner understanding,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-016.ts,4,business-rule
+POE-QUAL-017,QUAL,Support follow-up demonstrations when evidence is insufficient,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-017.ts,4,business-rule
+POE-QUAL-018,QUAL,Record authenticity concerns and their resolution,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-018.ts,4,business-rule
+POE-QUAL-019,QUAL,Flag suspected alteration without automatically declaring misconduct,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-019.ts,2,business-rule
+POE-QUAL-020,QUAL,Support documented evidence rejection reasons,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-020.ts,4,business-rule
+POE-QUAL-021,QUAL,Support evidence-quality remediation tasks,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-021.ts,4,business-rule
+POE-QUAL-022,QUAL,Record revalidation dates where required,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-022.ts,2,business-rule
+POE-QUAL-023,QUAL,Support expired or superseded evidence status,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-023.ts,2,business-rule
+POE-QUAL-024,QUAL,Distinguish missing evidence from rejected evidence,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-024.ts,3,business-rule
+POE-QUAL-025,QUAL,Maintain an evidence-quality decision history,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-025.ts,4,business-rule
+POE-QUAL-026,QUAL,Support authorised manual overrides with reasons,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-026.ts,4,business-rule
+POE-QUAL-027,QUAL,Support evidence acceptance criteria by assessment body,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-027.ts,4,business-rule
+POE-QUAL-028,QUAL,Produce evidence-quality summaries,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-028.ts,3,business-rule
+POE-QUAL-029,QUAL,Support evidence source verification where technically available,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-029.ts,4,business-rule
+POE-QUAL-030,QUAL,Ensure automated flags never independently determine competence,🟦,DONE (blue),,src/backend/services/qual/POE-QUAL-030.ts,2,business-rule
+POE-FOL-001,FOL,Generate an ordered portfolio index,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-001.ts,3,business-rule
+POE-FOL-002,FOL,Generate a configurable cover page,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-002.ts,3,business-rule
+POE-FOL-003,FOL,Generate a table of contents,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-003.ts,3,business-rule
+POE-FOL-004,FOL,Generate a folio sheet for each evidence group,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-004.ts,3,business-rule
+POE-FOL-005,FOL,Generate unit-specific portfolio sections,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-005.ts,3,business-rule
+POE-FOL-006,FOL,Generate criterion-level evidence indexes,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-006.ts,3,business-rule
+POE-FOL-007,FOL,Support sequential folio numbering,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-007.ts,3,business-rule
+POE-FOL-008,FOL,Support stable evidence references,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-008.ts,1,business-rule
+POE-FOL-009,FOL,Support configurable folio templates,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-009.ts,4,business-rule
+POE-FOL-010,FOL,"Support ordering by unit, criterion, date or assessment task",🟩,BUILT,no business-rule failure-path test (runtime service: access-control test also missing),src/backend/services/fol/POE-FOL-010.ts,1,
+POE-FOL-011,FOL,Support learner annotations and reflective notes,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-011.ts,2,business-rule
+POE-FOL-012,FOL,Support assessor annotations,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-012.ts,2,business-rule
+POE-FOL-013,FOL,Support internal verifier annotations,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-013.ts,2,business-rule
+POE-FOL-014,FOL,Support a list of abbreviations where useful,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-014.ts,3,business-rule
+POE-FOL-015,FOL,Support appendices and supplementary material,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-015.ts,4,business-rule
+POE-FOL-016,FOL,Identify missing mandatory portfolio sections,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-016.ts,3,business-rule
+POE-FOL-017,FOL,Identify broken evidence references,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-017.ts,3,business-rule
+POE-FOL-018,FOL,Preview the complete portfolio,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-018.ts,3,business-rule
+POE-FOL-019,FOL,Generate accessible printable views,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-019.ts,3,business-rule
+POE-FOL-020,FOL,Generate a manifest of all included evidence,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-020.ts,3,business-rule
+POE-FOL-021,FOL,Record portfolio assembly version,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-021.ts,2,business-rule
+POE-FOL-022,FOL,Preserve the order of evidence in submitted snapshots,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-022.ts,3,business-rule
+POE-FOL-023,FOL,Support a physical-portfolio reference index,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-023.ts,3,business-rule
+POE-FOL-024,FOL,Support hybrid digital and physical evidence indexes,🟩,BUILT,no business-rule failure-path test (runtime service: access-control test also missing),src/backend/services/fol/POE-FOL-024.ts,1,
+POE-FOL-025,FOL,Prevent an exported portfolio from silently changing after approval,🟦,DONE (blue),,src/backend/services/fol/POE-FOL-025.ts,3,business-rule
+POE-ASMT-001,ASMT,Create assessment plans for applicable units,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-001.ts,4,business-rule
+POE-ASMT-002,ASMT,Associate assessment plans with curriculum versions,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-002.ts,4,business-rule
+POE-ASMT-003,ASMT,Record assessment context,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-003.ts,4,business-rule
+POE-ASMT-004,ASMT,Record assessment instructions for learners,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-004.ts,4,business-rule
+POE-ASMT-005,ASMT,Record assessor instructions,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-005.ts,4,business-rule
+POE-ASMT-006,ASMT,Record assessment conditions and resources,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-006.ts,4,business-rule
+POE-ASMT-007,ASMT,Map assessment tasks to performance criteria,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-007.ts,2,business-rule
+POE-ASMT-008,ASMT,Map assessment methods to required competencies,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-008.ts,2,business-rule
+POE-ASMT-009,ASMT,Support observation-based assessment,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-009.ts,4,business-rule
+POE-ASMT-010,ASMT,Support questioning and oral assessment,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-010.ts,4,business-rule
+POE-ASMT-011,ASMT,Support written knowledge assessment,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-011.ts,4,business-rule
+POE-ASMT-012,ASMT,Support practical demonstrations,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-012.ts,4,business-rule
+POE-ASMT-013,ASMT,Support projects and structured activities,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-013.ts,4,business-rule
+POE-ASMT-014,ASMT,Support review of products and work outputs,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-014.ts,4,business-rule
+POE-ASMT-015,ASMT,Support third-party reports where appropriate,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-015.ts,4,business-rule
+POE-ASMT-016,ASMT,Support portfolios as an assessment method,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-016.ts,4,business-rule
+POE-ASMT-017,ASMT,Support workplace assessment,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-017.ts,4,business-rule
+POE-ASMT-018,ASMT,Support simulation-based assessment where permitted,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-018.ts,4,business-rule
+POE-ASMT-019,ASMT,Support assessment tool versioning,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-019.ts,3,business-rule
+POE-ASMT-020,ASMT,Support assessment tool approval workflows,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-020.ts,4,business-rule
+POE-ASMT-021,ASMT,Support tool validation records,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-021.ts,4,business-rule
+POE-ASMT-022,ASMT,Support pilot-test records where applicable,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-022.ts,4,business-rule
+POE-ASMT-023,ASMT,Support assessment evidence matrices,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-023.ts,4,business-rule
+POE-ASMT-024,ASMT,Support assessment-method matrices,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-024.ts,2,business-rule
+POE-ASMT-025,ASMT,Support performance-criteria weighting where specified,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-025.ts,4,business-rule
+POE-ASMT-026,ASMT,Support assessor checklists,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-026.ts,4,business-rule
+POE-ASMT-027,ASMT,Support observation records,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-027.ts,4,business-rule
+POE-ASMT-028,ASMT,Support product checklists,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-028.ts,4,business-rule
+POE-ASMT-029,ASMT,Support oral-question records,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-029.ts,4,business-rule
+POE-ASMT-030,ASMT,Support evidence sufficiency checklists,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-030.ts,4,business-rule
+POE-ASMT-031,ASMT,Support task-level feedback,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-031.ts,4,business-rule
+POE-ASMT-032,ASMT,Support assessment scheduling references,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-032.ts,4,business-rule
+POE-ASMT-033,ASMT,Support reasonable adjustment records,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-033.ts,4,business-rule
+POE-ASMT-034,ASMT,Preserve confidential assessment materials,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-034.ts,3,business-rule
+POE-ASMT-035,ASMT,Separate formative assessment records from summative decisions,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-035.ts,2,business-rule
+POE-ASMT-036,ASMT,Support assessment tool review and retirement,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-036.ts,4,business-rule
+POE-ASMT-037,ASMT,Prevent unapproved tool versions from being used in controlled workflows,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-037.ts,2,business-rule
+POE-ASMT-038,ASMT,Record the assessment tool used for every decision,🟦,DONE (blue),,src/backend/services/asmt/POE-ASMT-038.ts,2,business-rule
+POE-CONT-001,CONT,Record continuous assessment events,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-001.ts,4,business-rule
+POE-CONT-002,CONT,Track coverage as training progresses,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-002.ts,3,business-rule
+POE-CONT-003,CONT,Track evidence against performance criteria,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-003.ts,4,business-rule
+POE-CONT-004,CONT,Record formative feedback,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-004.ts,3,business-rule
+POE-CONT-005,CONT,Record learner improvement actions,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-005.ts,4,business-rule
+POE-CONT-006,CONT,Record reassessment opportunities,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-006.ts,4,business-rule
+POE-CONT-007,CONT,Track outstanding practical tasks,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-007.ts,3,business-rule
+POE-CONT-008,CONT,Track outstanding knowledge requirements,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-008.ts,3,business-rule
+POE-CONT-009,CONT,Track evidence required from workplace learning,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-009.ts,3,business-rule
+POE-CONT-010,CONT,Generate progress summaries by unit,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-010.ts,3,business-rule
+POE-CONT-011,CONT,Generate cumulative evidence records,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-011.ts,3,business-rule
+POE-CONT-012,CONT,Record trainer observations over time,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-012.ts,4,business-rule
+POE-CONT-013,CONT,Record task completion dates,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-013.ts,3,business-rule
+POE-CONT-014,CONT,Record assessment attendance where applicable,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-014.ts,4,business-rule
+POE-CONT-015,CONT,Record incomplete assessment events,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-015.ts,3,business-rule
+POE-CONT-016,CONT,Support unit completion review,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-016.ts,4,business-rule
+POE-CONT-017,CONT,Distinguish learning activity completion from competence,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-017.ts,3,business-rule
+POE-CONT-018,CONT,Distinguish provisional feedback from approved results,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-018.ts,3,business-rule
+POE-CONT-019,CONT,Support configurable readiness checks,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-019.ts,3,business-rule
+POE-CONT-020,CONT,Preserve the history of reassessment and remediation,🟦,DONE (blue),,src/backend/services/cont/POE-CONT-020.ts,3,business-rule
+POE-REF-001,REF,Allow learners to explain the context of evidence,🟦,DONE (blue),,src/backend/services/ref/POE-REF-001.ts,2,business-rule
+POE-REF-002,REF,Allow learners to describe their individual contribution,🟦,DONE (blue),,src/backend/services/ref/POE-REF-002.ts,2,business-rule
+POE-REF-003,REF,Allow learners to explain the methods used,🟦,DONE (blue),,src/backend/services/ref/POE-REF-003.ts,2,business-rule
+POE-REF-004,REF,Allow learners to connect evidence to performance criteria,🟦,DONE (blue),,src/backend/services/ref/POE-REF-004.ts,4,business-rule
+POE-REF-005,REF,Allow learners to identify lessons learned,🟦,DONE (blue),,src/backend/services/ref/POE-REF-005.ts,2,business-rule
+POE-REF-006,REF,Allow learners to document challenges and corrective actions,🟦,DONE (blue),,src/backend/services/ref/POE-REF-006.ts,4,business-rule
+POE-REF-007,REF,Allow learners to identify further development needs,🟦,DONE (blue),,src/backend/services/ref/POE-REF-007.ts,2,business-rule
+POE-REF-008,REF,Allow learners to attach supporting references,🟦,DONE (blue),,src/backend/services/ref/POE-REF-008.ts,4,business-rule
+POE-REF-009,REF,Allow assessors to comment on reflections,🟦,DONE (blue),,src/backend/services/ref/POE-REF-009.ts,4,business-rule
+POE-REF-010,REF,Preserve submitted reflections as versioned records,🟦,DONE (blue),,src/backend/services/ref/POE-REF-010.ts,4,business-rule
+POE-REF-011,REF,Support configurable reflection templates,🟦,DONE (blue),,src/backend/services/ref/POE-REF-011.ts,4,business-rule
+POE-REF-012,REF,Distinguish learner-authored content from AI assistance,🟦,DONE (blue),,src/backend/services/ref/POE-REF-012.ts,3,business-rule
+POE-REF-013,REF,Support disclosure of permitted AI assistance where required,🟦,DONE (blue),,src/backend/services/ref/POE-REF-013.ts,2,business-rule
+POE-REF-014,REF,Prevent AI-generated reflection text from being represented as verified practical performance,🟦,DONE (blue),,src/backend/services/ref/POE-REF-014.ts,2,business-rule
+POE-ASSR-001,ASSR,Assign authorised assessors to portfolios,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-001.ts,4,business-rule
+POE-ASSR-002,ASSR,Validate assessor permissions and applicable qualifications,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-002.ts,3,business-rule
+POE-ASSR-003,ASSR,Support assessor workload management,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-003.ts,4,business-rule
+POE-ASSR-004,ASSR,Support assessment queues,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-004.ts,4,business-rule
+POE-ASSR-005,ASSR,Support evidence-by-evidence review,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-005.ts,4,business-rule
+POE-ASSR-006,ASSR,Support unit-by-unit review,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-006.ts,4,business-rule
+POE-ASSR-007,ASSR,Support criterion-by-criterion review,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-007.ts,4,business-rule
+POE-ASSR-008,ASSR,Support structured review checklists,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-008.ts,4,business-rule
+POE-ASSR-009,ASSR,Support evidence acceptance decisions,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-009.ts,4,business-rule
+POE-ASSR-010,ASSR,Support evidence return for correction,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-010.ts,4,business-rule
+POE-ASSR-011,ASSR,Support evidence rejection with documented reasons,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-011.ts,4,business-rule
+POE-ASSR-012,ASSR,Support requests for supplementary evidence,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-012.ts,4,business-rule
+POE-ASSR-013,ASSR,Support requests for practical demonstration,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-013.ts,4,business-rule
+POE-ASSR-014,ASSR,Support requests for clarification or questioning,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-014.ts,4,business-rule
+POE-ASSR-015,ASSR,Support assessor annotations,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-015.ts,4,business-rule
+POE-ASSR-016,ASSR,Support assessor feedback,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-016.ts,4,business-rule
+POE-ASSR-017,ASSR,Support assessment interview records,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-017.ts,4,business-rule
+POE-ASSR-018,ASSR,Support assessor declarations,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-018.ts,4,business-rule
+POE-ASSR-019,ASSR,Support reassessment recommendations,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-019.ts,4,business-rule
+POE-ASSR-020,ASSR,Support unit-level competence recommendations,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-020.ts,4,business-rule
+POE-ASSR-021,ASSR,Support not-yet-competent or equivalent applicable outcomes,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-021.ts,4,business-rule
+POE-ASSR-022,ASSR,Support approved body-specific outcome vocabularies,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-022.ts,3,business-rule
+POE-ASSR-023,ASSR,Support assessor handover,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-023.ts,4,business-rule
+POE-ASSR-024,ASSR,Prevent unauthorised self-approval,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-024.ts,3,business-rule
+POE-ASSR-025,ASSR,Preserve assessor decision history,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-025.ts,4,business-rule
+POE-ASSR-026,ASSR,Support conflict-of-interest declarations,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-026.ts,4,business-rule
+POE-ASSR-027,ASSR,Support reassignment when conflicts are identified,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-027.ts,4,business-rule
+POE-ASSR-028,ASSR,Support assessor workload and turnaround reports,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-028.ts,4,business-rule
+POE-ASSR-029,ASSR,Support feedback acknowledgement by learners,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-029.ts,4,business-rule
+POE-ASSR-030,ASSR,Separate assessor recommendations from final authorised decisions,🟦,DONE (blue),,src/backend/services/assr/POE-ASSR-030.ts,3,business-rule
+POE-VER-001,VER,Assign internal verifiers,🟦,DONE (blue),,src/backend/services/ver/POE-VER-001.ts,4,business-rule
+POE-VER-002,VER,Verify verifier permissions and qualifications where required,🟦,DONE (blue),,src/backend/services/ver/POE-VER-002.ts,4,business-rule
+POE-VER-003,VER,Create internal verification plans,🟦,DONE (blue),,src/backend/services/ver/POE-VER-003.ts,4,business-rule
+POE-VER-004,VER,Define verification sampling strategies,🟦,DONE (blue),,src/backend/services/ver/POE-VER-004.ts,4,business-rule
+POE-VER-005,VER,Select portfolios for sampling,🟦,DONE (blue),,src/backend/services/ver/POE-VER-005.ts,4,business-rule
+POE-VER-006,VER,Select evidence items for sampling,🟦,DONE (blue),,src/backend/services/ver/POE-VER-006.ts,4,business-rule
+POE-VER-007,VER,Sample across assessors and units,🟦,DONE (blue),,src/backend/services/ver/POE-VER-007.ts,4,business-rule
+POE-VER-008,VER,Record verification criteria,🟦,DONE (blue),,src/backend/services/ver/POE-VER-008.ts,4,business-rule
+POE-VER-009,VER,"Verify evidence authenticity, validity, currency and sufficiency",🟦,DONE (blue),,src/backend/services/ver/POE-VER-009.ts,4,business-rule
+POE-VER-010,VER,Review assessment decisions for consistency,🟦,DONE (blue),,src/backend/services/ver/POE-VER-010.ts,4,business-rule
+POE-VER-011,VER,Record verifier findings,🟦,DONE (blue),,src/backend/services/ver/POE-VER-011.ts,4,business-rule
+POE-VER-012,VER,Record corrective actions,🟦,DONE (blue),,src/backend/services/ver/POE-VER-012.ts,4,business-rule
+POE-VER-013,VER,Assign corrective actions to responsible staff,🟦,DONE (blue),,src/backend/services/ver/POE-VER-013.ts,4,business-rule
+POE-VER-014,VER,Track corrective-action completion,🟦,DONE (blue),,src/backend/services/ver/POE-VER-014.ts,4,business-rule
+POE-VER-015,VER,Support verifier approval or return decisions,🟦,DONE (blue),,src/backend/services/ver/POE-VER-015.ts,4,business-rule
+POE-VER-016,VER,Support moderation meetings,🟦,DONE (blue),,src/backend/services/ver/POE-VER-016.ts,4,business-rule
+POE-VER-017,VER,Record moderation minutes and attendance,🟦,DONE (blue),,src/backend/services/ver/POE-VER-017.ts,4,business-rule
+POE-VER-018,VER,Record disagreements between assessors and verifiers,🟦,DONE (blue),,src/backend/services/ver/POE-VER-018.ts,4,business-rule
+POE-VER-019,VER,Escalate unresolved assessment disputes,🟦,DONE (blue),,src/backend/services/ver/POE-VER-019.ts,4,business-rule
+POE-VER-020,VER,Record verifier declarations,🟦,DONE (blue),,src/backend/services/ver/POE-VER-020.ts,4,business-rule
+POE-VER-021,VER,Preserve verification history,🟦,DONE (blue),,src/backend/services/ver/POE-VER-021.ts,4,business-rule
+POE-VER-022,VER,Produce internal verification reports,🟦,DONE (blue),,src/backend/services/ver/POE-VER-022.ts,4,business-rule
+POE-VER-023,VER,Support external verifier access under controlled permissions,🟦,DONE (blue),,src/backend/services/ver/POE-VER-023.ts,4,business-rule
+POE-VER-024,VER,Prevent the original assessment record from being silently overwritten,🟦,DONE (blue),,src/backend/services/ver/POE-VER-024.ts,4,business-rule
+POE-VER-025,VER,Support independent review of revised decisions,🟦,DONE (blue),,src/backend/services/ver/POE-VER-025.ts,4,business-rule
+POE-VER-026,VER,Track recurring quality issues by assessor or programme,🟦,DONE (blue),,src/backend/services/ver/POE-VER-026.ts,4,business-rule
+POE-VER-027,VER,Support verification sampling outcomes and follow-up,🟦,DONE (blue),,src/backend/services/ver/POE-VER-027.ts,4,business-rule
+POE-VER-028,VER,Support configurable escalation rules,🟦,DONE (blue),,src/backend/services/ver/POE-VER-028.ts,4,business-rule
+POE-VER-029,VER,Record verifier recommendations separately from final outcomes,🟦,DONE (blue),,src/backend/services/ver/POE-VER-029.ts,4,business-rule
+POE-VER-030,VER,Support closure of verification actions with evidence,🟦,DONE (blue),,src/backend/services/ver/POE-VER-030.ts,4,business-rule
+POE-CDACC-001,CDACC,Configure a TVET CDACC assessment-body profile,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-001.ts,4,business-rule
+POE-CDACC-002,CDACC,Map portfolios to applicable CDACC qualification records,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-002.ts,4,business-rule
+POE-CDACC-003,CDACC,Map portfolios to applicable CDACC competency-unit codes,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-003.ts,2,business-rule
+POE-CDACC-004,CDACC,Import approved curriculum and unit metadata,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-004.ts,4,business-rule
+POE-CDACC-005,CDACC,Track the source and version of imported standards,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-005.ts,4,business-rule
+POE-CDACC-006,CDACC,Support continuous PoE compilation during training,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-006.ts,3,business-rule
+POE-CDACC-007,CDACC,Track coverage of relevant performance criteria,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-007.ts,3,business-rule
+POE-CDACC-008,CDACC,Support evidence compilation before summative assessment,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-008.ts,3,business-rule
+POE-CDACC-009,CDACC,Support the applicable practical assessment evidence workflow,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-009.ts,4,business-rule
+POE-CDACC-010,CDACC,Support written assessment evidence where required,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-010.ts,4,business-rule
+POE-CDACC-011,CDACC,Support oral assessment records where required,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-011.ts,2,business-rule
+POE-CDACC-012,CDACC,Support the configured competency outcome vocabulary,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-012.ts,2,business-rule
+POE-CDACC-013,CDACC,Support applicable internal assessor reports,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-013.ts,4,business-rule
+POE-CDACC-014,CDACC,Support applicable internal verification records,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-014.ts,4,business-rule
+POE-CDACC-015,CDACC,Support applicable external assessment preparation,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-015.ts,4,business-rule
+POE-CDACC-016,CDACC,Support external verification preparation,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-016.ts,2,business-rule
+POE-CDACC-017,CDACC,Generate configurable CDACC-oriented evidence indexes,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-017.ts,3,business-rule
+POE-CDACC-018,CDACC,Generate configurable assessment summary reports,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-018.ts,3,business-rule
+POE-CDACC-019,CDACC,Record the assessment series and candidate reference where applicable,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-019.ts,4,business-rule
+POE-CDACC-020,CDACC,Record the assessment timetable reference where applicable,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-020.ts,3,business-rule
+POE-CDACC-021,CDACC,Track required assessment documentation,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-021.ts,4,business-rule
+POE-CDACC-022,CDACC,Track evidence gaps identified during assessment preparation,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-022.ts,3,business-rule
+POE-CDACC-023,CDACC,Record corrective action following an evidence-gap review,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-023.ts,4,business-rule
+POE-CDACC-024,CDACC,Support approved practical assessment records,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-024.ts,2,business-rule
+POE-CDACC-025,CDACC,Support applicable marked scripts and observation records,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-025.ts,2,business-rule
+POE-CDACC-026,CDACC,Support controlled export of candidate evidence packs,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-026.ts,4,business-rule
+POE-CDACC-027,CDACC,Record the date and recipient of an authorised export,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-027.ts,2,business-rule
+POE-CDACC-028,CDACC,Support a documented manual submission process if no approved API is available,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-028.ts,4,business-rule
+POE-CDACC-029,CDACC,Record actual submission references only when a submission is confirmed,🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-029.ts,4,business-rule
+POE-CDACC-030,CDACC,"Never claim direct CDACC portal integration without a verified, authorised interface",🟦,DONE (blue),,src/backend/services/cdacc/POE-CDACC-030.ts,2,business-rule
+POE-NITA-001,NITA,Configure a separate NITA assessment-body profile,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-001.ts,4,business-rule
+POE-NITA-002,NITA,Support relevant NITA trade and occupational-standard registries,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-002.ts,2,business-rule
+POE-NITA-003,NITA,Support qualification-pack imports from validated official sources,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-003.ts,4,business-rule
+POE-NITA-004,NITA,Support occupational-standard version tracking,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-004.ts,2,business-rule
+POE-NITA-005,NITA,Support applicable industrial training curricula,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-005.ts,2,business-rule
+POE-NITA-006,NITA,Support configurable NITA assessment guidelines,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-006.ts,2,business-rule
+POE-NITA-007,NITA,Support trade-specific practical evidence templates,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-007.ts,2,business-rule
+POE-NITA-008,NITA,Support candidate trade and grade references where applicable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-008.ts,4,business-rule
+POE-NITA-009,NITA,Support candidate registration-document checklists,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-009.ts,4,business-rule
+POE-NITA-010,NITA,Support candidate eligibility-document checks,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-010.ts,2,business-rule
+POE-NITA-011,NITA,Support applicable trade-testing booking references,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-011.ts,4,business-rule
+POE-NITA-012,NITA,Support testing-series and scheduled-test references,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-012.ts,4,business-rule
+POE-NITA-013,NITA,Support applicable examiner assignments,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-013.ts,4,business-rule
+POE-NITA-014,NITA,Support examiner identity and authorisation records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-014.ts,4,business-rule
+POE-NITA-015,NITA,Support supervisor records where applicable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-015.ts,3,business-rule
+POE-NITA-016,NITA,Support practical task instructions,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-016.ts,4,business-rule
+POE-NITA-017,NITA,Support product or work-output evidence,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-017.ts,2,business-rule
+POE-NITA-018,NITA,Support technical drawings and specifications where applicable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-018.ts,4,business-rule
+POE-NITA-019,NITA,Support measurement and inspection records where applicable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-019.ts,4,business-rule
+POE-NITA-020,NITA,Support task completion checklists,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-020.ts,4,business-rule
+POE-NITA-021,NITA,Support materials and equipment records where relevant,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-021.ts,4,business-rule
+POE-NITA-022,NITA,Support workshop or workplace condition records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-022.ts,2,business-rule
+POE-NITA-023,NITA,Support safety checklist records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-023.ts,4,business-rule
+POE-NITA-024,NITA,Support evidence of work processes and final products,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-024.ts,2,business-rule
+POE-NITA-025,NITA,Support applicable oral and theoretical assessment records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-025.ts,4,business-rule
+POE-NITA-026,NITA,Support examiner observations and comments,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-026.ts,2,business-rule
+POE-NITA-027,NITA,Support examiner submission of assessment results for authorised review,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-027.ts,4,business-rule
+POE-NITA-028,NITA,Support result verification workflow,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-028.ts,4,business-rule
+POE-NITA-029,NITA,Support authorised result reconciliation,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-029.ts,4,business-rule
+POE-NITA-030,NITA,Support candidate result-status tracking,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-030.ts,4,business-rule
+POE-NITA-031,NITA,Support certificate-reference recording when officially issued,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-031.ts,2,business-rule
+POE-NITA-032,NITA,Support certificate verification records where an authorised verification process exists,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-032.ts,3,business-rule
+POE-NITA-033,NITA,Support replacement-certificate request references where applicable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-033.ts,2,business-rule
+POE-NITA-034,NITA,Support testing-centre readiness records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-034.ts,4,business-rule
+POE-NITA-035,NITA,Support testing-centre equipment and facility evidence,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-035.ts,2,business-rule
+POE-NITA-036,NITA,Support testing-centre inspection records,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-036.ts,3,business-rule
+POE-NITA-037,NITA,Support applicable examiner and supervisor reports,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-037.ts,2,business-rule
+POE-NITA-038,NITA,Support NITA-specific evidence export templates,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-038.ts,4,business-rule
+POE-NITA-039,NITA,Support manual workflows when direct integration is unavailable,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-039.ts,4,business-rule
+POE-NITA-040,NITA,Never represent MEASUR as a NITA-approved testing centre or imply that LMS results constitute official NITA certification without authorisation,🟦,DONE (blue),,src/backend/services/nita/POE-NITA-040.ts,2,business-rule
+POE-WORK-001,WORK,Link evidence to an industrial attachment placement,🟦,DONE (blue),,src/backend/services/work/POE-WORK-001.ts,4,business-rule
+POE-WORK-002,WORK,Link evidence to an approved employer or workplace,🟦,DONE (blue),,src/backend/services/work/POE-WORK-002.ts,4,business-rule
+POE-WORK-003,WORK,Record the learner's placement period,🟦,DONE (blue),,src/backend/services/work/POE-WORK-003.ts,4,business-rule
+POE-WORK-004,WORK,Record workplace supervisor details,🟦,DONE (blue),,src/backend/services/work/POE-WORK-004.ts,4,business-rule
+POE-WORK-005,WORK,Record workplace supervisor authorisation,🟦,DONE (blue),,src/backend/services/work/POE-WORK-005.ts,3,business-rule
+POE-WORK-006,WORK,Support workplace activity logs,🟦,DONE (blue),,src/backend/services/work/POE-WORK-006.ts,4,business-rule
+POE-WORK-007,WORK,Support daily or periodic work records,🟦,DONE (blue),,src/backend/services/work/POE-WORK-007.ts,4,business-rule
+POE-WORK-008,WORK,Support supervisor observation checklists,🟦,DONE (blue),,src/backend/services/work/POE-WORK-008.ts,4,business-rule
+POE-WORK-009,WORK,Support supervisor feedback,🟦,DONE (blue),,src/backend/services/work/POE-WORK-009.ts,4,business-rule
+POE-WORK-010,WORK,Support employer confirmation of learner contribution,🟦,DONE (blue),,src/backend/services/work/POE-WORK-010.ts,4,business-rule
+POE-WORK-011,WORK,Support evidence of completed workplace tasks,🟦,DONE (blue),,src/backend/services/work/POE-WORK-011.ts,4,business-rule
+POE-WORK-012,WORK,Support confidential employer evidence,🟦,DONE (blue),,src/backend/services/work/POE-WORK-012.ts,4,business-rule
+POE-WORK-013,WORK,Support employer-approved redaction,🟦,DONE (blue),,src/backend/services/work/POE-WORK-013.ts,4,business-rule
+POE-WORK-014,WORK,Support workplace assessment visits,🟦,DONE (blue),,src/backend/services/work/POE-WORK-014.ts,4,business-rule
+POE-WORK-015,WORK,Support visit reports and follow-up actions,🟦,DONE (blue),,src/backend/services/work/POE-WORK-015.ts,4,business-rule
+POE-WORK-016,WORK,Support workplace evidence linked to criteria,🟦,DONE (blue),,src/backend/services/work/POE-WORK-016.ts,4,business-rule
+POE-WORK-017,WORK,Support competency sign-offs by authorised assessors,🟦,DONE (blue),,src/backend/services/work/POE-WORK-017.ts,4,business-rule
+POE-WORK-018,WORK,Support placement completion reports,🟦,DONE (blue),,src/backend/services/work/POE-WORK-018.ts,4,business-rule
+POE-WORK-019,WORK,Support discrepancies between learner and supervisor records,🟦,DONE (blue),,src/backend/services/work/POE-WORK-019.ts,4,business-rule
+POE-WORK-020,WORK,Preserve workplace evidence provenance and approvals,🟦,DONE (blue),,src/backend/services/work/POE-WORK-020.ts,4,business-rule
+POE-VBL-001,VBL,Integrate with the existing VBL using documented interfaces,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/vbl/POE-VBL-001.ts,3,business-rule
+POE-VBL-002,VBL,Link VBL practical activities to competency criteria,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-002.ts,4,business-rule
+POE-VBL-003,VBL,Import approved activity-completion records,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-003.ts,4,business-rule
+POE-VBL-004,VBL,Link simulated business documents to learner evidence,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-004.ts,4,business-rule
+POE-VBL-005,VBL,Link accounting exercises and financial records to evidence criteria,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-005.ts,3,business-rule
+POE-VBL-006,VBL,Link simulated business meetings to communication and teamwork criteria,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-006.ts,4,business-rule
+POE-VBL-007,VBL,Link presentations and business reports to applicable criteria,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-007.ts,4,business-rule
+POE-VBL-008,VBL,Link role-play outcomes to approved assessment tasks,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-008.ts,4,business-rule
+POE-VBL-009,VBL,Link simulated customer-service activities to applicable criteria,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-009.ts,4,business-rule
+POE-VBL-010,VBL,Link inventory and purchasing exercises to relevant competencies,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-010.ts,3,business-rule
+POE-VBL-011,VBL,Link bookkeeping and reconciliation outputs to relevant competencies,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-011.ts,3,business-rule
+POE-VBL-012,VBL,Link approved practical demonstrations to evidence records,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-012.ts,4,business-rule
+POE-VBL-013,VBL,Record the source activity and its unique identifier,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-013.ts,3,business-rule
+POE-VBL-014,VBL,Preserve evidence source timestamps and provenance,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-014.ts,4,business-rule
+POE-VBL-015,VBL,Distinguish simulated evidence from real workplace evidence,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-015.ts,3,business-rule
+POE-VBL-016,VBL,Require assessor review when a task requires demonstrated competence,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-016.ts,4,business-rule
+POE-VBL-017,VBL,Prevent simulation completion alone from automatically establishing competence,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-017.ts,2,business-rule
+POE-VBL-018,VBL,Support approved evidence exports from the VBL,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-018.ts,4,business-rule
+POE-VBL-019,VBL,Handle unavailable or failed VBL integrations safely,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-019.ts,2,business-rule
+POE-VBL-020,VBL,Prevent duplicate evidence ingestion,🟦,DONE (blue),,src/backend/services/vbl/POE-VBL-020.ts,4,business-rule
+POE-RPL-001,RPL,Support a configurable RPL portfolio workflow,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-001.ts,4,business-rule
+POE-RPL-002,RPL,Record the applicable RPL pathway and policy,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-002.ts,4,business-rule
+POE-RPL-003,RPL,Capture the candidate's declaration of prior learning,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-003.ts,4,business-rule
+POE-RPL-004,RPL,Capture workplace experience references,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-004.ts,4,business-rule
+POE-RPL-005,RPL,Capture prior training and qualification evidence,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-005.ts,4,business-rule
+POE-RPL-006,RPL,Capture work samples and practical evidence,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-006.ts,4,business-rule
+POE-RPL-007,RPL,Map prior evidence to applicable competency criteria,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-007.ts,4,business-rule
+POE-RPL-008,RPL,Identify evidence gaps,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-008.ts,4,business-rule
+POE-RPL-009,RPL,Support assessor interviews,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-009.ts,4,business-rule
+POE-RPL-010,RPL,Support practical challenge assessments,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-010.ts,4,business-rule
+POE-RPL-011,RPL,Support evidence verification and authenticity checks,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-011.ts,4,business-rule
+POE-RPL-012,RPL,Record assessor recommendations,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-012.ts,4,business-rule
+POE-RPL-013,RPL,Record authorised RPL decisions,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-013.ts,4,business-rule
+POE-RPL-014,RPL,Support supplementary assessment,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-014.ts,4,business-rule
+POE-RPL-015,RPL,Preserve the RPL decision trail,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-015.ts,4,business-rule
+POE-RPL-016,RPL,Enforce applicable assessment-body eligibility rules,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-016.ts,4,business-rule
+POE-RPL-017,RPL,Prevent RPL outcomes from bypassing required external assessment,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-017.ts,3,business-rule
+POE-RPL-018,RPL,Generate RPL evidence summaries,🟦,DONE (blue),,src/backend/services/rpl/POE-RPL-018.ts,4,business-rule
+POE-SUB-001,SUB,Provide a portfolio readiness checklist,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-001.ts,4,business-rule
+POE-SUB-002,SUB,Identify missing required evidence,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-002.ts,3,business-rule
+POE-SUB-003,SUB,Identify unmapped performance criteria,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-003.ts,4,business-rule
+POE-SUB-004,SUB,Identify incomplete folio sections,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-004.ts,4,business-rule
+POE-SUB-005,SUB,Identify required declarations that are missing,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-005.ts,4,business-rule
+POE-SUB-006,SUB,Identify unreviewed evidence-quality warnings,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-006.ts,4,business-rule
+POE-SUB-007,SUB,Support learner submission of a portfolio snapshot,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-007.ts,4,business-rule
+POE-SUB-008,SUB,Freeze the submitted version against silent edits,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-008.ts,4,business-rule
+POE-SUB-009,SUB,Record the submitting learner and timestamp,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-009.ts,4,business-rule
+POE-SUB-010,SUB,Generate a submission receipt,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-010.ts,4,business-rule
+POE-SUB-011,SUB,Assign submissions to authorised reviewers,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-011.ts,4,business-rule
+POE-SUB-012,SUB,Support review queues and workload allocation,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-012.ts,4,business-rule
+POE-SUB-013,SUB,Support requests for additional evidence,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-013.ts,4,business-rule
+POE-SUB-014,SUB,Support partial returns for correction,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-014.ts,4,business-rule
+POE-SUB-015,SUB,Support resubmission and version comparison,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-015.ts,3,business-rule
+POE-SUB-016,SUB,Preserve all submitted versions,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-016.ts,4,business-rule
+POE-SUB-017,SUB,Support deadline and overdue tracking,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-017.ts,3,business-rule
+POE-SUB-018,SUB,Support authorised deadline extensions,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-018.ts,4,business-rule
+POE-SUB-019,SUB,Support documented submission exceptions,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-019.ts,4,business-rule
+POE-SUB-020,SUB,Notify learners of review outcomes,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-020.ts,4,business-rule
+POE-SUB-021,SUB,Notify reviewers when resubmissions arrive,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-021.ts,4,business-rule
+POE-SUB-022,SUB,Track unresolved remediation actions,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-022.ts,4,business-rule
+POE-SUB-023,SUB,Support final readiness review,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-023.ts,4,business-rule
+POE-SUB-024,SUB,Prevent submission-state changes by unauthorised users,🟦,DONE (blue),,src/backend/services/sub/POE-SUB-024.ts,2,business-rule
+POE-DEC-001,DEC,Support configurable assessment-body outcome vocabularies,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-001.ts,4,business-rule
+POE-DEC-002,DEC,Support competent/not-yet-competent outcomes where applicable,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-002.ts,4,business-rule
+POE-DEC-003,DEC,Support other outcomes only where authorised by the applicable scheme,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-003.ts,4,business-rule
+POE-DEC-004,DEC,Record the decision-maker and decision timestamp,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-004.ts,4,business-rule
+POE-DEC-005,DEC,Record criterion-level decisions where required,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-005.ts,4,business-rule
+POE-DEC-006,DEC,Record unit-level decisions,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-006.ts,4,business-rule
+POE-DEC-007,DEC,Record evidence supporting each decision,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-007.ts,4,business-rule
+POE-DEC-008,DEC,Record decision rationale,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-008.ts,4,business-rule
+POE-DEC-009,DEC,Support authorised reassessment decisions,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-009.ts,4,business-rule
+POE-DEC-010,DEC,Support documented review of assessment decisions,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-010.ts,4,business-rule
+POE-DEC-011,DEC,Support controlled decision corrections,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-011.ts,4,business-rule
+POE-DEC-012,DEC,Maintain a full decision history,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-012.ts,3,business-rule
+POE-DEC-013,DEC,Integrate with the existing LMS gradebook using documented contracts,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/dec/POE-DEC-013.ts,2,business-rule
+POE-DEC-014,DEC,Submit results as pending recommendations where approval is required,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-014.ts,4,business-rule
+POE-DEC-015,DEC,Preserve the official gradebook as the authoritative grade record when configured by institutional policy,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-015.ts,4,business-rule
+POE-DEC-016,DEC,Prevent unapproved PoE outcomes from overwriting official grades,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-016.ts,2,business-rule
+POE-DEC-017,DEC,Reconcile PoE decisions with the official gradebook,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-017.ts,4,business-rule
+POE-DEC-018,DEC,Detect inconsistent or missing result records,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-018.ts,4,business-rule
+POE-DEC-019,DEC,Support authorised result-export workflows,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-019.ts,4,business-rule
+POE-DEC-020,DEC,Never issue an official qualification or certification solely because a portfolio is marked complete,🟦,DONE (blue),,src/backend/services/dec/POE-DEC-020.ts,2,business-rule
+POE-APPEAL-001,APPEAL,Allow learners to initiate an authorised assessment appeal,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-001.ts,4,business-rule
+POE-APPEAL-002,APPEAL,Capture appeal grounds,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-002.ts,4,business-rule
+POE-APPEAL-003,APPEAL,Capture supporting documentation,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-003.ts,4,business-rule
+POE-APPEAL-004,APPEAL,Enforce configured appeal deadlines,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-004.ts,3,business-rule
+POE-APPEAL-005,APPEAL,Record appeal acknowledgements,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-005.ts,4,business-rule
+POE-APPEAL-006,APPEAL,Assign appeals to authorised independent reviewers,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-006.ts,4,business-rule
+POE-APPEAL-007,APPEAL,Prevent conflicted reviewers from deciding an appeal,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-007.ts,4,business-rule
+POE-APPEAL-008,APPEAL,Record investigation findings,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-008.ts,4,business-rule
+POE-APPEAL-009,APPEAL,Record the authorised appeal outcome,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-009.ts,4,business-rule
+POE-APPEAL-010,APPEAL,Support reassessment recommendations,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-010.ts,4,business-rule
+POE-APPEAL-011,APPEAL,Notify the learner of the outcome,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-011.ts,4,business-rule
+POE-APPEAL-012,APPEAL,Preserve the original decision and all appeal records,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-012.ts,4,business-rule
+POE-APPEAL-013,APPEAL,Support escalation under applicable policy,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-013.ts,4,business-rule
+POE-APPEAL-014,APPEAL,Support complaint-handling integration,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/appeal/POE-APPEAL-014.ts,2,business-rule
+POE-APPEAL-015,APPEAL,Generate appeal audit reports,🟦,DONE (blue),,src/backend/services/appeal/POE-APPEAL-015.ts,4,business-rule
+POE-SEC-001,SEC,Reuse the existing LMS identity provider,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/sec/POE-SEC-001.ts,1,business-rule
+POE-SEC-002,SEC,Enforce role-based access control,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-002.ts,1,business-rule
+POE-SEC-003,SEC,Support student-specific portfolio permissions,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-003.ts,4,business-rule
+POE-SEC-004,SEC,Support trainer and assessor permissions,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-004.ts,4,business-rule
+POE-SEC-005,SEC,Support verifier permissions,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-005.ts,4,business-rule
+POE-SEC-006,SEC,Support authorised institutional administrator permissions,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-006.ts,4,business-rule
+POE-SEC-007,SEC,Support external reviewer access with explicit scope,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-007.ts,2,business-rule
+POE-SEC-008,SEC,Apply least-privilege access by default,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-008.ts,4,business-rule
+POE-SEC-009,SEC,Prevent cross-learner evidence disclosure,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-009.ts,3,business-rule
+POE-SEC-010,SEC,Enforce server-side authorization for every sensitive operation,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-010.ts,1,business-rule
+POE-SEC-011,SEC,Validate ownership before viewing or downloading evidence,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-011.ts,3,business-rule
+POE-SEC-012,SEC,Use protected file storage,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-012.ts,2,business-rule
+POE-SEC-013,SEC,"Use short-lived, permission-checked download links where appropriate",🟦,DONE (blue),,src/backend/services/sec/POE-SEC-013.ts,3,business-rule
+POE-SEC-014,SEC,Validate uploads and reject disallowed file types,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-014.ts,3,business-rule
+POE-SEC-015,SEC,Scan uploads for malware using an appropriate configured service,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-015.ts,2,business-rule
+POE-SEC-016,SEC,Protect evidence in transit and at rest,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-016.ts,2,access-control only
+POE-SEC-017,SEC,Record access to sensitive evidence,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-017.ts,3,business-rule
+POE-SEC-018,SEC,Record exports and downloads,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-018.ts,2,business-rule
+POE-SEC-019,SEC,Record privileged administrative actions,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-019.ts,2,business-rule
+POE-SEC-020,SEC,Protect audit logs against ordinary-user modification,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-020.ts,3,business-rule
+POE-SEC-021,SEC,Support session-expiry and reauthentication policies,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-021.ts,3,business-rule
+POE-SEC-022,SEC,Support multifactor authentication through existing infrastructure,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-022.ts,1,business-rule
+POE-SEC-023,SEC,Protect secrets and integration credentials,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-023.ts,2,business-rule
+POE-SEC-024,SEC,Apply configurable retention policies,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-024.ts,4,business-rule
+POE-SEC-025,SEC,"Apply lawful deletion, legal hold and archival rules",🟦,DONE (blue),,src/backend/services/sec/POE-SEC-025.ts,2,business-rule
+POE-SEC-026,SEC,Support authorised personal-data access and correction requests,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-026.ts,4,business-rule
+POE-SEC-027,SEC,Support privacy incident investigation,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-027.ts,4,business-rule
+POE-SEC-028,SEC,Support controlled redaction,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-028.ts,3,business-rule
+POE-SEC-029,SEC,Prevent evidence from being publicly accessible by default,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-029.ts,3,business-rule
+POE-SEC-030,SEC,Maintain privacy-aware logs without unnecessarily duplicating sensitive evidence,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-030.ts,1,business-rule
+POE-SEC-031,SEC,Protect sensitive employer and third-party information,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-031.ts,4,business-rule
+POE-SEC-032,SEC,Enforce applicable consent and lawful-processing requirements,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-032.ts,3,business-rule
+POE-SEC-033,SEC,Record administrative access to confidential evidence,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-033.ts,2,business-rule
+POE-SEC-034,SEC,Support security incident alerts,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-034.ts,4,business-rule
+POE-SEC-035,SEC,Test access controls for horizontal and vertical privilege escalation,🟦,DONE (blue),,src/backend/services/sec/POE-SEC-035.ts,4,business-rule
+POE-AUD-001,AUD,Generate a cryptographic hash for each stored evidence version,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-001.ts,4,business-rule
+POE-AUD-002,AUD,Preserve original evidence files,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-002.ts,2,business-rule
+POE-AUD-003,AUD,Record evidence-version relationships,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-003.ts,3,business-rule
+POE-AUD-004,AUD,Record who uploaded each version,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-004.ts,2,business-rule
+POE-AUD-005,AUD,Record timestamps and relevant provenance,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-005.ts,3,business-rule
+POE-AUD-006,AUD,Record changes to evidence metadata,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-006.ts,3,business-rule
+POE-AUD-007,AUD,Record mappings added or removed,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-007.ts,3,business-rule
+POE-AUD-008,AUD,Record assessment decisions and revisions,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-008.ts,3,business-rule
+POE-AUD-009,AUD,Record verification and moderation decisions,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-009.ts,4,business-rule
+POE-AUD-010,AUD,Record portfolio submissions and exports,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-010.ts,2,business-rule
+POE-AUD-011,AUD,Record administrative actions,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-011.ts,3,business-rule
+POE-AUD-012,AUD,Detect unexpected changes to stored evidence,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-012.ts,5,business-rule
+POE-AUD-013,AUD,Preserve approved submission snapshots,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-013.ts,4,business-rule
+POE-AUD-014,AUD,Maintain traceable references between evidence and decisions,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-014.ts,4,business-rule
+POE-AUD-015,AUD,Support audit-log export for authorised reviewers,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-015.ts,4,business-rule
+POE-AUD-016,AUD,Support evidence-retention and disposal audit trails,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-016.ts,5,business-rule
+POE-AUD-017,AUD,Support documented legal holds,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-017.ts,4,business-rule
+POE-AUD-018,AUD,Prevent ordinary users from rewriting historical audit entries,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-018.ts,3,business-rule
+POE-AUD-019,AUD,Support integrity verification of exported packages,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-019.ts,4,business-rule
+POE-AUD-020,AUD,Ensure timestamps are stored consistently and displayed in the configured timezone,🟦,DONE (blue),,src/backend/services/aud/POE-AUD-020.ts,4,business-rule
+POE-ACC-001,ACC,Support keyboard navigation,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-001.ts,1,business-rule
+POE-ACC-002,ACC,Support screen-reader-compatible controls,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-002.ts,1,business-rule
+POE-ACC-003,ACC,Support accessible error messages,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-003.ts,1,business-rule
+POE-ACC-004,ACC,Support alternative text for images,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-004.ts,1,business-rule
+POE-ACC-005,ACC,Support captions and transcripts for media,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-005.ts,5,business-rule
+POE-ACC-006,ACC,Support accessible document previews where feasible,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-006.ts,4,business-rule
+POE-ACC-007,ACC,Support mobile-friendly evidence submission,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-007.ts,1,business-rule
+POE-ACC-008,ACC,Support low-bandwidth workflows,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-008.ts,4,business-rule
+POE-ACC-009,ACC,Support resumable uploads,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-009.ts,3,business-rule
+POE-ACC-010,ACC,Support configurable evidence-submission accommodations,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-010.ts,4,business-rule
+POE-ACC-011,ACC,Record approved accommodations with restricted access,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-011.ts,2,business-rule
+POE-ACC-012,ACC,Support alternative evidence formats where authorised,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-012.ts,4,business-rule
+POE-ACC-013,ACC,Preserve equivalent assessment requirements when adjustments are made,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-013.ts,4,business-rule
+POE-ACC-014,ACC,Support language and translation workflows where authorised,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-014.ts,2,business-rule
+POE-ACC-015,ACC,Avoid exposing sensitive accommodation details in general reports,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-015.ts,1,business-rule
+POE-ACC-016,ACC,Support accessible PDF and portfolio exports,🟦,DONE (blue),,src/backend/services/acc/POE-ACC-016.ts,1,business-rule
+POE-REP-001,REP,Provide learner portfolio dashboards,🟦,DONE (blue),,src/backend/services/rep/POE-REP-001.ts,3,business-rule
+POE-REP-002,REP,Provide trainer portfolio dashboards,🟦,DONE (blue),,src/backend/services/rep/POE-REP-002.ts,2,access-control only
+POE-REP-003,REP,Provide assessor review dashboards,🟦,DONE (blue),,src/backend/services/rep/POE-REP-003.ts,4,business-rule
+POE-REP-004,REP,Provide internal verifier dashboards,🟦,DONE (blue),,src/backend/services/rep/POE-REP-004.ts,4,business-rule
+POE-REP-005,REP,Provide authorised institutional oversight dashboards,🟦,DONE (blue),,src/backend/services/rep/POE-REP-005.ts,4,business-rule
+POE-REP-006,REP,Report portfolio completion status,🟦,DONE (blue),,src/backend/services/rep/POE-REP-006.ts,4,business-rule
+POE-REP-007,REP,Report missing evidence by unit,🟦,DONE (blue),,src/backend/services/rep/POE-REP-007.ts,3,business-rule
+POE-REP-008,REP,Report missing evidence by criterion,🟦,DONE (blue),,src/backend/services/rep/POE-REP-008.ts,3,business-rule
+POE-REP-009,REP,Report evidence-quality outcomes,🟦,DONE (blue),,src/backend/services/rep/POE-REP-009.ts,4,business-rule
+POE-REP-010,REP,Report submissions awaiting review,🟦,DONE (blue),,src/backend/services/rep/POE-REP-010.ts,4,business-rule
+POE-REP-011,REP,Report overdue reviews,🟦,DONE (blue),,src/backend/services/rep/POE-REP-011.ts,3,business-rule
+POE-REP-012,REP,Report remediation tasks,🟦,DONE (blue),,src/backend/services/rep/POE-REP-012.ts,4,business-rule
+POE-REP-013,REP,Report verification sampling results,🟦,DONE (blue),,src/backend/services/rep/POE-REP-013.ts,4,business-rule
+POE-REP-014,REP,Report assessment decisions by programme,🟦,DONE (blue),,src/backend/services/rep/POE-REP-014.ts,4,business-rule
+POE-REP-015,REP,Report appeal outcomes,🟦,DONE (blue),,src/backend/services/rep/POE-REP-015.ts,2,business-rule
+POE-REP-016,REP,Report evidence sources and provenance,🟦,DONE (blue),,src/backend/services/rep/POE-REP-016.ts,4,business-rule
+POE-REP-017,REP,Report workplace evidence coverage,🟦,DONE (blue),,src/backend/services/rep/POE-REP-017.ts,3,business-rule
+POE-REP-018,REP,Report VBL evidence coverage,🟦,DONE (blue),,src/backend/services/rep/POE-REP-018.ts,3,business-rule
+POE-REP-019,REP,Report curriculum-version coverage,🟦,DONE (blue),,src/backend/services/rep/POE-REP-019.ts,4,business-rule
+POE-REP-020,REP,Report retention and archival actions,🟦,DONE (blue),,src/backend/services/rep/POE-REP-020.ts,4,business-rule
+POE-REP-021,REP,Support authorised CSV exports,🟦,DONE (blue),,src/backend/services/rep/POE-REP-021.ts,5,business-rule
+POE-REP-022,REP,Support spreadsheet exports,🟦,DONE (blue),,src/backend/services/rep/POE-REP-022.ts,5,business-rule
+POE-REP-023,REP,Support PDF reports,🟦,DONE (blue),,src/backend/services/rep/POE-REP-023.ts,5,business-rule
+POE-REP-024,REP,Apply row-level permissions to reports,🟦,DONE (blue),,src/backend/services/rep/POE-REP-024.ts,3,business-rule
+POE-REP-025,REP,Support privacy-safe aggregate reporting,🟦,DONE (blue),,src/backend/services/rep/POE-REP-025.ts,5,business-rule
+POE-REP-026,REP,Support configurable date ranges,🟦,DONE (blue),,src/backend/services/rep/POE-REP-026.ts,4,business-rule
+POE-REP-027,REP,"Support filtering by qualification, unit and cohort",🟦,DONE (blue),,src/backend/services/rep/POE-REP-027.ts,4,business-rule
+POE-REP-028,REP,Support report generation audit records,🟦,DONE (blue),,src/backend/services/rep/POE-REP-028.ts,3,business-rule
+POE-REP-029,REP,Support report templates by assessment body,🟦,DONE (blue),,src/backend/services/rep/POE-REP-029.ts,2,business-rule
+POE-REP-030,REP,Prevent unapproved reports from presenting provisional outcomes as official results,🟦,DONE (blue),,src/backend/services/rep/POE-REP-030.ts,4,business-rule
+POE-NOT-001,NOT,Notify learners when a portfolio is created,🟦,DONE (blue),,src/backend/services/not/POE-NOT-001.ts,3,business-rule
+POE-NOT-002,NOT,Notify learners of missing required evidence,🟦,DONE (blue),,src/backend/services/not/POE-NOT-002.ts,3,business-rule
+POE-NOT-003,NOT,Notify learners of upcoming deadlines,🟦,DONE (blue),,src/backend/services/not/POE-NOT-003.ts,3,business-rule
+POE-NOT-004,NOT,Notify learners when evidence is returned,🟦,DONE (blue),,src/backend/services/not/POE-NOT-004.ts,3,business-rule
+POE-NOT-005,NOT,Notify learners of review decisions,🟦,DONE (blue),,src/backend/services/not/POE-NOT-005.ts,2,business-rule
+POE-NOT-006,NOT,Notify assessors of assigned portfolios,🟦,DONE (blue),,src/backend/services/not/POE-NOT-006.ts,3,business-rule
+POE-NOT-007,NOT,Notify assessors of new submissions,🟦,DONE (blue),,src/backend/services/not/POE-NOT-007.ts,3,business-rule
+POE-NOT-008,NOT,Notify verifiers of assigned sampling tasks,🟦,DONE (blue),,src/backend/services/not/POE-NOT-008.ts,3,business-rule
+POE-NOT-009,NOT,Notify responsible staff of unresolved corrective actions,🟦,DONE (blue),,src/backend/services/not/POE-NOT-009.ts,2,business-rule
+POE-NOT-010,NOT,Notify authorised users of integration failures,🟦,DONE (blue),,src/backend/services/not/POE-NOT-010.ts,3,business-rule
+POE-NOT-011,NOT,Support email notifications through existing services,🟦,DONE (blue),,src/backend/services/not/POE-NOT-011.ts,4,business-rule
+POE-NOT-012,NOT,Support in-app notifications,🟦,DONE (blue),,src/backend/services/not/POE-NOT-012.ts,4,business-rule
+POE-NOT-013,NOT,Support SMS through an approved configured provider,🟦,DONE (blue),,src/backend/services/not/POE-NOT-013.ts,4,business-rule
+POE-NOT-014,NOT,Support configurable notification templates,🟦,DONE (blue),,src/backend/services/not/POE-NOT-014.ts,3,business-rule
+POE-NOT-015,NOT,Support notification preferences where permitted,🟦,DONE (blue),,src/backend/services/not/POE-NOT-015.ts,2,business-rule
+POE-NOT-016,NOT,Record notification delivery status where available,🟦,DONE (blue),,src/backend/services/not/POE-NOT-016.ts,3,business-rule
+POE-NOT-017,NOT,Retry transient delivery failures safely,🟦,DONE (blue),,src/backend/services/not/POE-NOT-017.ts,3,business-rule
+POE-NOT-018,NOT,Prevent duplicate notifications during retries,🟦,DONE (blue),,src/backend/services/not/POE-NOT-018.ts,3,business-rule
+POE-NOT-019,NOT,Support escalation for overdue actions,🟦,DONE (blue),,src/backend/services/not/POE-NOT-019.ts,3,business-rule
+POE-NOT-020,NOT,Avoid exposing sensitive evidence in notification content,🟦,DONE (blue),,src/backend/services/not/POE-NOT-020.ts,3,business-rule
+POE-INT-001,INT,Integrate with the existing LMS student registry,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-001.ts,4,business-rule
+POE-INT-002,INT,Integrate with the course and curriculum registry,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-002.ts,2,access-control only
+POE-INT-003,INT,Integrate with the competency registry,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-003.ts,2,access-control only
+POE-INT-004,INT,Integrate with the assessment-tool subsystem,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-004.ts,2,access-control only
+POE-INT-005,INT,Integrate with the gradebook,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-005.ts,2,access-control only
+POE-INT-006,INT,Integrate with the existing file-storage service,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-006.ts,2,business-rule
+POE-INT-007,INT,Integrate with the existing notification service,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-007.ts,2,business-rule
+POE-INT-008,INT,Integrate with industrial attachment,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-008.ts,2,access-control only
+POE-INT-009,INT,Integrate with the Virtual Business Lab,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-009.ts,2,access-control only
+POE-INT-010,INT,Integrate with the existing audit infrastructure,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/int/POE-INT-010.ts,2,business-rule
+POE-INT-011,INT,Use documented API contracts,🟩,BUILT,no business-rule failure-path test (runtime service: access-control test also missing),src/backend/services/int/POE-INT-011.ts,1,
+POE-INT-012,INT,Use idempotent ingestion operations,🟦,DONE (blue),,src/backend/services/int/POE-INT-012.ts,4,business-rule
+POE-INT-013,INT,Support safe retry and reconciliation,🟦,DONE (blue),,src/backend/services/int/POE-INT-013.ts,2,business-rule
+POE-INT-014,INT,Record integration failures,🟦,DONE (blue),,src/backend/services/int/POE-INT-014.ts,3,business-rule
+POE-INT-015,INT,Prevent duplicate records during synchronization,🟦,DONE (blue),,src/backend/services/int/POE-INT-015.ts,3,business-rule
+POE-INT-016,INT,Support validated CSV and spreadsheet imports,🟦,DONE (blue),,src/backend/services/int/POE-INT-016.ts,5,business-rule
+POE-INT-017,INT,Support versioned export formats,🟦,DONE (blue),,src/backend/services/int/POE-INT-017.ts,1,business-rule
+POE-INT-018,INT,Support standards-based interoperability when actually applicable,🟦,DONE (blue),,src/backend/services/int/POE-INT-018.ts,2,business-rule
+POE-INT-019,INT,Provide integration health checks,🟦,DONE (blue),,src/backend/services/int/POE-INT-019.ts,4,business-rule
+POE-INT-020,INT,Document unavailable external integrations,🟦,DONE (blue),,src/backend/services/int/POE-INT-020.ts,1,business-rule
+POE-INT-021,INT,Do not invent regulatory API endpoints,🟦,DONE (blue),,src/backend/services/int/POE-INT-021.ts,2,business-rule
+POE-INT-022,INT,Do not automate login to restricted regulator portals without explicit authorisation and a supported integration method,🟦,DONE (blue),,src/backend/services/int/POE-INT-022.ts,2,business-rule
+POE-INT-023,INT,Maintain source identifiers when synchronizing evidence,🟦,DONE (blue),,src/backend/services/int/POE-INT-023.ts,2,business-rule
+POE-INT-024,INT,Provide reconciliation reports for mismatched records,🟦,DONE (blue),,src/backend/services/int/POE-INT-024.ts,5,business-rule
+POE-STO-001,STO,Use the existing approved storage architecture,🟦,DONE (blue),,src/backend/services/sto/POE-STO-001.ts,2,business-rule
+POE-STO-002,STO,Store large media outside the relational database where appropriate,🟦,DONE (blue),,src/backend/services/sto/POE-STO-002.ts,1,business-rule
+POE-STO-003,STO,Keep file metadata and permissions in the database,🟦,DONE (blue),,src/backend/services/sto/POE-STO-003.ts,1,business-rule
+POE-STO-004,STO,Support configurable file-size limits,🟦,DONE (blue),,src/backend/services/sto/POE-STO-004.ts,4,business-rule
+POE-STO-005,STO,Support configurable storage quotas,🟦,DONE (blue),,src/backend/services/sto/POE-STO-005.ts,2,business-rule
+POE-STO-006,STO,Track storage consumption by authorised scope,🟦,DONE (blue),,src/backend/services/sto/POE-STO-006.ts,3,business-rule
+POE-STO-007,STO,Support approved evidence compression without modifying originals,🟦,DONE (blue),,src/backend/services/sto/POE-STO-007.ts,5,business-rule
+POE-STO-008,STO,Generate downloadable portfolio packages,🟦,DONE (blue),,src/backend/services/sto/POE-STO-008.ts,4,business-rule
+POE-STO-009,STO,Include a manifest in exported packages,🟦,DONE (blue),,src/backend/services/sto/POE-STO-009.ts,2,business-rule
+POE-STO-010,STO,Include competency mappings in exports,🟦,DONE (blue),,src/backend/services/sto/POE-STO-010.ts,4,business-rule
+POE-STO-011,STO,Include relevant assessment and verification records in authorised exports,🟦,DONE (blue),,src/backend/services/sto/POE-STO-011.ts,2,business-rule
+POE-STO-012,STO,Include hashes for integrity verification,🟦,DONE (blue),,src/backend/services/sto/POE-STO-012.ts,3,business-rule
+POE-STO-013,STO,Support configurable export redaction,🟦,DONE (blue),,src/backend/services/sto/POE-STO-013.ts,5,business-rule
+POE-STO-014,STO,Support long-term archival formats where feasible,🟦,DONE (blue),,src/backend/services/sto/POE-STO-014.ts,5,business-rule
+POE-STO-015,STO,Support retention schedules,🟦,DONE (blue),,src/backend/services/sto/POE-STO-015.ts,2,business-rule
+POE-STO-016,STO,Support approved disposal workflows,🟦,DONE (blue),,src/backend/services/sto/POE-STO-016.ts,2,business-rule
+POE-STO-017,STO,Support backups of portfolio metadata,🟦,DONE (blue),,src/backend/services/sto/POE-STO-017.ts,3,business-rule
+POE-STO-018,STO,Ensure evidence storage is included in backup planning,🟦,DONE (blue),,src/backend/services/sto/POE-STO-018.ts,4,business-rule
+POE-STO-019,STO,Test restoration of representative portfolios,🟦,DONE (blue),,src/backend/services/sto/POE-STO-019.ts,5,business-rule
+POE-STO-020,STO,Verify evidence references after restoration,🟦,DONE (blue),,src/backend/services/sto/POE-STO-020.ts,2,access-control only
+POE-STO-021,STO,Support disaster-recovery procedures,🟦,DONE (blue),,src/backend/services/sto/POE-STO-021.ts,2,business-rule
+POE-STO-022,STO,Record archive and restore operations,🟦,DONE (blue),,src/backend/services/sto/POE-STO-022.ts,4,business-rule
+POE-STO-023,STO,Prevent orphaned files during record deletion or rollback,🟦,DONE (blue),,src/backend/services/sto/POE-STO-023.ts,5,business-rule
+POE-STO-024,STO,Ensure backups and exports preserve access restrictions,🟦,DONE (blue),,src/backend/services/sto/POE-STO-024.ts,5,business-rule
+POE-ADM-001,ADM,Provide an authorised PoE administration dashboard,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-001.ts,2,access-control only
+POE-ADM-002,ADM,Configure assessment-body profiles,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-002.ts,4,business-rule
+POE-ADM-003,ADM,Configure portfolio templates,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-003.ts,2,business-rule
+POE-ADM-004,ADM,Configure evidence types,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-004.ts,5,business-rule
+POE-ADM-005,ADM,Configure evidence-size and file-type policies,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-005.ts,4,business-rule
+POE-ADM-006,ADM,Configure assessment outcome vocabularies,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-006.ts,4,business-rule
+POE-ADM-007,ADM,Configure approval workflows,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-007.ts,5,business-rule
+POE-ADM-008,ADM,Configure review and remediation deadlines,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-008.ts,5,business-rule
+POE-ADM-009,ADM,Configure sampling rules,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-009.ts,5,business-rule
+POE-ADM-010,ADM,Configure retention policies,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-010.ts,4,business-rule
+POE-ADM-011,ADM,Configure portfolio export templates,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-011.ts,2,business-rule
+POE-ADM-012,ADM,Configure notifications,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-012.ts,2,business-rule
+POE-ADM-013,ADM,Configure role permissions through existing authorization infrastructure,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-013.ts,2,business-rule
+POE-ADM-014,ADM,Configure allowed curriculum imports,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-014.ts,2,business-rule
+POE-ADM-015,ADM,Configure standards versions,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-015.ts,4,business-rule
+POE-ADM-016,ADM,Configure evidence-quality checklists,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-016.ts,4,business-rule
+POE-ADM-017,ADM,Configure accessibility options,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-017.ts,1,business-rule
+POE-ADM-018,ADM,Configure integration settings without exposing secrets,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-018.ts,3,business-rule
+POE-ADM-019,ADM,Maintain configuration-change history,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-019.ts,5,business-rule
+POE-ADM-020,ADM,Require authorised approval for sensitive configuration changes,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-020.ts,2,business-rule
+POE-ADM-021,ADM,Support controlled feature flags,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-021.ts,4,business-rule
+POE-ADM-022,ADM,Support subsystem health reporting,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-022.ts,2,business-rule
+POE-ADM-023,ADM,Support data-quality diagnostics,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-023.ts,4,business-rule
+POE-ADM-024,ADM,Support administrative audit exports,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-024.ts,2,business-rule
+POE-ADM-025,ADM,Prevent administrators from silently altering approved historical assessment decisions,🟦,DONE (blue),,src/backend/services/adm/POE-ADM-025.ts,2,business-rule
+POE-OPS-001,OPS,Support asynchronous processing of large portfolio exports,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-001.ts,3,business-rule
+POE-OPS-002,OPS,Support asynchronous media processing,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-002.ts,3,business-rule
+POE-OPS-003,OPS,Apply appropriate database indexes,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-003.ts,4,business-rule
+POE-OPS-004,OPS,Paginate portfolio lists and evidence searches,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-004.ts,4,business-rule
+POE-OPS-005,OPS,Avoid loading all evidence files into memory,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-005.ts,3,business-rule
+POE-OPS-006,OPS,Apply rate limits to sensitive endpoints,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-006.ts,4,business-rule
+POE-OPS-007,OPS,Support request tracing,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-007.ts,4,business-rule
+POE-OPS-008,OPS,Record application errors without leaking sensitive data,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-008.ts,1,business-rule
+POE-OPS-009,OPS,Monitor upload failures,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-009.ts,5,business-rule
+POE-OPS-010,OPS,Monitor export failures,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-010.ts,2,access-control only
+POE-OPS-011,OPS,Monitor integration errors,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-011.ts,2,access-control only
+POE-OPS-012,OPS,Support retry queues where required,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-012.ts,2,business-rule
+POE-OPS-013,OPS,Use idempotency protections for retried operations,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-013.ts,1,business-rule
+POE-OPS-014,OPS,Support graceful handling of unavailable external services,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-014.ts,1,business-rule
+POE-OPS-015,OPS,Support database migration verification,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-015.ts,4,business-rule
+POE-OPS-016,OPS,Provide health-check endpoints consistent with the existing architecture,🟩,BUILT,no business-rule failure-path test (runtime service: access-control test also missing),src/backend/services/ops/POE-OPS-016.ts,1,
+POE-OPS-017,OPS,Support backup monitoring,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-017.ts,2,business-rule
+POE-OPS-018,OPS,Support configurable retention for operational logs,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-018.ts,4,business-rule
+POE-OPS-019,OPS,Test concurrent portfolio access,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-019.ts,2,access-control only
+POE-OPS-020,OPS,Test concurrent evidence uploads,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-020.ts,2,access-control only
+POE-OPS-021,OPS,Test large portfolio generation,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-021.ts,2,access-control only
+POE-OPS-022,OPS,Test failure recovery,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-022.ts,2,access-control only
+POE-OPS-023,OPS,Document capacity assumptions and measured performance,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-023.ts,5,business-rule
+POE-OPS-024,OPS,Avoid claiming a concurrency limit has been validated without load-test results,🟦,DONE (blue),,src/backend/services/ops/POE-OPS-024.ts,4,business-rule
+POE-TST-001,TST,Unit-test portfolio lifecycle rules,🟦,DONE (blue),,,0,
+POE-TST-002,TST,Unit-test competency mapping,🟦,DONE (blue),,,0,
+POE-TST-003,TST,Unit-test evidence-quality checks,🟦,DONE (blue),,,0,
+POE-TST-004,TST,Unit-test assessment decision rules,🟦,DONE (blue),,src/backend/services/tst/POE-TST-004.ts,2,access-control only
+POE-TST-005,TST,Unit-test role and permission policies,🟦,DONE (blue),,,0,
+POE-TST-006,TST,Integration-test portfolio persistence,🟦,DONE (blue),,src/backend/services/tst/POE-TST-006.ts,2,access-control only
+POE-TST-007,TST,Integration-test evidence uploads and retrieval,🟦,DONE (blue),,src/backend/services/tst/POE-TST-007.ts,2,access-control only
+POE-TST-008,TST,Integration-test portfolio submissions,🟦,DONE (blue),,src/backend/services/tst/POE-TST-008.ts,2,access-control only
+POE-TST-009,TST,Integration-test assessor review,🟦,DONE (blue),,src/backend/services/tst/POE-TST-009.ts,2,access-control only
+POE-TST-010,TST,Integration-test internal verification,🟦,DONE (blue),,src/backend/services/tst/POE-TST-010.ts,2,access-control only
+POE-TST-011,TST,Integration-test gradebook synchronization,🟦,DONE (blue),,src/backend/services/tst/POE-TST-011.ts,2,access-control only
+POE-TST-012,TST,Integration-test VBL evidence ingestion,🟦,DONE (blue),,src/backend/services/tst/POE-TST-012.ts,2,access-control only
+POE-TST-013,TST,Integration-test notifications,🟦,DONE (blue),,src/backend/services/tst/POE-TST-013.ts,2,access-control only
+POE-TST-014,TST,Integration-test export and restore,🟦,DONE (blue),,src/backend/services/tst/POE-TST-014.ts,2,access-control only
+POE-TST-015,TST,Test that one learner cannot access another learner's private portfolio,🟦,DONE (blue),,src/backend/services/tst/POE-TST-015.ts,2,access-control only
+POE-TST-016,TST,Test that unapproved users cannot change decisions,🟦,DONE (blue),,src/backend/services/tst/POE-TST-016.ts,2,access-control only
+POE-TST-017,TST,Test that submitted evidence versions remain preserved,🟦,DONE (blue),,src/backend/services/tst/POE-TST-017.ts,2,access-control only
+POE-TST-018,TST,Test invalid and oversized uploads,🟦,DONE (blue),,,0,
+POE-TST-019,TST,Test duplicate integration events,🟦,DONE (blue),,,0,
+POE-TST-020,TST,Test rollback and recovery procedures,🟦,DONE (blue),,src/backend/services/tst/POE-TST-020.ts,2,access-control only
+POE-TST-021,TST,Test accessible navigation,🟩,BUILT,no business-rule failure-path test,src/backend/services/tst/POE-TST-021.ts,2,
+POE-TST-022,TST,Test mobile evidence submission,🟦,DONE (blue),,src/backend/services/tst/POE-TST-022.ts,2,access-control only
+POE-TST-023,TST,Test low-bandwidth recovery where applicable,🟦,DONE (blue),,src/backend/services/tst/POE-TST-023.ts,2,access-control only
+POE-TST-024,TST,Test retention and authorised disposal,🟦,DONE (blue),,src/backend/services/tst/POE-TST-024.ts,2,access-control only
+POE-TST-025,TST,Test the distinction between provisional and official results,🟦,DONE (blue),,,0,
+POE-TST-026,TST,Run relevant existing LMS regression tests,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/tst/POE-TST-026.ts,2,business-rule
+POE-TST-027,TST,Report every failed or skipped test,🟦,DONE (blue),,src/backend/services/tst/POE-TST-027.ts,2,business-rule
+POE-TST-028,TST,Never fabricate test results,🟦,DONE (blue),,src/backend/services/tst/POE-TST-028.ts,2,business-rule
+POE-TST-029,TST,Require human review of regulatory mappings,🟦,DONE (blue),,src/backend/services/tst/POE-TST-029.ts,5,business-rule
+POE-TST-030,TST,Produce a feature-by-feature acceptance report,🟦,DONE (blue),,src/backend/services/tst/POE-TST-030.ts,2,business-rule
+POE-DOC-001,DOC,Produce a subsystem architecture document,🟦,DONE (blue),,,0,
+POE-DOC-002,DOC,Produce a feature-code registry,🟦,DONE (blue),,,0,
+POE-DOC-003,DOC,Produce an existing-versus-new feature gap matrix,⬛,BLACK,not BUILT: verified only against mocks of the real external system,src/backend/services/doc/POE-DOC-003.ts,2,business-rule
+POE-DOC-004,DOC,Produce a database schema and relationship document,🟦,DONE (blue),,,0,
+POE-DOC-005,DOC,Produce migration and rollback instructions,🟦,DONE (blue),,,0,
+POE-DOC-006,DOC,Produce API contracts,🟦,DONE (blue),,,0,
+POE-DOC-007,DOC,Produce role-permission matrices,🟦,DONE (blue),,,0,
+POE-DOC-008,DOC,Produce assessment workflow diagrams,🟦,DONE (blue),,,0,
+POE-DOC-009,DOC,Produce configuration documentation,🟦,DONE (blue),,src/backend/services/doc/POE-DOC-009.ts,2,business-rule
+POE-DOC-010,DOC,Produce test execution instructions,🟦,DONE (blue),,,0,
+POE-DOC-011,DOC,Produce a regulatory requirement traceability matrix,🟦,DONE (blue),,src/backend/services/doc/POE-DOC-011.ts,2,business-rule
+POE-DOC-012,DOC,Cite official sources and record the applicable editions,🟦,DONE (blue),,src/backend/services/doc/POE-DOC-012.ts,2,business-rule
+POE-DOC-013,DOC,Document assumptions and unresolved regulatory questions,🟦,DONE (blue),,,0,
+POE-DOC-014,DOC,Document third-party dependencies,🟦,DONE (blue),,,0,
+POE-DOC-015,DOC,Document storage and backup requirements,🟦,DONE (blue),,src/backend/services/doc/POE-DOC-015.ts,2,business-rule
+POE-DOC-016,DOC,Document integration dependencies,🟦,DONE (blue),,src/backend/services/doc/POE-DOC-016.ts,2,access-control only
+POE-DOC-017,DOC,Produce an installation guide,🟦,DONE (blue),,,0,
+POE-DOC-018,DOC,Produce a subsystem manifest,🟦,DONE (blue),,,0,
+POE-DOC-019,DOC,"List every added, modified and deleted file",🟦,DONE (blue),,,0,
+POE-DOC-020,DOC,Deliver a subsystem-only ZIP,🟦,DONE (blue),,,0,
+POE-DOC-021,DOC,"Preserve a clean separation between source files, generated files and documentation",🟦,DONE (blue),,,0,
+POE-DOC-022,DOC,Do not include node_modules or unnecessary build artifacts in the ZIP,🟦,DONE (blue),,,0,
+POE-DOC-023,DOC,Include only required configuration templates and never include secrets,🟦,DONE (blue),,,0,
+POE-DOC-024,DOC,Produce a final integration checklist,🟦,DONE (blue),,,0,
+POE-AUTO-001,AUTO,Evaluate automation rules against an event,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-001.ts,3,business-rule
+POE-AUTO-002,AUTO,Preview schedule fire times and downtime behaviour,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-002.ts,2,business-rule
+POE-AUTO-003,AUTO,Automatically assign an independent assessor on submission,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-003.ts,3,business-rule
+POE-AUTO-004,AUTO,Escalate overdue assessor reviews on a ladder,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-004.ts,3,business-rule
+POE-AUTO-005,AUTO,Queue deadline reminders with quiet-hours handling,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-005.ts,2,business-rule
+POE-AUTO-006,AUTO,Select decisions for internal verification automatically,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-006.ts,2,business-rule
+POE-AUTO-007,AUTO,Advance portfolio lifecycle automatically from the facts,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-007.ts,2,access-control only
+POE-AUTO-008,AUTO,Sweep for records past retention and propose disposal,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-008.ts,2,business-rule
+POE-AUTO-009,AUTO,"Run, verify and rotate encrypted metadata backups",🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-009.ts,3,business-rule
+POE-AUTO-010,AUTO,Recheck submission readiness when evidence changes,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-010.ts,2,business-rule
+POE-AUTO-011,AUTO,Handle quarantined uploads and repeated scan failures,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-011.ts,3,business-rule
+POE-AUTO-012,AUTO,Triage dead-lettered jobs and stop poison loops,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-012.ts,2,business-rule
+POE-AUTO-013,AUTO,Expire time-limited evidence automatically,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-013.ts,3,business-rule
+POE-AUTO-014,AUTO,Build the daily pending-work digest per assessor and verifier,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-014.ts,2,access-control only
+POE-AUTO-015,AUTO,Business-hours SLA clock with pauses and holidays,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-015.ts,1,business-rule
+POE-AUTO-016,AUTO,Nudge dormant learners with escalating audiences,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-016.ts,3,business-rule
+POE-AUTO-017,AUTO,Scan for orphaned and inconsistent records,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-017.ts,3,business-rule
+POE-AUTO-018,AUTO,Supervise subsystem health and publish status changes,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-018.ts,2,business-rule
+POE-AUTO-019,AUTO,Protect integrations with circuit breakers,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-019.ts,2,business-rule
+POE-AUTO-020,AUTO,Prepare a signed export manifest when a portfolio is verified,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-020.ts,2,business-rule
+POE-AUTO-021,AUTO,Dispatch queued notifications with quiet hours and rate caps,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-021.ts,3,access-control only
+POE-AUTO-022,AUTO,Apply token-bucket rate limiting,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-022.ts,1,business-rule
+POE-AUTO-023,AUTO,Validate startup configuration before serving,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-023.ts,1,business-rule
+POE-AUTO-024,AUTO,Plan database migrations with drift and risk detection,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-024.ts,3,business-rule
+POE-AUTO-025,AUTO,Compose a portfolio activity timeline with role-appropriate visibility,🟦,DONE (blue),,src/backend/services/auto/POE-AUTO-025.ts,1,business-rule

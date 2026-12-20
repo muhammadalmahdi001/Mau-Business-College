@@ -1,0 +1,785 @@
+Code,Namespace,Feature,Box,Status,Service file,Allowed roles,Passing tests,UI components,Note,Batch
+POE-CORE-001,CORE,Create a portfolio for each learner and applicable programme,🟩,BUILT,src/backend/services/core/POE-CORE-001.ts,"[programme_coordinator, registrar, institution_admin]",4,,service + 4 passing test(s),4
+POE-CORE-002,CORE,Support multiple portfolios per learner when required by programme or assessment rules,🟩,BUILT,src/backend/services/core/POE-CORE-002.ts,"[programme_coordinator, registrar, institution_admin]",4,,service + 4 passing test(s),2
+POE-CORE-003,CORE,Assign globally unique portfolio identifiers,🟩,BUILT,src/backend/services/core/POE-CORE-003.ts,any,3,,service + 3 passing test(s),1
+POE-CORE-004,CORE,Associate portfolios with student registration numbers,🟩,BUILT,src/backend/services/core/POE-CORE-004.ts,"[registrar, programme_coordinator, institution_admin, student, trainer]",4,,service + 4 passing test(s),1
+POE-CORE-005,CORE,Associate portfolios with programme and qualification identifiers,🟩,BUILT,src/backend/services/core/POE-CORE-005.ts,"[programme_coordinator, registrar, institution_admin]",5,,service + 5 passing test(s),4
+POE-CORE-006,CORE,Associate portfolios with qualification level and curriculum version,🟩,BUILT,src/backend/services/core/POE-CORE-006.ts,"[programme_coordinator, registrar, institution_admin, trainer]",4,,service + 4 passing test(s),2
+POE-CORE-007,CORE,Associate portfolios with units or modules of competency,🟩,BUILT,src/backend/services/core/POE-CORE-007.ts,"[programme_coordinator, registrar, trainer]",4,,service + 4 passing test(s),2
+POE-CORE-008,CORE,Support portfolio creation from approved programme templates,🟩,BUILT,src/backend/services/core/POE-CORE-008.ts,"[student, trainer, programme_coordinator, registrar]",4,,service + 4 passing test(s),1
+POE-CORE-009,CORE,Support controlled portfolio template versioning,🟩,BUILT,src/backend/services/core/POE-CORE-009.ts,"[programme_coordinator, qa_officer, institution_admin]",5,,service + 5 passing test(s),1
+POE-CORE-010,CORE,Maintain portfolio lifecycle states,🟩,BUILT,src/backend/services/core/POE-CORE-010.ts,any,1,,service + 1 passing test(s),5
+POE-CORE-011,CORE,"Support draft, active, submitted, under-review, returned, verified, archived and withdrawn states as applicable",🟩,BUILT,src/backend/services/core/POE-CORE-011.ts,any,3,LifecycleActions,service + 3 passing test(s),1
+POE-CORE-012,CORE,Enforce valid state transitions,🟩,BUILT,src/backend/services/core/POE-CORE-012.ts,any,3,LifecycleActions,service + 3 passing test(s),1
+POE-CORE-013,CORE,Record portfolio creation and modification history,🟩,BUILT,src/backend/services/core/POE-CORE-013.ts,any,2,,service + 2 passing test(s),1
+POE-CORE-014,CORE,Maintain learner ownership and authorised institutional access,🟩,BUILT,src/backend/services/core/POE-CORE-014.ts,"[programme_coordinator, registrar, institution_admin, qa_officer, auditor]",4,,service + 4 passing test(s),2
+POE-CORE-015,CORE,Support portfolio cloning from templates without copying another learner's private evidence,🟩,BUILT,src/backend/services/core/POE-CORE-015.ts,"[programme_coordinator, trainer, institution_admin]",4,,service + 4 passing test(s),1
+POE-CORE-016,CORE,Support programme transfers with authorised portfolio reassignment,🟩,BUILT,src/backend/services/core/POE-CORE-016.ts,"[programme_coordinator, registrar, institution_admin]",4,,service + 4 passing test(s),1
+POE-CORE-017,CORE,Preserve historical evidence when programme requirements change,🟩,BUILT,src/backend/services/core/POE-CORE-017.ts,"[programme_coordinator, qa_officer, registrar]",5,,service + 5 passing test(s),1
+POE-CORE-018,CORE,Support portfolio closure and controlled reopening,🟩,BUILT,src/backend/services/core/POE-CORE-018.ts,"[programme_coordinator, registrar, institution_admin]",4,,service + 4 passing test(s),1
+POE-CORE-019,CORE,Support portfolio completeness indicators,🟩,BUILT,src/backend/services/core/POE-CORE-019.ts,any,4,,service + 4 passing test(s),1
+POE-CORE-020,CORE,Support portfolio-level audit summaries,🟩,BUILT,src/backend/services/core/POE-CORE-020.ts,"[internal_verifier, qa_officer, auditor, institution_admin, internal_assessor]",5,,service + 5 passing test(s),1
+POE-ID-001,ID,Capture the learner's official names,🟩,BUILT,src/backend/services/id/POE-ID-001.ts,"[registrar, programme_coordinator, student, institution_admin]",4,,service + 4 passing test(s),4
+POE-ID-002,ID,Link the learner to the institutional student record,🟩,BUILT,src/backend/services/id/POE-ID-002.ts,"[registrar, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),4
+POE-ID-003,ID,Store the relevant registration or candidate number,🟩,BUILT,src/backend/services/id/POE-ID-003.ts,"[registrar, programme_coordinator, centre_manager, student]",4,,service + 4 passing test(s),2
+POE-ID-004,ID,Link the approved qualification and course codes,🟩,BUILT,src/backend/services/id/POE-ID-004.ts,"[registrar, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),4
+POE-ID-005,ID,Link the relevant competency-unit identifiers,🟩,BUILT,src/backend/services/id/POE-ID-005.ts,"[registrar, programme_coordinator, institution_admin, trainer]",4,,service + 4 passing test(s),4
+POE-ID-006,ID,Support an approved learner photograph where required,🟩,BUILT,src/backend/services/id/POE-ID-006.ts,"[student, registrar, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-ID-007,ID,Support applicable assessment-centre identification,🟩,BUILT,src/backend/services/id/POE-ID-007.ts,"[registrar, centre_manager, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-ID-008,ID,Capture portfolio opening and submission dates,🟩,BUILT,src/backend/services/id/POE-ID-008.ts,any,3,,service + 3 passing test(s),2
+POE-ID-009,ID,Generate a configurable portfolio title page,🟩,BUILT,src/backend/services/id/POE-ID-009.ts,any,3,,service + 3 passing test(s),1
+POE-ID-010,ID,Validate required identity fields before submission,🟩,BUILT,src/backend/services/id/POE-ID-010.ts,any,3,,service + 3 passing test(s),1
+POE-ID-011,ID,Support authorised correction of identity information,🟩,BUILT,src/backend/services/id/POE-ID-011.ts,"[student, registrar, programme_coordinator, institution_admin, system_admin]",3,,service + 3 passing test(s),5
+POE-ID-012,ID,Preserve the history of identity corrections,🟩,BUILT,src/backend/services/id/POE-ID-012.ts,"[registrar, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),1
+POE-ID-013,ID,Prevent unauthorised alteration of candidate identifiers,🟩,BUILT,src/backend/services/id/POE-ID-013.ts,any,3,,service + 3 passing test(s),1
+POE-ID-014,ID,Support approved candidate-number changes with complete audit history,🟩,BUILT,src/backend/services/id/POE-ID-014.ts,"[registrar, system_admin]",4,,service + 4 passing test(s),1
+POE-ID-015,ID,Minimise personal information in exported portfolio copies,🟩,BUILT,src/backend/services/id/POE-ID-015.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-001,MAP,Maintain a qualification registry,🟩,BUILT,src/backend/services/map/POE-MAP-001.ts,"[programme_coordinator, qa_officer, institution_admin, registrar]",4,,service + 4 passing test(s),2
+POE-MAP-002,MAP,Maintain a programme and curriculum registry,🟩,BUILT,src/backend/services/map/POE-MAP-002.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-MAP-003,MAP,Maintain units or modules of competency,🟩,BUILT,src/backend/services/map/POE-MAP-003.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-MAP-004,MAP,Maintain learning outcomes,🟩,BUILT,src/backend/services/map/POE-MAP-004.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-MAP-005,MAP,Maintain occupational standards and their versions,🟩,BUILT,src/backend/services/map/POE-MAP-005.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-MAP-006,MAP,Maintain elements of competency where applicable,🟩,BUILT,src/backend/services/map/POE-MAP-006.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-MAP-007,MAP,Maintain performance criteria,🟩,BUILT,src/backend/services/map/POE-MAP-007.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-MAP-008,MAP,Maintain required knowledge and understanding,🟩,BUILT,src/backend/services/map/POE-MAP-008.ts,"[trainer, internal_assessor, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),4
+POE-MAP-009,MAP,Maintain required practical skills,🟩,BUILT,src/backend/services/map/POE-MAP-009.ts,"[trainer, internal_assessor, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),4
+POE-MAP-010,MAP,Maintain critical aspects of competence,🟩,BUILT,src/backend/services/map/POE-MAP-010.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-MAP-011,MAP,Maintain required assessment conditions,🟩,BUILT,src/backend/services/map/POE-MAP-011.ts,"[programme_coordinator, qa_officer, internal_assessor, trainer]",4,,service + 4 passing test(s),3
+POE-MAP-012,MAP,Maintain evidence guides and evidence requirements,🟩,BUILT,src/backend/services/map/POE-MAP-012.ts,any,3,,service + 3 passing test(s),2
+POE-MAP-013,MAP,Map each evidence item to one or more applicable criteria,🟩,BUILT,src/backend/services/map/POE-MAP-013.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),1
+POE-MAP-014,MAP,Support many-to-many evidence-to-criterion relationships,🟩,BUILT,src/backend/services/map/POE-MAP-014.ts,"[student, trainer, internal_assessor, rpl_assessor, programme_coordinator, internal_verifier]",2,,service + 2 passing test(s),5
+POE-MAP-015,MAP,Identify performance criteria with no supporting evidence,🟩,BUILT,src/backend/services/map/POE-MAP-015.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-016,MAP,Identify evidence items that have no valid competency mapping,🟩,BUILT,src/backend/services/map/POE-MAP-016.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-017,MAP,Support clustered units where permitted,🟩,BUILT,src/backend/services/map/POE-MAP-017.ts,"[programme_coordinator, trainer, internal_assessor]",4,,service + 4 passing test(s),1
+POE-MAP-018,MAP,Prevent unintended omission of required units,🟩,BUILT,src/backend/services/map/POE-MAP-018.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-019,MAP,Track curriculum version against each portfolio,🟩,BUILT,src/backend/services/map/POE-MAP-019.ts,"[programme_coordinator, qa_officer, registrar, institution_admin]",4,,service + 4 passing test(s),2
+POE-MAP-020,MAP,Support approved mapping changes with historical preservation,🟩,BUILT,src/backend/services/map/POE-MAP-020.ts,"[internal_assessor, internal_verifier, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-MAP-021,MAP,Support configurable competency coverage thresholds,🟩,BUILT,src/backend/services/map/POE-MAP-021.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-022,MAP,Distinguish coverage from verified competence,🟩,BUILT,src/backend/services/map/POE-MAP-022.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-023,MAP,Display a competency coverage matrix,🟩,BUILT,src/backend/services/map/POE-MAP-023.ts,any,3,CoverageMatrix,service + 3 passing test(s),1
+POE-MAP-024,MAP,Generate unit-by-unit evidence coverage reports,🟩,BUILT,src/backend/services/map/POE-MAP-024.ts,any,3,,service + 3 passing test(s),1
+POE-MAP-025,MAP,Generate programme-level competency completion reports,🟩,BUILT,src/backend/services/map/POE-MAP-025.ts,"[programme_coordinator, qa_officer, registrar, institution_admin, internal_verifier]",4,,service + 4 passing test(s),1
+POE-MAP-026,MAP,Support mapping imports from validated CSV or spreadsheet templates,🟩,BUILT,src/backend/services/map/POE-MAP-026.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),1
+POE-MAP-027,MAP,Validate imported curriculum codes and relationships,🟩,BUILT,src/backend/services/map/POE-MAP-027.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),1
+POE-MAP-028,MAP,Maintain mapping approval and change history,🟩,BUILT,src/backend/services/map/POE-MAP-028.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-EVID-001,EVID,Upload documents as evidence,🟩,BUILT,src/backend/services/evid/POE-EVID-001.ts,"[student, trainer, attachment_supervisor, employer_rep, system_admin]",2,UploadPanel,service + 2 passing test(s),5
+POE-EVID-002,EVID,Upload photographs and image sequences,🟩,BUILT,src/backend/services/evid/POE-EVID-002.ts,"[student, trainer, attachment_supervisor, internal_assessor]",4,,service + 4 passing test(s),3
+POE-EVID-003,EVID,Upload video evidence,🟩,BUILT,src/backend/services/evid/POE-EVID-003.ts,"[student, trainer, attachment_supervisor, internal_assessor]",4,,service + 4 passing test(s),3
+POE-EVID-004,EVID,Upload audio evidence,🟩,BUILT,src/backend/services/evid/POE-EVID-004.ts,"[student, trainer, internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),3
+POE-EVID-005,EVID,Upload spreadsheets and structured data,🟩,BUILT,src/backend/services/evid/POE-EVID-005.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),3
+POE-EVID-006,EVID,Upload source files and digital work products,🟩,BUILT,src/backend/services/evid/POE-EVID-006.ts,"[student, trainer]",4,,service + 4 passing test(s),3
+POE-EVID-007,EVID,Record physical artefacts that cannot be uploaded,🟩,BUILT,src/backend/services/evid/POE-EVID-007.ts,"[student, trainer, internal_assessor, attachment_supervisor]",4,,service + 4 passing test(s),1
+POE-EVID-008,EVID,Record where physical artefacts are securely held,🟩,BUILT,src/backend/services/evid/POE-EVID-008.ts,"[trainer, internal_assessor, centre_manager, programme_coordinator, attachment_supervisor, qa_officer, registrar, student, system_admin]",3,,service + 3 passing test(s),5
+POE-EVID-009,EVID,Record demonstrations performed in approved practical environments,🟩,BUILT,src/backend/services/evid/POE-EVID-009.ts,"[trainer, internal_assessor, student, attachment_supervisor]",4,,service + 4 passing test(s),2
+POE-EVID-010,EVID,Capture trainer-observed practical activities,🟩,BUILT,src/backend/services/evid/POE-EVID-010.ts,[trainer],4,,service + 4 passing test(s),2
+POE-EVID-011,EVID,Capture assessor-observed practical activities,🟩,BUILT,src/backend/services/evid/POE-EVID-011.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),2
+POE-EVID-012,EVID,Capture workplace supervisor observations,🟩,BUILT,src/backend/services/evid/POE-EVID-012.ts,"[attachment_supervisor, employer_rep]",4,,service + 4 passing test(s),2
+POE-EVID-013,EVID,Capture third-party evidence and testimonials,🟩,BUILT,src/backend/services/evid/POE-EVID-013.ts,"[student, trainer, internal_assessor, attachment_supervisor]",4,,service + 4 passing test(s),2
+POE-EVID-014,EVID,Capture project reports and completed assignments,🟩,BUILT,src/backend/services/evid/POE-EVID-014.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),4
+POE-EVID-015,EVID,Capture relevant written assessment scripts,🟩,BUILT,src/backend/services/evid/POE-EVID-015.ts,"[trainer, internal_assessor, programme_coordinator, registrar]",4,,service + 4 passing test(s),4
+POE-EVID-016,EVID,Capture completed observation checklists,🟩,BUILT,src/backend/services/evid/POE-EVID-016.ts,"[trainer, internal_assessor, attachment_supervisor, rpl_assessor]",4,ObservationChecklist,service + 4 passing test(s),2
+POE-EVID-017,EVID,Capture completed product checklists,🟩,BUILT,src/backend/services/evid/POE-EVID-017.ts,"[trainer, internal_assessor, attachment_supervisor]",4,ProductChecklist,service + 4 passing test(s),2
+POE-EVID-018,EVID,Capture relevant marked scripts and feedback,🟩,BUILT,src/backend/services/evid/POE-EVID-018.ts,"[trainer, internal_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-EVID-019,EVID,Capture approved VBL activity records,🟩,BUILT,src/backend/services/evid/POE-EVID-019.ts,"[trainer, internal_assessor, programme_coordinator, system_admin]",4,,service + 4 passing test(s),4
+POE-EVID-020,EVID,Capture approved simulation outputs,🟩,BUILT,src/backend/services/evid/POE-EVID-020.ts,"[trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-EVID-021,EVID,Capture live-session practical evidence where permitted,🟩,BUILT,src/backend/services/evid/POE-EVID-021.ts,"[internal_assessor, trainer, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-EVID-022,EVID,Capture workplace logs and activity records,🟩,BUILT,src/backend/services/evid/POE-EVID-022.ts,"[student, attachment_supervisor]",4,,service + 4 passing test(s),3
+POE-EVID-023,EVID,Capture scanned signed documents,🟩,BUILT,src/backend/services/evid/POE-EVID-023.ts,"[student, trainer, registrar, internal_assessor, attachment_supervisor]",4,,service + 4 passing test(s),2
+POE-EVID-024,EVID,Support multiple evidence items for one criterion,🟩,BUILT,src/backend/services/evid/POE-EVID-024.ts,"[internal_assessor, trainer, internal_verifier, student]",4,,service + 4 passing test(s),4
+POE-EVID-025,EVID,Support one evidence item mapped to multiple criteria,🟩,BUILT,src/backend/services/evid/POE-EVID-025.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),4
+POE-EVID-026,EVID,Add an evidence title and description,🟩,BUILT,src/backend/services/evid/POE-EVID-026.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-027,EVID,Record the evidence creation date,🟩,BUILT,src/backend/services/evid/POE-EVID-027.ts,"[student, trainer, internal_assessor, attachment_supervisor]",4,EvidenceDateBadge,service + 4 passing test(s),4
+POE-EVID-028,EVID,Record the evidence collection date,🟩,BUILT,src/backend/services/evid/POE-EVID-028.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-029,EVID,Record the relevant activity and context,🟩,BUILT,src/backend/services/evid/POE-EVID-029.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-030,EVID,Record the learner's contribution to team work,🟩,BUILT,src/backend/services/evid/POE-EVID-030.ts,any,3,,service + 3 passing test(s),1
+POE-EVID-031,EVID,Record the evidence creator and source,🟩,BUILT,src/backend/services/evid/POE-EVID-031.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-032,EVID,Record the collection method,🟩,BUILT,src/backend/services/evid/POE-EVID-032.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-033,EVID,Record supporting instructions and assessment conditions,🟩,BUILT,src/backend/services/evid/POE-EVID-033.ts,"[internal_assessor, trainer, student]",4,,service + 4 passing test(s),4
+POE-EVID-034,EVID,Support evidence annotations,🟩,BUILT,src/backend/services/evid/POE-EVID-034.ts,any,3,AnnotationThread,service + 3 passing test(s),2
+POE-EVID-035,EVID,Support evidence captions and transcripts,🟩,BUILT,src/backend/services/evid/POE-EVID-035.ts,"[student, trainer, internal_assessor, attachment_supervisor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-EVID-036,EVID,Support accessible descriptions for images and media,🟩,BUILT,src/backend/services/evid/POE-EVID-036.ts,any,3,EvidenceUploader,service + 3 passing test(s),1
+POE-EVID-037,EVID,Validate allowed file types and sizes,🟩,BUILT,src/backend/services/evid/POE-EVID-037.ts,any,3,EvidenceUploader,service + 3 passing test(s),1
+POE-EVID-038,EVID,Support resumable uploads where technically feasible,🟩,BUILT,src/backend/services/evid/POE-EVID-038.ts,any,3,EvidenceUploader,service + 3 passing test(s),1
+POE-EVID-039,EVID,Support upload progress and recoverable failures,🟩,BUILT,src/backend/services/evid/POE-EVID-039.ts,any,1,,service + 1 passing test(s),5
+POE-EVID-040,EVID,Support evidence drafts and staged submissions,🟩,BUILT,src/backend/services/evid/POE-EVID-040.ts,"[student, trainer, attachment_supervisor]",4,,service + 4 passing test(s),1
+POE-EVID-041,EVID,Prevent accidental replacement of previously submitted evidence,🟩,BUILT,src/backend/services/evid/POE-EVID-041.ts,"[student, trainer, attachment_supervisor]",3,,service + 3 passing test(s),1
+POE-EVID-042,EVID,Support withdrawal and resubmission under controlled rules,🟩,BUILT,src/backend/services/evid/POE-EVID-042.ts,"[student, trainer]",4,,service + 4 passing test(s),1
+POE-EVID-043,EVID,Record evidence submission timestamps,🟩,BUILT,src/backend/services/evid/POE-EVID-043.ts,any,3,,service + 3 passing test(s),1
+POE-EVID-044,EVID,Record the submitter and applicable identity,🟩,BUILT,src/backend/services/evid/POE-EVID-044.ts,"[student, trainer, attachment_supervisor, employer_rep, internal_assessor, programme_coordinator, system_admin]",3,,service + 3 passing test(s),5
+POE-EVID-045,EVID,Generate a unique evidence identifier,🟩,BUILT,src/backend/services/evid/POE-EVID-045.ts,any,3,,service + 3 passing test(s),1
+POE-EVID-046,EVID,Support evidence grouping by unit and folio,🟩,BUILT,src/backend/services/evid/POE-EVID-046.ts,any,3,,service + 3 passing test(s),1
+POE-EVID-047,EVID,Support evidence tagging,🟩,BUILT,src/backend/services/evid/POE-EVID-047.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),1
+POE-EVID-048,EVID,Support evidence search and filtering,🟩,BUILT,src/backend/services/evid/POE-EVID-048.ts,any,3,,service + 3 passing test(s),1
+POE-EVID-049,EVID,Support evidence download according to permissions,🟩,BUILT,src/backend/services/evid/POE-EVID-049.ts,any,3,,service + 3 passing test(s),2
+POE-EVID-050,EVID,Support evidence export with its metadata,🟩,BUILT,src/backend/services/evid/POE-EVID-050.ts,"[student, trainer, internal_assessor, internal_verifier, qa_officer, registrar]",4,,service + 4 passing test(s),1
+POE-QUAL-001,QUAL,Assess evidence validity against mapped requirements,🟩,BUILT,src/backend/services/qual/POE-QUAL-001.ts,"[internal_assessor, rpl_assessor, internal_verifier, external_assessor, trainer, qa_officer, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-QUAL-002,QUAL,Assess evidence sufficiency against configured criteria,🟩,BUILT,src/backend/services/qual/POE-QUAL-002.ts,"[internal_assessor, internal_verifier, rpl_assessor, trainer]",4,,service + 4 passing test(s),1
+POE-QUAL-003,QUAL,Assess evidence currency against applicable rules,🟩,BUILT,src/backend/services/qual/POE-QUAL-003.ts,"[internal_assessor, internal_verifier, rpl_assessor, qa_officer]",4,,service + 4 passing test(s),1
+POE-QUAL-004,QUAL,Assess evidence authenticity,🟩,BUILT,src/backend/services/qual/POE-QUAL-004.ts,"[internal_assessor, rpl_assessor, internal_verifier, external_verifier, qa_officer]",3,,service + 3 passing test(s),5
+POE-QUAL-005,QUAL,Record the assessor's reasoning for evidence-quality decisions,🟩,BUILT,src/backend/services/qual/POE-QUAL-005.ts,"[internal_assessor, rpl_assessor, internal_verifier]",4,,service + 4 passing test(s),2
+POE-QUAL-006,QUAL,Provide configurable evidence-quality checklists,🟩,BUILT,src/backend/services/qual/POE-QUAL-006.ts,"[internal_assessor, internal_verifier, rpl_assessor, qa_officer]",4,,service + 4 passing test(s),2
+POE-QUAL-007,QUAL,Support manual authenticity verification,🟩,BUILT,src/backend/services/qual/POE-QUAL-007.ts,"[internal_assessor, rpl_assessor, internal_verifier]",4,,service + 4 passing test(s),2
+POE-QUAL-008,QUAL,Support authorised identity confirmation,🟩,BUILT,src/backend/services/qual/POE-QUAL-008.ts,"[internal_assessor, rpl_assessor, registrar, centre_manager]",4,,service + 4 passing test(s),2
+POE-QUAL-009,QUAL,Detect duplicate file hashes within authorised scopes,🟩,BUILT,src/backend/services/qual/POE-QUAL-009.ts,any,3,,service + 3 passing test(s),1
+POE-QUAL-010,QUAL,Flag potentially duplicated submissions for human review,🟩,BUILT,src/backend/services/qual/POE-QUAL-010.ts,"[internal_assessor, internal_verifier, qa_officer, programme_coordinator, system_admin]",3,,service + 3 passing test(s),5
+POE-QUAL-011,QUAL,Support metadata consistency checks,🟩,BUILT,src/backend/services/qual/POE-QUAL-011.ts,"[internal_assessor, internal_verifier, qa_officer, rpl_assessor]",3,,service + 3 passing test(s),1
+POE-QUAL-012,QUAL,Record original source and provenance,🟩,BUILT,src/backend/services/qual/POE-QUAL-012.ts,"[internal_assessor, internal_verifier, trainer, qa_officer, student]",4,,service + 4 passing test(s),4
+POE-QUAL-013,QUAL,Record whether evidence was produced individually or collaboratively,🟩,BUILT,src/backend/services/qual/POE-QUAL-013.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-QUAL-014,QUAL,Require contribution statements for applicable team projects,🟩,BUILT,src/backend/services/qual/POE-QUAL-014.ts,any,3,,service + 3 passing test(s),1
+POE-QUAL-015,QUAL,Support employer or supervisor confirmation,🟩,BUILT,src/backend/services/qual/POE-QUAL-015.ts,"[attachment_supervisor, employer_rep]",4,,service + 4 passing test(s),2
+POE-QUAL-016,QUAL,Support assessor questioning to confirm learner understanding,🟩,BUILT,src/backend/services/qual/POE-QUAL-016.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),2
+POE-QUAL-017,QUAL,Support follow-up demonstrations when evidence is insufficient,🟩,BUILT,src/backend/services/qual/POE-QUAL-017.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-QUAL-018,QUAL,Record authenticity concerns and their resolution,🟩,BUILT,src/backend/services/qual/POE-QUAL-018.ts,"[internal_assessor, rpl_assessor, internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-QUAL-019,QUAL,Flag suspected alteration without automatically declaring misconduct,🟩,BUILT,src/backend/services/qual/POE-QUAL-019.ts,any,2,,service + 2 passing test(s),1
+POE-QUAL-020,QUAL,Support documented evidence rejection reasons,🟩,BUILT,src/backend/services/qual/POE-QUAL-020.ts,"[internal_assessor, rpl_assessor, internal_verifier]",4,AssessorReviewPanel,service + 4 passing test(s),1
+POE-QUAL-021,QUAL,Support evidence-quality remediation tasks,🟩,BUILT,src/backend/services/qual/POE-QUAL-021.ts,"[internal_assessor, internal_verifier, trainer, student, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-QUAL-022,QUAL,Record revalidation dates where required,🟩,BUILT,src/backend/services/qual/POE-QUAL-022.ts,"[trainer, internal_assessor, programme_coordinator, qa_officer, student, registrar]",2,,service + 2 passing test(s),5
+POE-QUAL-023,QUAL,Support expired or superseded evidence status,🟩,BUILT,src/backend/services/qual/POE-QUAL-023.ts,"[internal_assessor, rpl_assessor, programme_coordinator, qa_officer, trainer, system_admin, student]",2,,service + 2 passing test(s),5
+POE-QUAL-024,QUAL,Distinguish missing evidence from rejected evidence,🟩,BUILT,src/backend/services/qual/POE-QUAL-024.ts,any,3,,service + 3 passing test(s),1
+POE-QUAL-025,QUAL,Maintain an evidence-quality decision history,🟩,BUILT,src/backend/services/qual/POE-QUAL-025.ts,"[internal_assessor, internal_verifier, qa_officer, trainer]",4,,service + 4 passing test(s),4
+POE-QUAL-026,QUAL,Support authorised manual overrides with reasons,🟩,BUILT,src/backend/services/qual/POE-QUAL-026.ts,"[internal_assessor, internal_verifier, qa_officer]",4,,service + 4 passing test(s),1
+POE-QUAL-027,QUAL,Support evidence acceptance criteria by assessment body,🟩,BUILT,src/backend/services/qual/POE-QUAL-027.ts,"[internal_assessor, internal_verifier, qa_officer, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-QUAL-028,QUAL,Produce evidence-quality summaries,🟩,BUILT,src/backend/services/qual/POE-QUAL-028.ts,any,3,,service + 3 passing test(s),1
+POE-QUAL-029,QUAL,Support evidence source verification where technically available,🟩,BUILT,src/backend/services/qual/POE-QUAL-029.ts,"[internal_verifier, qa_officer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-QUAL-030,QUAL,Ensure automated flags never independently determine competence,🟩,BUILT,src/backend/services/qual/POE-QUAL-030.ts,any,2,,service + 2 passing test(s),1
+POE-FOL-001,FOL,Generate an ordered portfolio index,🟩,BUILT,src/backend/services/fol/POE-FOL-001.ts,any,3,FolioIndex,service + 3 passing test(s),1
+POE-FOL-002,FOL,Generate a configurable cover page,🟩,BUILT,src/backend/services/fol/POE-FOL-002.ts,any,3,,service + 3 passing test(s),2
+POE-FOL-003,FOL,Generate a table of contents,🟩,BUILT,src/backend/services/fol/POE-FOL-003.ts,any,3,,service + 3 passing test(s),1
+POE-FOL-004,FOL,Generate a folio sheet for each evidence group,🟩,BUILT,src/backend/services/fol/POE-FOL-004.ts,any,3,,service + 3 passing test(s),1
+POE-FOL-005,FOL,Generate unit-specific portfolio sections,🟩,BUILT,src/backend/services/fol/POE-FOL-005.ts,any,3,,service + 3 passing test(s),2
+POE-FOL-006,FOL,Generate criterion-level evidence indexes,🟩,BUILT,src/backend/services/fol/POE-FOL-006.ts,any,3,,service + 3 passing test(s),2
+POE-FOL-007,FOL,Support sequential folio numbering,🟩,BUILT,src/backend/services/fol/POE-FOL-007.ts,"[student, trainer, internal_assessor, programme_coordinator, internal_verifier, external_verifier, qa_officer, registrar, system_admin]",3,,service + 3 passing test(s),5
+POE-FOL-008,FOL,Support stable evidence references,🟩,BUILT,src/backend/services/fol/POE-FOL-008.ts,any,1,,service + 1 passing test(s),5
+POE-FOL-009,FOL,Support configurable folio templates,🟩,BUILT,src/backend/services/fol/POE-FOL-009.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-FOL-010,FOL,"Support ordering by unit, criterion, date or assessment task",🟩,BUILT,src/backend/services/fol/POE-FOL-010.ts,any,1,,service + 1 passing test(s),5
+POE-FOL-011,FOL,Support learner annotations and reflective notes,🟩,BUILT,src/backend/services/fol/POE-FOL-011.ts,[student],2,,service + 2 passing test(s),5
+POE-FOL-012,FOL,Support assessor annotations,🟩,BUILT,src/backend/services/fol/POE-FOL-012.ts,"[internal_assessor, rpl_assessor, external_assessor, student, internal_verifier, qa_officer]",2,,service + 2 passing test(s),5
+POE-FOL-013,FOL,Support internal verifier annotations,🟩,BUILT,src/backend/services/fol/POE-FOL-013.ts,"[internal_verifier, external_verifier, qa_officer, programme_coordinator, system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-FOL-014,FOL,Support a list of abbreviations where useful,🟩,BUILT,src/backend/services/fol/POE-FOL-014.ts,any,3,,service + 3 passing test(s),2
+POE-FOL-015,FOL,Support appendices and supplementary material,🟩,BUILT,src/backend/services/fol/POE-FOL-015.ts,"[student, trainer, internal_assessor]",4,,service + 4 passing test(s),4
+POE-FOL-016,FOL,Identify missing mandatory portfolio sections,🟩,BUILT,src/backend/services/fol/POE-FOL-016.ts,any,3,,service + 3 passing test(s),1
+POE-FOL-017,FOL,Identify broken evidence references,🟩,BUILT,src/backend/services/fol/POE-FOL-017.ts,any,3,,service + 3 passing test(s),1
+POE-FOL-018,FOL,Preview the complete portfolio,🟩,BUILT,src/backend/services/fol/POE-FOL-018.ts,any,3,,service + 3 passing test(s),4
+POE-FOL-019,FOL,Generate accessible printable views,🟩,BUILT,src/backend/services/fol/POE-FOL-019.ts,any,3,,service + 3 passing test(s),2
+POE-FOL-020,FOL,Generate a manifest of all included evidence,🟩,BUILT,src/backend/services/fol/POE-FOL-020.ts,any,3,,service + 3 passing test(s),1
+POE-FOL-021,FOL,Record portfolio assembly version,🟩,BUILT,src/backend/services/fol/POE-FOL-021.ts,any,2,,service + 2 passing test(s),2
+POE-FOL-022,FOL,Preserve the order of evidence in submitted snapshots,🟩,BUILT,src/backend/services/fol/POE-FOL-022.ts,"[student, trainer, internal_assessor, internal_verifier, external_verifier, qa_officer, registrar, programme_coordinator, system_admin, external_assessor]",3,,service + 3 passing test(s),5
+POE-FOL-023,FOL,Support a physical-portfolio reference index,🟩,BUILT,src/backend/services/fol/POE-FOL-023.ts,"[student, trainer, internal_assessor, centre_manager, programme_coordinator, internal_verifier, external_verifier, qa_officer]",3,,service + 3 passing test(s),5
+POE-FOL-024,FOL,Support hybrid digital and physical evidence indexes,🟩,BUILT,src/backend/services/fol/POE-FOL-024.ts,any,1,,service + 1 passing test(s),5
+POE-FOL-025,FOL,Prevent an exported portfolio from silently changing after approval,🟩,BUILT,src/backend/services/fol/POE-FOL-025.ts,any,3,,service + 3 passing test(s),1
+POE-ASMT-001,ASMT,Create assessment plans for applicable units,🟩,BUILT,src/backend/services/asmt/POE-ASMT-001.ts,"[trainer, internal_assessor, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),2
+POE-ASMT-002,ASMT,Associate assessment plans with curriculum versions,🟩,BUILT,src/backend/services/asmt/POE-ASMT-002.ts,"[trainer, internal_assessor, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),2
+POE-ASMT-003,ASMT,Record assessment context,🟩,BUILT,src/backend/services/asmt/POE-ASMT-003.ts,"[trainer, internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),3
+POE-ASMT-004,ASMT,Record assessment instructions for learners,🟩,BUILT,src/backend/services/asmt/POE-ASMT-004.ts,"[trainer, internal_assessor, qa_officer]",4,,service + 4 passing test(s),3
+POE-ASMT-005,ASMT,Record assessor instructions,🟩,BUILT,src/backend/services/asmt/POE-ASMT-005.ts,"[trainer, internal_assessor, qa_officer, internal_verifier]",4,,service + 4 passing test(s),3
+POE-ASMT-006,ASMT,Record assessment conditions and resources,🟩,BUILT,src/backend/services/asmt/POE-ASMT-006.ts,"[internal_assessor, trainer, programme_coordinator, centre_manager]",4,,service + 4 passing test(s),4
+POE-ASMT-007,ASMT,Map assessment tasks to performance criteria,🟩,BUILT,src/backend/services/asmt/POE-ASMT-007.ts,"[programme_coordinator, internal_assessor, qa_officer, trainer]",2,,service + 2 passing test(s),5
+POE-ASMT-008,ASMT,Map assessment methods to required competencies,🟩,BUILT,src/backend/services/asmt/POE-ASMT-008.ts,"[programme_coordinator, internal_assessor, qa_officer, internal_verifier]",2,,service + 2 passing test(s),5
+POE-ASMT-009,ASMT,Support observation-based assessment,🟩,BUILT,src/backend/services/asmt/POE-ASMT-009.ts,"[internal_assessor, rpl_assessor, external_assessor, trainer]",4,,service + 4 passing test(s),4
+POE-ASMT-010,ASMT,Support questioning and oral assessment,🟩,BUILT,src/backend/services/asmt/POE-ASMT-010.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASMT-011,ASMT,Support written knowledge assessment,🟩,BUILT,src/backend/services/asmt/POE-ASMT-011.ts,"[trainer, internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASMT-012,ASMT,Support practical demonstrations,🟩,BUILT,src/backend/services/asmt/POE-ASMT-012.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASMT-013,ASMT,Support projects and structured activities,🟩,BUILT,src/backend/services/asmt/POE-ASMT-013.ts,"[trainer, internal_assessor, student, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-ASMT-014,ASMT,Support review of products and work outputs,🟩,BUILT,src/backend/services/asmt/POE-ASMT-014.ts,"[internal_assessor, external_assessor, rpl_assessor, trainer]",4,,service + 4 passing test(s),4
+POE-ASMT-015,ASMT,Support third-party reports where appropriate,🟩,BUILT,src/backend/services/asmt/POE-ASMT-015.ts,"[internal_assessor, rpl_assessor, trainer]",4,,service + 4 passing test(s),3
+POE-ASMT-016,ASMT,Support portfolios as an assessment method,🟩,BUILT,src/backend/services/asmt/POE-ASMT-016.ts,"[internal_assessor, rpl_assessor, internal_verifier, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-ASMT-017,ASMT,Support workplace assessment,🟩,BUILT,src/backend/services/asmt/POE-ASMT-017.ts,"[internal_assessor, programme_coordinator, trainer, attachment_supervisor]",4,,service + 4 passing test(s),4
+POE-ASMT-018,ASMT,Support simulation-based assessment where permitted,🟩,BUILT,src/backend/services/asmt/POE-ASMT-018.ts,"[internal_assessor, programme_coordinator, internal_verifier, qa_officer]",4,,service + 4 passing test(s),4
+POE-ASMT-019,ASMT,Support assessment tool versioning,🟩,BUILT,src/backend/services/asmt/POE-ASMT-019.ts,"[trainer, internal_assessor, qa_officer, programme_coordinator]",3,,service + 3 passing test(s),1
+POE-ASMT-020,ASMT,Support assessment tool approval workflows,🟩,BUILT,src/backend/services/asmt/POE-ASMT-020.ts,"[internal_verifier, qa_officer, programme_coordinator, internal_assessor]",4,,service + 4 passing test(s),1
+POE-ASMT-021,ASMT,Support tool validation records,🟩,BUILT,src/backend/services/asmt/POE-ASMT-021.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-ASMT-022,ASMT,Support pilot-test records where applicable,🟩,BUILT,src/backend/services/asmt/POE-ASMT-022.ts,"[internal_verifier, qa_officer, trainer]",4,,service + 4 passing test(s),2
+POE-ASMT-023,ASMT,Support assessment evidence matrices,🟩,BUILT,src/backend/services/asmt/POE-ASMT-023.ts,"[trainer, internal_assessor, qa_officer, internal_verifier]",4,,service + 4 passing test(s),1
+POE-ASMT-024,ASMT,Support assessment-method matrices,🟩,BUILT,src/backend/services/asmt/POE-ASMT-024.ts,"[programme_coordinator, internal_assessor, qa_officer, internal_verifier, external_verifier]",2,,service + 2 passing test(s),5
+POE-ASMT-025,ASMT,Support performance-criteria weighting where specified,🟩,BUILT,src/backend/services/asmt/POE-ASMT-025.ts,"[internal_assessor, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-ASMT-026,ASMT,Support assessor checklists,🟩,BUILT,src/backend/services/asmt/POE-ASMT-026.ts,"[trainer, internal_assessor, qa_officer]",4,,service + 4 passing test(s),2
+POE-ASMT-027,ASMT,Support observation records,🟩,BUILT,src/backend/services/asmt/POE-ASMT-027.ts,"[internal_assessor, rpl_assessor, external_assessor, attachment_supervisor]",4,,service + 4 passing test(s),4
+POE-ASMT-028,ASMT,Support product checklists,🟩,BUILT,src/backend/services/asmt/POE-ASMT-028.ts,"[internal_assessor, rpl_assessor, external_assessor, trainer]",4,,service + 4 passing test(s),4
+POE-ASMT-029,ASMT,Support oral-question records,🟩,BUILT,src/backend/services/asmt/POE-ASMT-029.ts,"[trainer, internal_assessor, rpl_assessor, qa_officer]",4,,service + 4 passing test(s),3
+POE-ASMT-030,ASMT,Support evidence sufficiency checklists,🟩,BUILT,src/backend/services/asmt/POE-ASMT-030.ts,"[internal_assessor, rpl_assessor, internal_verifier, trainer]",4,,service + 4 passing test(s),4
+POE-ASMT-031,ASMT,Support task-level feedback,🟩,BUILT,src/backend/services/asmt/POE-ASMT-031.ts,"[trainer, internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASMT-032,ASMT,Support assessment scheduling references,🟩,BUILT,src/backend/services/asmt/POE-ASMT-032.ts,"[programme_coordinator, centre_manager, trainer, internal_assessor]",4,,service + 4 passing test(s),2
+POE-ASMT-033,ASMT,Support reasonable adjustment records,🟩,BUILT,src/backend/services/asmt/POE-ASMT-033.ts,"[programme_coordinator, centre_manager, internal_assessor, registrar]",4,,service + 4 passing test(s),1
+POE-ASMT-034,ASMT,Preserve confidential assessment materials,🟩,BUILT,src/backend/services/asmt/POE-ASMT-034.ts,any,3,,service + 3 passing test(s),2
+POE-ASMT-035,ASMT,Separate formative assessment records from summative decisions,🟩,BUILT,src/backend/services/asmt/POE-ASMT-035.ts,any,2,,service + 2 passing test(s),1
+POE-ASMT-036,ASMT,Support assessment tool review and retirement,🟩,BUILT,src/backend/services/asmt/POE-ASMT-036.ts,"[qa_officer, internal_verifier, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-ASMT-037,ASMT,Prevent unapproved tool versions from being used in controlled workflows,🟩,BUILT,src/backend/services/asmt/POE-ASMT-037.ts,any,2,,service + 2 passing test(s),1
+POE-ASMT-038,ASMT,Record the assessment tool used for every decision,🟩,BUILT,src/backend/services/asmt/POE-ASMT-038.ts,"[internal_assessor, rpl_assessor, external_assessor, programme_coordinator, qa_officer, internal_verifier]",2,,service + 2 passing test(s),5
+POE-CONT-001,CONT,Record continuous assessment events,🟩,BUILT,src/backend/services/cont/POE-CONT-001.ts,"[trainer, internal_assessor]",4,,service + 4 passing test(s),2
+POE-CONT-002,CONT,Track coverage as training progresses,🟩,BUILT,src/backend/services/cont/POE-CONT-002.ts,"[student, trainer, internal_assessor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CONT-003,CONT,Track evidence against performance criteria,🟩,BUILT,src/backend/services/cont/POE-CONT-003.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,CriterionProgressTracker,service + 4 passing test(s),4
+POE-CONT-004,CONT,Record formative feedback,🟩,BUILT,src/backend/services/cont/POE-CONT-004.ts,"[trainer, internal_assessor, rpl_assessor, student, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CONT-005,CONT,Record learner improvement actions,🟩,BUILT,src/backend/services/cont/POE-CONT-005.ts,"[trainer, internal_assessor, student]",4,,service + 4 passing test(s),2
+POE-CONT-006,CONT,Record reassessment opportunities,🟩,BUILT,src/backend/services/cont/POE-CONT-006.ts,"[trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-CONT-007,CONT,Track outstanding practical tasks,🟩,BUILT,src/backend/services/cont/POE-CONT-007.ts,"[student, trainer, internal_assessor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CONT-008,CONT,Track outstanding knowledge requirements,🟩,BUILT,src/backend/services/cont/POE-CONT-008.ts,"[student, trainer, internal_assessor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CONT-009,CONT,Track evidence required from workplace learning,🟩,BUILT,src/backend/services/cont/POE-CONT-009.ts,any,3,,service + 3 passing test(s),2
+POE-CONT-010,CONT,Generate progress summaries by unit,🟩,BUILT,src/backend/services/cont/POE-CONT-010.ts,any,3,,service + 3 passing test(s),1
+POE-CONT-011,CONT,Generate cumulative evidence records,🟩,BUILT,src/backend/services/cont/POE-CONT-011.ts,any,3,,service + 3 passing test(s),2
+POE-CONT-012,CONT,Record trainer observations over time,🟩,BUILT,src/backend/services/cont/POE-CONT-012.ts,"[trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-CONT-013,CONT,Record task completion dates,🟩,BUILT,src/backend/services/cont/POE-CONT-013.ts,"[student, trainer, internal_assessor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CONT-014,CONT,Record assessment attendance where applicable,🟩,BUILT,src/backend/services/cont/POE-CONT-014.ts,"[trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-CONT-015,CONT,Record incomplete assessment events,🟩,BUILT,src/backend/services/cont/POE-CONT-015.ts,"[internal_assessor, rpl_assessor, external_assessor, trainer, programme_coordinator, centre_manager, student]",3,,service + 3 passing test(s),5
+POE-CONT-016,CONT,Support unit completion review,🟩,BUILT,src/backend/services/cont/POE-CONT-016.ts,"[internal_assessor, trainer, rpl_assessor, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-CONT-017,CONT,Distinguish learning activity completion from competence,🟩,BUILT,src/backend/services/cont/POE-CONT-017.ts,any,3,,service + 3 passing test(s),1
+POE-CONT-018,CONT,Distinguish provisional feedback from approved results,🟩,BUILT,src/backend/services/cont/POE-CONT-018.ts,"[student, trainer, internal_assessor, programme_coordinator, qa_officer, registrar]",3,,service + 3 passing test(s),5
+POE-CONT-019,CONT,Support configurable readiness checks,🟩,BUILT,src/backend/services/cont/POE-CONT-019.ts,any,3,ReadinessPanel,service + 3 passing test(s),1
+POE-CONT-020,CONT,Preserve the history of reassessment and remediation,🟩,BUILT,src/backend/services/cont/POE-CONT-020.ts,any,3,,service + 3 passing test(s),2
+POE-REF-001,REF,Allow learners to explain the context of evidence,🟩,BUILT,src/backend/services/ref/POE-REF-001.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-REF-002,REF,Allow learners to describe their individual contribution,🟩,BUILT,src/backend/services/ref/POE-REF-002.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-REF-003,REF,Allow learners to explain the methods used,🟩,BUILT,src/backend/services/ref/POE-REF-003.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-REF-004,REF,Allow learners to connect evidence to performance criteria,🟩,BUILT,src/backend/services/ref/POE-REF-004.ts,[student],4,,service + 4 passing test(s),2
+POE-REF-005,REF,Allow learners to identify lessons learned,🟩,BUILT,src/backend/services/ref/POE-REF-005.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-REF-006,REF,Allow learners to document challenges and corrective actions,🟩,BUILT,src/backend/services/ref/POE-REF-006.ts,[student],4,,service + 4 passing test(s),2
+POE-REF-007,REF,Allow learners to identify further development needs,🟩,BUILT,src/backend/services/ref/POE-REF-007.ts,"[student, trainer, internal_assessor]",2,,service + 2 passing test(s),5
+POE-REF-008,REF,Allow learners to attach supporting references,🟩,BUILT,src/backend/services/ref/POE-REF-008.ts,"[student, trainer]",4,,service + 4 passing test(s),2
+POE-REF-009,REF,Allow assessors to comment on reflections,🟩,BUILT,src/backend/services/ref/POE-REF-009.ts,"[internal_assessor, rpl_assessor, trainer, internal_verifier]",4,,service + 4 passing test(s),2
+POE-REF-010,REF,Preserve submitted reflections as versioned records,🟩,BUILT,src/backend/services/ref/POE-REF-010.ts,[student],4,,service + 4 passing test(s),1
+POE-REF-011,REF,Support configurable reflection templates,🟩,BUILT,src/backend/services/ref/POE-REF-011.ts,"[student, trainer]",4,ReflectionForm,service + 4 passing test(s),2
+POE-REF-012,REF,Distinguish learner-authored content from AI assistance,🟩,BUILT,src/backend/services/ref/POE-REF-012.ts,any,3,,service + 3 passing test(s),1
+POE-REF-013,REF,Support disclosure of permitted AI assistance where required,🟩,BUILT,src/backend/services/ref/POE-REF-013.ts,"[student, trainer, internal_assessor, programme_coordinator, qa_officer, institution_admin]",2,,service + 2 passing test(s),5
+POE-REF-014,REF,Prevent AI-generated reflection text from being represented as verified practical performance,🟩,BUILT,src/backend/services/ref/POE-REF-014.ts,"[internal_assessor, rpl_assessor, internal_verifier, external_verifier, qa_officer, trainer, student]",2,,service + 2 passing test(s),5
+POE-ASSR-001,ASSR,Assign authorised assessors to portfolios,🟩,BUILT,src/backend/services/assr/POE-ASSR-001.ts,"[programme_coordinator, centre_manager]",4,,service + 4 passing test(s),2
+POE-ASSR-002,ASSR,Validate assessor permissions and applicable qualifications,🟩,BUILT,src/backend/services/assr/POE-ASSR-002.ts,any,3,,service + 3 passing test(s),1
+POE-ASSR-003,ASSR,Support assessor workload management,🟩,BUILT,src/backend/services/assr/POE-ASSR-003.ts,"[programme_coordinator, centre_manager, qa_officer]",4,,service + 4 passing test(s),4
+POE-ASSR-004,ASSR,Support assessment queues,🟩,BUILT,src/backend/services/assr/POE-ASSR-004.ts,"[programme_coordinator, centre_manager, qa_officer]",4,,service + 4 passing test(s),1
+POE-ASSR-005,ASSR,Support evidence-by-evidence review,🟩,BUILT,src/backend/services/assr/POE-ASSR-005.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASSR-006,ASSR,Support unit-by-unit review,🟩,BUILT,src/backend/services/assr/POE-ASSR-006.ts,"[internal_assessor, rpl_assessor, internal_verifier]",4,,service + 4 passing test(s),2
+POE-ASSR-007,ASSR,Support criterion-by-criterion review,🟩,BUILT,src/backend/services/assr/POE-ASSR-007.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASSR-008,ASSR,Support structured review checklists,🟩,BUILT,src/backend/services/assr/POE-ASSR-008.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-ASSR-009,ASSR,Support evidence acceptance decisions,🟩,BUILT,src/backend/services/assr/POE-ASSR-009.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-010,ASSR,Support evidence return for correction,🟩,BUILT,src/backend/services/assr/POE-ASSR-010.ts,"[internal_assessor, rpl_assessor]",4,EvidenceReturnForm,service + 4 passing test(s),4
+POE-ASSR-011,ASSR,Support evidence rejection with documented reasons,🟩,BUILT,src/backend/services/assr/POE-ASSR-011.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),4
+POE-ASSR-012,ASSR,Support requests for supplementary evidence,🟩,BUILT,src/backend/services/assr/POE-ASSR-012.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-013,ASSR,Support requests for practical demonstration,🟩,BUILT,src/backend/services/assr/POE-ASSR-013.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-014,ASSR,Support requests for clarification or questioning,🟩,BUILT,src/backend/services/assr/POE-ASSR-014.ts,"[internal_assessor, rpl_assessor, student]",4,ClarificationThread,service + 4 passing test(s),4
+POE-ASSR-015,ASSR,Support assessor annotations,🟩,BUILT,src/backend/services/assr/POE-ASSR-015.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASSR-016,ASSR,Support assessor feedback,🟩,BUILT,src/backend/services/assr/POE-ASSR-016.ts,"[internal_assessor, rpl_assessor, external_assessor, trainer]",4,,service + 4 passing test(s),4
+POE-ASSR-017,ASSR,Support assessment interview records,🟩,BUILT,src/backend/services/assr/POE-ASSR-017.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-018,ASSR,Support assessor declarations,🟩,BUILT,src/backend/services/assr/POE-ASSR-018.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),1
+POE-ASSR-019,ASSR,Support reassessment recommendations,🟩,BUILT,src/backend/services/assr/POE-ASSR-019.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-020,ASSR,Support unit-level competence recommendations,🟩,BUILT,src/backend/services/assr/POE-ASSR-020.ts,"[internal_assessor, rpl_assessor]",4,,service + 4 passing test(s),2
+POE-ASSR-021,ASSR,Support not-yet-competent or equivalent applicable outcomes,🟩,BUILT,src/backend/services/assr/POE-ASSR-021.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-ASSR-022,ASSR,Support approved body-specific outcome vocabularies,🟩,BUILT,src/backend/services/assr/POE-ASSR-022.ts,any,3,,service + 3 passing test(s),1
+POE-ASSR-023,ASSR,Support assessor handover,🟩,BUILT,src/backend/services/assr/POE-ASSR-023.ts,"[programme_coordinator, centre_manager, qa_officer]",4,,service + 4 passing test(s),1
+POE-ASSR-024,ASSR,Prevent unauthorised self-approval,🟩,BUILT,src/backend/services/assr/POE-ASSR-024.ts,any,3,,service + 3 passing test(s),1
+POE-ASSR-025,ASSR,Preserve assessor decision history,🟩,BUILT,src/backend/services/assr/POE-ASSR-025.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier, qa_officer]",4,DecisionHistoryTimeline,service + 4 passing test(s),4
+POE-ASSR-026,ASSR,Support conflict-of-interest declarations,🟩,BUILT,src/backend/services/assr/POE-ASSR-026.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-ASSR-027,ASSR,Support reassignment when conflicts are identified,🟩,BUILT,src/backend/services/assr/POE-ASSR-027.ts,"[programme_coordinator, centre_manager, qa_officer]",4,,service + 4 passing test(s),4
+POE-ASSR-028,ASSR,Support assessor workload and turnaround reports,🟩,BUILT,src/backend/services/assr/POE-ASSR-028.ts,"[programme_coordinator, qa_officer, centre_manager, institution_admin]",4,,service + 4 passing test(s),2
+POE-ASSR-029,ASSR,Support feedback acknowledgement by learners,🟩,BUILT,src/backend/services/assr/POE-ASSR-029.ts,[student],4,,service + 4 passing test(s),2
+POE-ASSR-030,ASSR,Separate assessor recommendations from final authorised decisions,🟩,BUILT,src/backend/services/assr/POE-ASSR-030.ts,"[internal_assessor, internal_verifier, programme_coordinator, rpl_assessor]",3,,service + 3 passing test(s),1
+POE-VER-001,VER,Assign internal verifiers,🟩,BUILT,src/backend/services/ver/POE-VER-001.ts,"[qa_officer, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-VER-002,VER,Verify verifier permissions and qualifications where required,🟩,BUILT,src/backend/services/ver/POE-VER-002.ts,"[qa_officer, programme_coordinator, centre_manager, institution_admin]",4,,service + 4 passing test(s),4
+POE-VER-003,VER,Create internal verification plans,🟩,BUILT,src/backend/services/ver/POE-VER-003.ts,"[qa_officer, internal_verifier]",4,,service + 4 passing test(s),2
+POE-VER-004,VER,Define verification sampling strategies,🟩,BUILT,src/backend/services/ver/POE-VER-004.ts,"[internal_verifier, qa_officer]",4,SamplingPlanner,service + 4 passing test(s),1
+POE-VER-005,VER,Select portfolios for sampling,🟩,BUILT,src/backend/services/ver/POE-VER-005.ts,"[internal_verifier, qa_officer, external_verifier]",4,,service + 4 passing test(s),4
+POE-VER-006,VER,Select evidence items for sampling,🟩,BUILT,src/backend/services/ver/POE-VER-006.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-VER-007,VER,Sample across assessors and units,🟩,BUILT,src/backend/services/ver/POE-VER-007.ts,"[internal_verifier, qa_officer, external_verifier]",4,,service + 4 passing test(s),4
+POE-VER-008,VER,Record verification criteria,🟩,BUILT,src/backend/services/ver/POE-VER-008.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-VER-009,VER,"Verify evidence authenticity, validity, currency and sufficiency",🟩,BUILT,src/backend/services/ver/POE-VER-009.ts,"[internal_verifier, external_verifier]",4,,service + 4 passing test(s),2
+POE-VER-010,VER,Review assessment decisions for consistency,🟩,BUILT,src/backend/services/ver/POE-VER-010.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-VER-011,VER,Record verifier findings,🟩,BUILT,src/backend/services/ver/POE-VER-011.ts,"[internal_verifier, external_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-VER-012,VER,Record corrective actions,🟩,BUILT,src/backend/services/ver/POE-VER-012.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-VER-013,VER,Assign corrective actions to responsible staff,🟩,BUILT,src/backend/services/ver/POE-VER-013.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-VER-014,VER,Track corrective-action completion,🟩,BUILT,src/backend/services/ver/POE-VER-014.ts,"[internal_verifier, qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),2
+POE-VER-015,VER,Support verifier approval or return decisions,🟩,BUILT,src/backend/services/ver/POE-VER-015.ts,[internal_verifier],4,,service + 4 passing test(s),2
+POE-VER-016,VER,Support moderation meetings,🟩,BUILT,src/backend/services/ver/POE-VER-016.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,ModerationMinutes,service + 4 passing test(s),2
+POE-VER-017,VER,Record moderation minutes and attendance,🟩,BUILT,src/backend/services/ver/POE-VER-017.ts,"[internal_verifier, qa_officer, programme_coordinator, external_verifier]",4,,service + 4 passing test(s),4
+POE-VER-018,VER,Record disagreements between assessors and verifiers,🟩,BUILT,src/backend/services/ver/POE-VER-018.ts,"[internal_verifier, external_verifier, qa_officer]",4,,service + 4 passing test(s),1
+POE-VER-019,VER,Escalate unresolved assessment disputes,🟩,BUILT,src/backend/services/ver/POE-VER-019.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-VER-020,VER,Record verifier declarations,🟩,BUILT,src/backend/services/ver/POE-VER-020.ts,"[internal_verifier, external_verifier]",4,,service + 4 passing test(s),2
+POE-VER-021,VER,Preserve verification history,🟩,BUILT,src/backend/services/ver/POE-VER-021.ts,"[internal_verifier, external_verifier, qa_officer, auditor]",4,,service + 4 passing test(s),4
+POE-VER-022,VER,Produce internal verification reports,🟩,BUILT,src/backend/services/ver/POE-VER-022.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-VER-023,VER,Support external verifier access under controlled permissions,🟩,BUILT,src/backend/services/ver/POE-VER-023.ts,"[external_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-VER-024,VER,Prevent the original assessment record from being silently overwritten,🟩,BUILT,src/backend/services/ver/POE-VER-024.ts,"[internal_verifier, qa_officer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-VER-025,VER,Support independent review of revised decisions,🟩,BUILT,src/backend/services/ver/POE-VER-025.ts,"[internal_verifier, external_verifier, qa_officer]",4,,service + 4 passing test(s),4
+POE-VER-026,VER,Track recurring quality issues by assessor or programme,🟩,BUILT,src/backend/services/ver/POE-VER-026.ts,"[qa_officer, internal_verifier, institution_admin]",4,,service + 4 passing test(s),1
+POE-VER-027,VER,Support verification sampling outcomes and follow-up,🟩,BUILT,src/backend/services/ver/POE-VER-027.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,SamplingFollowUpPanel,service + 4 passing test(s),4
+POE-VER-028,VER,Support configurable escalation rules,🟩,BUILT,src/backend/services/ver/POE-VER-028.ts,"[qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),4
+POE-VER-029,VER,Record verifier recommendations separately from final outcomes,🟩,BUILT,src/backend/services/ver/POE-VER-029.ts,"[internal_verifier, external_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-VER-030,VER,Support closure of verification actions with evidence,🟩,BUILT,src/backend/services/ver/POE-VER-030.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-CDACC-001,CDACC,Configure a TVET CDACC assessment-body profile,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-001.ts,"[qa_officer, institution_admin, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-CDACC-002,CDACC,Map portfolios to applicable CDACC qualification records,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-002.ts,"[programme_coordinator, registrar, qa_officer]",4,,service + 4 passing test(s),3
+POE-CDACC-003,CDACC,Map portfolios to applicable CDACC competency-unit codes,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-003.ts,"[programme_coordinator, trainer, internal_assessor, qa_officer]",2,,service + 2 passing test(s),5
+POE-CDACC-004,CDACC,Import approved curriculum and unit metadata,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-004.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-CDACC-005,CDACC,Track the source and version of imported standards,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-005.ts,"[qa_officer, programme_coordinator, auditor]",4,,service + 4 passing test(s),3
+POE-CDACC-006,CDACC,Support continuous PoE compilation during training,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-006.ts,any,3,,service + 3 passing test(s),3
+POE-CDACC-007,CDACC,Track coverage of relevant performance criteria,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-007.ts,"[student, trainer, internal_assessor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-CDACC-008,CDACC,Support evidence compilation before summative assessment,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-008.ts,any,3,,service + 3 passing test(s),3
+POE-CDACC-009,CDACC,Support the applicable practical assessment evidence workflow,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-009.ts,"[internal_assessor, external_assessor, centre_manager]",4,,service + 4 passing test(s),3
+POE-CDACC-010,CDACC,Support written assessment evidence where required,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-010.ts,"[internal_assessor, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),5
+POE-CDACC-011,CDACC,Support oral assessment records where required,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-011.ts,"[internal_assessor, external_assessor, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-CDACC-012,CDACC,Support the configured competency outcome vocabulary,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-012.ts,"[programme_coordinator, qa_officer, institution_admin, internal_assessor]",2,,service + 2 passing test(s),5
+POE-CDACC-013,CDACC,Support applicable internal assessor reports,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-013.ts,[internal_assessor],4,,service + 4 passing test(s),3
+POE-CDACC-014,CDACC,Support applicable internal verification records,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-014.ts,"[internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),5
+POE-CDACC-015,CDACC,Support applicable external assessment preparation,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-015.ts,"[centre_manager, programme_coordinator, internal_assessor]",4,,service + 4 passing test(s),3
+POE-CDACC-016,CDACC,Support external verification preparation,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-016.ts,"[qa_officer, programme_coordinator, internal_verifier]",2,,service + 2 passing test(s),5
+POE-CDACC-017,CDACC,Generate configurable CDACC-oriented evidence indexes,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-017.ts,any,3,,service + 3 passing test(s),1
+POE-CDACC-018,CDACC,Generate configurable assessment summary reports,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-018.ts,any,3,,service + 3 passing test(s),3
+POE-CDACC-019,CDACC,Record the assessment series and candidate reference where applicable,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-019.ts,"[registrar, centre_manager, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-CDACC-020,CDACC,Record the assessment timetable reference where applicable,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-020.ts,"[programme_coordinator, registrar, centre_manager]",3,,service + 3 passing test(s),5
+POE-CDACC-021,CDACC,Track required assessment documentation,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-021.ts,"[centre_manager, programme_coordinator, registrar, qa_officer]",4,,service + 4 passing test(s),2
+POE-CDACC-022,CDACC,Track evidence gaps identified during assessment preparation,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-022.ts,"[trainer, internal_assessor, programme_coordinator, student]",3,,service + 3 passing test(s),5
+POE-CDACC-023,CDACC,Record corrective action following an evidence-gap review,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-023.ts,"[internal_assessor, trainer, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-CDACC-024,CDACC,Support approved practical assessment records,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-024.ts,"[internal_assessor, external_assessor, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-CDACC-025,CDACC,Support applicable marked scripts and observation records,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-025.ts,"[internal_assessor, qa_officer, registrar, internal_verifier]",2,,service + 2 passing test(s),5
+POE-CDACC-026,CDACC,Support controlled export of candidate evidence packs,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-026.ts,"[registrar, programme_coordinator, centre_manager, institution_admin]",4,,service + 4 passing test(s),1
+POE-CDACC-027,CDACC,Record the date and recipient of an authorised export,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-027.ts,"[registrar, programme_coordinator, qa_officer, institution_admin]",2,,service + 2 passing test(s),5
+POE-CDACC-028,CDACC,Support a documented manual submission process if no approved API is available,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-028.ts,"[registrar, centre_manager, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-CDACC-029,CDACC,Record actual submission references only when a submission is confirmed,🟩,BUILT,src/backend/services/cdacc/POE-CDACC-029.ts,"[registrar, programme_coordinator, centre_manager]",4,,service + 4 passing test(s),1
+POE-CDACC-030,CDACC,"Never claim direct CDACC portal integration without a verified, authorised interface",🟩,BUILT,src/backend/services/cdacc/POE-CDACC-030.ts,any,2,,service + 2 passing test(s),1
+POE-NITA-001,NITA,Configure a separate NITA assessment-body profile,🟩,BUILT,src/backend/services/nita/POE-NITA-001.ts,"[qa_officer, institution_admin, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-NITA-002,NITA,Support relevant NITA trade and occupational-standard registries,🟩,BUILT,src/backend/services/nita/POE-NITA-002.ts,"[programme_coordinator, registrar, qa_officer, institution_admin]",2,,service + 2 passing test(s),5
+POE-NITA-003,NITA,Support qualification-pack imports from validated official sources,🟩,BUILT,src/backend/services/nita/POE-NITA-003.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-NITA-004,NITA,Support occupational-standard version tracking,🟩,BUILT,src/backend/services/nita/POE-NITA-004.ts,"[programme_coordinator, qa_officer, registrar, institution_admin]",2,,service + 2 passing test(s),5
+POE-NITA-005,NITA,Support applicable industrial training curricula,🟩,BUILT,src/backend/services/nita/POE-NITA-005.ts,"[programme_coordinator, qa_officer, centre_manager]",2,,service + 2 passing test(s),5
+POE-NITA-006,NITA,Support configurable NITA assessment guidelines,🟩,BUILT,src/backend/services/nita/POE-NITA-006.ts,"[centre_manager, registrar, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-007,NITA,Support trade-specific practical evidence templates,🟩,BUILT,src/backend/services/nita/POE-NITA-007.ts,"[student, trainer, internal_assessor, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-008,NITA,Support candidate trade and grade references where applicable,🟩,BUILT,src/backend/services/nita/POE-NITA-008.ts,"[registrar, centre_manager, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-NITA-009,NITA,Support candidate registration-document checklists,🟩,BUILT,src/backend/services/nita/POE-NITA-009.ts,"[centre_manager, registrar, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-NITA-010,NITA,Support candidate eligibility-document checks,🟩,BUILT,src/backend/services/nita/POE-NITA-010.ts,"[registrar, centre_manager, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-011,NITA,Support applicable trade-testing booking references,🟩,BUILT,src/backend/services/nita/POE-NITA-011.ts,"[centre_manager, registrar]",4,,service + 4 passing test(s),3
+POE-NITA-012,NITA,Support testing-series and scheduled-test references,🟩,BUILT,src/backend/services/nita/POE-NITA-012.ts,"[centre_manager, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-NITA-013,NITA,Support applicable examiner assignments,🟩,BUILT,src/backend/services/nita/POE-NITA-013.ts,"[centre_manager, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-NITA-014,NITA,Support examiner identity and authorisation records,🟩,BUILT,src/backend/services/nita/POE-NITA-014.ts,"[centre_manager, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),5
+POE-NITA-015,NITA,Support supervisor records where applicable,🟩,BUILT,src/backend/services/nita/POE-NITA-015.ts,"[programme_coordinator, qa_officer, attachment_supervisor, centre_manager]",3,,service + 3 passing test(s),5
+POE-NITA-016,NITA,Support practical task instructions,🟩,BUILT,src/backend/services/nita/POE-NITA-016.ts,"[internal_assessor, trainer, qa_officer]",4,,service + 4 passing test(s),3
+POE-NITA-017,NITA,Support product or work-output evidence,🟩,BUILT,src/backend/services/nita/POE-NITA-017.ts,"[internal_assessor, trainer, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-018,NITA,Support technical drawings and specifications where applicable,🟩,BUILT,src/backend/services/nita/POE-NITA-018.ts,"[internal_assessor, trainer, qa_officer]",4,,service + 4 passing test(s),3
+POE-NITA-019,NITA,Support measurement and inspection records where applicable,🟩,BUILT,src/backend/services/nita/POE-NITA-019.ts,"[internal_assessor, trainer, centre_manager]",4,,service + 4 passing test(s),2
+POE-NITA-020,NITA,Support task completion checklists,🟩,BUILT,src/backend/services/nita/POE-NITA-020.ts,"[internal_assessor, trainer]",4,,service + 4 passing test(s),3
+POE-NITA-021,NITA,Support materials and equipment records where relevant,🟩,BUILT,src/backend/services/nita/POE-NITA-021.ts,"[internal_assessor, trainer, centre_manager]",4,,service + 4 passing test(s),3
+POE-NITA-022,NITA,Support workshop or workplace condition records,🟩,BUILT,src/backend/services/nita/POE-NITA-022.ts,"[centre_manager, internal_assessor, qa_officer, attachment_supervisor]",2,,service + 2 passing test(s),5
+POE-NITA-023,NITA,Support safety checklist records,🟩,BUILT,src/backend/services/nita/POE-NITA-023.ts,"[internal_assessor, trainer, centre_manager, attachment_supervisor]",4,,service + 4 passing test(s),2
+POE-NITA-024,NITA,Support evidence of work processes and final products,🟩,BUILT,src/backend/services/nita/POE-NITA-024.ts,"[internal_assessor, trainer, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-025,NITA,Support applicable oral and theoretical assessment records,🟩,BUILT,src/backend/services/nita/POE-NITA-025.ts,"[internal_assessor, trainer]",4,,service + 4 passing test(s),3
+POE-NITA-026,NITA,Support examiner observations and comments,🟩,BUILT,src/backend/services/nita/POE-NITA-026.ts,"[internal_assessor, external_assessor, centre_manager]",2,,service + 2 passing test(s),5
+POE-NITA-027,NITA,Support examiner submission of assessment results for authorised review,🟩,BUILT,src/backend/services/nita/POE-NITA-027.ts,"[internal_assessor, external_assessor]",4,,service + 4 passing test(s),3
+POE-NITA-028,NITA,Support result verification workflow,🟩,BUILT,src/backend/services/nita/POE-NITA-028.ts,"[internal_verifier, qa_officer, registrar, internal_assessor]",4,,service + 4 passing test(s),3
+POE-NITA-029,NITA,Support authorised result reconciliation,🟩,BUILT,src/backend/services/nita/POE-NITA-029.ts,"[registrar, qa_officer, centre_manager]",4,,service + 4 passing test(s),1
+POE-NITA-030,NITA,Support candidate result-status tracking,🟩,BUILT,src/backend/services/nita/POE-NITA-030.ts,"[registrar, centre_manager, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-NITA-031,NITA,Support certificate-reference recording when officially issued,🟩,BUILT,src/backend/services/nita/POE-NITA-031.ts,"[registrar, centre_manager]",2,,service + 2 passing test(s),5
+POE-NITA-032,NITA,Support certificate verification records where an authorised verification process exists,🟩,BUILT,src/backend/services/nita/POE-NITA-032.ts,"[registrar, qa_officer, centre_manager]",3,,service + 3 passing test(s),5
+POE-NITA-033,NITA,Support replacement-certificate request references where applicable,🟩,BUILT,src/backend/services/nita/POE-NITA-033.ts,"[registrar, centre_manager]",2,,service + 2 passing test(s),5
+POE-NITA-034,NITA,Support testing-centre readiness records,🟩,BUILT,src/backend/services/nita/POE-NITA-034.ts,"[centre_manager, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),2
+POE-NITA-035,NITA,Support testing-centre equipment and facility evidence,🟩,BUILT,src/backend/services/nita/POE-NITA-035.ts,"[centre_manager, qa_officer, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-NITA-036,NITA,Support testing-centre inspection records,🟩,BUILT,src/backend/services/nita/POE-NITA-036.ts,"[qa_officer, centre_manager, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-NITA-037,NITA,Support applicable examiner and supervisor reports,🟩,BUILT,src/backend/services/nita/POE-NITA-037.ts,"[centre_manager, qa_officer, programme_coordinator, internal_assessor]",2,,service + 2 passing test(s),5
+POE-NITA-038,NITA,Support NITA-specific evidence export templates,🟩,BUILT,src/backend/services/nita/POE-NITA-038.ts,"[qa_officer, registrar, institution_admin]",4,,service + 4 passing test(s),3
+POE-NITA-039,NITA,Support manual workflows when direct integration is unavailable,🟩,BUILT,src/backend/services/nita/POE-NITA-039.ts,"[centre_manager, registrar, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-NITA-040,NITA,Never represent MEASUR as a NITA-approved testing centre or imply that LMS results constitute official NITA certification without authorisation,🟩,BUILT,src/backend/services/nita/POE-NITA-040.ts,any,2,,service + 2 passing test(s),1
+POE-WORK-001,WORK,Link evidence to an industrial attachment placement,🟩,BUILT,src/backend/services/work/POE-WORK-001.ts,"[student, trainer, internal_assessor, attachment_supervisor]",4,,service + 4 passing test(s),4
+POE-WORK-002,WORK,Link evidence to an approved employer or workplace,🟩,BUILT,src/backend/services/work/POE-WORK-002.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-WORK-003,WORK,Record the learner's placement period,🟩,BUILT,src/backend/services/work/POE-WORK-003.ts,"[programme_coordinator, student, attachment_supervisor]",4,,service + 4 passing test(s),1
+POE-WORK-004,WORK,Record workplace supervisor details,🟩,BUILT,src/backend/services/work/POE-WORK-004.ts,"[programme_coordinator, student, attachment_supervisor]",4,,service + 4 passing test(s),3
+POE-WORK-005,WORK,Record workplace supervisor authorisation,🟩,BUILT,src/backend/services/work/POE-WORK-005.ts,any,3,,service + 3 passing test(s),3
+POE-WORK-006,WORK,Support workplace activity logs,🟩,BUILT,src/backend/services/work/POE-WORK-006.ts,"[student, attachment_supervisor, trainer, internal_assessor]",4,WorkplaceLogSummary,service + 4 passing test(s),4
+POE-WORK-007,WORK,Support daily or periodic work records,🟩,BUILT,src/backend/services/work/POE-WORK-007.ts,"[student, attachment_supervisor, trainer]",4,,service + 4 passing test(s),1
+POE-WORK-008,WORK,Support supervisor observation checklists,🟩,BUILT,src/backend/services/work/POE-WORK-008.ts,"[attachment_supervisor, employer_rep]",4,,service + 4 passing test(s),4
+POE-WORK-009,WORK,Support supervisor feedback,🟩,BUILT,src/backend/services/work/POE-WORK-009.ts,"[attachment_supervisor, employer_rep]",4,,service + 4 passing test(s),4
+POE-WORK-010,WORK,Support employer confirmation of learner contribution,🟩,BUILT,src/backend/services/work/POE-WORK-010.ts,"[employer_rep, attachment_supervisor, internal_assessor]",4,,service + 4 passing test(s),4
+POE-WORK-011,WORK,Support evidence of completed workplace tasks,🟩,BUILT,src/backend/services/work/POE-WORK-011.ts,"[student, attachment_supervisor, internal_assessor, trainer]",4,,service + 4 passing test(s),4
+POE-WORK-012,WORK,Support confidential employer evidence,🟩,BUILT,src/backend/services/work/POE-WORK-012.ts,"[internal_assessor, internal_verifier, qa_officer, programme_coordinator, registrar]",4,,service + 4 passing test(s),4
+POE-WORK-013,WORK,Support employer-approved redaction,🟩,BUILT,src/backend/services/work/POE-WORK-013.ts,"[attachment_supervisor, employer_rep, internal_assessor, registrar]",4,,service + 4 passing test(s),1
+POE-WORK-014,WORK,Support workplace assessment visits,🟩,BUILT,src/backend/services/work/POE-WORK-014.ts,"[programme_coordinator, internal_assessor, centre_manager]",4,,service + 4 passing test(s),3
+POE-WORK-015,WORK,Support visit reports and follow-up actions,🟩,BUILT,src/backend/services/work/POE-WORK-015.ts,"[internal_assessor, trainer, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),4
+POE-WORK-016,WORK,Support workplace evidence linked to criteria,🟩,BUILT,src/backend/services/work/POE-WORK-016.ts,"[internal_assessor, trainer, student, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-WORK-017,WORK,Support competency sign-offs by authorised assessors,🟩,BUILT,src/backend/services/work/POE-WORK-017.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),2
+POE-WORK-018,WORK,Support placement completion reports,🟩,BUILT,src/backend/services/work/POE-WORK-018.ts,"[programme_coordinator, internal_assessor, attachment_supervisor, trainer]",4,,service + 4 passing test(s),2
+POE-WORK-019,WORK,Support discrepancies between learner and supervisor records,🟩,BUILT,src/backend/services/work/POE-WORK-019.ts,"[internal_assessor, programme_coordinator, attachment_supervisor, trainer]",4,,service + 4 passing test(s),1
+POE-WORK-020,WORK,Preserve workplace evidence provenance and approvals,🟩,BUILT,src/backend/services/work/POE-WORK-020.ts,"[internal_verifier, qa_officer, auditor, internal_assessor]",4,,service + 4 passing test(s),4
+POE-VBL-001,VBL,Integrate with the existing VBL using documented interfaces,⬛,BLACK,src/backend/services/vbl/POE-VBL-001.ts,"[system_admin, institution_admin, programme_coordinator]",3,,"Integrates with the Virtual Business Lab through a documented, verified contract; sync is blocked until verified. Tested against a mock lab only, not the real VBL (3 passing test(s) against mocks)",6
+POE-VBL-002,VBL,Link VBL practical activities to competency criteria,🟩,BUILT,src/backend/services/vbl/POE-VBL-002.ts,"[programme_coordinator, qa_officer, internal_assessor]",4,,service + 4 passing test(s),3
+POE-VBL-003,VBL,Import approved activity-completion records,🟩,BUILT,src/backend/services/vbl/POE-VBL-003.ts,"[system_admin, programme_coordinator, trainer]",4,,service + 4 passing test(s),1
+POE-VBL-004,VBL,Link simulated business documents to learner evidence,🟩,BUILT,src/backend/services/vbl/POE-VBL-004.ts,"[trainer, internal_assessor, student, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-005,VBL,Link accounting exercises and financial records to evidence criteria,🟩,BUILT,src/backend/services/vbl/POE-VBL-005.ts,any,3,,service + 3 passing test(s),2
+POE-VBL-006,VBL,Link simulated business meetings to communication and teamwork criteria,🟩,BUILT,src/backend/services/vbl/POE-VBL-006.ts,"[trainer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-007,VBL,Link presentations and business reports to applicable criteria,🟩,BUILT,src/backend/services/vbl/POE-VBL-007.ts,"[trainer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-008,VBL,Link role-play outcomes to approved assessment tasks,🟩,BUILT,src/backend/services/vbl/POE-VBL-008.ts,"[trainer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-009,VBL,Link simulated customer-service activities to applicable criteria,🟩,BUILT,src/backend/services/vbl/POE-VBL-009.ts,"[trainer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-010,VBL,Link inventory and purchasing exercises to relevant competencies,🟩,BUILT,src/backend/services/vbl/POE-VBL-010.ts,any,3,,service + 3 passing test(s),3
+POE-VBL-011,VBL,Link bookkeeping and reconciliation outputs to relevant competencies,🟩,BUILT,src/backend/services/vbl/POE-VBL-011.ts,any,3,,service + 3 passing test(s),2
+POE-VBL-012,VBL,Link approved practical demonstrations to evidence records,🟩,BUILT,src/backend/services/vbl/POE-VBL-012.ts,"[trainer, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-VBL-013,VBL,Record the source activity and its unique identifier,🟩,BUILT,src/backend/services/vbl/POE-VBL-013.ts,any,3,,service + 3 passing test(s),3
+POE-VBL-014,VBL,Preserve evidence source timestamps and provenance,🟩,BUILT,src/backend/services/vbl/POE-VBL-014.ts,"[system_admin, qa_officer, internal_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-VBL-015,VBL,Distinguish simulated evidence from real workplace evidence,🟩,BUILT,src/backend/services/vbl/POE-VBL-015.ts,any,3,,service + 3 passing test(s),1
+POE-VBL-016,VBL,Require assessor review when a task requires demonstrated competence,🟩,BUILT,src/backend/services/vbl/POE-VBL-016.ts,"[internal_assessor, trainer, system_admin, qa_officer]",4,,service + 4 passing test(s),4
+POE-VBL-017,VBL,Prevent simulation completion alone from automatically establishing competence,🟩,BUILT,src/backend/services/vbl/POE-VBL-017.ts,any,2,,service + 2 passing test(s),1
+POE-VBL-018,VBL,Support approved evidence exports from the VBL,🟩,BUILT,src/backend/services/vbl/POE-VBL-018.ts,"[system_admin, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-VBL-019,VBL,Handle unavailable or failed VBL integrations safely,🟩,BUILT,src/backend/services/vbl/POE-VBL-019.ts,any,2,,service + 2 passing test(s),1
+POE-VBL-020,VBL,Prevent duplicate evidence ingestion,🟩,BUILT,src/backend/services/vbl/POE-VBL-020.ts,"[system_admin, qa_officer, internal_assessor]",4,,service + 4 passing test(s),4
+POE-RPL-001,RPL,Support a configurable RPL portfolio workflow,🟩,BUILT,src/backend/services/rpl/POE-RPL-001.ts,"[rpl_assessor, programme_coordinator, student]",4,,service + 4 passing test(s),3
+POE-RPL-002,RPL,Record the applicable RPL pathway and policy,🟩,BUILT,src/backend/services/rpl/POE-RPL-002.ts,"[rpl_assessor, programme_coordinator, registrar, student]",4,,service + 4 passing test(s),4
+POE-RPL-003,RPL,Capture the candidate's declaration of prior learning,🟩,BUILT,src/backend/services/rpl/POE-RPL-003.ts,"[student, rpl_assessor]",4,RplDeclarationForm,service + 4 passing test(s),3
+POE-RPL-004,RPL,Capture workplace experience references,🟩,BUILT,src/backend/services/rpl/POE-RPL-004.ts,"[student, rpl_assessor]",4,,service + 4 passing test(s),3
+POE-RPL-005,RPL,Capture prior training and qualification evidence,🟩,BUILT,src/backend/services/rpl/POE-RPL-005.ts,"[rpl_assessor, student]",4,,service + 4 passing test(s),3
+POE-RPL-006,RPL,Capture work samples and practical evidence,🟩,BUILT,src/backend/services/rpl/POE-RPL-006.ts,"[student, rpl_assessor]",4,,service + 4 passing test(s),4
+POE-RPL-007,RPL,Map prior evidence to applicable competency criteria,🟩,BUILT,src/backend/services/rpl/POE-RPL-007.ts,"[rpl_assessor, student, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-RPL-008,RPL,Identify evidence gaps,🟩,BUILT,src/backend/services/rpl/POE-RPL-008.ts,"[rpl_assessor, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-RPL-009,RPL,Support assessor interviews,🟩,BUILT,src/backend/services/rpl/POE-RPL-009.ts,"[rpl_assessor, internal_assessor]",4,,service + 4 passing test(s),4
+POE-RPL-010,RPL,Support practical challenge assessments,🟩,BUILT,src/backend/services/rpl/POE-RPL-010.ts,[rpl_assessor],4,,service + 4 passing test(s),3
+POE-RPL-011,RPL,Support evidence verification and authenticity checks,🟩,BUILT,src/backend/services/rpl/POE-RPL-011.ts,"[rpl_assessor, internal_verifier]",4,,service + 4 passing test(s),3
+POE-RPL-012,RPL,Record assessor recommendations,🟩,BUILT,src/backend/services/rpl/POE-RPL-012.ts,[rpl_assessor],4,,service + 4 passing test(s),4
+POE-RPL-013,RPL,Record authorised RPL decisions,🟩,BUILT,src/backend/services/rpl/POE-RPL-013.ts,"[programme_coordinator, internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-RPL-014,RPL,Support supplementary assessment,🟩,BUILT,src/backend/services/rpl/POE-RPL-014.ts,"[rpl_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-RPL-015,RPL,Preserve the RPL decision trail,🟩,BUILT,src/backend/services/rpl/POE-RPL-015.ts,"[rpl_assessor, programme_coordinator, internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-RPL-016,RPL,Enforce applicable assessment-body eligibility rules,🟩,BUILT,src/backend/services/rpl/POE-RPL-016.ts,"[rpl_assessor, programme_coordinator, registrar]",4,,service + 4 passing test(s),1
+POE-RPL-017,RPL,Prevent RPL outcomes from bypassing required external assessment,🟩,BUILT,src/backend/services/rpl/POE-RPL-017.ts,any,3,,service + 3 passing test(s),1
+POE-RPL-018,RPL,Generate RPL evidence summaries,🟩,BUILT,src/backend/services/rpl/POE-RPL-018.ts,"[rpl_assessor, internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),1
+POE-SUB-001,SUB,Provide a portfolio readiness checklist,🟩,BUILT,src/backend/services/sub/POE-SUB-001.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,SubmissionReadinessChecklist,service + 4 passing test(s),4
+POE-SUB-002,SUB,Identify missing required evidence,🟩,BUILT,src/backend/services/sub/POE-SUB-002.ts,any,3,ReadinessPanel,service + 3 passing test(s),1
+POE-SUB-003,SUB,Identify unmapped performance criteria,🟩,BUILT,src/backend/services/sub/POE-SUB-003.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-SUB-004,SUB,Identify incomplete folio sections,🟩,BUILT,src/backend/services/sub/POE-SUB-004.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-SUB-005,SUB,Identify required declarations that are missing,🟩,BUILT,src/backend/services/sub/POE-SUB-005.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-SUB-006,SUB,Identify unreviewed evidence-quality warnings,🟩,BUILT,src/backend/services/sub/POE-SUB-006.ts,"[student, trainer, internal_assessor, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-SUB-007,SUB,Support learner submission of a portfolio snapshot,🟩,BUILT,src/backend/services/sub/POE-SUB-007.ts,[student],4,,service + 4 passing test(s),4
+POE-SUB-008,SUB,Freeze the submitted version against silent edits,🟩,BUILT,src/backend/services/sub/POE-SUB-008.ts,"[internal_verifier, qa_officer, auditor, internal_assessor, system_admin]",4,,service + 4 passing test(s),4
+POE-SUB-009,SUB,Record the submitting learner and timestamp,🟩,BUILT,src/backend/services/sub/POE-SUB-009.ts,[student],4,,service + 4 passing test(s),4
+POE-SUB-010,SUB,Generate a submission receipt,🟩,BUILT,src/backend/services/sub/POE-SUB-010.ts,[student],4,SubmissionPanel,service + 4 passing test(s),1
+POE-SUB-011,SUB,Assign submissions to authorised reviewers,🟩,BUILT,src/backend/services/sub/POE-SUB-011.ts,"[programme_coordinator, centre_manager]",4,,service + 4 passing test(s),3
+POE-SUB-012,SUB,Support review queues and workload allocation,🟩,BUILT,src/backend/services/sub/POE-SUB-012.ts,"[internal_assessor, programme_coordinator, centre_manager, rpl_assessor]",4,,service + 4 passing test(s),3
+POE-SUB-013,SUB,Support requests for additional evidence,🟩,BUILT,src/backend/services/sub/POE-SUB-013.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-SUB-014,SUB,Support partial returns for correction,🟩,BUILT,src/backend/services/sub/POE-SUB-014.ts,"[internal_assessor, rpl_assessor]",4,AssessorReviewPanel,service + 4 passing test(s),1
+POE-SUB-015,SUB,Support resubmission and version comparison,🟩,BUILT,src/backend/services/sub/POE-SUB-015.ts,any,3,,service + 3 passing test(s),1
+POE-SUB-016,SUB,Preserve all submitted versions,🟩,BUILT,src/backend/services/sub/POE-SUB-016.ts,"[internal_assessor, internal_verifier, qa_officer, auditor, registrar]",4,,service + 4 passing test(s),4
+POE-SUB-017,SUB,Support deadline and overdue tracking,🟩,BUILT,src/backend/services/sub/POE-SUB-017.ts,any,3,,service + 3 passing test(s),1
+POE-SUB-018,SUB,Support authorised deadline extensions,🟩,BUILT,src/backend/services/sub/POE-SUB-018.ts,"[programme_coordinator, registrar, centre_manager]",4,,service + 4 passing test(s),1
+POE-SUB-019,SUB,Support documented submission exceptions,🟩,BUILT,src/backend/services/sub/POE-SUB-019.ts,"[programme_coordinator, registrar, centre_manager]",4,,service + 4 passing test(s),3
+POE-SUB-020,SUB,Notify learners of review outcomes,🟩,BUILT,src/backend/services/sub/POE-SUB-020.ts,"[internal_assessor, rpl_assessor, programme_coordinator, system_admin]",4,,service + 4 passing test(s),4
+POE-SUB-021,SUB,Notify reviewers when resubmissions arrive,🟩,BUILT,src/backend/services/sub/POE-SUB-021.ts,"[system_admin, programme_coordinator, student]",4,,service + 4 passing test(s),4
+POE-SUB-022,SUB,Track unresolved remediation actions,🟩,BUILT,src/backend/services/sub/POE-SUB-022.ts,"[programme_coordinator, internal_assessor, qa_officer, trainer]",4,,service + 4 passing test(s),3
+POE-SUB-023,SUB,Support final readiness review,🟩,BUILT,src/backend/services/sub/POE-SUB-023.ts,"[programme_coordinator, internal_assessor, qa_officer]",4,,service + 4 passing test(s),4
+POE-SUB-024,SUB,Prevent submission-state changes by unauthorised users,🟩,BUILT,src/backend/services/sub/POE-SUB-024.ts,any,2,,service + 2 passing test(s),1
+POE-DEC-001,DEC,Support configurable assessment-body outcome vocabularies,🟩,BUILT,src/backend/services/dec/POE-DEC-001.ts,"[institution_admin, qa_officer, programme_coordinator, system_admin]",4,,service + 4 passing test(s),4
+POE-DEC-002,DEC,Support competent/not-yet-competent outcomes where applicable,🟩,BUILT,src/backend/services/dec/POE-DEC-002.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-DEC-003,DEC,Support other outcomes only where authorised by the applicable scheme,🟩,BUILT,src/backend/services/dec/POE-DEC-003.ts,"[internal_assessor, internal_verifier, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-DEC-004,DEC,Record the decision-maker and decision timestamp,🟩,BUILT,src/backend/services/dec/POE-DEC-004.ts,"[internal_assessor, rpl_assessor, internal_verifier, programme_coordinator]",4,DecisionRecorder,service + 4 passing test(s),2
+POE-DEC-005,DEC,Record criterion-level decisions where required,🟩,BUILT,src/backend/services/dec/POE-DEC-005.ts,"[internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-DEC-006,DEC,Record unit-level decisions,🟩,BUILT,src/backend/services/dec/POE-DEC-006.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-DEC-007,DEC,Record evidence supporting each decision,🟩,BUILT,src/backend/services/dec/POE-DEC-007.ts,"[internal_assessor, rpl_assessor, internal_verifier, qa_officer]",4,,service + 4 passing test(s),4
+POE-DEC-008,DEC,Record decision rationale,🟩,BUILT,src/backend/services/dec/POE-DEC-008.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier]",4,,service + 4 passing test(s),4
+POE-DEC-009,DEC,Support authorised reassessment decisions,🟩,BUILT,src/backend/services/dec/POE-DEC-009.ts,"[programme_coordinator, internal_assessor, internal_verifier]",4,,service + 4 passing test(s),2
+POE-DEC-010,DEC,Support documented review of assessment decisions,🟩,BUILT,src/backend/services/dec/POE-DEC-010.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),2
+POE-DEC-011,DEC,Support controlled decision corrections,🟩,BUILT,src/backend/services/dec/POE-DEC-011.ts,"[internal_verifier, qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),4
+POE-DEC-012,DEC,Maintain a full decision history,🟩,BUILT,src/backend/services/dec/POE-DEC-012.ts,any,3,,service + 3 passing test(s),1
+POE-DEC-013,DEC,Integrate with the existing LMS gradebook using documented contracts,⬛,BLACK,src/backend/services/dec/POE-DEC-013.ts,"[system_admin, institution_admin, registrar]",2,,"Gradebook contract is documented, verified from a real sample and used to translate outcomes; tested against a mock gradebook only, not the real LMS gradebook (2 passing test(s) against mocks)",6
+POE-DEC-014,DEC,Submit results as pending recommendations where approval is required,🟩,BUILT,src/backend/services/dec/POE-DEC-014.ts,"[internal_assessor, internal_verifier, registrar]",4,,service + 4 passing test(s),1
+POE-DEC-015,DEC,Preserve the official gradebook as the authoritative grade record when configured by institutional policy,🟩,BUILT,src/backend/services/dec/POE-DEC-015.ts,"[registrar, qa_officer, institution_admin, system_admin]",4,,service + 4 passing test(s),4
+POE-DEC-016,DEC,Prevent unapproved PoE outcomes from overwriting official grades,🟩,BUILT,src/backend/services/dec/POE-DEC-016.ts,any,2,,service + 2 passing test(s),1
+POE-DEC-017,DEC,Reconcile PoE decisions with the official gradebook,🟩,BUILT,src/backend/services/dec/POE-DEC-017.ts,"[registrar, qa_officer, institution_admin]",4,,service + 4 passing test(s),1
+POE-DEC-018,DEC,Detect inconsistent or missing result records,🟩,BUILT,src/backend/services/dec/POE-DEC-018.ts,"[qa_officer, internal_verifier, registrar, auditor]",4,,service + 4 passing test(s),4
+POE-DEC-019,DEC,Support authorised result-export workflows,🟩,BUILT,src/backend/services/dec/POE-DEC-019.ts,"[registrar, qa_officer, institution_admin]",4,,service + 4 passing test(s),2
+POE-DEC-020,DEC,Never issue an official qualification or certification solely because a portfolio is marked complete,🟩,BUILT,src/backend/services/dec/POE-DEC-020.ts,any,2,,service + 2 passing test(s),1
+POE-APPEAL-001,APPEAL,Allow learners to initiate an authorised assessment appeal,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-001.ts,[student],4,AppealEligibilityForm,service + 4 passing test(s),4
+POE-APPEAL-002,APPEAL,Capture appeal grounds,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-002.ts,[student],4,AppealGroundsForm,service + 4 passing test(s),2
+POE-APPEAL-003,APPEAL,Capture supporting documentation,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-003.ts,"[student, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),4
+POE-APPEAL-004,APPEAL,Enforce configured appeal deadlines,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-004.ts,any,3,,service + 3 passing test(s),1
+POE-APPEAL-005,APPEAL,Record appeal acknowledgements,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-005.ts,"[programme_coordinator, qa_officer, registrar, system_admin]",4,,service + 4 passing test(s),4
+POE-APPEAL-006,APPEAL,Assign appeals to authorised independent reviewers,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-006.ts,"[programme_coordinator, qa_officer, institution_admin]",4,,service + 4 passing test(s),4
+POE-APPEAL-007,APPEAL,Prevent conflicted reviewers from deciding an appeal,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-007.ts,"[qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),1
+POE-APPEAL-008,APPEAL,Record investigation findings,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-008.ts,"[qa_officer, programme_coordinator, internal_verifier, external_verifier]",4,,service + 4 passing test(s),4
+POE-APPEAL-009,APPEAL,Record the authorised appeal outcome,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-009.ts,"[qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),1
+POE-APPEAL-010,APPEAL,Support reassessment recommendations,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-010.ts,"[qa_officer, programme_coordinator, internal_verifier]",4,,service + 4 passing test(s),4
+POE-APPEAL-011,APPEAL,Notify the learner of the outcome,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-011.ts,"[programme_coordinator, qa_officer, registrar, system_admin]",4,,service + 4 passing test(s),4
+POE-APPEAL-012,APPEAL,Preserve the original decision and all appeal records,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-012.ts,"[qa_officer, auditor, registrar, programme_coordinator]",4,,service + 4 passing test(s),4
+POE-APPEAL-013,APPEAL,Support escalation under applicable policy,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-013.ts,"[qa_officer, programme_coordinator, institution_admin, student]",4,,service + 4 passing test(s),2
+POE-APPEAL-014,APPEAL,Support complaint-handling integration,⬛,BLACK,src/backend/services/appeal/POE-APPEAL-014.ts,"[student, trainer, programme_coordinator, registrar, institution_admin, system_admin, qa_officer]",2,,Hands complaints to the college complaint system with idempotency and retry; tested against a mock complaint system only (2 passing test(s) against mocks),6
+POE-APPEAL-015,APPEAL,Generate appeal audit reports,🟩,BUILT,src/backend/services/appeal/POE-APPEAL-015.ts,"[qa_officer, auditor, institution_admin]",4,,service + 4 passing test(s),2
+POE-SEC-001,SEC,Reuse the existing LMS identity provider,⬛,BLACK,src/backend/services/sec/POE-SEC-001.ts,any,1,,"Turns host identity-provider tokens into actors; HS256 verified with generated tokens, not against the real identity provider or an RS256 key (1 passing test(s) against mocks)",5
+POE-SEC-002,SEC,Enforce role-based access control,🟩,BUILT,src/backend/services/sec/POE-SEC-002.ts,any,1,,service + 1 passing test(s),5
+POE-SEC-003,SEC,Support student-specific portfolio permissions,🟩,BUILT,src/backend/services/sec/POE-SEC-003.ts,[student],4,,service + 4 passing test(s),4
+POE-SEC-004,SEC,Support trainer and assessor permissions,🟩,BUILT,src/backend/services/sec/POE-SEC-004.ts,"[trainer, internal_assessor, rpl_assessor, external_assessor]",4,,service + 4 passing test(s),4
+POE-SEC-005,SEC,Support verifier permissions,🟩,BUILT,src/backend/services/sec/POE-SEC-005.ts,"[internal_verifier, external_verifier]",4,,service + 4 passing test(s),4
+POE-SEC-006,SEC,Support authorised institutional administrator permissions,🟩,BUILT,src/backend/services/sec/POE-SEC-006.ts,"[institution_admin, system_admin]",4,,service + 4 passing test(s),4
+POE-SEC-007,SEC,Support external reviewer access with explicit scope,🟩,BUILT,src/backend/services/sec/POE-SEC-007.ts,"[programme_coordinator, qa_officer, institution_admin, external_verifier, external_assessor, auditor]",2,,service + 2 passing test(s),5
+POE-SEC-008,SEC,Apply least-privilege access by default,🟩,BUILT,src/backend/services/sec/POE-SEC-008.ts,"[qa_officer, auditor, institution_admin, system_admin]",4,,service + 4 passing test(s),4
+POE-SEC-009,SEC,Prevent cross-learner evidence disclosure,🟩,BUILT,src/backend/services/sec/POE-SEC-009.ts,any,3,,service + 3 passing test(s),1
+POE-SEC-010,SEC,Enforce server-side authorization for every sensitive operation,🟩,BUILT,src/backend/services/sec/POE-SEC-010.ts,any,1,,service + 1 passing test(s),5
+POE-SEC-011,SEC,Validate ownership before viewing or downloading evidence,🟩,BUILT,src/backend/services/sec/POE-SEC-011.ts,any,3,,service + 3 passing test(s),4
+POE-SEC-012,SEC,Use protected file storage,🟩,BUILT,src/backend/services/sec/POE-SEC-012.ts,"[student, trainer, internal_assessor, internal_verifier, external_verifier, external_assessor, programme_coordinator, registrar, qa_officer, institution_admin, system_admin, attachment_supervisor, employer_rep]",2,,service + 2 passing test(s),5
+POE-SEC-013,SEC,"Use short-lived, permission-checked download links where appropriate",🟩,BUILT,src/backend/services/sec/POE-SEC-013.ts,any,3,,service + 3 passing test(s),1
+POE-SEC-014,SEC,Validate uploads and reject disallowed file types,🟩,BUILT,src/backend/services/sec/POE-SEC-014.ts,any,3,EvidenceUploader,service + 3 passing test(s),1
+POE-SEC-015,SEC,Scan uploads for malware using an appropriate configured service,🟩,BUILT,src/backend/services/sec/POE-SEC-015.ts,"[system_admin, student, trainer, internal_assessor, programme_coordinator, qa_officer, attachment_supervisor, employer_rep]",2,,service + 2 passing test(s),5
+POE-SEC-016,SEC,Protect evidence in transit and at rest,🟩,BUILT,src/backend/services/sec/POE-SEC-016.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-SEC-017,SEC,Record access to sensitive evidence,🟩,BUILT,src/backend/services/sec/POE-SEC-017.ts,any,3,,service + 3 passing test(s),2
+POE-SEC-018,SEC,Record exports and downloads,🟩,BUILT,src/backend/services/sec/POE-SEC-018.ts,"[system_admin, institution_admin, qa_officer, registrar, student, internal_assessor, internal_verifier, external_verifier]",2,,service + 2 passing test(s),5
+POE-SEC-019,SEC,Record privileged administrative actions,🟩,BUILT,src/backend/services/sec/POE-SEC-019.ts,"[system_admin, institution_admin, qa_officer, auditor]",2,,service + 2 passing test(s),5
+POE-SEC-020,SEC,Protect audit logs against ordinary-user modification,🟩,BUILT,src/backend/services/sec/POE-SEC-020.ts,any,3,,service + 3 passing test(s),4
+POE-SEC-021,SEC,Support session-expiry and reauthentication policies,🟩,BUILT,src/backend/services/sec/POE-SEC-021.ts,any,3,SessionTimeoutBanner,service + 3 passing test(s),4
+POE-SEC-022,SEC,Support multifactor authentication through existing infrastructure,🟩,BUILT,src/backend/services/sec/POE-SEC-022.ts,any,1,,service + 1 passing test(s),5
+POE-SEC-023,SEC,Protect secrets and integration credentials,🟩,BUILT,src/backend/services/sec/POE-SEC-023.ts,"[system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-SEC-024,SEC,Apply configurable retention policies,🟩,BUILT,src/backend/services/sec/POE-SEC-024.ts,"[registrar, institution_admin, qa_officer, system_admin]",4,,service + 4 passing test(s),1
+POE-SEC-025,SEC,"Apply lawful deletion, legal hold and archival rules",🟩,BUILT,src/backend/services/sec/POE-SEC-025.ts,"[registrar, institution_admin, qa_officer, system_admin]",2,,service + 2 passing test(s),5
+POE-SEC-026,SEC,Support authorised personal-data access and correction requests,🟩,BUILT,src/backend/services/sec/POE-SEC-026.ts,"[registrar, institution_admin, qa_officer]",4,,service + 4 passing test(s),2
+POE-SEC-027,SEC,Support privacy incident investigation,🟩,BUILT,src/backend/services/sec/POE-SEC-027.ts,"[qa_officer, institution_admin, system_admin]",4,,service + 4 passing test(s),2
+POE-SEC-028,SEC,Support controlled redaction,🟩,BUILT,src/backend/services/sec/POE-SEC-028.ts,any,3,,service + 3 passing test(s),4
+POE-SEC-029,SEC,Prevent evidence from being publicly accessible by default,🟩,BUILT,src/backend/services/sec/POE-SEC-029.ts,any,3,,service + 3 passing test(s),1
+POE-SEC-030,SEC,Maintain privacy-aware logs without unnecessarily duplicating sensitive evidence,🟩,BUILT,src/backend/services/sec/POE-SEC-030.ts,any,1,,service + 1 passing test(s),5
+POE-SEC-031,SEC,Protect sensitive employer and third-party information,🟩,BUILT,src/backend/services/sec/POE-SEC-031.ts,"[internal_assessor, internal_verifier, qa_officer, programme_coordinator, attachment_supervisor, student, trainer]",4,PiiMaskPreview,service + 4 passing test(s),4
+POE-SEC-032,SEC,Enforce applicable consent and lawful-processing requirements,🟩,BUILT,src/backend/services/sec/POE-SEC-032.ts,any,3,,service + 3 passing test(s),2
+POE-SEC-033,SEC,Record administrative access to confidential evidence,🟩,BUILT,src/backend/services/sec/POE-SEC-033.ts,"[system_admin, institution_admin, qa_officer, registrar]",2,,service + 2 passing test(s),5
+POE-SEC-034,SEC,Support security incident alerts,🟩,BUILT,src/backend/services/sec/POE-SEC-034.ts,"[system_admin, qa_officer, auditor]",4,,service + 4 passing test(s),2
+POE-SEC-035,SEC,Test access controls for horizontal and vertical privilege escalation,🟩,BUILT,src/backend/services/sec/POE-SEC-035.ts,"[qa_officer, system_admin, auditor]",4,,service + 4 passing test(s),1
+POE-AUD-001,AUD,Generate a cryptographic hash for each stored evidence version,🟩,BUILT,src/backend/services/aud/POE-AUD-001.ts,any,4,,service + 4 passing test(s),1
+POE-AUD-002,AUD,Preserve original evidence files,🟩,BUILT,src/backend/services/aud/POE-AUD-002.ts,"[student, trainer, internal_assessor, internal_verifier, external_verifier, qa_officer, registrar, system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-AUD-003,AUD,Record evidence-version relationships,🟩,BUILT,src/backend/services/aud/POE-AUD-003.ts,any,3,,service + 3 passing test(s),1
+POE-AUD-004,AUD,Record who uploaded each version,🟩,BUILT,src/backend/services/aud/POE-AUD-004.ts,"[internal_assessor, internal_verifier, external_verifier, qa_officer, registrar, system_admin, institution_admin, auditor, trainer, student]",2,,service + 2 passing test(s),5
+POE-AUD-005,AUD,Record timestamps and relevant provenance,🟩,BUILT,src/backend/services/aud/POE-AUD-005.ts,"[internal_assessor, internal_verifier, external_verifier, qa_officer, auditor, registrar, system_admin, institution_admin, trainer, student]",3,,service + 3 passing test(s),5
+POE-AUD-006,AUD,Record changes to evidence metadata,🟩,BUILT,src/backend/services/aud/POE-AUD-006.ts,any,3,,service + 3 passing test(s),3
+POE-AUD-007,AUD,Record mappings added or removed,🟩,BUILT,src/backend/services/aud/POE-AUD-007.ts,any,3,,service + 3 passing test(s),3
+POE-AUD-008,AUD,Record assessment decisions and revisions,🟩,BUILT,src/backend/services/aud/POE-AUD-008.ts,"[internal_assessor, rpl_assessor, external_assessor, internal_verifier, qa_officer, registrar, student, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-AUD-009,AUD,Record verification and moderation decisions,🟩,BUILT,src/backend/services/aud/POE-AUD-009.ts,"[internal_verifier, external_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-AUD-010,AUD,Record portfolio submissions and exports,🟩,BUILT,src/backend/services/aud/POE-AUD-010.ts,any,2,,service + 2 passing test(s),3
+POE-AUD-011,AUD,Record administrative actions,🟩,BUILT,src/backend/services/aud/POE-AUD-011.ts,"[institution_admin, system_admin, registrar, qa_officer, auditor, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-AUD-012,AUD,Detect unexpected changes to stored evidence,🟩,BUILT,src/backend/services/aud/POE-AUD-012.ts,"[qa_officer, system_admin, auditor, internal_verifier]",5,,service + 5 passing test(s),1
+POE-AUD-013,AUD,Preserve approved submission snapshots,🟩,BUILT,src/backend/services/aud/POE-AUD-013.ts,"[auditor, qa_officer, internal_verifier, registrar]",4,,service + 4 passing test(s),4
+POE-AUD-014,AUD,Maintain traceable references between evidence and decisions,🟩,BUILT,src/backend/services/aud/POE-AUD-014.ts,"[qa_officer, auditor, internal_verifier, system_admin]",4,,service + 4 passing test(s),3
+POE-AUD-015,AUD,Support audit-log export for authorised reviewers,🟩,BUILT,src/backend/services/aud/POE-AUD-015.ts,"[auditor, qa_officer, institution_admin, system_admin]",4,,service + 4 passing test(s),2
+POE-AUD-016,AUD,Support evidence-retention and disposal audit trails,🟩,BUILT,src/backend/services/aud/POE-AUD-016.ts,"[registrar, institution_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-AUD-017,AUD,Support documented legal holds,🟩,BUILT,src/backend/services/aud/POE-AUD-017.ts,"[institution_admin, qa_officer, registrar, auditor]",4,,service + 4 passing test(s),2
+POE-AUD-018,AUD,Prevent ordinary users from rewriting historical audit entries,🟩,BUILT,src/backend/services/aud/POE-AUD-018.ts,"[system_admin, institution_admin, auditor, qa_officer, registrar, student, trainer, internal_assessor]",3,,service + 3 passing test(s),5
+POE-AUD-019,AUD,Support integrity verification of exported packages,🟩,BUILT,src/backend/services/aud/POE-AUD-019.ts,any,4,,service + 4 passing test(s),1
+POE-AUD-020,AUD,Ensure timestamps are stored consistently and displayed in the configured timezone,🟩,BUILT,src/backend/services/aud/POE-AUD-020.ts,any,4,,service + 4 passing test(s),1
+POE-ACC-001,ACC,Support keyboard navigation,🟩,BUILT,src/backend/services/acc/POE-ACC-001.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-002,ACC,Support screen-reader-compatible controls,🟩,BUILT,src/backend/services/acc/POE-ACC-002.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-003,ACC,Support accessible error messages,🟩,BUILT,src/backend/services/acc/POE-ACC-003.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-004,ACC,Support alternative text for images,🟩,BUILT,src/backend/services/acc/POE-ACC-004.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-005,ACC,Support captions and transcripts for media,🟩,BUILT,src/backend/services/acc/POE-ACC-005.ts,"[trainer, internal_assessor, student, system_admin]",5,CaptionChecker,service + 5 passing test(s),4
+POE-ACC-006,ACC,Support accessible document previews where feasible,🟩,BUILT,src/backend/services/acc/POE-ACC-006.ts,"[system_admin, qa_officer, trainer, internal_assessor, student]",4,,service + 4 passing test(s),4
+POE-ACC-007,ACC,Support mobile-friendly evidence submission,🟩,BUILT,src/backend/services/acc/POE-ACC-007.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-008,ACC,Support low-bandwidth workflows,🟩,BUILT,src/backend/services/acc/POE-ACC-008.ts,any,4,UploadPlan,service + 4 passing test(s),3
+POE-ACC-009,ACC,Support resumable uploads,🟩,BUILT,src/backend/services/acc/POE-ACC-009.ts,"[student, trainer, attachment_supervisor, employer_rep, programme_coordinator, system_admin]",3,UploadPanel,service + 3 passing test(s),5
+POE-ACC-010,ACC,Support configurable evidence-submission accommodations,🟩,BUILT,src/backend/services/acc/POE-ACC-010.ts,"[institution_admin, qa_officer, programme_coordinator]",4,,service + 4 passing test(s),3
+POE-ACC-011,ACC,Record approved accommodations with restricted access,🟩,BUILT,src/backend/services/acc/POE-ACC-011.ts,"[student, registrar, programme_coordinator, institution_admin, internal_assessor, trainer, external_assessor, rpl_assessor, centre_manager]",2,,service + 2 passing test(s),5
+POE-ACC-012,ACC,Support alternative evidence formats where authorised,🟩,BUILT,src/backend/services/acc/POE-ACC-012.ts,"[internal_assessor, programme_coordinator, student]",4,,service + 4 passing test(s),3
+POE-ACC-013,ACC,Preserve equivalent assessment requirements when adjustments are made,🟩,BUILT,src/backend/services/acc/POE-ACC-013.ts,"[internal_assessor, internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-ACC-014,ACC,Support language and translation workflows where authorised,🟩,BUILT,src/backend/services/acc/POE-ACC-014.ts,"[student, trainer, internal_assessor, programme_coordinator, registrar, institution_admin, rpl_assessor]",2,,service + 2 passing test(s),5
+POE-ACC-015,ACC,Avoid exposing sensitive accommodation details in general reports,🟩,BUILT,src/backend/services/acc/POE-ACC-015.ts,any,1,,service + 1 passing test(s),5
+POE-ACC-016,ACC,Support accessible PDF and portfolio exports,🟩,BUILT,src/backend/services/acc/POE-ACC-016.ts,any,1,,service + 1 passing test(s),5
+POE-REP-001,REP,Provide learner portfolio dashboards,🟩,BUILT,src/backend/services/rep/POE-REP-001.ts,any,3,LearnerDashboard,service + 3 passing test(s),3
+POE-REP-002,REP,Provide trainer portfolio dashboards,🟩,BUILT,src/backend/services/rep/POE-REP-002.ts,"[trainer, programme_coordinator, institution_admin, system_admin]",2,,service + 2 passing test(s),5
+POE-REP-003,REP,Provide assessor review dashboards,🟩,BUILT,src/backend/services/rep/POE-REP-003.ts,"[internal_assessor, rpl_assessor, programme_coordinator]",4,AssessorQueue,service + 4 passing test(s),3
+POE-REP-004,REP,Provide internal verifier dashboards,🟩,BUILT,src/backend/services/rep/POE-REP-004.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-REP-005,REP,Provide authorised institutional oversight dashboards,🟩,BUILT,src/backend/services/rep/POE-REP-005.ts,"[qa_officer, institution_admin, registrar, programme_coordinator, auditor]",4,,service + 4 passing test(s),3
+POE-REP-006,REP,Report portfolio completion status,🟩,BUILT,src/backend/services/rep/POE-REP-006.ts,"[qa_officer, programme_coordinator, registrar, institution_admin, internal_verifier, trainer]",4,,service + 4 passing test(s),1
+POE-REP-007,REP,Report missing evidence by unit,🟩,BUILT,src/backend/services/rep/POE-REP-007.ts,any,3,MissingEvidenceReport,service + 3 passing test(s),2
+POE-REP-008,REP,Report missing evidence by criterion,🟩,BUILT,src/backend/services/rep/POE-REP-008.ts,"[student, trainer, internal_assessor, programme_coordinator, qa_officer, institution_admin]",3,,service + 3 passing test(s),5
+POE-REP-009,REP,Report evidence-quality outcomes,🟩,BUILT,src/backend/services/rep/POE-REP-009.ts,"[qa_officer, programme_coordinator, internal_verifier, centre_manager, auditor]",4,,service + 4 passing test(s),4
+POE-REP-010,REP,Report submissions awaiting review,🟩,BUILT,src/backend/services/rep/POE-REP-010.ts,"[qa_officer, programme_coordinator, centre_manager, internal_assessor, institution_admin]",4,,service + 4 passing test(s),2
+POE-REP-011,REP,Report overdue reviews,🟩,BUILT,src/backend/services/rep/POE-REP-011.ts,"[internal_assessor, rpl_assessor, programme_coordinator, qa_officer, institution_admin, system_admin]",3,,service + 3 passing test(s),5
+POE-REP-012,REP,Report remediation tasks,🟩,BUILT,src/backend/services/rep/POE-REP-012.ts,"[qa_officer, programme_coordinator, internal_verifier, institution_admin]",4,,service + 4 passing test(s),3
+POE-REP-013,REP,Report verification sampling results,🟩,BUILT,src/backend/services/rep/POE-REP-013.ts,"[internal_verifier, qa_officer]",4,,service + 4 passing test(s),3
+POE-REP-014,REP,Report assessment decisions by programme,🟩,BUILT,src/backend/services/rep/POE-REP-014.ts,"[qa_officer, programme_coordinator, registrar, institution_admin, internal_verifier]",4,,service + 4 passing test(s),2
+POE-REP-015,REP,Report appeal outcomes,🟩,BUILT,src/backend/services/rep/POE-REP-015.ts,"[qa_officer, registrar, institution_admin, programme_coordinator, system_admin]",2,,service + 2 passing test(s),5
+POE-REP-016,REP,Report evidence sources and provenance,🟩,BUILT,src/backend/services/rep/POE-REP-016.ts,"[qa_officer, internal_verifier, programme_coordinator, internal_assessor, institution_admin]",4,,service + 4 passing test(s),2
+POE-REP-017,REP,Report workplace evidence coverage,🟩,BUILT,src/backend/services/rep/POE-REP-017.ts,"[programme_coordinator, qa_officer, institution_admin, centre_manager, trainer]",3,,service + 3 passing test(s),5
+POE-REP-018,REP,Report VBL evidence coverage,🟩,BUILT,src/backend/services/rep/POE-REP-018.ts,"[programme_coordinator, qa_officer, institution_admin, trainer, internal_verifier]",3,,service + 3 passing test(s),5
+POE-REP-019,REP,Report curriculum-version coverage,🟩,BUILT,src/backend/services/rep/POE-REP-019.ts,"[qa_officer, programme_coordinator, registrar, institution_admin]",4,,service + 4 passing test(s),2
+POE-REP-020,REP,Report retention and archival actions,🟩,BUILT,src/backend/services/rep/POE-REP-020.ts,"[qa_officer, auditor, institution_admin, registrar]",4,,service + 4 passing test(s),3
+POE-REP-021,REP,Support authorised CSV exports,🟩,BUILT,src/backend/services/rep/POE-REP-021.ts,"[qa_officer, registrar, programme_coordinator, institution_admin, internal_verifier, auditor]",5,,service + 5 passing test(s),1
+POE-REP-022,REP,Support spreadsheet exports,🟩,BUILT,src/backend/services/rep/POE-REP-022.ts,"[qa_officer, programme_coordinator, internal_verifier, centre_manager, auditor, registrar]",5,ReportExportButtons,service + 5 passing test(s),4
+POE-REP-023,REP,Support PDF reports,🟩,BUILT,src/backend/services/rep/POE-REP-023.ts,"[qa_officer, programme_coordinator, internal_verifier, centre_manager, auditor, registrar]",5,ReportExportButtons,service + 5 passing test(s),4
+POE-REP-024,REP,Apply row-level permissions to reports,🟩,BUILT,src/backend/services/rep/POE-REP-024.ts,any,3,,service + 3 passing test(s),1
+POE-REP-025,REP,Support privacy-safe aggregate reporting,🟩,BUILT,src/backend/services/rep/POE-REP-025.ts,"[qa_officer, programme_coordinator, registrar, institution_admin, auditor]",5,,service + 5 passing test(s),1
+POE-REP-026,REP,Support configurable date ranges,🟩,BUILT,src/backend/services/rep/POE-REP-026.ts,any,4,,service + 4 passing test(s),3
+POE-REP-027,REP,"Support filtering by qualification, unit and cohort",🟩,BUILT,src/backend/services/rep/POE-REP-027.ts,"[qa_officer, programme_coordinator, internal_verifier, centre_manager, auditor, registrar, trainer]",4,,service + 4 passing test(s),4
+POE-REP-028,REP,Support report generation audit records,🟩,BUILT,src/backend/services/rep/POE-REP-028.ts,any,3,,service + 3 passing test(s),3
+POE-REP-029,REP,Support report templates by assessment body,🟩,BUILT,src/backend/services/rep/POE-REP-029.ts,"[programme_coordinator, registrar, qa_officer, institution_admin, internal_verifier]",2,,service + 2 passing test(s),5
+POE-REP-030,REP,Prevent unapproved reports from presenting provisional outcomes as official results,🟩,BUILT,src/backend/services/rep/POE-REP-030.ts,any,4,ProvisionalBadge,service + 4 passing test(s),1
+POE-NOT-001,NOT,Notify learners when a portfolio is created,🟩,BUILT,src/backend/services/not/POE-NOT-001.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-002,NOT,Notify learners of missing required evidence,🟩,BUILT,src/backend/services/not/POE-NOT-002.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-003,NOT,Notify learners of upcoming deadlines,🟩,BUILT,src/backend/services/not/POE-NOT-003.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-004,NOT,Notify learners when evidence is returned,🟩,BUILT,src/backend/services/not/POE-NOT-004.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-005,NOT,Notify learners of review decisions,🟩,BUILT,src/backend/services/not/POE-NOT-005.ts,any,2,,service + 2 passing test(s),3
+POE-NOT-006,NOT,Notify assessors of assigned portfolios,🟩,BUILT,src/backend/services/not/POE-NOT-006.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-007,NOT,Notify assessors of new submissions,🟩,BUILT,src/backend/services/not/POE-NOT-007.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-008,NOT,Notify verifiers of assigned sampling tasks,🟩,BUILT,src/backend/services/not/POE-NOT-008.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-009,NOT,Notify responsible staff of unresolved corrective actions,🟩,BUILT,src/backend/services/not/POE-NOT-009.ts,"[system_admin, qa_officer, institution_admin]",2,,service + 2 passing test(s),5
+POE-NOT-010,NOT,Notify authorised users of integration failures,🟩,BUILT,src/backend/services/not/POE-NOT-010.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-011,NOT,Support email notifications through existing services,🟩,BUILT,src/backend/services/not/POE-NOT-011.ts,"[system_admin, programme_coordinator, qa_officer]",4,,service + 4 passing test(s),4
+POE-NOT-012,NOT,Support in-app notifications,🟩,BUILT,src/backend/services/not/POE-NOT-012.ts,"[system_admin, programme_coordinator, qa_officer, student, internal_assessor, internal_verifier, trainer]",4,,service + 4 passing test(s),4
+POE-NOT-013,NOT,Support SMS through an approved configured provider,🟩,BUILT,src/backend/services/not/POE-NOT-013.ts,"[system_admin, programme_coordinator, qa_officer]",4,SmsComposer,service + 4 passing test(s),4
+POE-NOT-014,NOT,Support configurable notification templates,🟩,BUILT,src/backend/services/not/POE-NOT-014.ts,any,3,,service + 3 passing test(s),1
+POE-NOT-015,NOT,Support notification preferences where permitted,🟩,BUILT,src/backend/services/not/POE-NOT-015.ts,any,2,NotificationPreferences,service + 2 passing test(s),3
+POE-NOT-016,NOT,Record notification delivery status where available,🟩,BUILT,src/backend/services/not/POE-NOT-016.ts,any,3,,service + 3 passing test(s),3
+POE-NOT-017,NOT,Retry transient delivery failures safely,🟩,BUILT,src/backend/services/not/POE-NOT-017.ts,any,3,,service + 3 passing test(s),1
+POE-NOT-018,NOT,Prevent duplicate notifications during retries,🟩,BUILT,src/backend/services/not/POE-NOT-018.ts,any,3,,service + 3 passing test(s),1
+POE-NOT-019,NOT,Support escalation for overdue actions,🟩,BUILT,src/backend/services/not/POE-NOT-019.ts,any,3,,service + 3 passing test(s),1
+POE-NOT-020,NOT,Avoid exposing sensitive evidence in notification content,🟩,BUILT,src/backend/services/not/POE-NOT-020.ts,any,3,,service + 3 passing test(s),1
+POE-INT-001,INT,Integrate with the existing LMS student registry,⬛,BLACK,src/backend/services/int/POE-INT-001.ts,"[system_admin, institution_admin, registrar]",4,,"Pulls the student registry from the host LMS; field map and paging verified against a mock HTTP server, not the real LMS (4 passing test(s) against mocks)",5
+POE-INT-002,INT,Integrate with the course and curriculum registry,⬛,BLACK,src/backend/services/int/POE-INT-002.ts,"[system_admin, institution_admin, programme_coordinator, registrar]",2,,Pulls units and criteria from the host curriculum registry; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-003,INT,Integrate with the competency registry,⬛,BLACK,src/backend/services/int/POE-INT-003.ts,"[system_admin, institution_admin, programme_coordinator, qa_officer]",2,,Pulls the competency registry from the host; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-004,INT,Integrate with the assessment-tool subsystem,⬛,BLACK,src/backend/services/int/POE-INT-004.ts,"[system_admin, institution_admin, programme_coordinator, qa_officer]",2,,Pulls assessment tools from the host tool registry; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-005,INT,Integrate with the gradebook,⬛,BLACK,src/backend/services/int/POE-INT-005.ts,"[system_admin, institution_admin, registrar]",2,,"Posts approved outcomes to the host gradebook with idempotency keys, retry and dead-letter; verified against a mock gradebook only (2 passing test(s) against mocks)",5
+POE-INT-006,INT,Integrate with the existing file-storage service,⬛,BLACK,src/backend/services/int/POE-INT-006.ts,"[system_admin, institution_admin]",2,,Mirrors encrypted blobs to the host file-storage service; verified against a mock object store only (2 passing test(s) against mocks),5
+POE-INT-007,INT,Integrate with the existing notification service,⬛,BLACK,src/backend/services/int/POE-INT-007.ts,"[system_admin, institution_admin]",2,,Reports and tests the host notification service; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-008,INT,Integrate with industrial attachment,⬛,BLACK,src/backend/services/int/POE-INT-008.ts,"[system_admin, institution_admin, programme_coordinator, registrar]",2,,Pulls industrial-attachment placements from the host; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-009,INT,Integrate with the Virtual Business Lab,⬛,BLACK,src/backend/services/int/POE-INT-009.ts,"[system_admin, institution_admin, programme_coordinator, trainer]",2,,Imports completed Virtual Business Lab activities as simulated evidence; verified against a mock lab API only (2 passing test(s) against mocks),5
+POE-INT-010,INT,Integrate with the existing audit infrastructure,⬛,BLACK,src/backend/services/int/POE-INT-010.ts,"[system_admin, institution_admin, auditor]",2,,Forwards the audit chain to the host audit service with hash acknowledgement; verified against a mock server only (2 passing test(s) against mocks),5
+POE-INT-011,INT,Use documented API contracts,🟩,BUILT,src/backend/services/int/POE-INT-011.ts,any,1,,service + 1 passing test(s),5
+POE-INT-012,INT,Use idempotent ingestion operations,🟩,BUILT,src/backend/services/int/POE-INT-012.ts,any,4,,service + 4 passing test(s),1
+POE-INT-013,INT,Support safe retry and reconciliation,🟩,BUILT,src/backend/services/int/POE-INT-013.ts,"[system_admin, institution_admin, registrar]",2,,service + 2 passing test(s),5
+POE-INT-014,INT,Record integration failures,🟩,BUILT,src/backend/services/int/POE-INT-014.ts,"[system_admin, institution_admin, registrar, qa_officer]",3,,service + 3 passing test(s),5
+POE-INT-015,INT,Prevent duplicate records during synchronization,🟩,BUILT,src/backend/services/int/POE-INT-015.ts,"[system_admin, institution_admin, registrar]",3,,service + 3 passing test(s),5
+POE-INT-016,INT,Support validated CSV and spreadsheet imports,🟩,BUILT,src/backend/services/int/POE-INT-016.ts,"[programme_coordinator, registrar, qa_officer, institution_admin]",5,,service + 5 passing test(s),1
+POE-INT-017,INT,Support versioned export formats,🟩,BUILT,src/backend/services/int/POE-INT-017.ts,any,1,,service + 1 passing test(s),5
+POE-INT-018,INT,Support standards-based interoperability when actually applicable,🟩,BUILT,src/backend/services/int/POE-INT-018.ts,"[system_admin, institution_admin, registrar, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-INT-019,INT,Provide integration health checks,🟩,BUILT,src/backend/services/int/POE-INT-019.ts,any,4,,service + 4 passing test(s),1
+POE-INT-020,INT,Document unavailable external integrations,🟩,BUILT,src/backend/services/int/POE-INT-020.ts,any,1,,service + 1 passing test(s),5
+POE-INT-021,INT,Do not invent regulatory API endpoints,🟩,BUILT,src/backend/services/int/POE-INT-021.ts,"[system_admin, institution_admin, registrar]",2,,service + 2 passing test(s),5
+POE-INT-022,INT,Do not automate login to restricted regulator portals without explicit authorisation and a supported integration method,🟩,BUILT,src/backend/services/int/POE-INT-022.ts,"[system_admin, institution_admin, registrar]",2,,service + 2 passing test(s),5
+POE-INT-023,INT,Maintain source identifiers when synchronizing evidence,🟩,BUILT,src/backend/services/int/POE-INT-023.ts,"[system_admin, institution_admin, registrar]",2,,service + 2 passing test(s),5
+POE-INT-024,INT,Provide reconciliation reports for mismatched records,🟩,BUILT,src/backend/services/int/POE-INT-024.ts,"[system_admin, qa_officer, registrar, programme_coordinator]",5,,service + 5 passing test(s),1
+POE-STO-001,STO,Use the existing approved storage architecture,🟩,BUILT,src/backend/services/sto/POE-STO-001.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-STO-002,STO,Store large media outside the relational database where appropriate,🟩,BUILT,src/backend/services/sto/POE-STO-002.ts,any,1,,service + 1 passing test(s),5
+POE-STO-003,STO,Keep file metadata and permissions in the database,🟩,BUILT,src/backend/services/sto/POE-STO-003.ts,any,1,,service + 1 passing test(s),5
+POE-STO-004,STO,Support configurable file-size limits,🟩,BUILT,src/backend/services/sto/POE-STO-004.ts,any,4,,service + 4 passing test(s),1
+POE-STO-005,STO,Support configurable storage quotas,🟩,BUILT,src/backend/services/sto/POE-STO-005.ts,"[student, trainer, attachment_supervisor, system_admin, institution_admin, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-STO-006,STO,Track storage consumption by authorised scope,🟩,BUILT,src/backend/services/sto/POE-STO-006.ts,"[student, programme_coordinator, institution_admin, system_admin, qa_officer]",3,,service + 3 passing test(s),5
+POE-STO-007,STO,Support approved evidence compression without modifying originals,🟩,BUILT,src/backend/services/sto/POE-STO-007.ts,"[system_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-STO-008,STO,Generate downloadable portfolio packages,🟩,BUILT,src/backend/services/sto/POE-STO-008.ts,"[registrar, programme_coordinator, institution_admin, student]",4,,service + 4 passing test(s),3
+POE-STO-009,STO,Include a manifest in exported packages,🟩,BUILT,src/backend/services/sto/POE-STO-009.ts,"[registrar, external_verifier, internal_verifier, qa_officer, system_admin, institution_admin, student]",2,,service + 2 passing test(s),5
+POE-STO-010,STO,Include competency mappings in exports,🟩,BUILT,src/backend/services/sto/POE-STO-010.ts,"[qa_officer, internal_verifier, registrar, programme_coordinator, auditor, internal_assessor]",4,,service + 4 passing test(s),4
+POE-STO-011,STO,Include relevant assessment and verification records in authorised exports,🟩,BUILT,src/backend/services/sto/POE-STO-011.ts,"[registrar, internal_verifier, external_verifier, qa_officer, institution_admin, system_admin, student]",2,,service + 2 passing test(s),5
+POE-STO-012,STO,Include hashes for integrity verification,🟩,BUILT,src/backend/services/sto/POE-STO-012.ts,"[registrar, internal_verifier, external_verifier, qa_officer, system_admin, institution_admin, student, internal_assessor]",3,,service + 3 passing test(s),5
+POE-STO-013,STO,Support configurable export redaction,🟩,BUILT,src/backend/services/sto/POE-STO-013.ts,"[registrar, programme_coordinator, institution_admin]",5,,service + 5 passing test(s),1
+POE-STO-014,STO,Support long-term archival formats where feasible,🟩,BUILT,src/backend/services/sto/POE-STO-014.ts,"[system_admin, qa_officer, registrar]",5,,service + 5 passing test(s),3
+POE-STO-015,STO,Support retention schedules,🟩,BUILT,src/backend/services/sto/POE-STO-015.ts,"[registrar, institution_admin, system_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-STO-016,STO,Support approved disposal workflows,🟩,BUILT,src/backend/services/sto/POE-STO-016.ts,"[system_admin, registrar, institution_admin]",2,,service + 2 passing test(s),5
+POE-STO-017,STO,Support backups of portfolio metadata,🟩,BUILT,src/backend/services/sto/POE-STO-017.ts,"[system_admin, institution_admin]",3,,service + 3 passing test(s),5
+POE-STO-018,STO,Ensure evidence storage is included in backup planning,🟩,BUILT,src/backend/services/sto/POE-STO-018.ts,"[system_admin, institution_admin, qa_officer, auditor]",4,,service + 4 passing test(s),4
+POE-STO-019,STO,Test restoration of representative portfolios,🟩,BUILT,src/backend/services/sto/POE-STO-019.ts,"[system_admin, qa_officer]",5,,service + 5 passing test(s),1
+POE-STO-020,STO,Verify evidence references after restoration,🟩,BUILT,src/backend/services/sto/POE-STO-020.ts,"[system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-STO-021,STO,Support disaster-recovery procedures,🟩,BUILT,src/backend/services/sto/POE-STO-021.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-STO-022,STO,Record archive and restore operations,🟩,BUILT,src/backend/services/sto/POE-STO-022.ts,"[system_admin, registrar, institution_admin]",4,,service + 4 passing test(s),3
+POE-STO-023,STO,Prevent orphaned files during record deletion or rollback,🟩,BUILT,src/backend/services/sto/POE-STO-023.ts,"[system_admin, qa_officer]",5,,service + 5 passing test(s),1
+POE-STO-024,STO,Ensure backups and exports preserve access restrictions,🟩,BUILT,src/backend/services/sto/POE-STO-024.ts,"[system_admin, qa_officer, registrar]",5,,service + 5 passing test(s),3
+POE-ADM-001,ADM,Provide an authorised PoE administration dashboard,🟩,BUILT,src/backend/services/adm/POE-ADM-001.ts,"[institution_admin, system_admin, programme_coordinator, qa_officer, registrar]",2,,service + 2 passing test(s),5
+POE-ADM-002,ADM,Configure assessment-body profiles,🟩,BUILT,src/backend/services/adm/POE-ADM-002.ts,"[institution_admin, system_admin, qa_officer]",4,,service + 4 passing test(s),4
+POE-ADM-003,ADM,Configure portfolio templates,🟩,BUILT,src/backend/services/adm/POE-ADM-003.ts,"[programme_coordinator, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-ADM-004,ADM,Configure evidence types,🟩,BUILT,src/backend/services/adm/POE-ADM-004.ts,"[institution_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-ADM-005,ADM,Configure evidence-size and file-type policies,🟩,BUILT,src/backend/services/adm/POE-ADM-005.ts,"[institution_admin, qa_officer, system_admin]",4,,service + 4 passing test(s),3
+POE-ADM-006,ADM,Configure assessment outcome vocabularies,🟩,BUILT,src/backend/services/adm/POE-ADM-006.ts,"[qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-ADM-007,ADM,Configure approval workflows,🟩,BUILT,src/backend/services/adm/POE-ADM-007.ts,"[institution_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-ADM-008,ADM,Configure review and remediation deadlines,🟩,BUILT,src/backend/services/adm/POE-ADM-008.ts,"[institution_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-ADM-009,ADM,Configure sampling rules,🟩,BUILT,src/backend/services/adm/POE-ADM-009.ts,"[qa_officer, institution_admin, internal_verifier]",5,,service + 5 passing test(s),3
+POE-ADM-010,ADM,Configure retention policies,🟩,BUILT,src/backend/services/adm/POE-ADM-010.ts,"[institution_admin, qa_officer, registrar]",4,,service + 4 passing test(s),3
+POE-ADM-011,ADM,Configure portfolio export templates,🟩,BUILT,src/backend/services/adm/POE-ADM-011.ts,"[institution_admin, programme_coordinator, qa_officer]",2,,service + 2 passing test(s),5
+POE-ADM-012,ADM,Configure notifications,🟩,BUILT,src/backend/services/adm/POE-ADM-012.ts,"[institution_admin, system_admin]",2,,service + 2 passing test(s),5
+POE-ADM-013,ADM,Configure role permissions through existing authorization infrastructure,🟩,BUILT,src/backend/services/adm/POE-ADM-013.ts,"[institution_admin, system_admin]",2,,service + 2 passing test(s),5
+POE-ADM-014,ADM,Configure allowed curriculum imports,🟩,BUILT,src/backend/services/adm/POE-ADM-014.ts,"[programme_coordinator, institution_admin, registrar]",2,,service + 2 passing test(s),5
+POE-ADM-015,ADM,Configure standards versions,🟩,BUILT,src/backend/services/adm/POE-ADM-015.ts,"[qa_officer, programme_coordinator, institution_admin]",4,,service + 4 passing test(s),1
+POE-ADM-016,ADM,Configure evidence-quality checklists,🟩,BUILT,src/backend/services/adm/POE-ADM-016.ts,"[qa_officer, institution_admin, internal_verifier]",4,,service + 4 passing test(s),3
+POE-ADM-017,ADM,Configure accessibility options,🟩,BUILT,src/backend/services/adm/POE-ADM-017.ts,any,1,,service + 1 passing test(s),5
+POE-ADM-018,ADM,Configure integration settings without exposing secrets,🟩,BUILT,src/backend/services/adm/POE-ADM-018.ts,"[institution_admin, system_admin, auditor, qa_officer]",3,,service + 3 passing test(s),4
+POE-ADM-019,ADM,Maintain configuration-change history,🟩,BUILT,src/backend/services/adm/POE-ADM-019.ts,"[institution_admin, system_admin, qa_officer]",5,,service + 5 passing test(s),1
+POE-ADM-020,ADM,Require authorised approval for sensitive configuration changes,🟩,BUILT,src/backend/services/adm/POE-ADM-020.ts,"[institution_admin, system_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-ADM-021,ADM,Support controlled feature flags,🟩,BUILT,src/backend/services/adm/POE-ADM-021.ts,any,4,,service + 4 passing test(s),1
+POE-ADM-022,ADM,Support subsystem health reporting,🟩,BUILT,src/backend/services/adm/POE-ADM-022.ts,"[institution_admin, system_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-ADM-023,ADM,Support data-quality diagnostics,🟩,BUILT,src/backend/services/adm/POE-ADM-023.ts,"[system_admin, qa_officer, institution_admin]",4,,service + 4 passing test(s),3
+POE-ADM-024,ADM,Support administrative audit exports,🟩,BUILT,src/backend/services/adm/POE-ADM-024.ts,"[institution_admin, system_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-ADM-025,ADM,Prevent administrators from silently altering approved historical assessment decisions,🟩,BUILT,src/backend/services/adm/POE-ADM-025.ts,"[institution_admin, system_admin, qa_officer, registrar]",2,,service + 2 passing test(s),5
+POE-OPS-001,OPS,Support asynchronous processing of large portfolio exports,🟩,BUILT,src/backend/services/ops/POE-OPS-001.ts,"[student, registrar, programme_coordinator, internal_verifier, external_verifier, qa_officer, institution_admin, system_admin]",3,,service + 3 passing test(s),5
+POE-OPS-002,OPS,Support asynchronous media processing,🟩,BUILT,src/backend/services/ops/POE-OPS-002.ts,[system_admin],3,,service + 3 passing test(s),5
+POE-OPS-003,OPS,Apply appropriate database indexes,🟩,BUILT,src/backend/services/ops/POE-OPS-003.ts,"[system_admin, qa_officer, auditor]",4,,service + 4 passing test(s),4
+POE-OPS-004,OPS,Paginate portfolio lists and evidence searches,🟩,BUILT,src/backend/services/ops/POE-OPS-004.ts,any,4,,service + 4 passing test(s),1
+POE-OPS-005,OPS,Avoid loading all evidence files into memory,🟩,BUILT,src/backend/services/ops/POE-OPS-005.ts,[system_admin],3,,service + 3 passing test(s),5
+POE-OPS-006,OPS,Apply rate limits to sensitive endpoints,🟩,BUILT,src/backend/services/ops/POE-OPS-006.ts,any,4,,service + 4 passing test(s),1
+POE-OPS-007,OPS,Support request tracing,🟩,BUILT,src/backend/services/ops/POE-OPS-007.ts,any,4,,service + 4 passing test(s),1
+POE-OPS-008,OPS,Record application errors without leaking sensitive data,🟩,BUILT,src/backend/services/ops/POE-OPS-008.ts,any,1,,service + 1 passing test(s),5
+POE-OPS-009,OPS,Monitor upload failures,🟩,BUILT,src/backend/services/ops/POE-OPS-009.ts,"[system_admin, qa_officer]",5,,service + 5 passing test(s),3
+POE-OPS-010,OPS,Monitor export failures,🟩,BUILT,src/backend/services/ops/POE-OPS-010.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-OPS-011,OPS,Monitor integration errors,🟩,BUILT,src/backend/services/ops/POE-OPS-011.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-OPS-012,OPS,Support retry queues where required,🟩,BUILT,src/backend/services/ops/POE-OPS-012.ts,"[system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-OPS-013,OPS,Use idempotency protections for retried operations,🟩,BUILT,src/backend/services/ops/POE-OPS-013.ts,any,1,,service + 1 passing test(s),5
+POE-OPS-014,OPS,Support graceful handling of unavailable external services,🟩,BUILT,src/backend/services/ops/POE-OPS-014.ts,any,1,,service + 1 passing test(s),5
+POE-OPS-015,OPS,Support database migration verification,🟩,BUILT,src/backend/services/ops/POE-OPS-015.ts,"[system_admin, qa_officer, auditor]",4,,service + 4 passing test(s),4
+POE-OPS-016,OPS,Provide health-check endpoints consistent with the existing architecture,🟩,BUILT,src/backend/services/ops/POE-OPS-016.ts,any,1,,service + 1 passing test(s),5
+POE-OPS-017,OPS,Support backup monitoring,🟩,BUILT,src/backend/services/ops/POE-OPS-017.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-OPS-018,OPS,Support configurable retention for operational logs,🟩,BUILT,src/backend/services/ops/POE-OPS-018.ts,"[system_admin, auditor, qa_officer]",4,,service + 4 passing test(s),4
+POE-OPS-019,OPS,Test concurrent portfolio access,🟩,BUILT,src/backend/services/ops/POE-OPS-019.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-OPS-020,OPS,Test concurrent evidence uploads,🟩,BUILT,src/backend/services/ops/POE-OPS-020.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-OPS-021,OPS,Test large portfolio generation,🟩,BUILT,src/backend/services/ops/POE-OPS-021.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-OPS-022,OPS,Test failure recovery,🟩,BUILT,src/backend/services/ops/POE-OPS-022.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-OPS-023,OPS,Document capacity assumptions and measured performance,🟩,BUILT,src/backend/services/ops/POE-OPS-023.ts,"[system_admin, qa_officer, institution_admin]",5,,service + 5 passing test(s),3
+POE-OPS-024,OPS,Avoid claiming a concurrency limit has been validated without load-test results,🟩,BUILT,src/backend/services/ops/POE-OPS-024.ts,any,4,,service + 4 passing test(s),3
+POE-TST-001,TST,Unit-test portfolio lifecycle rules,🟩,BUILT,,,0,,Lifecycle rules unit-tested (tests/core-id-map.test.ts CORE-011/012/018),
+POE-TST-002,TST,Unit-test competency mapping,🟩,BUILT,,,0,,Competency mapping unit-tested (MAP-013..027),
+POE-TST-003,TST,Unit-test evidence-quality checks,🟩,BUILT,,,0,,Evidence-quality checks unit-tested (QUAL-*),
+POE-TST-004,TST,Unit-test assessment decision rules,🟩,BUILT,src/backend/services/tst/POE-TST-004.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-005,TST,Unit-test role and permission policies,🟩,BUILT,,,0,,"Role/permission policies unit-tested (SEC-009, gateway role matrix)",
+POE-TST-006,TST,Integration-test portfolio persistence,🟩,BUILT,src/backend/services/tst/POE-TST-006.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-007,TST,Integration-test evidence uploads and retrieval,🟩,BUILT,src/backend/services/tst/POE-TST-007.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-008,TST,Integration-test portfolio submissions,🟩,BUILT,src/backend/services/tst/POE-TST-008.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-009,TST,Integration-test assessor review,🟩,BUILT,src/backend/services/tst/POE-TST-009.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-010,TST,Integration-test internal verification,🟩,BUILT,src/backend/services/tst/POE-TST-010.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-011,TST,Integration-test gradebook synchronization,🟩,BUILT,src/backend/services/tst/POE-TST-011.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-012,TST,Integration-test VBL evidence ingestion,🟩,BUILT,src/backend/services/tst/POE-TST-012.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-013,TST,Integration-test notifications,🟩,BUILT,src/backend/services/tst/POE-TST-013.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-014,TST,Integration-test export and restore,🟩,BUILT,src/backend/services/tst/POE-TST-014.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-015,TST,Test that one learner cannot access another learner's private portfolio,🟩,BUILT,src/backend/services/tst/POE-TST-015.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-016,TST,Test that unapproved users cannot change decisions,🟩,BUILT,src/backend/services/tst/POE-TST-016.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-017,TST,Test that submitted evidence versions remain preserved,🟩,BUILT,src/backend/services/tst/POE-TST-017.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-018,TST,Test invalid and oversized uploads,🟩,BUILT,,,0,,"Invalid/oversized upload cases tested (EVID-037, SEC-014)",
+POE-TST-019,TST,Test duplicate integration events,🟩,BUILT,,,0,,"Duplicate event handling tested (INT-012, VBL-003)",
+POE-TST-020,TST,Test rollback and recovery procedures,🟩,BUILT,src/backend/services/tst/POE-TST-020.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-021,TST,Test accessible navigation,🟩,BUILT,src/backend/services/tst/POE-TST-021.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-022,TST,Test mobile evidence submission,🟩,BUILT,src/backend/services/tst/POE-TST-022.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-023,TST,Test low-bandwidth recovery where applicable,🟩,BUILT,src/backend/services/tst/POE-TST-023.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-024,TST,Test retention and authorised disposal,🟩,BUILT,src/backend/services/tst/POE-TST-024.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),6
+POE-TST-025,TST,Test the distinction between provisional and official results,🟩,BUILT,,,0,,Provisional vs official distinction tested (REP-030),
+POE-TST-026,TST,Run relevant existing LMS regression tests,⬛,BLACK,src/backend/services/tst/POE-TST-026.ts,"[system_admin, institution_admin, qa_officer]",2,,"Runs the host LMS regression suites through the host test endpoint; tested against a mock host only, the host test suite itself is not in this package (2 passing test(s) against mocks)",6
+POE-TST-027,TST,Report every failed or skipped test,🟩,BUILT,src/backend/services/tst/POE-TST-027.ts,"[system_admin, institution_admin, qa_officer, programme_coordinator]",2,,service + 2 passing test(s),6
+POE-TST-028,TST,Never fabricate test results,🟩,BUILT,src/backend/services/tst/POE-TST-028.ts,"[system_admin, institution_admin, qa_officer, auditor]",2,,service + 2 passing test(s),6
+POE-TST-029,TST,Require human review of regulatory mappings,🟩,BUILT,src/backend/services/tst/POE-TST-029.ts,"[qa_officer, institution_admin]",5,,service + 5 passing test(s),1
+POE-TST-030,TST,Produce a feature-by-feature acceptance report,🟩,BUILT,src/backend/services/tst/POE-TST-030.ts,"[qa_officer, institution_admin, system_admin, programme_coordinator]",2,,service + 2 passing test(s),6
+POE-DOC-001,DOC,Produce a subsystem architecture document,🟩,BUILT,,,0,,Architecture document,
+POE-DOC-002,DOC,Produce a feature-code registry,🟩,BUILT,,,0,,Feature-code registry (CSV/XLSX/HTML),
+POE-DOC-003,DOC,Produce an existing-versus-new feature gap matrix,⬛,BLACK,src/backend/services/doc/POE-DOC-003.ts,"[system_admin, institution_admin, qa_officer, programme_coordinator]",2,,"Existing-versus-new gap matrix from host repository files supplied to it; tested on synthetic host files, the real host repository was not available (2 passing test(s) against mocks)",6
+POE-DOC-004,DOC,Produce a database schema and relationship document,🟩,BUILT,,,0,,Schema and relationship document,
+POE-DOC-005,DOC,Produce migration and rollback instructions,🟩,BUILT,,,0,,Migration and rollback instructions,
+POE-DOC-006,DOC,Produce API contracts,🟩,BUILT,,,0,,API contracts,
+POE-DOC-007,DOC,Produce role-permission matrices,🟩,BUILT,,,0,,Role-permission matrix (generated from service metadata),
+POE-DOC-008,DOC,Produce assessment workflow diagrams,🟩,BUILT,,,0,,Workflow diagrams (Mermaid),
+POE-DOC-009,DOC,Produce configuration documentation,🟩,BUILT,src/backend/services/doc/POE-DOC-009.ts,"[system_admin, institution_admin, qa_officer, programme_coordinator]",2,,service + 2 passing test(s),6
+POE-DOC-010,DOC,Produce test execution instructions,🟩,BUILT,,,0,,Test execution instructions,
+POE-DOC-011,DOC,Produce a regulatory requirement traceability matrix,🟩,BUILT,src/backend/services/doc/POE-DOC-011.ts,"[qa_officer, programme_coordinator, institution_admin, system_admin, auditor]",2,,service + 2 passing test(s),6
+POE-DOC-012,DOC,Cite official sources and record the applicable editions,🟩,BUILT,src/backend/services/doc/POE-DOC-012.ts,"[qa_officer, programme_coordinator, institution_admin, system_admin, auditor]",2,,service + 2 passing test(s),6
+POE-DOC-013,DOC,Document assumptions and unresolved regulatory questions,🟩,BUILT,,,0,,Assumptions and unresolved questions,
+POE-DOC-014,DOC,Document third-party dependencies,🟩,BUILT,,,0,,Third-party dependencies,
+POE-DOC-015,DOC,Document storage and backup requirements,🟩,BUILT,src/backend/services/doc/POE-DOC-015.ts,"[system_admin, institution_admin, qa_officer, auditor]",2,,service + 2 passing test(s),6
+POE-DOC-016,DOC,Document integration dependencies,🟩,BUILT,src/backend/services/doc/POE-DOC-016.ts,"[system_admin, institution_admin, qa_officer, auditor]",2,,service + 2 passing test(s),6
+POE-DOC-017,DOC,Produce an installation guide,🟩,BUILT,,,0,,Installation guide,
+POE-DOC-018,DOC,Produce a subsystem manifest,🟩,BUILT,,,0,,Subsystem manifest,
+POE-DOC-019,DOC,"List every added, modified and deleted file",🟩,BUILT,,,0,,File list (all added; none modified or deleted),
+POE-DOC-020,DOC,Deliver a subsystem-only ZIP,🟩,BUILT,,,0,,Subsystem-only ZIP delivered,
+POE-DOC-021,DOC,"Preserve a clean separation between source files, generated files and documentation",🟩,BUILT,,,0,,"Source/generated/docs separation (src, registry, docs)",
+POE-DOC-022,DOC,Do not include node_modules or unnecessary build artifacts in the ZIP,🟩,BUILT,,,0,,ZIP excludes node_modules and build artefacts,
+POE-DOC-023,DOC,Include only required configuration templates and never include secrets,🟩,BUILT,,,0,,No secrets included; templates only,
+POE-DOC-024,DOC,Produce a final integration checklist,🟩,BUILT,,,0,,Integration checklist,
+POE-AUTO-001,AUTO,Evaluate automation rules against an event,🟩,BUILT,src/backend/services/auto/POE-AUTO-001.ts,"[system_admin, institution_admin, qa_officer]",3,,service + 3 passing test(s),5
+POE-AUTO-002,AUTO,Preview schedule fire times and downtime behaviour,🟩,BUILT,src/backend/services/auto/POE-AUTO-002.ts,"[system_admin, institution_admin, qa_officer, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-AUTO-003,AUTO,Automatically assign an independent assessor on submission,🟩,BUILT,src/backend/services/auto/POE-AUTO-003.ts,"[system_admin, institution_admin, programme_coordinator, centre_manager]",3,,service + 3 passing test(s),5
+POE-AUTO-004,AUTO,Escalate overdue assessor reviews on a ladder,🟩,BUILT,src/backend/services/auto/POE-AUTO-004.ts,"[system_admin, institution_admin, centre_manager, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-AUTO-005,AUTO,Queue deadline reminders with quiet-hours handling,🟩,BUILT,src/backend/services/auto/POE-AUTO-005.ts,"[system_admin, institution_admin, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-AUTO-006,AUTO,Select decisions for internal verification automatically,🟩,BUILT,src/backend/services/auto/POE-AUTO-006.ts,"[system_admin, qa_officer, internal_verifier, institution_admin]",2,,service + 2 passing test(s),5
+POE-AUTO-007,AUTO,Advance portfolio lifecycle automatically from the facts,🟩,BUILT,src/backend/services/auto/POE-AUTO-007.ts,"[system_admin, institution_admin, programme_coordinator]",2,,service + 2 passing test(s),5
+POE-AUTO-008,AUTO,Sweep for records past retention and propose disposal,🟩,BUILT,src/backend/services/auto/POE-AUTO-008.ts,"[system_admin, registrar, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-AUTO-009,AUTO,"Run, verify and rotate encrypted metadata backups",🟩,BUILT,src/backend/services/auto/POE-AUTO-009.ts,"[system_admin, institution_admin]",3,,service + 3 passing test(s),5
+POE-AUTO-010,AUTO,Recheck submission readiness when evidence changes,🟩,BUILT,src/backend/services/auto/POE-AUTO-010.ts,"[system_admin, institution_admin, programme_coordinator, student, trainer]",2,,service + 2 passing test(s),5
+POE-AUTO-011,AUTO,Handle quarantined uploads and repeated scan failures,🟩,BUILT,src/backend/services/auto/POE-AUTO-011.ts,"[system_admin, qa_officer, institution_admin]",3,,service + 3 passing test(s),5
+POE-AUTO-012,AUTO,Triage dead-lettered jobs and stop poison loops,🟩,BUILT,src/backend/services/auto/POE-AUTO-012.ts,"[system_admin, institution_admin]",2,,service + 2 passing test(s),5
+POE-AUTO-013,AUTO,Expire time-limited evidence automatically,🟩,BUILT,src/backend/services/auto/POE-AUTO-013.ts,"[system_admin, institution_admin, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-AUTO-014,AUTO,Build the daily pending-work digest per assessor and verifier,🟩,BUILT,src/backend/services/auto/POE-AUTO-014.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-AUTO-015,AUTO,Business-hours SLA clock with pauses and holidays,🟩,BUILT,src/backend/services/auto/POE-AUTO-015.ts,any,1,,service + 1 passing test(s),5
+POE-AUTO-016,AUTO,Nudge dormant learners with escalating audiences,🟩,BUILT,src/backend/services/auto/POE-AUTO-016.ts,"[system_admin, institution_admin, programme_coordinator]",3,,service + 3 passing test(s),5
+POE-AUTO-017,AUTO,Scan for orphaned and inconsistent records,🟩,BUILT,src/backend/services/auto/POE-AUTO-017.ts,"[system_admin, qa_officer, institution_admin]",3,,service + 3 passing test(s),5
+POE-AUTO-018,AUTO,Supervise subsystem health and publish status changes,🟩,BUILT,src/backend/services/auto/POE-AUTO-018.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-AUTO-019,AUTO,Protect integrations with circuit breakers,🟩,BUILT,src/backend/services/auto/POE-AUTO-019.ts,"[system_admin, institution_admin, qa_officer]",2,,service + 2 passing test(s),5
+POE-AUTO-020,AUTO,Prepare a signed export manifest when a portfolio is verified,🟩,BUILT,src/backend/services/auto/POE-AUTO-020.ts,"[system_admin, registrar, programme_coordinator, institution_admin]",2,,service + 2 passing test(s),5
+POE-AUTO-021,AUTO,Dispatch queued notifications with quiet hours and rate caps,🟩,BUILT,src/backend/services/auto/POE-AUTO-021.ts,"[system_admin, institution_admin]",3,,service + 3 passing test(s),5
+POE-AUTO-022,AUTO,Apply token-bucket rate limiting,🟩,BUILT,src/backend/services/auto/POE-AUTO-022.ts,any,1,,service + 1 passing test(s),5
+POE-AUTO-023,AUTO,Validate startup configuration before serving,🟩,BUILT,src/backend/services/auto/POE-AUTO-023.ts,any,1,,service + 1 passing test(s),5
+POE-AUTO-024,AUTO,Plan database migrations with drift and risk detection,🟩,BUILT,src/backend/services/auto/POE-AUTO-024.ts,"[system_admin, institution_admin]",3,,service + 3 passing test(s),5
+POE-AUTO-025,AUTO,Compose a portfolio activity timeline with role-appropriate visibility,🟩,BUILT,src/backend/services/auto/POE-AUTO-025.ts,any,1,,service + 1 passing test(s),5

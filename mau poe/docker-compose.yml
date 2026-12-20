@@ -1,0 +1,31 @@
+# One container per data volume (the journal has a single writer), with Caddy in front for automatic https.
+#   cp .env.example .env && edit it && docker compose up -d --build
+# First administrator:  docker compose run --rm poe node dist-server/main.mjs add-user admin 'a-long-password' institution_admin,system_admin admin-1
+services:
+  poe:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: { POE_DATA_DIR: /data, PORT: "8080" }
+    volumes: ["poe-data:/data"]
+    expose: ["8080"]
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy: { resources: { limits: { memory: 1g } } }
+    logging: { driver: json-file, options: { max-size: "20m", max-file: "5" } }
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: { poe: { condition: service_healthy } }
+    ports: ["80:80", "443:443"]
+    volumes:
+      [
+        "./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro",
+        "caddy-data:/data",
+        "caddy-config:/config",
+      ]
+    environment: { POE_DOMAIN: "${POE_DOMAIN:-poe.example.ac.ke}" }
+volumes: { poe-data: {}, caddy-data: {}, caddy-config: {} }

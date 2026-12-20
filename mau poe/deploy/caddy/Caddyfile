@@ -1,0 +1,8 @@
+{$POE_DOMAIN} {
+	encode zstd gzip
+	# Long-lived event streams must not be buffered or cut.
+	@sse path /api/poe/events
+	reverse_proxy @sse poe:8080 { flush_interval -1 }
+	reverse_proxy poe:8080 { header_up X-Forwarded-For {remote_host} }
+	request_body { max_size 64MB }
+}

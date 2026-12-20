@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-app
+dist-server
+data
+backups
+.git
+.github
+tests
+docs
+*.zip
+*.log
+.env
+.env.*
+!.env.example

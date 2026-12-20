@@ -1,0 +1,28 @@
+# For installs without containers. Build once (npm ci && npm run build), copy dist-server, dist-app and bin to /opt/poe, then:
+#   sudo useradd --system --home /var/lib/poe poe && sudo install -d -o poe -g poe /var/lib/poe
+#   sudo systemctl enable --now poe
+[Unit]
+Description=Measur PoE service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=poe
+Group=poe
+WorkingDirectory=/opt/poe
+EnvironmentFile=/etc/poe/poe.env
+Environment=NODE_ENV=production POE_DATA_DIR=/var/lib/poe POE_STATIC_DIR=/opt/poe/dist-app
+ExecStart=/usr/bin/node /opt/poe/dist-server/main.mjs serve
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/poe
+PrivateTmp=true
+ProtectHome=true
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

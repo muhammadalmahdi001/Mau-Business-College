@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "BUILT": 768,
+    "BLACK": 16,
+    "PARTIAL": 0,
+    "UNBUILT": 0
+  },
+  "tests": {
+    "tests": 2506,
+    "pass": 2506,
+    "fail": 0,
+    "skipped": 0
+  },
+  "total": 784,
+  "services": 759,
+  "batch1_services": 159,
+  "batch2_services": 120,
+  "batch3_services": 114,
+  "batch4_services": 142,
+  "batch5_services": 189,
+  "batch6_services": 35
+}

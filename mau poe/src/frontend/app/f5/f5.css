@@ -1,0 +1,218 @@
+/* Task screens (batch F5). Tokens only; no fixed colours. */
+.poe-f5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.poe-f5-bar {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.poe-f5-blurb {
+  margin: var(--sp-3) 0 var(--sp-4);
+  max-width: var(--w-read);
+}
+
+.poe-f5-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+@media (min-width: 1100px) {
+  .poe-f5-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .poe-f5-card.is-open {
+    grid-column: 1 / -1;
+  }
+}
+
+.poe-f5-card {
+  scroll-margin-top: var(--sp-6);
+}
+.poe-f5-card.is-open {
+  border-color: var(--control-border);
+}
+.poe-f5-purpose {
+  margin: 0 0 var(--sp-3);
+  max-width: var(--w-read);
+  color: var(--ink-2);
+}
+.poe-f5-actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: var(--sp-3);
+}
+.poe-f5-last {
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+.poe-f5-body {
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.poe-f5-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: var(--w-read);
+}
+
+.poe-f5-multi,
+.poe-f5-rows {
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  padding: var(--sp-3) var(--sp-4);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.poe-f5-multi legend,
+.poe-f5-rows legend {
+  font-weight: 600;
+  padding: 0 var(--sp-2);
+}
+.poe-f5-multi__help {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.poe-f5-multi__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  max-height: 14rem;
+  overflow: auto;
+}
+.poe-f5-rows__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.poe-f5-row {
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  padding: var(--sp-3);
+  background: var(--canvas);
+}
+.poe-f5-row__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--sp-2);
+}
+.poe-f5-row__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.poe-f5-error {
+  color: var(--danger);
+  margin: 0;
+  font-size: var(--fs-small);
+}
+
+.poe-f5-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-width: var(--w-read);
+}
+.poe-f5-result__ref {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+.poe-f5-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+  margin: var(--sp-2) 0 0;
+}
+.poe-f5-facts div {
+  display: flex;
+  flex-direction: column;
+}
+.poe-f5-facts dt {
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+.poe-f5-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.poe-f5-list {
+  margin-top: var(--sp-3);
+}
+.poe-f5-list__title {
+  font-weight: 600;
+  margin: 0 0 var(--sp-1);
+}
+.poe-f5-list ul {
+  margin: 0;
+  padding-left: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.poe-f5-list li {
+  overflow-wrap: anywhere;
+}
+
+.poe-f5-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.poe-f5-history li {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.poe-f5-history li:last-child {
+  border-bottom: 0;
+}
+
+.poe-f5-screens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--sp-4);
+}
+.poe-f5-screen {
+  height: 100%;
+  text-align: start;
+}
+.poe-f5-screen__go {
+  display: inline-flex;
+  gap: var(--sp-1);
+  align-items: center;
+  margin-top: var(--sp-3);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poe-f5-card {
+    transition: border-color 120ms ease;
+  }
+}

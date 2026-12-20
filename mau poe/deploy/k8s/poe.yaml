@@ -1,0 +1,96 @@
+# One replica with a Recreate strategy: the data directory has a single writer, so two pods on one volume would fight over the lock.
+# Create the secret first:  kubectl create secret generic poe-secrets --from-literal=POE_SECRET="$(openssl rand -base64 48)" --from-literal=POE_METRICS_TOKEN="$(openssl rand -hex 24)"
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: poe-config }
+data:
+  NODE_ENV: production
+  PORT: "8080"
+  POE_DATA_DIR: /data
+  POE_STATIC_DIR: /app/dist-app
+  POE_PUBLIC_URL: https://poe.example.ac.ke
+  POE_CORS_ORIGINS: https://portal.example.ac.ke
+  POE_TRUSTED_PROXIES: 10.0.0.0/8
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: poe-data }
+spec: { accessModes: [ReadWriteOnce], resources: { requests: { storage: 20Gi } } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: poe, labels: { app: poe } }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: poe } }
+  template:
+    metadata: { labels: { app: poe } }
+    spec:
+      securityContext:
+        {
+          runAsNonRoot: true,
+          runAsUser: 100,
+          fsGroup: 101,
+          seccompProfile: { type: RuntimeDefault },
+        }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: poe
+          image: registry.example.ac.ke/measur/poe:0.1.0-f8
+          ports: [{ containerPort: 8080 }]
+          envFrom: [{ configMapRef: { name: poe-config } }, { secretRef: { name: poe-secrets } }]
+          volumeMounts: [{ name: data, mountPath: /data }, { name: tmp, mountPath: /tmp }]
+          securityContext:
+            {
+              allowPrivilegeEscalation: false,
+              readOnlyRootFilesystem: true,
+              capabilities: { drop: [ALL] },
+            }
+          resources: { requests: { cpu: 250m, memory: 384Mi }, limits: { memory: 1Gi } }
+          startupProbe:
+            { httpGet: { path: /healthz, port: 8080 }, failureThreshold: 30, periodSeconds: 2 }
+          livenessProbe:
+            { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 20, timeoutSeconds: 4 }
+          readinessProbe:
+            { httpGet: { path: /readyz, port: 8080 }, periodSeconds: 10, timeoutSeconds: 4 }
+      volumes:
+        [
+          { name: data, persistentVolumeClaim: { claimName: poe-data } },
+          { name: tmp, emptyDir: {} },
+        ]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: poe }
+spec: { selector: { app: poe }, ports: [{ port: 80, targetPort: 8080 }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: poe
+  annotations:
+    {
+      nginx.ingress.kubernetes.io/proxy-body-size: 64m,
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "3600",
+    }
+spec:
+  tls: [{ hosts: [poe.example.ac.ke], secretName: poe-tls }]
+  rules:
+    [
+      {
+        host: poe.example.ac.ke,
+        http:
+          {
+            paths:
+              [
+                {
+                  path: /,
+                  pathType: Prefix,
+                  backend: { service: { name: poe, port: { number: 80 } } },
+                },
+              ],
+          },
+      },
+    ]
+# Backups: snapshot the poe-data volume with your cluster's VolumeSnapshot tooling (see docs/OPERATIONS.md). bin/backup.sh is for VM installs.

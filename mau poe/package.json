@@ -1,0 +1,36 @@
+{
+  "name": "@measur/poe-subsystem",
+  "version": "0.1.0-f10",
+  "private": true,
+  "description": "MEASUR LMS Portfolio of Evidence subsystem - cumulative through Batch F8 (settings with approval, machine keys, webhooks, hardened server)",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.sandbox.json",
+    "gen:index": "node tools/gen-index.mjs",
+    "build:console": "node tools/build-console.mjs",
+    "test": "tsx --test --test-concurrency=2 tests/*.test.ts tests/b5/*.test.ts tests/b6/*.test.ts tests/b7/*.test.ts tests/f1/*.test.ts tests/f4/*.test.ts tests/f5/*.test.ts tests/f6/*.test.ts tests/f7/*.test.ts tests/f8/*.test.ts tests/f9/*.test.ts",
+    "register": "python3 tools/build_register.py",
+    "build:app": "node tools/build-app.mjs",
+    "build:server": "node tools/build-server.mjs",
+    "build": "npm run build:app && npm run build:server",
+    "start": "node dist-server/main.mjs serve",
+    "check-config": "node dist-server/main.mjs check-config",
+    "smoke": "node bin/smoke.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "@types/react": ">=18",
+    "axe-core": "^4.14.1",
+    "tsx": ">=4",
+    "typescript": ">=5.4"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

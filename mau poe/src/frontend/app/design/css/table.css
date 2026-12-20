@@ -1,0 +1,164 @@
+/* Tables: sticky header, sortable, selectable; each row becomes a card on phones */
+.poe-table-wrap {
+  position: relative;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+.poe-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-body);
+}
+.poe-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semi);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.poe-table td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.poe-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.poe-table .is-end {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.poe-table tbody tr:hover {
+  background: color-mix(in srgb, var(--brand-50) 50%, transparent);
+}
+.poe-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+.poe-table tbody tr.is-selected {
+  background: var(--brand-50);
+}
+.poe-table__sel {
+  width: 48px;
+}
+.poe-table__act {
+  width: 56px;
+  text-align: right;
+}
+.poe-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  font-weight: var(--fw-semi);
+}
+.poe-table__sort:hover {
+  color: var(--ink);
+}
+.poe-table--plain th {
+  position: static;
+}
+.poe-table__bulk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-2);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--r-card);
+}
+.poe-table__bulk .poe-btn--tertiary {
+  color: var(--surface);
+}
+.poe-table__bulk-actions {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+.poe-table__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+}
+.poe-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+@media (max-width: 719px) {
+  .poe-table-wrap {
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .poe-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .poe-table,
+  .poe-table tbody,
+  .poe-table tr,
+  .poe-table td {
+    display: block;
+    width: 100%;
+  }
+  .poe-table tr {
+    margin-bottom: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .poe-table td {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--sp-3);
+    padding: var(--sp-2) 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .poe-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-size: var(--fs-small);
+    font-weight: var(--fw-medium);
+  }
+  .poe-table td.is-primary {
+    display: block;
+    font-weight: var(--fw-semi);
+    font-size: var(--fs-lead);
+    padding-bottom: var(--sp-2);
+  }
+  .poe-table td:not([data-label]):not(.is-primary) {
+    display: block;
+  }
+  .poe-table td.is-phone-hidden {
+    display: none;
+  }
+  .poe-table__sel,
+  .poe-table__act {
+    width: auto;
+  }
+}

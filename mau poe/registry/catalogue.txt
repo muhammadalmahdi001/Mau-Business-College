@@ -1,0 +1,815 @@
+## CORE|Core architecture and portfolio lifecycle
+Create a portfolio for each learner and applicable programme
+Support multiple portfolios per learner when required by programme or assessment rules
+Assign globally unique portfolio identifiers
+Associate portfolios with student registration numbers
+Associate portfolios with programme and qualification identifiers
+Associate portfolios with qualification level and curriculum version
+Associate portfolios with units or modules of competency
+Support portfolio creation from approved programme templates
+Support controlled portfolio template versioning
+Maintain portfolio lifecycle states
+Support draft, active, submitted, under-review, returned, verified, archived and withdrawn states as applicable
+Enforce valid state transitions
+Record portfolio creation and modification history
+Maintain learner ownership and authorised institutional access
+Support portfolio cloning from templates without copying another learner's private evidence
+Support programme transfers with authorised portfolio reassignment
+Preserve historical evidence when programme requirements change
+Support portfolio closure and controlled reopening
+Support portfolio completeness indicators
+Support portfolio-level audit summaries
+## ID|Learner identity and portfolio cover information
+Capture the learner's official names
+Link the learner to the institutional student record
+Store the relevant registration or candidate number
+Link the approved qualification and course codes
+Link the relevant competency-unit identifiers
+Support an approved learner photograph where required
+Support applicable assessment-centre identification
+Capture portfolio opening and submission dates
+Generate a configurable portfolio title page
+Validate required identity fields before submission
+Support authorised correction of identity information
+Preserve the history of identity corrections
+Prevent unauthorised alteration of candidate identifiers
+Support approved candidate-number changes with complete audit history
+Minimise personal information in exported portfolio copies
+## MAP|Qualification, curriculum and competency mapping
+Maintain a qualification registry
+Maintain a programme and curriculum registry
+Maintain units or modules of competency
+Maintain learning outcomes
+Maintain occupational standards and their versions
+Maintain elements of competency where applicable
+Maintain performance criteria
+Maintain required knowledge and understanding
+Maintain required practical skills
+Maintain critical aspects of competence
+Maintain required assessment conditions
+Maintain evidence guides and evidence requirements
+Map each evidence item to one or more applicable criteria
+Support many-to-many evidence-to-criterion relationships
+Identify performance criteria with no supporting evidence
+Identify evidence items that have no valid competency mapping
+Support clustered units where permitted
+Prevent unintended omission of required units
+Track curriculum version against each portfolio
+Support approved mapping changes with historical preservation
+Support configurable competency coverage thresholds
+Distinguish coverage from verified competence
+Display a competency coverage matrix
+Generate unit-by-unit evidence coverage reports
+Generate programme-level competency completion reports
+Support mapping imports from validated CSV or spreadsheet templates
+Validate imported curriculum codes and relationships
+Maintain mapping approval and change history
+## EVID|Evidence capture and submission
+Upload documents as evidence
+Upload photographs and image sequences
+Upload video evidence
+Upload audio evidence
+Upload spreadsheets and structured data
+Upload source files and digital work products
+Record physical artefacts that cannot be uploaded
+Record where physical artefacts are securely held
+Record demonstrations performed in approved practical environments
+Capture trainer-observed practical activities
+Capture assessor-observed practical activities
+Capture workplace supervisor observations
+Capture third-party evidence and testimonials
+Capture project reports and completed assignments
+Capture relevant written assessment scripts
+Capture completed observation checklists
+Capture completed product checklists
+Capture relevant marked scripts and feedback
+Capture approved VBL activity records
+Capture approved simulation outputs
+Capture live-session practical evidence where permitted
+Capture workplace logs and activity records
+Capture scanned signed documents
+Support multiple evidence items for one criterion
+Support one evidence item mapped to multiple criteria
+Add an evidence title and description
+Record the evidence creation date
+Record the evidence collection date
+Record the relevant activity and context
+Record the learner's contribution to team work
+Record the evidence creator and source
+Record the collection method
+Record supporting instructions and assessment conditions
+Support evidence annotations
+Support evidence captions and transcripts
+Support accessible descriptions for images and media
+Validate allowed file types and sizes
+Support resumable uploads where technically feasible
+Support upload progress and recoverable failures
+Support evidence drafts and staged submissions
+Prevent accidental replacement of previously submitted evidence
+Support withdrawal and resubmission under controlled rules
+Record evidence submission timestamps
+Record the submitter and applicable identity
+Generate a unique evidence identifier
+Support evidence grouping by unit and folio
+Support evidence tagging
+Support evidence search and filtering
+Support evidence download according to permissions
+Support evidence export with its metadata
+## QUAL|Evidence authenticity, validity and quality
+Assess evidence validity against mapped requirements
+Assess evidence sufficiency against configured criteria
+Assess evidence currency against applicable rules
+Assess evidence authenticity
+Record the assessor's reasoning for evidence-quality decisions
+Provide configurable evidence-quality checklists
+Support manual authenticity verification
+Support authorised identity confirmation
+Detect duplicate file hashes within authorised scopes
+Flag potentially duplicated submissions for human review
+Support metadata consistency checks
+Record original source and provenance
+Record whether evidence was produced individually or collaboratively
+Require contribution statements for applicable team projects
+Support employer or supervisor confirmation
+Support assessor questioning to confirm learner understanding
+Support follow-up demonstrations when evidence is insufficient
+Record authenticity concerns and their resolution
+Flag suspected alteration without automatically declaring misconduct
+Support documented evidence rejection reasons
+Support evidence-quality remediation tasks
+Record revalidation dates where required
+Support expired or superseded evidence status
+Distinguish missing evidence from rejected evidence
+Maintain an evidence-quality decision history
+Support authorised manual overrides with reasons
+Support evidence acceptance criteria by assessment body
+Produce evidence-quality summaries
+Support evidence source verification where technically available
+Ensure automated flags never independently determine competence
+## FOL|Folio organisation and portfolio presentation
+Generate an ordered portfolio index
+Generate a configurable cover page
+Generate a table of contents
+Generate a folio sheet for each evidence group
+Generate unit-specific portfolio sections
+Generate criterion-level evidence indexes
+Support sequential folio numbering
+Support stable evidence references
+Support configurable folio templates
+Support ordering by unit, criterion, date or assessment task
+Support learner annotations and reflective notes
+Support assessor annotations
+Support internal verifier annotations
+Support a list of abbreviations where useful
+Support appendices and supplementary material
+Identify missing mandatory portfolio sections
+Identify broken evidence references
+Preview the complete portfolio
+Generate accessible printable views
+Generate a manifest of all included evidence
+Record portfolio assembly version
+Preserve the order of evidence in submitted snapshots
+Support a physical-portfolio reference index
+Support hybrid digital and physical evidence indexes
+Prevent an exported portfolio from silently changing after approval
+## ASMT|Assessment planning and assessment tools
+Create assessment plans for applicable units
+Associate assessment plans with curriculum versions
+Record assessment context
+Record assessment instructions for learners
+Record assessor instructions
+Record assessment conditions and resources
+Map assessment tasks to performance criteria
+Map assessment methods to required competencies
+Support observation-based assessment
+Support questioning and oral assessment
+Support written knowledge assessment
+Support practical demonstrations
+Support projects and structured activities
+Support review of products and work outputs
+Support third-party reports where appropriate
+Support portfolios as an assessment method
+Support workplace assessment
+Support simulation-based assessment where permitted
+Support assessment tool versioning
+Support assessment tool approval workflows
+Support tool validation records
+Support pilot-test records where applicable
+Support assessment evidence matrices
+Support assessment-method matrices
+Support performance-criteria weighting where specified
+Support assessor checklists
+Support observation records
+Support product checklists
+Support oral-question records
+Support evidence sufficiency checklists
+Support task-level feedback
+Support assessment scheduling references
+Support reasonable adjustment records
+Preserve confidential assessment materials
+Separate formative assessment records from summative decisions
+Support assessment tool review and retirement
+Prevent unapproved tool versions from being used in controlled workflows
+Record the assessment tool used for every decision
+## CONT|Continuous assessment and competency progress
+Record continuous assessment events
+Track coverage as training progresses
+Track evidence against performance criteria
+Record formative feedback
+Record learner improvement actions
+Record reassessment opportunities
+Track outstanding practical tasks
+Track outstanding knowledge requirements
+Track evidence required from workplace learning
+Generate progress summaries by unit
+Generate cumulative evidence records
+Record trainer observations over time
+Record task completion dates
+Record assessment attendance where applicable
+Record incomplete assessment events
+Support unit completion review
+Distinguish learning activity completion from competence
+Distinguish provisional feedback from approved results
+Support configurable readiness checks
+Preserve the history of reassessment and remediation
+## REF|Learner reflection and evidence annotation
+Allow learners to explain the context of evidence
+Allow learners to describe their individual contribution
+Allow learners to explain the methods used
+Allow learners to connect evidence to performance criteria
+Allow learners to identify lessons learned
+Allow learners to document challenges and corrective actions
+Allow learners to identify further development needs
+Allow learners to attach supporting references
+Allow assessors to comment on reflections
+Preserve submitted reflections as versioned records
+Support configurable reflection templates
+Distinguish learner-authored content from AI assistance
+Support disclosure of permitted AI assistance where required
+Prevent AI-generated reflection text from being represented as verified practical performance
+## ASSR|Assessor and trainer workflows
+Assign authorised assessors to portfolios
+Validate assessor permissions and applicable qualifications
+Support assessor workload management
+Support assessment queues
+Support evidence-by-evidence review
+Support unit-by-unit review
+Support criterion-by-criterion review
+Support structured review checklists
+Support evidence acceptance decisions
+Support evidence return for correction
+Support evidence rejection with documented reasons
+Support requests for supplementary evidence
+Support requests for practical demonstration
+Support requests for clarification or questioning
+Support assessor annotations
+Support assessor feedback
+Support assessment interview records
+Support assessor declarations
+Support reassessment recommendations
+Support unit-level competence recommendations
+Support not-yet-competent or equivalent applicable outcomes
+Support approved body-specific outcome vocabularies
+Support assessor handover
+Prevent unauthorised self-approval
+Preserve assessor decision history
+Support conflict-of-interest declarations
+Support reassignment when conflicts are identified
+Support assessor workload and turnaround reports
+Support feedback acknowledgement by learners
+Separate assessor recommendations from final authorised decisions
+## VER|Internal verification and moderation
+Assign internal verifiers
+Verify verifier permissions and qualifications where required
+Create internal verification plans
+Define verification sampling strategies
+Select portfolios for sampling
+Select evidence items for sampling
+Sample across assessors and units
+Record verification criteria
+Verify evidence authenticity, validity, currency and sufficiency
+Review assessment decisions for consistency
+Record verifier findings
+Record corrective actions
+Assign corrective actions to responsible staff
+Track corrective-action completion
+Support verifier approval or return decisions
+Support moderation meetings
+Record moderation minutes and attendance
+Record disagreements between assessors and verifiers
+Escalate unresolved assessment disputes
+Record verifier declarations
+Preserve verification history
+Produce internal verification reports
+Support external verifier access under controlled permissions
+Prevent the original assessment record from being silently overwritten
+Support independent review of revised decisions
+Track recurring quality issues by assessor or programme
+Support verification sampling outcomes and follow-up
+Support configurable escalation rules
+Record verifier recommendations separately from final outcomes
+Support closure of verification actions with evidence
+## CDACC|CDACC-specific workflow support
+Configure a TVET CDACC assessment-body profile
+Map portfolios to applicable CDACC qualification records
+Map portfolios to applicable CDACC competency-unit codes
+Import approved curriculum and unit metadata
+Track the source and version of imported standards
+Support continuous PoE compilation during training
+Track coverage of relevant performance criteria
+Support evidence compilation before summative assessment
+Support the applicable practical assessment evidence workflow
+Support written assessment evidence where required
+Support oral assessment records where required
+Support the configured competency outcome vocabulary
+Support applicable internal assessor reports
+Support applicable internal verification records
+Support applicable external assessment preparation
+Support external verification preparation
+Generate configurable CDACC-oriented evidence indexes
+Generate configurable assessment summary reports
+Record the assessment series and candidate reference where applicable
+Record the assessment timetable reference where applicable
+Track required assessment documentation
+Track evidence gaps identified during assessment preparation
+Record corrective action following an evidence-gap review
+Support approved practical assessment records
+Support applicable marked scripts and observation records
+Support controlled export of candidate evidence packs
+Record the date and recipient of an authorised export
+Support a documented manual submission process if no approved API is available
+Record actual submission references only when a submission is confirmed
+Never claim direct CDACC portal integration without a verified, authorised interface
+## NITA|NITA-specific workflow support
+Configure a separate NITA assessment-body profile
+Support relevant NITA trade and occupational-standard registries
+Support qualification-pack imports from validated official sources
+Support occupational-standard version tracking
+Support applicable industrial training curricula
+Support configurable NITA assessment guidelines
+Support trade-specific practical evidence templates
+Support candidate trade and grade references where applicable
+Support candidate registration-document checklists
+Support candidate eligibility-document checks
+Support applicable trade-testing booking references
+Support testing-series and scheduled-test references
+Support applicable examiner assignments
+Support examiner identity and authorisation records
+Support supervisor records where applicable
+Support practical task instructions
+Support product or work-output evidence
+Support technical drawings and specifications where applicable
+Support measurement and inspection records where applicable
+Support task completion checklists
+Support materials and equipment records where relevant
+Support workshop or workplace condition records
+Support safety checklist records
+Support evidence of work processes and final products
+Support applicable oral and theoretical assessment records
+Support examiner observations and comments
+Support examiner submission of assessment results for authorised review
+Support result verification workflow
+Support authorised result reconciliation
+Support candidate result-status tracking
+Support certificate-reference recording when officially issued
+Support certificate verification records where an authorised verification process exists
+Support replacement-certificate request references where applicable
+Support testing-centre readiness records
+Support testing-centre equipment and facility evidence
+Support testing-centre inspection records
+Support applicable examiner and supervisor reports
+Support NITA-specific evidence export templates
+Support manual workflows when direct integration is unavailable
+Never represent MEASUR as a NITA-approved testing centre or imply that LMS results constitute official NITA certification without authorisation
+## WORK|Workplace attachment and employer evidence
+Link evidence to an industrial attachment placement
+Link evidence to an approved employer or workplace
+Record the learner's placement period
+Record workplace supervisor details
+Record workplace supervisor authorisation
+Support workplace activity logs
+Support daily or periodic work records
+Support supervisor observation checklists
+Support supervisor feedback
+Support employer confirmation of learner contribution
+Support evidence of completed workplace tasks
+Support confidential employer evidence
+Support employer-approved redaction
+Support workplace assessment visits
+Support visit reports and follow-up actions
+Support workplace evidence linked to criteria
+Support competency sign-offs by authorised assessors
+Support placement completion reports
+Support discrepancies between learner and supervisor records
+Preserve workplace evidence provenance and approvals
+## VBL|Virtual Business Lab and digital-practical integration
+Integrate with the existing VBL using documented interfaces
+Link VBL practical activities to competency criteria
+Import approved activity-completion records
+Link simulated business documents to learner evidence
+Link accounting exercises and financial records to evidence criteria
+Link simulated business meetings to communication and teamwork criteria
+Link presentations and business reports to applicable criteria
+Link role-play outcomes to approved assessment tasks
+Link simulated customer-service activities to applicable criteria
+Link inventory and purchasing exercises to relevant competencies
+Link bookkeeping and reconciliation outputs to relevant competencies
+Link approved practical demonstrations to evidence records
+Record the source activity and its unique identifier
+Preserve evidence source timestamps and provenance
+Distinguish simulated evidence from real workplace evidence
+Require assessor review when a task requires demonstrated competence
+Prevent simulation completion alone from automatically establishing competence
+Support approved evidence exports from the VBL
+Handle unavailable or failed VBL integrations safely
+Prevent duplicate evidence ingestion
+## RPL|Recognition of Prior Learning
+Support a configurable RPL portfolio workflow
+Record the applicable RPL pathway and policy
+Capture the candidate's declaration of prior learning
+Capture workplace experience references
+Capture prior training and qualification evidence
+Capture work samples and practical evidence
+Map prior evidence to applicable competency criteria
+Identify evidence gaps
+Support assessor interviews
+Support practical challenge assessments
+Support evidence verification and authenticity checks
+Record assessor recommendations
+Record authorised RPL decisions
+Support supplementary assessment
+Preserve the RPL decision trail
+Enforce applicable assessment-body eligibility rules
+Prevent RPL outcomes from bypassing required external assessment
+Generate RPL evidence summaries
+## SUB|Submission, review and remediation
+Provide a portfolio readiness checklist
+Identify missing required evidence
+Identify unmapped performance criteria
+Identify incomplete folio sections
+Identify required declarations that are missing
+Identify unreviewed evidence-quality warnings
+Support learner submission of a portfolio snapshot
+Freeze the submitted version against silent edits
+Record the submitting learner and timestamp
+Generate a submission receipt
+Assign submissions to authorised reviewers
+Support review queues and workload allocation
+Support requests for additional evidence
+Support partial returns for correction
+Support resubmission and version comparison
+Preserve all submitted versions
+Support deadline and overdue tracking
+Support authorised deadline extensions
+Support documented submission exceptions
+Notify learners of review outcomes
+Notify reviewers when resubmissions arrive
+Track unresolved remediation actions
+Support final readiness review
+Prevent submission-state changes by unauthorised users
+## DEC|Competency decisions and gradebook integration
+Support configurable assessment-body outcome vocabularies
+Support competent/not-yet-competent outcomes where applicable
+Support other outcomes only where authorised by the applicable scheme
+Record the decision-maker and decision timestamp
+Record criterion-level decisions where required
+Record unit-level decisions
+Record evidence supporting each decision
+Record decision rationale
+Support authorised reassessment decisions
+Support documented review of assessment decisions
+Support controlled decision corrections
+Maintain a full decision history
+Integrate with the existing LMS gradebook using documented contracts
+Submit results as pending recommendations where approval is required
+Preserve the official gradebook as the authoritative grade record when configured by institutional policy
+Prevent unapproved PoE outcomes from overwriting official grades
+Reconcile PoE decisions with the official gradebook
+Detect inconsistent or missing result records
+Support authorised result-export workflows
+Never issue an official qualification or certification solely because a portfolio is marked complete
+## APPEAL|Appeals, disputes and reassessment
+Allow learners to initiate an authorised assessment appeal
+Capture appeal grounds
+Capture supporting documentation
+Enforce configured appeal deadlines
+Record appeal acknowledgements
+Assign appeals to authorised independent reviewers
+Prevent conflicted reviewers from deciding an appeal
+Record investigation findings
+Record the authorised appeal outcome
+Support reassessment recommendations
+Notify the learner of the outcome
+Preserve the original decision and all appeal records
+Support escalation under applicable policy
+Support complaint-handling integration
+Generate appeal audit reports
+## SEC|Security, access control and privacy
+Reuse the existing LMS identity provider
+Enforce role-based access control
+Support student-specific portfolio permissions
+Support trainer and assessor permissions
+Support verifier permissions
+Support authorised institutional administrator permissions
+Support external reviewer access with explicit scope
+Apply least-privilege access by default
+Prevent cross-learner evidence disclosure
+Enforce server-side authorization for every sensitive operation
+Validate ownership before viewing or downloading evidence
+Use protected file storage
+Use short-lived, permission-checked download links where appropriate
+Validate uploads and reject disallowed file types
+Scan uploads for malware using an appropriate configured service
+Protect evidence in transit and at rest
+Record access to sensitive evidence
+Record exports and downloads
+Record privileged administrative actions
+Protect audit logs against ordinary-user modification
+Support session-expiry and reauthentication policies
+Support multifactor authentication through existing infrastructure
+Protect secrets and integration credentials
+Apply configurable retention policies
+Apply lawful deletion, legal hold and archival rules
+Support authorised personal-data access and correction requests
+Support privacy incident investigation
+Support controlled redaction
+Prevent evidence from being publicly accessible by default
+Maintain privacy-aware logs without unnecessarily duplicating sensitive evidence
+Protect sensitive employer and third-party information
+Enforce applicable consent and lawful-processing requirements
+Record administrative access to confidential evidence
+Support security incident alerts
+Test access controls for horizontal and vertical privilege escalation
+## AUD|Evidence integrity and auditability
+Generate a cryptographic hash for each stored evidence version
+Preserve original evidence files
+Record evidence-version relationships
+Record who uploaded each version
+Record timestamps and relevant provenance
+Record changes to evidence metadata
+Record mappings added or removed
+Record assessment decisions and revisions
+Record verification and moderation decisions
+Record portfolio submissions and exports
+Record administrative actions
+Detect unexpected changes to stored evidence
+Preserve approved submission snapshots
+Maintain traceable references between evidence and decisions
+Support audit-log export for authorised reviewers
+Support evidence-retention and disposal audit trails
+Support documented legal holds
+Prevent ordinary users from rewriting historical audit entries
+Support integrity verification of exported packages
+Ensure timestamps are stored consistently and displayed in the configured timezone
+## ACC|Accessibility, assistive support and inclusion
+Support keyboard navigation
+Support screen-reader-compatible controls
+Support accessible error messages
+Support alternative text for images
+Support captions and transcripts for media
+Support accessible document previews where feasible
+Support mobile-friendly evidence submission
+Support low-bandwidth workflows
+Support resumable uploads
+Support configurable evidence-submission accommodations
+Record approved accommodations with restricted access
+Support alternative evidence formats where authorised
+Preserve equivalent assessment requirements when adjustments are made
+Support language and translation workflows where authorised
+Avoid exposing sensitive accommodation details in general reports
+Support accessible PDF and portfolio exports
+## REP|Search, reporting and institutional oversight
+Provide learner portfolio dashboards
+Provide trainer portfolio dashboards
+Provide assessor review dashboards
+Provide internal verifier dashboards
+Provide authorised institutional oversight dashboards
+Report portfolio completion status
+Report missing evidence by unit
+Report missing evidence by criterion
+Report evidence-quality outcomes
+Report submissions awaiting review
+Report overdue reviews
+Report remediation tasks
+Report verification sampling results
+Report assessment decisions by programme
+Report appeal outcomes
+Report evidence sources and provenance
+Report workplace evidence coverage
+Report VBL evidence coverage
+Report curriculum-version coverage
+Report retention and archival actions
+Support authorised CSV exports
+Support spreadsheet exports
+Support PDF reports
+Apply row-level permissions to reports
+Support privacy-safe aggregate reporting
+Support configurable date ranges
+Support filtering by qualification, unit and cohort
+Support report generation audit records
+Support report templates by assessment body
+Prevent unapproved reports from presenting provisional outcomes as official results
+## NOT|Notifications and workflow automation
+Notify learners when a portfolio is created
+Notify learners of missing required evidence
+Notify learners of upcoming deadlines
+Notify learners when evidence is returned
+Notify learners of review decisions
+Notify assessors of assigned portfolios
+Notify assessors of new submissions
+Notify verifiers of assigned sampling tasks
+Notify responsible staff of unresolved corrective actions
+Notify authorised users of integration failures
+Support email notifications through existing services
+Support in-app notifications
+Support SMS through an approved configured provider
+Support configurable notification templates
+Support notification preferences where permitted
+Record notification delivery status where available
+Retry transient delivery failures safely
+Prevent duplicate notifications during retries
+Support escalation for overdue actions
+Avoid exposing sensitive evidence in notification content
+## INT|Interoperability and integration
+Integrate with the existing LMS student registry
+Integrate with the course and curriculum registry
+Integrate with the competency registry
+Integrate with the assessment-tool subsystem
+Integrate with the gradebook
+Integrate with the existing file-storage service
+Integrate with the existing notification service
+Integrate with industrial attachment
+Integrate with the Virtual Business Lab
+Integrate with the existing audit infrastructure
+Use documented API contracts
+Use idempotent ingestion operations
+Support safe retry and reconciliation
+Record integration failures
+Prevent duplicate records during synchronization
+Support validated CSV and spreadsheet imports
+Support versioned export formats
+Support standards-based interoperability when actually applicable
+Provide integration health checks
+Document unavailable external integrations
+Do not invent regulatory API endpoints
+Do not automate login to restricted regulator portals without explicit authorisation and a supported integration method
+Maintain source identifiers when synchronizing evidence
+Provide reconciliation reports for mismatched records
+## STO|Storage, export, archival and disaster recovery
+Use the existing approved storage architecture
+Store large media outside the relational database where appropriate
+Keep file metadata and permissions in the database
+Support configurable file-size limits
+Support configurable storage quotas
+Track storage consumption by authorised scope
+Support approved evidence compression without modifying originals
+Generate downloadable portfolio packages
+Include a manifest in exported packages
+Include competency mappings in exports
+Include relevant assessment and verification records in authorised exports
+Include hashes for integrity verification
+Support configurable export redaction
+Support long-term archival formats where feasible
+Support retention schedules
+Support approved disposal workflows
+Support backups of portfolio metadata
+Ensure evidence storage is included in backup planning
+Test restoration of representative portfolios
+Verify evidence references after restoration
+Support disaster-recovery procedures
+Record archive and restore operations
+Prevent orphaned files during record deletion or rollback
+Ensure backups and exports preserve access restrictions
+## ADM|Administration and configuration
+Provide an authorised PoE administration dashboard
+Configure assessment-body profiles
+Configure portfolio templates
+Configure evidence types
+Configure evidence-size and file-type policies
+Configure assessment outcome vocabularies
+Configure approval workflows
+Configure review and remediation deadlines
+Configure sampling rules
+Configure retention policies
+Configure portfolio export templates
+Configure notifications
+Configure role permissions through existing authorization infrastructure
+Configure allowed curriculum imports
+Configure standards versions
+Configure evidence-quality checklists
+Configure accessibility options
+Configure integration settings without exposing secrets
+Maintain configuration-change history
+Require authorised approval for sensitive configuration changes
+Support controlled feature flags
+Support subsystem health reporting
+Support data-quality diagnostics
+Support administrative audit exports
+Prevent administrators from silently altering approved historical assessment decisions
+## OPS|Performance, resilience and operational monitoring
+Support asynchronous processing of large portfolio exports
+Support asynchronous media processing
+Apply appropriate database indexes
+Paginate portfolio lists and evidence searches
+Avoid loading all evidence files into memory
+Apply rate limits to sensitive endpoints
+Support request tracing
+Record application errors without leaking sensitive data
+Monitor upload failures
+Monitor export failures
+Monitor integration errors
+Support retry queues where required
+Use idempotency protections for retried operations
+Support graceful handling of unavailable external services
+Support database migration verification
+Provide health-check endpoints consistent with the existing architecture
+Support backup monitoring
+Support configurable retention for operational logs
+Test concurrent portfolio access
+Test concurrent evidence uploads
+Test large portfolio generation
+Test failure recovery
+Document capacity assumptions and measured performance
+Avoid claiming a concurrency limit has been validated without load-test results
+## TST|Testing, acceptance and regression protection
+Unit-test portfolio lifecycle rules
+Unit-test competency mapping
+Unit-test evidence-quality checks
+Unit-test assessment decision rules
+Unit-test role and permission policies
+Integration-test portfolio persistence
+Integration-test evidence uploads and retrieval
+Integration-test portfolio submissions
+Integration-test assessor review
+Integration-test internal verification
+Integration-test gradebook synchronization
+Integration-test VBL evidence ingestion
+Integration-test notifications
+Integration-test export and restore
+Test that one learner cannot access another learner's private portfolio
+Test that unapproved users cannot change decisions
+Test that submitted evidence versions remain preserved
+Test invalid and oversized uploads
+Test duplicate integration events
+Test rollback and recovery procedures
+Test accessible navigation
+Test mobile evidence submission
+Test low-bandwidth recovery where applicable
+Test retention and authorised disposal
+Test the distinction between provisional and official results
+Run relevant existing LMS regression tests
+Report every failed or skipped test
+Never fabricate test results
+Require human review of regulatory mappings
+Produce a feature-by-feature acceptance report
+## DOC|Documentation and subsystem delivery
+Produce a subsystem architecture document
+Produce a feature-code registry
+Produce an existing-versus-new feature gap matrix
+Produce a database schema and relationship document
+Produce migration and rollback instructions
+Produce API contracts
+Produce role-permission matrices
+Produce assessment workflow diagrams
+Produce configuration documentation
+Produce test execution instructions
+Produce a regulatory requirement traceability matrix
+Cite official sources and record the applicable editions
+Document assumptions and unresolved regulatory questions
+Document third-party dependencies
+Document storage and backup requirements
+Document integration dependencies
+Produce an installation guide
+Produce a subsystem manifest
+List every added, modified and deleted file
+Deliver a subsystem-only ZIP
+Preserve a clean separation between source files, generated files and documentation
+Do not include node_modules or unnecessary build artifacts in the ZIP
+Include only required configuration templates and never include secrets
+Produce a final integration checklist
+## AUTO|Autonomous operation and automation
+Evaluate automation rules against an event
+Preview schedule fire times and downtime behaviour
+Automatically assign an independent assessor on submission
+Escalate overdue assessor reviews on a ladder
+Queue deadline reminders with quiet-hours handling
+Select decisions for internal verification automatically
+Advance portfolio lifecycle automatically from the facts
+Sweep for records past retention and propose disposal
+Run, verify and rotate encrypted metadata backups
+Recheck submission readiness when evidence changes
+Handle quarantined uploads and repeated scan failures
+Triage dead-lettered jobs and stop poison loops
+Expire time-limited evidence automatically
+Build the daily pending-work digest per assessor and verifier
+Business-hours SLA clock with pauses and holidays
+Nudge dormant learners with escalating audiences
+Scan for orphaned and inconsistent records
+Supervise subsystem health and publish status changes
+Protect integrations with circuit breakers
+Prepare a signed export manifest when a portfolio is verified
+Dispatch queued notifications with quiet hours and rate caps
+Apply token-bucket rate limiting
+Validate startup configuration before serving
+Plan database migrations with drift and risk detection
+Compose a portfolio activity timeline with role-appropriate visibility

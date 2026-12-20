@@ -1,0 +1,315 @@
+/* Batch F8: settings centre, accommodations, quality checks, platform. Uses the design kit's tokens; no new colours. */
+.f8-page {
+  display: grid;
+  gap: var(--poe-space-4, 16px);
+  max-width: 960px;
+}
+.f8-kind {
+  border: 1px solid var(--poe-border, #d9ddd8);
+  border-radius: var(--poe-radius-3, 12px);
+  padding: var(--poe-space-4, 16px);
+  background: var(--poe-surface, #fff);
+}
+.f8-kind__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.f8-kind__head h2 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+.f8-kind__head p {
+  margin: 0;
+  max-width: 60ch;
+}
+.f8-empty {
+  margin: 8px 0 0;
+}
+.f8-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.f8-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--poe-border-soft, #e8ebe6);
+}
+.f8-row:first-child {
+  border-top: 0;
+}
+.f8-row__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.f8-row__name {
+  font-weight: 600;
+}
+.f8-row__summary {
+  overflow-wrap: anywhere;
+}
+.f8-row__state {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.f8-row--hook {
+  align-items: flex-start;
+}
+.f8-url {
+  overflow-wrap: anywhere;
+  font-family: var(--poe-font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+}
+.f8-chiplink {
+  text-decoration: none;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-right: 8px;
+}
+.f8-io {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.f8-file {
+  cursor: pointer;
+}
+.f8-msg {
+  font-size: 0.9rem;
+}
+.f8-msg--bad {
+  color: var(--poe-danger, #a4262c);
+}
+
+.f8-statusbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.f8-unsaved {
+  color: var(--poe-warning-text, #8a5a00);
+  font-weight: 600;
+}
+.f8-form {
+  display: grid;
+  gap: 12px;
+}
+.f8-hint {
+  margin: 0;
+  color: var(--poe-text-muted, #555);
+  font-size: 0.9rem;
+}
+.f8-hint--warn {
+  color: var(--poe-danger, #a4262c);
+}
+.f8-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: f8item;
+}
+.f8-item {
+  border: 1px solid var(--poe-border, #d9ddd8);
+  border-radius: var(--poe-radius-2, 8px);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  counter-increment: f8item;
+}
+.f8-item__row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.f8-item__actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.f8-fieldset {
+  border: 1px solid var(--poe-border, #d9ddd8);
+  border-radius: var(--poe-radius-2, 8px);
+  padding: 8px 12px 12px;
+  display: grid;
+  gap: 4px;
+}
+.f8-fieldset legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.f8-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 4px 12px;
+}
+.f8-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.f8-validation ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.f8-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.f8-table th,
+.f8-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--poe-border-soft, #e8ebe6);
+  vertical-align: top;
+}
+.f8-table thead th {
+  font-weight: 600;
+  color: var(--poe-text-muted, #555);
+}
+.f8-table tbody th {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.f8-change--added td:last-child {
+  background: var(--poe-success-bg, #e6f4ea);
+}
+.f8-change--removed td:nth-child(2) {
+  background: var(--poe-danger-bg, #fde7e9);
+}
+.f8-change--changed td {
+  background: var(--poe-warning-bg, #fff6df);
+}
+.f8-changes {
+  overflow-x: auto;
+}
+
+.f8-questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.f8-question fieldset {
+  border: 1px solid var(--poe-border, #d9ddd8);
+  border-radius: var(--poe-radius-2, 8px);
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.f8-question legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.f8-dim {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--poe-text-muted, #555);
+  margin-right: 6px;
+}
+.f8-req {
+  font-weight: 400;
+  color: var(--poe-text-muted, #555);
+  font-size: 0.85rem;
+}
+.f8-choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.f8-choice {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--poe-border, #d9ddd8);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.f8-choice.is-on {
+  background: var(--poe-primary-soft, #e3efe6);
+  border-color: var(--poe-primary, #1f6b3a);
+  font-weight: 600;
+}
+.f8-choice input {
+  accent-color: var(--poe-primary, #1f6b3a);
+}
+.f8-scorebar {
+  position: sticky;
+  bottom: 0;
+  background: var(--poe-surface, #fff);
+  padding: 10px 0;
+  border-top: 1px solid var(--poe-border, #d9ddd8);
+}
+
+.f8-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+}
+.f8-kv dt {
+  color: var(--poe-text-muted, #555);
+  font-size: 0.85rem;
+}
+.f8-kv dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.f8-secret {
+  display: block;
+  padding: 12px;
+  background: var(--poe-surface-sunken, #f1f3ef);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  font-family: var(--poe-font-mono, ui-monospace, monospace);
+}
+
+@media (max-width: 640px) {
+  .f8-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .f8-row__state {
+    justify-content: flex-start;
+  }
+  .f8-kind__head {
+    flex-direction: column;
+  }
+  .f8-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .f8-choice {
+    transition: none;
+  }
+}

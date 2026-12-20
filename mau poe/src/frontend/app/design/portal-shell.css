@@ -1,0 +1,81 @@
+/* Same frame as the main portal: full-height sidebar carrying the logo, 64px header beside it. */
+.poe-sidebrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.poe-sidebrand img {
+  height: 48px;
+  width: auto;
+}
+.poe-sidebrand strong {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--brand-text);
+}
+.poe-sidebrand span {
+  font:
+    500 11px/1.4 "IBM Plex Mono",
+    monospace;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.poe-sidenav {
+  height: auto;
+}
+.poe-sidenav__item {
+  min-height: 40px;
+  font-size: 0.875rem;
+}
+.poe-sidenav__item.is-current,
+.poe-sidenav__item.is-current:hover {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.poe-sidenav__item.is-current::before {
+  display: none;
+}
+@media (min-width: 840px) {
+  .poe-shell,
+  .poe-shell.is-collapsed {
+    grid-template-areas: "nav top" "nav main";
+  }
+  .poe-shell__nav {
+    top: 0;
+    height: 100dvh;
+    grid-row: 1 / -1;
+  }
+  .poe-topbar__brand {
+    display: none;
+  }
+}
+.poe-login__aside {
+  background: #1b3a4b;
+}
+.poe-sidebrand img {
+  height: 96px !important;
+}
+.poe-login__brand img {
+  height: 128px !important;
+}
+.poe-login__brand .poe-logo--lockup {
+  flex-direction: column;
+  text-align: center;
+}
+:root[data-theme="dark"] :is(.poe-sidebrand, .poe-logo) img {
+  background: #faf7f0;
+  border-radius: 8px;
+  padding: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.poe-sidebrand, .poe-logo) img {
+    background: #faf7f0;
+    border-radius: 8px;
+    padding: 4px;
+  }
+}

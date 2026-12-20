@@ -1,0 +1,9 @@
+# The root rule `**/work/` targets scratch dirs; this one holds PoE source.
+!src/backend/services/work/
+
+node_modules/
+dist/
+dist-app/
+dist-server/
+data/
+backups/

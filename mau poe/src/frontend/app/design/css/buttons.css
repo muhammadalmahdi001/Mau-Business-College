@@ -1,0 +1,279 @@
+/* Buttons: one filled button per screen. Min height 44 on touch, 32-48 by size on desktop. */
+.poe-btn {
+  --btn-h: max(var(--h-m), var(--h-touch));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font: var(--fw-semi) var(--fs-body) / 1 var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    background var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+.poe-btn--S {
+  --btn-h: var(--h-s);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-small);
+}
+.poe-btn--L {
+  --btn-h: var(--h-l);
+  padding: 0 var(--sp-5);
+  font-size: var(--fs-lead);
+}
+@media (pointer: coarse) {
+  .poe-btn--S {
+    --btn-h: 40px;
+  }
+}
+.poe-btn--block {
+  display: flex;
+  width: 100%;
+}
+.poe-btn__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  transition: opacity var(--dur-1) var(--ease);
+}
+.poe-btn:active:not(.is-disabled):not(.is-loading) {
+  transform: translateY(1px);
+}
+
+.poe-btn--primary {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.poe-btn--primary:hover:not(.is-disabled):not(.is-loading) {
+  background: var(--btn-hover);
+}
+.poe-btn--secondary {
+  background: var(--surface);
+  border-color: var(--control-border);
+  color: var(--ink);
+}
+.poe-btn--secondary:hover:not(.is-disabled):not(.is-loading) {
+  background: var(--brand-50);
+}
+.poe-btn--tertiary {
+  background: transparent;
+  color: var(--brand-text);
+  padding-inline: var(--sp-2);
+}
+.poe-btn--tertiary:hover:not(.is-disabled):not(.is-loading) .poe-btn__label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.poe-btn--tertiary:hover:not(.is-disabled):not(.is-loading) {
+  background: var(--brand-50);
+}
+.poe-btn--destructive {
+  background: var(--danger-solid);
+  color: var(--on-danger);
+}
+.poe-btn--destructive:hover:not(.is-disabled):not(.is-loading) {
+  filter: brightness(0.92);
+}
+.poe-btn--destructive-outline {
+  background: var(--surface);
+  border-color: var(--danger-solid);
+  color: var(--danger);
+}
+.poe-btn--destructive-outline:hover:not(.is-disabled):not(.is-loading) {
+  background: var(--danger-bg);
+}
+
+/* Disabled looks like the Components sheet: flat grey fill, grey text */
+.poe-btn.is-disabled,
+.poe-btn:disabled {
+  background: var(--neutral-bg);
+  color: var(--ink-2);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+.poe-btn--tertiary.is-disabled {
+  background: transparent;
+  border-color: transparent;
+}
+/* Loading keeps the width: label stays in layout but hidden, spinner overlays */
+.poe-btn.is-loading {
+  cursor: progress;
+}
+.poe-btn.is-loading .poe-btn__content {
+  opacity: 0;
+}
+.poe-btn__spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.poe-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: poe-spin 700ms linear infinite;
+}
+@keyframes poe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.poe-btn--icon {
+  width: var(--btn-h);
+  padding: 0;
+  min-width: var(--btn-h);
+}
+.poe-btn--icon.poe-btn--M {
+  --btn-h: max(40px, var(--h-touch));
+}
+
+.poe-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--fw-semi);
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.poe-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Split button: main + caret share one outline */
+.poe-split {
+  display: inline-flex;
+  align-items: stretch;
+}
+.poe-split .poe-split__main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.poe-split .poe-split__menu .poe-btn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 1px solid color-mix(in srgb, var(--btn-ink) 30%, transparent);
+}
+.poe-split--secondary .poe-split__menu .poe-btn {
+  border-left-color: var(--control-border);
+}
+
+/* Toolbar */
+.poe-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.poe-toolbar--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Floating capture button (phones) */
+.poe-fab {
+  position: fixed;
+  right: var(--sp-4);
+  bottom: calc(var(--tabbar-h) + var(--sp-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-nav);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow: var(--elev-2);
+  text-decoration: none;
+}
+.poe-fab:hover {
+  background: var(--btn-hover);
+}
+@media (min-width: 840px) {
+  .poe-fab {
+    display: none;
+  }
+}
+
+/* Menu */
+.poe-menu {
+  display: inline-flex;
+}
+.poe-menu__popover {
+  z-index: var(--z-popover);
+}
+.poe-menu__list {
+  min-width: 200px;
+  max-width: 320px;
+  padding: var(--sp-1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--elev-2);
+}
+.poe-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  background: none;
+  border-radius: var(--r-control);
+  text-align: left;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  cursor: pointer;
+}
+.poe-menu__item:hover,
+.poe-menu__item:focus-visible {
+  background: var(--brand-50);
+}
+.poe-menu__item:focus-visible {
+  outline-offset: -3px;
+}
+.poe-menu__item.is-destructive {
+  color: var(--danger);
+}
+.poe-menu__item.is-destructive:hover {
+  background: var(--danger-bg);
+}
+.poe-menu__noicon {
+  width: 18px;
+}
+.poe-menu__sep {
+  height: 1px;
+  background: var(--line);
+  margin: var(--sp-1) 0;
+}
+.poe-menu__empty {
+  padding: var(--sp-3);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+}

@@ -1,0 +1,187 @@
+# Batch 2 notes
+
+**Result:** 120 new dedicated services (Batch 1 had 159; total 279), each with at least one passing test named for its feature code. Register after Batch 2: BUILT 304, PARTIAL 188, UNBUILT 267 of 759. Tests: 287/287 passing, 0 failing, 0 skipped.
+
+## What "fully built" means here
+Every Batch 2 service (a) holds real rules (validation with cross-checks, state machines, statistics, scheduling, reconciliation, sampling, hash-chain checks), (b) enforces roles server-side via `defineService`, (c) has tests covering the happy path AND the refusal/edge paths, and (d) requires nothing from the LMS - inputs are plain typed data and outputs are decisions/records the host persists. Eight TSX components wire the most user-facing ones (see register `UI components`).
+**Still not claimed:** integration with the LMS, database persistence, browser rendering/accessibility testing, load testing, regulatory verification.
+
+## Added in Batch 2 by namespace
+- APPEAL: 3
+- ASMT: 10
+- ASSR: 10
+- AUD: 2
+- CDACC: 1
+- CONT: 8
+- CORE: 4
+- DEC: 4
+- EVID: 15
+- FOL: 7
+- ID: 4
+- MAP: 8
+- NITA: 3
+- QUAL: 10
+- REF: 5
+- REP: 5
+- SEC: 5
+- VBL: 2
+- VER: 12
+- WORK: 2
+
+## New codes
+- POE-CORE-002 Support multiple portfolios per learner when required by programme or assessment rules
+- POE-CORE-006 Associate portfolios with qualification level and curriculum version
+- POE-CORE-007 Associate portfolios with units or modules of competency
+- POE-CORE-014 Maintain learner ownership and authorised institutional access
+- POE-ID-003 Store the relevant registration or candidate number
+- POE-ID-006 Support an approved learner photograph where required
+- POE-ID-007 Support applicable assessment-centre identification
+- POE-ID-008 Capture portfolio opening and submission dates
+- POE-MAP-001 Maintain a qualification registry
+- POE-MAP-002 Maintain a programme and curriculum registry
+- POE-MAP-003 Maintain units or modules of competency
+- POE-MAP-005 Maintain occupational standards and their versions
+- POE-MAP-007 Maintain performance criteria
+- POE-MAP-012 Maintain evidence guides and evidence requirements
+- POE-MAP-019 Track curriculum version against each portfolio
+- POE-MAP-028 Maintain mapping approval and change history
+- POE-EVID-009 Record demonstrations performed in approved practical environments
+- POE-EVID-010 Capture trainer-observed practical activities
+- POE-EVID-011 Capture assessor-observed practical activities
+- POE-EVID-012 Capture workplace supervisor observations
+- POE-EVID-013 Capture third-party evidence and testimonials
+- POE-EVID-016 Capture completed observation checklists
+- POE-EVID-017 Capture completed product checklists
+- POE-EVID-023 Capture scanned signed documents
+- POE-EVID-026 Add an evidence title and description
+- POE-EVID-028 Record the evidence collection date
+- POE-EVID-029 Record the relevant activity and context
+- POE-EVID-031 Record the evidence creator and source
+- POE-EVID-032 Record the collection method
+- POE-EVID-034 Support evidence annotations
+- POE-EVID-049 Support evidence download according to permissions
+- POE-QUAL-005 Record the assessor's reasoning for evidence-quality decisions
+- POE-QUAL-006 Provide configurable evidence-quality checklists
+- POE-QUAL-007 Support manual authenticity verification
+- POE-QUAL-008 Support authorised identity confirmation
+- POE-QUAL-015 Support employer or supervisor confirmation
+- POE-QUAL-016 Support assessor questioning to confirm learner understanding
+- POE-QUAL-017 Support follow-up demonstrations when evidence is insufficient
+- POE-QUAL-018 Record authenticity concerns and their resolution
+- POE-QUAL-021 Support evidence-quality remediation tasks
+- POE-QUAL-027 Support evidence acceptance criteria by assessment body
+- POE-FOL-002 Generate a configurable cover page
+- POE-FOL-005 Generate unit-specific portfolio sections
+- POE-FOL-006 Generate criterion-level evidence indexes
+- POE-FOL-009 Support configurable folio templates
+- POE-FOL-014 Support a list of abbreviations where useful
+- POE-FOL-019 Generate accessible printable views
+- POE-FOL-021 Record portfolio assembly version
+- POE-ASMT-001 Create assessment plans for applicable units
+- POE-ASMT-002 Associate assessment plans with curriculum versions
+- POE-ASMT-011 Support written knowledge assessment
+- POE-ASMT-021 Support tool validation records
+- POE-ASMT-022 Support pilot-test records where applicable
+- POE-ASMT-026 Support assessor checklists
+- POE-ASMT-031 Support task-level feedback
+- POE-ASMT-032 Support assessment scheduling references
+- POE-ASMT-034 Preserve confidential assessment materials
+- POE-ASMT-036 Support assessment tool review and retirement
+- POE-CONT-001 Record continuous assessment events
+- POE-CONT-005 Record learner improvement actions
+- POE-CONT-009 Track evidence required from workplace learning
+- POE-CONT-011 Generate cumulative evidence records
+- POE-CONT-012 Record trainer observations over time
+- POE-CONT-014 Record assessment attendance where applicable
+- POE-CONT-016 Support unit completion review
+- POE-CONT-020 Preserve the history of reassessment and remediation
+- POE-REF-004 Allow learners to connect evidence to performance criteria
+- POE-REF-006 Allow learners to document challenges and corrective actions
+- POE-REF-008 Allow learners to attach supporting references
+- POE-REF-009 Allow assessors to comment on reflections
+- POE-REF-011 Support configurable reflection templates
+- POE-ASSR-001 Assign authorised assessors to portfolios
+- POE-ASSR-006 Support unit-by-unit review
+- POE-ASSR-009 Support evidence acceptance decisions
+- POE-ASSR-012 Support requests for supplementary evidence
+- POE-ASSR-013 Support requests for practical demonstration
+- POE-ASSR-017 Support assessment interview records
+- POE-ASSR-019 Support reassessment recommendations
+- POE-ASSR-020 Support unit-level competence recommendations
+- POE-ASSR-028 Support assessor workload and turnaround reports
+- POE-ASSR-029 Support feedback acknowledgement by learners
+- POE-VER-001 Assign internal verifiers
+- POE-VER-003 Create internal verification plans
+- POE-VER-006 Select evidence items for sampling
+- POE-VER-009 Verify evidence authenticity, validity, currency and sufficiency
+- POE-VER-010 Review assessment decisions for consistency
+- POE-VER-012 Record corrective actions
+- POE-VER-014 Track corrective-action completion
+- POE-VER-015 Support verifier approval or return decisions
+- POE-VER-016 Support moderation meetings
+- POE-VER-020 Record verifier declarations
+- POE-VER-022 Produce internal verification reports
+- POE-VER-030 Support closure of verification actions with evidence
+- POE-CDACC-021 Track required assessment documentation
+- POE-NITA-019 Support measurement and inspection records where applicable
+- POE-NITA-023 Support safety checklist records
+- POE-NITA-034 Support testing-centre readiness records
+- POE-WORK-017 Support competency sign-offs by authorised assessors
+- POE-WORK-018 Support placement completion reports
+- POE-VBL-005 Link accounting exercises and financial records to evidence criteria
+- POE-VBL-011 Link bookkeeping and reconciliation outputs to relevant competencies
+- POE-DEC-004 Record the decision-maker and decision timestamp
+- POE-DEC-009 Support authorised reassessment decisions
+- POE-DEC-010 Support documented review of assessment decisions
+- POE-DEC-019 Support authorised result-export workflows
+- POE-APPEAL-002 Capture appeal grounds
+- POE-APPEAL-013 Support escalation under applicable policy
+- POE-APPEAL-015 Generate appeal audit reports
+- POE-SEC-017 Record access to sensitive evidence
+- POE-SEC-026 Support authorised personal-data access and correction requests
+- POE-SEC-027 Support privacy incident investigation
+- POE-SEC-032 Enforce applicable consent and lawful-processing requirements
+- POE-SEC-034 Support security incident alerts
+- POE-AUD-015 Support audit-log export for authorised reviewers
+- POE-AUD-017 Support documented legal holds
+- POE-REP-007 Report missing evidence by unit
+- POE-REP-010 Report submissions awaiting review
+- POE-REP-014 Report assessment decisions by programme
+- POE-REP-016 Report evidence sources and provenance
+- POE-REP-019 Report curriculum-version coverage
+
+## What remains (UNBUILT by namespace)
+- NITA: 28
+- CDACC: 20
+- ADM: 18
+- ASMT: 17
+- OPS: 16
+- TST: 16
+- NOT: 14
+- INT: 12
+- EVID: 11
+- SEC: 11
+- STO: 11
+- WORK: 10
+- VBL: 10
+- REP: 10
+- RPL: 9
+- AUD: 8
+- MAP: 6
+- ACC: 6
+- ASSR: 5
+- VER: 5
+- SUB: 5
+- ID: 4
+- QUAL: 3
+- APPEAL: 3
+- DOC: 3
+- CORE: 2
+- FOL: 2
+- CONT: 1
+- DEC: 1
+
+## What needs the LMS (cannot be finished before the repo arrives)
+Persistence and CRUD for registries/portfolios/evidence (MAP-004/006/008-011, EVID upload transport), identity and role mapping, gradebook/VBL/notification/file-store adapters, existing-vs-required gap matrix, UI integration and styling, regression tests against existing LMS behaviour.
+## Candidates for Batch 3 that need no LMS
+Remaining pure-logic items in NITA (registries/templates/workflows), CDACC report builders, RPL workflow records, remaining notification rules (NOT-001..009 trigger rules), report generators (REP-*), configuration validators (ADM-002..010), STO package/layout builders, and learner/assessor dashboard view-models.

@@ -1,0 +1,4773 @@
+<!doctype html><meta charset="utf-8" /><title>PoE Feature Register - blue = done</title
+><style>
+  body {
+    font: 14px system-ui;
+    margin: 1.5rem;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    border: 1px solid #ccc;
+    padding: 3px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .b {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #333;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: #eee;
+  }
+</style>
+<h1>Feature register: blue = done</h1>
+<p>
+  <span class="b" style="background: #1f6feb"></span> <b>763</b> of 784 features meet the full bar.
+  Green = built but missing something listed under "Gaps to blue"; black = awaiting verification
+  against a real external system.
+</p>
+<p>
+  Bar: BUILT; malformed-input robustness; a passing business-rule failure-path test; operable
+  (console panel or runtime action).
+</p>
+<table>
+  <tr>
+    <th></th>
+    <th>Code</th>
+    <th>Feature</th>
+    <th>Gaps to blue</th>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-001</td>
+    <td>Create a portfolio for each learner and applicable programme</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-002</td>
+    <td>Support multiple portfolios per learner when required by programme or assessment rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-003</td>
+    <td>Assign globally unique portfolio identifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-004</td>
+    <td>Associate portfolios with student registration numbers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-005</td>
+    <td>Associate portfolios with programme and qualification identifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-006</td>
+    <td>Associate portfolios with qualification level and curriculum version</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-007</td>
+    <td>Associate portfolios with units or modules of competency</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-008</td>
+    <td>Support portfolio creation from approved programme templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-009</td>
+    <td>Support controlled portfolio template versioning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-010</td>
+    <td>Maintain portfolio lifecycle states</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-011</td>
+    <td>
+      Support draft, active, submitted, under-review, returned, verified, archived and withdrawn
+      states as applicable
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-012</td>
+    <td>Enforce valid state transitions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-013</td>
+    <td>Record portfolio creation and modification history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-014</td>
+    <td>Maintain learner ownership and authorised institutional access</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-015</td>
+    <td>
+      Support portfolio cloning from templates without copying another learner&#x27;s private
+      evidence
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-016</td>
+    <td>Support programme transfers with authorised portfolio reassignment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-017</td>
+    <td>Preserve historical evidence when programme requirements change</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-018</td>
+    <td>Support portfolio closure and controlled reopening</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-019</td>
+    <td>Support portfolio completeness indicators</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CORE-020</td>
+    <td>Support portfolio-level audit summaries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-001</td>
+    <td>Capture the learner&#x27;s official names</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-002</td>
+    <td>Link the learner to the institutional student record</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-003</td>
+    <td>Store the relevant registration or candidate number</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-004</td>
+    <td>Link the approved qualification and course codes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-005</td>
+    <td>Link the relevant competency-unit identifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-006</td>
+    <td>Support an approved learner photograph where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-007</td>
+    <td>Support applicable assessment-centre identification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-008</td>
+    <td>Capture portfolio opening and submission dates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-009</td>
+    <td>Generate a configurable portfolio title page</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-010</td>
+    <td>Validate required identity fields before submission</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-011</td>
+    <td>Support authorised correction of identity information</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-012</td>
+    <td>Preserve the history of identity corrections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-013</td>
+    <td>Prevent unauthorised alteration of candidate identifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-014</td>
+    <td>Support approved candidate-number changes with complete audit history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ID-015</td>
+    <td>Minimise personal information in exported portfolio copies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-001</td>
+    <td>Maintain a qualification registry</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-002</td>
+    <td>Maintain a programme and curriculum registry</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-003</td>
+    <td>Maintain units or modules of competency</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-004</td>
+    <td>Maintain learning outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-005</td>
+    <td>Maintain occupational standards and their versions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-006</td>
+    <td>Maintain elements of competency where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-007</td>
+    <td>Maintain performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-008</td>
+    <td>Maintain required knowledge and understanding</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-009</td>
+    <td>Maintain required practical skills</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-010</td>
+    <td>Maintain critical aspects of competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-011</td>
+    <td>Maintain required assessment conditions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-012</td>
+    <td>Maintain evidence guides and evidence requirements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-013</td>
+    <td>Map each evidence item to one or more applicable criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-014</td>
+    <td>Support many-to-many evidence-to-criterion relationships</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-015</td>
+    <td>Identify performance criteria with no supporting evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-016</td>
+    <td>Identify evidence items that have no valid competency mapping</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-017</td>
+    <td>Support clustered units where permitted</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-018</td>
+    <td>Prevent unintended omission of required units</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-019</td>
+    <td>Track curriculum version against each portfolio</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-020</td>
+    <td>Support approved mapping changes with historical preservation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-021</td>
+    <td>Support configurable competency coverage thresholds</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-022</td>
+    <td>Distinguish coverage from verified competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-023</td>
+    <td>Display a competency coverage matrix</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-024</td>
+    <td>Generate unit-by-unit evidence coverage reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-025</td>
+    <td>Generate programme-level competency completion reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-026</td>
+    <td>Support mapping imports from validated CSV or spreadsheet templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-027</td>
+    <td>Validate imported curriculum codes and relationships</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-MAP-028</td>
+    <td>Maintain mapping approval and change history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-001</td>
+    <td>Upload documents as evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-002</td>
+    <td>Upload photographs and image sequences</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-003</td>
+    <td>Upload video evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-004</td>
+    <td>Upload audio evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-005</td>
+    <td>Upload spreadsheets and structured data</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-006</td>
+    <td>Upload source files and digital work products</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-007</td>
+    <td>Record physical artefacts that cannot be uploaded</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-008</td>
+    <td>Record where physical artefacts are securely held</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-009</td>
+    <td>Record demonstrations performed in approved practical environments</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-010</td>
+    <td>Capture trainer-observed practical activities</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-011</td>
+    <td>Capture assessor-observed practical activities</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-012</td>
+    <td>Capture workplace supervisor observations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-013</td>
+    <td>Capture third-party evidence and testimonials</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-014</td>
+    <td>Capture project reports and completed assignments</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-015</td>
+    <td>Capture relevant written assessment scripts</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-016</td>
+    <td>Capture completed observation checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-017</td>
+    <td>Capture completed product checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-018</td>
+    <td>Capture relevant marked scripts and feedback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-019</td>
+    <td>Capture approved VBL activity records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-020</td>
+    <td>Capture approved simulation outputs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-021</td>
+    <td>Capture live-session practical evidence where permitted</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-022</td>
+    <td>Capture workplace logs and activity records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-023</td>
+    <td>Capture scanned signed documents</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-024</td>
+    <td>Support multiple evidence items for one criterion</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-025</td>
+    <td>Support one evidence item mapped to multiple criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-026</td>
+    <td>Add an evidence title and description</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-027</td>
+    <td>Record the evidence creation date</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-028</td>
+    <td>Record the evidence collection date</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-029</td>
+    <td>Record the relevant activity and context</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-030</td>
+    <td>Record the learner&#x27;s contribution to team work</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-031</td>
+    <td>Record the evidence creator and source</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-032</td>
+    <td>Record the collection method</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-033</td>
+    <td>Record supporting instructions and assessment conditions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-034</td>
+    <td>Support evidence annotations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-035</td>
+    <td>Support evidence captions and transcripts</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-036</td>
+    <td>Support accessible descriptions for images and media</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-037</td>
+    <td>Validate allowed file types and sizes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-038</td>
+    <td>Support resumable uploads where technically feasible</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-039</td>
+    <td>Support upload progress and recoverable failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-040</td>
+    <td>Support evidence drafts and staged submissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-041</td>
+    <td>Prevent accidental replacement of previously submitted evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-042</td>
+    <td>Support withdrawal and resubmission under controlled rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-043</td>
+    <td>Record evidence submission timestamps</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-044</td>
+    <td>Record the submitter and applicable identity</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-045</td>
+    <td>Generate a unique evidence identifier</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-046</td>
+    <td>Support evidence grouping by unit and folio</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-047</td>
+    <td>Support evidence tagging</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-048</td>
+    <td>Support evidence search and filtering</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-049</td>
+    <td>Support evidence download according to permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-EVID-050</td>
+    <td>Support evidence export with its metadata</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-001</td>
+    <td>Assess evidence validity against mapped requirements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-002</td>
+    <td>Assess evidence sufficiency against configured criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-003</td>
+    <td>Assess evidence currency against applicable rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-004</td>
+    <td>Assess evidence authenticity</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-005</td>
+    <td>Record the assessor&#x27;s reasoning for evidence-quality decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-006</td>
+    <td>Provide configurable evidence-quality checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-007</td>
+    <td>Support manual authenticity verification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-008</td>
+    <td>Support authorised identity confirmation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-009</td>
+    <td>Detect duplicate file hashes within authorised scopes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-010</td>
+    <td>Flag potentially duplicated submissions for human review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-011</td>
+    <td>Support metadata consistency checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-012</td>
+    <td>Record original source and provenance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-013</td>
+    <td>Record whether evidence was produced individually or collaboratively</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-014</td>
+    <td>Require contribution statements for applicable team projects</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-015</td>
+    <td>Support employer or supervisor confirmation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-016</td>
+    <td>Support assessor questioning to confirm learner understanding</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-017</td>
+    <td>Support follow-up demonstrations when evidence is insufficient</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-018</td>
+    <td>Record authenticity concerns and their resolution</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-019</td>
+    <td>Flag suspected alteration without automatically declaring misconduct</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-020</td>
+    <td>Support documented evidence rejection reasons</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-021</td>
+    <td>Support evidence-quality remediation tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-022</td>
+    <td>Record revalidation dates where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-023</td>
+    <td>Support expired or superseded evidence status</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-024</td>
+    <td>Distinguish missing evidence from rejected evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-025</td>
+    <td>Maintain an evidence-quality decision history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-026</td>
+    <td>Support authorised manual overrides with reasons</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-027</td>
+    <td>Support evidence acceptance criteria by assessment body</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-028</td>
+    <td>Produce evidence-quality summaries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-029</td>
+    <td>Support evidence source verification where technically available</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-QUAL-030</td>
+    <td>Ensure automated flags never independently determine competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-001</td>
+    <td>Generate an ordered portfolio index</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-002</td>
+    <td>Generate a configurable cover page</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-003</td>
+    <td>Generate a table of contents</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-004</td>
+    <td>Generate a folio sheet for each evidence group</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-005</td>
+    <td>Generate unit-specific portfolio sections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-006</td>
+    <td>Generate criterion-level evidence indexes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-007</td>
+    <td>Support sequential folio numbering</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-008</td>
+    <td>Support stable evidence references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-009</td>
+    <td>Support configurable folio templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #2e9e4f"></span></td>
+    <td>POE-FOL-010</td>
+    <td>Support ordering by unit, criterion, date or assessment task</td>
+    <td>no business-rule failure-path test (runtime service: access-control test also missing)</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-011</td>
+    <td>Support learner annotations and reflective notes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-012</td>
+    <td>Support assessor annotations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-013</td>
+    <td>Support internal verifier annotations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-014</td>
+    <td>Support a list of abbreviations where useful</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-015</td>
+    <td>Support appendices and supplementary material</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-016</td>
+    <td>Identify missing mandatory portfolio sections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-017</td>
+    <td>Identify broken evidence references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-018</td>
+    <td>Preview the complete portfolio</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-019</td>
+    <td>Generate accessible printable views</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-020</td>
+    <td>Generate a manifest of all included evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-021</td>
+    <td>Record portfolio assembly version</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-022</td>
+    <td>Preserve the order of evidence in submitted snapshots</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-023</td>
+    <td>Support a physical-portfolio reference index</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #2e9e4f"></span></td>
+    <td>POE-FOL-024</td>
+    <td>Support hybrid digital and physical evidence indexes</td>
+    <td>no business-rule failure-path test (runtime service: access-control test also missing)</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-FOL-025</td>
+    <td>Prevent an exported portfolio from silently changing after approval</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-001</td>
+    <td>Create assessment plans for applicable units</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-002</td>
+    <td>Associate assessment plans with curriculum versions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-003</td>
+    <td>Record assessment context</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-004</td>
+    <td>Record assessment instructions for learners</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-005</td>
+    <td>Record assessor instructions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-006</td>
+    <td>Record assessment conditions and resources</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-007</td>
+    <td>Map assessment tasks to performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-008</td>
+    <td>Map assessment methods to required competencies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-009</td>
+    <td>Support observation-based assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-010</td>
+    <td>Support questioning and oral assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-011</td>
+    <td>Support written knowledge assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-012</td>
+    <td>Support practical demonstrations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-013</td>
+    <td>Support projects and structured activities</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-014</td>
+    <td>Support review of products and work outputs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-015</td>
+    <td>Support third-party reports where appropriate</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-016</td>
+    <td>Support portfolios as an assessment method</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-017</td>
+    <td>Support workplace assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-018</td>
+    <td>Support simulation-based assessment where permitted</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-019</td>
+    <td>Support assessment tool versioning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-020</td>
+    <td>Support assessment tool approval workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-021</td>
+    <td>Support tool validation records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-022</td>
+    <td>Support pilot-test records where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-023</td>
+    <td>Support assessment evidence matrices</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-024</td>
+    <td>Support assessment-method matrices</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-025</td>
+    <td>Support performance-criteria weighting where specified</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-026</td>
+    <td>Support assessor checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-027</td>
+    <td>Support observation records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-028</td>
+    <td>Support product checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-029</td>
+    <td>Support oral-question records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-030</td>
+    <td>Support evidence sufficiency checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-031</td>
+    <td>Support task-level feedback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-032</td>
+    <td>Support assessment scheduling references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-033</td>
+    <td>Support reasonable adjustment records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-034</td>
+    <td>Preserve confidential assessment materials</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-035</td>
+    <td>Separate formative assessment records from summative decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-036</td>
+    <td>Support assessment tool review and retirement</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-037</td>
+    <td>Prevent unapproved tool versions from being used in controlled workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASMT-038</td>
+    <td>Record the assessment tool used for every decision</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-001</td>
+    <td>Record continuous assessment events</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-002</td>
+    <td>Track coverage as training progresses</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-003</td>
+    <td>Track evidence against performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-004</td>
+    <td>Record formative feedback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-005</td>
+    <td>Record learner improvement actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-006</td>
+    <td>Record reassessment opportunities</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-007</td>
+    <td>Track outstanding practical tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-008</td>
+    <td>Track outstanding knowledge requirements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-009</td>
+    <td>Track evidence required from workplace learning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-010</td>
+    <td>Generate progress summaries by unit</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-011</td>
+    <td>Generate cumulative evidence records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-012</td>
+    <td>Record trainer observations over time</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-013</td>
+    <td>Record task completion dates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-014</td>
+    <td>Record assessment attendance where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-015</td>
+    <td>Record incomplete assessment events</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-016</td>
+    <td>Support unit completion review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-017</td>
+    <td>Distinguish learning activity completion from competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-018</td>
+    <td>Distinguish provisional feedback from approved results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-019</td>
+    <td>Support configurable readiness checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CONT-020</td>
+    <td>Preserve the history of reassessment and remediation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-001</td>
+    <td>Allow learners to explain the context of evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-002</td>
+    <td>Allow learners to describe their individual contribution</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-003</td>
+    <td>Allow learners to explain the methods used</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-004</td>
+    <td>Allow learners to connect evidence to performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-005</td>
+    <td>Allow learners to identify lessons learned</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-006</td>
+    <td>Allow learners to document challenges and corrective actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-007</td>
+    <td>Allow learners to identify further development needs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-008</td>
+    <td>Allow learners to attach supporting references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-009</td>
+    <td>Allow assessors to comment on reflections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-010</td>
+    <td>Preserve submitted reflections as versioned records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-011</td>
+    <td>Support configurable reflection templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-012</td>
+    <td>Distinguish learner-authored content from AI assistance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-013</td>
+    <td>Support disclosure of permitted AI assistance where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REF-014</td>
+    <td>
+      Prevent AI-generated reflection text from being represented as verified practical performance
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-001</td>
+    <td>Assign authorised assessors to portfolios</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-002</td>
+    <td>Validate assessor permissions and applicable qualifications</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-003</td>
+    <td>Support assessor workload management</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-004</td>
+    <td>Support assessment queues</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-005</td>
+    <td>Support evidence-by-evidence review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-006</td>
+    <td>Support unit-by-unit review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-007</td>
+    <td>Support criterion-by-criterion review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-008</td>
+    <td>Support structured review checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-009</td>
+    <td>Support evidence acceptance decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-010</td>
+    <td>Support evidence return for correction</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-011</td>
+    <td>Support evidence rejection with documented reasons</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-012</td>
+    <td>Support requests for supplementary evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-013</td>
+    <td>Support requests for practical demonstration</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-014</td>
+    <td>Support requests for clarification or questioning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-015</td>
+    <td>Support assessor annotations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-016</td>
+    <td>Support assessor feedback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-017</td>
+    <td>Support assessment interview records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-018</td>
+    <td>Support assessor declarations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-019</td>
+    <td>Support reassessment recommendations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-020</td>
+    <td>Support unit-level competence recommendations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-021</td>
+    <td>Support not-yet-competent or equivalent applicable outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-022</td>
+    <td>Support approved body-specific outcome vocabularies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-023</td>
+    <td>Support assessor handover</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-024</td>
+    <td>Prevent unauthorised self-approval</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-025</td>
+    <td>Preserve assessor decision history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-026</td>
+    <td>Support conflict-of-interest declarations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-027</td>
+    <td>Support reassignment when conflicts are identified</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-028</td>
+    <td>Support assessor workload and turnaround reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-029</td>
+    <td>Support feedback acknowledgement by learners</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ASSR-030</td>
+    <td>Separate assessor recommendations from final authorised decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-001</td>
+    <td>Assign internal verifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-002</td>
+    <td>Verify verifier permissions and qualifications where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-003</td>
+    <td>Create internal verification plans</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-004</td>
+    <td>Define verification sampling strategies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-005</td>
+    <td>Select portfolios for sampling</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-006</td>
+    <td>Select evidence items for sampling</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-007</td>
+    <td>Sample across assessors and units</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-008</td>
+    <td>Record verification criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-009</td>
+    <td>Verify evidence authenticity, validity, currency and sufficiency</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-010</td>
+    <td>Review assessment decisions for consistency</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-011</td>
+    <td>Record verifier findings</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-012</td>
+    <td>Record corrective actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-013</td>
+    <td>Assign corrective actions to responsible staff</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-014</td>
+    <td>Track corrective-action completion</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-015</td>
+    <td>Support verifier approval or return decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-016</td>
+    <td>Support moderation meetings</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-017</td>
+    <td>Record moderation minutes and attendance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-018</td>
+    <td>Record disagreements between assessors and verifiers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-019</td>
+    <td>Escalate unresolved assessment disputes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-020</td>
+    <td>Record verifier declarations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-021</td>
+    <td>Preserve verification history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-022</td>
+    <td>Produce internal verification reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-023</td>
+    <td>Support external verifier access under controlled permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-024</td>
+    <td>Prevent the original assessment record from being silently overwritten</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-025</td>
+    <td>Support independent review of revised decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-026</td>
+    <td>Track recurring quality issues by assessor or programme</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-027</td>
+    <td>Support verification sampling outcomes and follow-up</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-028</td>
+    <td>Support configurable escalation rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-029</td>
+    <td>Record verifier recommendations separately from final outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VER-030</td>
+    <td>Support closure of verification actions with evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-001</td>
+    <td>Configure a TVET CDACC assessment-body profile</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-002</td>
+    <td>Map portfolios to applicable CDACC qualification records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-003</td>
+    <td>Map portfolios to applicable CDACC competency-unit codes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-004</td>
+    <td>Import approved curriculum and unit metadata</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-005</td>
+    <td>Track the source and version of imported standards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-006</td>
+    <td>Support continuous PoE compilation during training</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-007</td>
+    <td>Track coverage of relevant performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-008</td>
+    <td>Support evidence compilation before summative assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-009</td>
+    <td>Support the applicable practical assessment evidence workflow</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-010</td>
+    <td>Support written assessment evidence where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-011</td>
+    <td>Support oral assessment records where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-012</td>
+    <td>Support the configured competency outcome vocabulary</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-013</td>
+    <td>Support applicable internal assessor reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-014</td>
+    <td>Support applicable internal verification records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-015</td>
+    <td>Support applicable external assessment preparation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-016</td>
+    <td>Support external verification preparation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-017</td>
+    <td>Generate configurable CDACC-oriented evidence indexes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-018</td>
+    <td>Generate configurable assessment summary reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-019</td>
+    <td>Record the assessment series and candidate reference where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-020</td>
+    <td>Record the assessment timetable reference where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-021</td>
+    <td>Track required assessment documentation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-022</td>
+    <td>Track evidence gaps identified during assessment preparation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-023</td>
+    <td>Record corrective action following an evidence-gap review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-024</td>
+    <td>Support approved practical assessment records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-025</td>
+    <td>Support applicable marked scripts and observation records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-026</td>
+    <td>Support controlled export of candidate evidence packs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-027</td>
+    <td>Record the date and recipient of an authorised export</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-028</td>
+    <td>Support a documented manual submission process if no approved API is available</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-029</td>
+    <td>Record actual submission references only when a submission is confirmed</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-CDACC-030</td>
+    <td>Never claim direct CDACC portal integration without a verified, authorised interface</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-001</td>
+    <td>Configure a separate NITA assessment-body profile</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-002</td>
+    <td>Support relevant NITA trade and occupational-standard registries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-003</td>
+    <td>Support qualification-pack imports from validated official sources</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-004</td>
+    <td>Support occupational-standard version tracking</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-005</td>
+    <td>Support applicable industrial training curricula</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-006</td>
+    <td>Support configurable NITA assessment guidelines</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-007</td>
+    <td>Support trade-specific practical evidence templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-008</td>
+    <td>Support candidate trade and grade references where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-009</td>
+    <td>Support candidate registration-document checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-010</td>
+    <td>Support candidate eligibility-document checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-011</td>
+    <td>Support applicable trade-testing booking references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-012</td>
+    <td>Support testing-series and scheduled-test references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-013</td>
+    <td>Support applicable examiner assignments</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-014</td>
+    <td>Support examiner identity and authorisation records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-015</td>
+    <td>Support supervisor records where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-016</td>
+    <td>Support practical task instructions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-017</td>
+    <td>Support product or work-output evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-018</td>
+    <td>Support technical drawings and specifications where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-019</td>
+    <td>Support measurement and inspection records where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-020</td>
+    <td>Support task completion checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-021</td>
+    <td>Support materials and equipment records where relevant</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-022</td>
+    <td>Support workshop or workplace condition records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-023</td>
+    <td>Support safety checklist records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-024</td>
+    <td>Support evidence of work processes and final products</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-025</td>
+    <td>Support applicable oral and theoretical assessment records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-026</td>
+    <td>Support examiner observations and comments</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-027</td>
+    <td>Support examiner submission of assessment results for authorised review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-028</td>
+    <td>Support result verification workflow</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-029</td>
+    <td>Support authorised result reconciliation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-030</td>
+    <td>Support candidate result-status tracking</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-031</td>
+    <td>Support certificate-reference recording when officially issued</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-032</td>
+    <td>
+      Support certificate verification records where an authorised verification process exists
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-033</td>
+    <td>Support replacement-certificate request references where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-034</td>
+    <td>Support testing-centre readiness records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-035</td>
+    <td>Support testing-centre equipment and facility evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-036</td>
+    <td>Support testing-centre inspection records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-037</td>
+    <td>Support applicable examiner and supervisor reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-038</td>
+    <td>Support NITA-specific evidence export templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-039</td>
+    <td>Support manual workflows when direct integration is unavailable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NITA-040</td>
+    <td>
+      Never represent MEASUR as a NITA-approved testing centre or imply that LMS results constitute
+      official NITA certification without authorisation
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-001</td>
+    <td>Link evidence to an industrial attachment placement</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-002</td>
+    <td>Link evidence to an approved employer or workplace</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-003</td>
+    <td>Record the learner&#x27;s placement period</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-004</td>
+    <td>Record workplace supervisor details</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-005</td>
+    <td>Record workplace supervisor authorisation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-006</td>
+    <td>Support workplace activity logs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-007</td>
+    <td>Support daily or periodic work records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-008</td>
+    <td>Support supervisor observation checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-009</td>
+    <td>Support supervisor feedback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-010</td>
+    <td>Support employer confirmation of learner contribution</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-011</td>
+    <td>Support evidence of completed workplace tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-012</td>
+    <td>Support confidential employer evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-013</td>
+    <td>Support employer-approved redaction</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-014</td>
+    <td>Support workplace assessment visits</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-015</td>
+    <td>Support visit reports and follow-up actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-016</td>
+    <td>Support workplace evidence linked to criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-017</td>
+    <td>Support competency sign-offs by authorised assessors</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-018</td>
+    <td>Support placement completion reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-019</td>
+    <td>Support discrepancies between learner and supervisor records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-WORK-020</td>
+    <td>Preserve workplace evidence provenance and approvals</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-VBL-001</td>
+    <td>Integrate with the existing VBL using documented interfaces</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-002</td>
+    <td>Link VBL practical activities to competency criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-003</td>
+    <td>Import approved activity-completion records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-004</td>
+    <td>Link simulated business documents to learner evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-005</td>
+    <td>Link accounting exercises and financial records to evidence criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-006</td>
+    <td>Link simulated business meetings to communication and teamwork criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-007</td>
+    <td>Link presentations and business reports to applicable criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-008</td>
+    <td>Link role-play outcomes to approved assessment tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-009</td>
+    <td>Link simulated customer-service activities to applicable criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-010</td>
+    <td>Link inventory and purchasing exercises to relevant competencies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-011</td>
+    <td>Link bookkeeping and reconciliation outputs to relevant competencies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-012</td>
+    <td>Link approved practical demonstrations to evidence records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-013</td>
+    <td>Record the source activity and its unique identifier</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-014</td>
+    <td>Preserve evidence source timestamps and provenance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-015</td>
+    <td>Distinguish simulated evidence from real workplace evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-016</td>
+    <td>Require assessor review when a task requires demonstrated competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-017</td>
+    <td>Prevent simulation completion alone from automatically establishing competence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-018</td>
+    <td>Support approved evidence exports from the VBL</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-019</td>
+    <td>Handle unavailable or failed VBL integrations safely</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-VBL-020</td>
+    <td>Prevent duplicate evidence ingestion</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-001</td>
+    <td>Support a configurable RPL portfolio workflow</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-002</td>
+    <td>Record the applicable RPL pathway and policy</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-003</td>
+    <td>Capture the candidate&#x27;s declaration of prior learning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-004</td>
+    <td>Capture workplace experience references</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-005</td>
+    <td>Capture prior training and qualification evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-006</td>
+    <td>Capture work samples and practical evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-007</td>
+    <td>Map prior evidence to applicable competency criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-008</td>
+    <td>Identify evidence gaps</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-009</td>
+    <td>Support assessor interviews</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-010</td>
+    <td>Support practical challenge assessments</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-011</td>
+    <td>Support evidence verification and authenticity checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-012</td>
+    <td>Record assessor recommendations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-013</td>
+    <td>Record authorised RPL decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-014</td>
+    <td>Support supplementary assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-015</td>
+    <td>Preserve the RPL decision trail</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-016</td>
+    <td>Enforce applicable assessment-body eligibility rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-017</td>
+    <td>Prevent RPL outcomes from bypassing required external assessment</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-RPL-018</td>
+    <td>Generate RPL evidence summaries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-001</td>
+    <td>Provide a portfolio readiness checklist</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-002</td>
+    <td>Identify missing required evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-003</td>
+    <td>Identify unmapped performance criteria</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-004</td>
+    <td>Identify incomplete folio sections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-005</td>
+    <td>Identify required declarations that are missing</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-006</td>
+    <td>Identify unreviewed evidence-quality warnings</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-007</td>
+    <td>Support learner submission of a portfolio snapshot</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-008</td>
+    <td>Freeze the submitted version against silent edits</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-009</td>
+    <td>Record the submitting learner and timestamp</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-010</td>
+    <td>Generate a submission receipt</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-011</td>
+    <td>Assign submissions to authorised reviewers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-012</td>
+    <td>Support review queues and workload allocation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-013</td>
+    <td>Support requests for additional evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-014</td>
+    <td>Support partial returns for correction</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-015</td>
+    <td>Support resubmission and version comparison</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-016</td>
+    <td>Preserve all submitted versions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-017</td>
+    <td>Support deadline and overdue tracking</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-018</td>
+    <td>Support authorised deadline extensions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-019</td>
+    <td>Support documented submission exceptions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-020</td>
+    <td>Notify learners of review outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-021</td>
+    <td>Notify reviewers when resubmissions arrive</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-022</td>
+    <td>Track unresolved remediation actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-023</td>
+    <td>Support final readiness review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SUB-024</td>
+    <td>Prevent submission-state changes by unauthorised users</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-001</td>
+    <td>Support configurable assessment-body outcome vocabularies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-002</td>
+    <td>Support competent/not-yet-competent outcomes where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-003</td>
+    <td>Support other outcomes only where authorised by the applicable scheme</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-004</td>
+    <td>Record the decision-maker and decision timestamp</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-005</td>
+    <td>Record criterion-level decisions where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-006</td>
+    <td>Record unit-level decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-007</td>
+    <td>Record evidence supporting each decision</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-008</td>
+    <td>Record decision rationale</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-009</td>
+    <td>Support authorised reassessment decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-010</td>
+    <td>Support documented review of assessment decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-011</td>
+    <td>Support controlled decision corrections</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-012</td>
+    <td>Maintain a full decision history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-DEC-013</td>
+    <td>Integrate with the existing LMS gradebook using documented contracts</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-014</td>
+    <td>Submit results as pending recommendations where approval is required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-015</td>
+    <td>
+      Preserve the official gradebook as the authoritative grade record when configured by
+      institutional policy
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-016</td>
+    <td>Prevent unapproved PoE outcomes from overwriting official grades</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-017</td>
+    <td>Reconcile PoE decisions with the official gradebook</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-018</td>
+    <td>Detect inconsistent or missing result records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-019</td>
+    <td>Support authorised result-export workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DEC-020</td>
+    <td>
+      Never issue an official qualification or certification solely because a portfolio is marked
+      complete
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-001</td>
+    <td>Allow learners to initiate an authorised assessment appeal</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-002</td>
+    <td>Capture appeal grounds</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-003</td>
+    <td>Capture supporting documentation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-004</td>
+    <td>Enforce configured appeal deadlines</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-005</td>
+    <td>Record appeal acknowledgements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-006</td>
+    <td>Assign appeals to authorised independent reviewers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-007</td>
+    <td>Prevent conflicted reviewers from deciding an appeal</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-008</td>
+    <td>Record investigation findings</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-009</td>
+    <td>Record the authorised appeal outcome</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-010</td>
+    <td>Support reassessment recommendations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-011</td>
+    <td>Notify the learner of the outcome</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-012</td>
+    <td>Preserve the original decision and all appeal records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-013</td>
+    <td>Support escalation under applicable policy</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-APPEAL-014</td>
+    <td>Support complaint-handling integration</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-APPEAL-015</td>
+    <td>Generate appeal audit reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-SEC-001</td>
+    <td>Reuse the existing LMS identity provider</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-002</td>
+    <td>Enforce role-based access control</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-003</td>
+    <td>Support student-specific portfolio permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-004</td>
+    <td>Support trainer and assessor permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-005</td>
+    <td>Support verifier permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-006</td>
+    <td>Support authorised institutional administrator permissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-007</td>
+    <td>Support external reviewer access with explicit scope</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-008</td>
+    <td>Apply least-privilege access by default</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-009</td>
+    <td>Prevent cross-learner evidence disclosure</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-010</td>
+    <td>Enforce server-side authorization for every sensitive operation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-011</td>
+    <td>Validate ownership before viewing or downloading evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-012</td>
+    <td>Use protected file storage</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-013</td>
+    <td>Use short-lived, permission-checked download links where appropriate</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-014</td>
+    <td>Validate uploads and reject disallowed file types</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-015</td>
+    <td>Scan uploads for malware using an appropriate configured service</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-016</td>
+    <td>Protect evidence in transit and at rest</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-017</td>
+    <td>Record access to sensitive evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-018</td>
+    <td>Record exports and downloads</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-019</td>
+    <td>Record privileged administrative actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-020</td>
+    <td>Protect audit logs against ordinary-user modification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-021</td>
+    <td>Support session-expiry and reauthentication policies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-022</td>
+    <td>Support multifactor authentication through existing infrastructure</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-023</td>
+    <td>Protect secrets and integration credentials</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-024</td>
+    <td>Apply configurable retention policies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-025</td>
+    <td>Apply lawful deletion, legal hold and archival rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-026</td>
+    <td>Support authorised personal-data access and correction requests</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-027</td>
+    <td>Support privacy incident investigation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-028</td>
+    <td>Support controlled redaction</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-029</td>
+    <td>Prevent evidence from being publicly accessible by default</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-030</td>
+    <td>Maintain privacy-aware logs without unnecessarily duplicating sensitive evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-031</td>
+    <td>Protect sensitive employer and third-party information</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-032</td>
+    <td>Enforce applicable consent and lawful-processing requirements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-033</td>
+    <td>Record administrative access to confidential evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-034</td>
+    <td>Support security incident alerts</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-SEC-035</td>
+    <td>Test access controls for horizontal and vertical privilege escalation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-001</td>
+    <td>Generate a cryptographic hash for each stored evidence version</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-002</td>
+    <td>Preserve original evidence files</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-003</td>
+    <td>Record evidence-version relationships</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-004</td>
+    <td>Record who uploaded each version</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-005</td>
+    <td>Record timestamps and relevant provenance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-006</td>
+    <td>Record changes to evidence metadata</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-007</td>
+    <td>Record mappings added or removed</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-008</td>
+    <td>Record assessment decisions and revisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-009</td>
+    <td>Record verification and moderation decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-010</td>
+    <td>Record portfolio submissions and exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-011</td>
+    <td>Record administrative actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-012</td>
+    <td>Detect unexpected changes to stored evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-013</td>
+    <td>Preserve approved submission snapshots</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-014</td>
+    <td>Maintain traceable references between evidence and decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-015</td>
+    <td>Support audit-log export for authorised reviewers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-016</td>
+    <td>Support evidence-retention and disposal audit trails</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-017</td>
+    <td>Support documented legal holds</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-018</td>
+    <td>Prevent ordinary users from rewriting historical audit entries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-019</td>
+    <td>Support integrity verification of exported packages</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUD-020</td>
+    <td>Ensure timestamps are stored consistently and displayed in the configured timezone</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-001</td>
+    <td>Support keyboard navigation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-002</td>
+    <td>Support screen-reader-compatible controls</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-003</td>
+    <td>Support accessible error messages</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-004</td>
+    <td>Support alternative text for images</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-005</td>
+    <td>Support captions and transcripts for media</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-006</td>
+    <td>Support accessible document previews where feasible</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-007</td>
+    <td>Support mobile-friendly evidence submission</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-008</td>
+    <td>Support low-bandwidth workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-009</td>
+    <td>Support resumable uploads</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-010</td>
+    <td>Support configurable evidence-submission accommodations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-011</td>
+    <td>Record approved accommodations with restricted access</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-012</td>
+    <td>Support alternative evidence formats where authorised</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-013</td>
+    <td>Preserve equivalent assessment requirements when adjustments are made</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-014</td>
+    <td>Support language and translation workflows where authorised</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-015</td>
+    <td>Avoid exposing sensitive accommodation details in general reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ACC-016</td>
+    <td>Support accessible PDF and portfolio exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-001</td>
+    <td>Provide learner portfolio dashboards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-002</td>
+    <td>Provide trainer portfolio dashboards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-003</td>
+    <td>Provide assessor review dashboards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-004</td>
+    <td>Provide internal verifier dashboards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-005</td>
+    <td>Provide authorised institutional oversight dashboards</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-006</td>
+    <td>Report portfolio completion status</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-007</td>
+    <td>Report missing evidence by unit</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-008</td>
+    <td>Report missing evidence by criterion</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-009</td>
+    <td>Report evidence-quality outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-010</td>
+    <td>Report submissions awaiting review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-011</td>
+    <td>Report overdue reviews</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-012</td>
+    <td>Report remediation tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-013</td>
+    <td>Report verification sampling results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-014</td>
+    <td>Report assessment decisions by programme</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-015</td>
+    <td>Report appeal outcomes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-016</td>
+    <td>Report evidence sources and provenance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-017</td>
+    <td>Report workplace evidence coverage</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-018</td>
+    <td>Report VBL evidence coverage</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-019</td>
+    <td>Report curriculum-version coverage</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-020</td>
+    <td>Report retention and archival actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-021</td>
+    <td>Support authorised CSV exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-022</td>
+    <td>Support spreadsheet exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-023</td>
+    <td>Support PDF reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-024</td>
+    <td>Apply row-level permissions to reports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-025</td>
+    <td>Support privacy-safe aggregate reporting</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-026</td>
+    <td>Support configurable date ranges</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-027</td>
+    <td>Support filtering by qualification, unit and cohort</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-028</td>
+    <td>Support report generation audit records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-029</td>
+    <td>Support report templates by assessment body</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-REP-030</td>
+    <td>Prevent unapproved reports from presenting provisional outcomes as official results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-001</td>
+    <td>Notify learners when a portfolio is created</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-002</td>
+    <td>Notify learners of missing required evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-003</td>
+    <td>Notify learners of upcoming deadlines</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-004</td>
+    <td>Notify learners when evidence is returned</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-005</td>
+    <td>Notify learners of review decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-006</td>
+    <td>Notify assessors of assigned portfolios</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-007</td>
+    <td>Notify assessors of new submissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-008</td>
+    <td>Notify verifiers of assigned sampling tasks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-009</td>
+    <td>Notify responsible staff of unresolved corrective actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-010</td>
+    <td>Notify authorised users of integration failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-011</td>
+    <td>Support email notifications through existing services</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-012</td>
+    <td>Support in-app notifications</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-013</td>
+    <td>Support SMS through an approved configured provider</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-014</td>
+    <td>Support configurable notification templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-015</td>
+    <td>Support notification preferences where permitted</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-016</td>
+    <td>Record notification delivery status where available</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-017</td>
+    <td>Retry transient delivery failures safely</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-018</td>
+    <td>Prevent duplicate notifications during retries</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-019</td>
+    <td>Support escalation for overdue actions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-NOT-020</td>
+    <td>Avoid exposing sensitive evidence in notification content</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-001</td>
+    <td>Integrate with the existing LMS student registry</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-002</td>
+    <td>Integrate with the course and curriculum registry</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-003</td>
+    <td>Integrate with the competency registry</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-004</td>
+    <td>Integrate with the assessment-tool subsystem</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-005</td>
+    <td>Integrate with the gradebook</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-006</td>
+    <td>Integrate with the existing file-storage service</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-007</td>
+    <td>Integrate with the existing notification service</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-008</td>
+    <td>Integrate with industrial attachment</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-009</td>
+    <td>Integrate with the Virtual Business Lab</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-INT-010</td>
+    <td>Integrate with the existing audit infrastructure</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #2e9e4f"></span></td>
+    <td>POE-INT-011</td>
+    <td>Use documented API contracts</td>
+    <td>no business-rule failure-path test (runtime service: access-control test also missing)</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-012</td>
+    <td>Use idempotent ingestion operations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-013</td>
+    <td>Support safe retry and reconciliation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-014</td>
+    <td>Record integration failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-015</td>
+    <td>Prevent duplicate records during synchronization</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-016</td>
+    <td>Support validated CSV and spreadsheet imports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-017</td>
+    <td>Support versioned export formats</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-018</td>
+    <td>Support standards-based interoperability when actually applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-019</td>
+    <td>Provide integration health checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-020</td>
+    <td>Document unavailable external integrations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-021</td>
+    <td>Do not invent regulatory API endpoints</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-022</td>
+    <td>
+      Do not automate login to restricted regulator portals without explicit authorisation and a
+      supported integration method
+    </td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-023</td>
+    <td>Maintain source identifiers when synchronizing evidence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-INT-024</td>
+    <td>Provide reconciliation reports for mismatched records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-001</td>
+    <td>Use the existing approved storage architecture</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-002</td>
+    <td>Store large media outside the relational database where appropriate</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-003</td>
+    <td>Keep file metadata and permissions in the database</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-004</td>
+    <td>Support configurable file-size limits</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-005</td>
+    <td>Support configurable storage quotas</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-006</td>
+    <td>Track storage consumption by authorised scope</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-007</td>
+    <td>Support approved evidence compression without modifying originals</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-008</td>
+    <td>Generate downloadable portfolio packages</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-009</td>
+    <td>Include a manifest in exported packages</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-010</td>
+    <td>Include competency mappings in exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-011</td>
+    <td>Include relevant assessment and verification records in authorised exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-012</td>
+    <td>Include hashes for integrity verification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-013</td>
+    <td>Support configurable export redaction</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-014</td>
+    <td>Support long-term archival formats where feasible</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-015</td>
+    <td>Support retention schedules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-016</td>
+    <td>Support approved disposal workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-017</td>
+    <td>Support backups of portfolio metadata</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-018</td>
+    <td>Ensure evidence storage is included in backup planning</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-019</td>
+    <td>Test restoration of representative portfolios</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-020</td>
+    <td>Verify evidence references after restoration</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-021</td>
+    <td>Support disaster-recovery procedures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-022</td>
+    <td>Record archive and restore operations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-023</td>
+    <td>Prevent orphaned files during record deletion or rollback</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-STO-024</td>
+    <td>Ensure backups and exports preserve access restrictions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-001</td>
+    <td>Provide an authorised PoE administration dashboard</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-002</td>
+    <td>Configure assessment-body profiles</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-003</td>
+    <td>Configure portfolio templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-004</td>
+    <td>Configure evidence types</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-005</td>
+    <td>Configure evidence-size and file-type policies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-006</td>
+    <td>Configure assessment outcome vocabularies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-007</td>
+    <td>Configure approval workflows</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-008</td>
+    <td>Configure review and remediation deadlines</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-009</td>
+    <td>Configure sampling rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-010</td>
+    <td>Configure retention policies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-011</td>
+    <td>Configure portfolio export templates</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-012</td>
+    <td>Configure notifications</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-013</td>
+    <td>Configure role permissions through existing authorization infrastructure</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-014</td>
+    <td>Configure allowed curriculum imports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-015</td>
+    <td>Configure standards versions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-016</td>
+    <td>Configure evidence-quality checklists</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-017</td>
+    <td>Configure accessibility options</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-018</td>
+    <td>Configure integration settings without exposing secrets</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-019</td>
+    <td>Maintain configuration-change history</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-020</td>
+    <td>Require authorised approval for sensitive configuration changes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-021</td>
+    <td>Support controlled feature flags</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-022</td>
+    <td>Support subsystem health reporting</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-023</td>
+    <td>Support data-quality diagnostics</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-024</td>
+    <td>Support administrative audit exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-ADM-025</td>
+    <td>Prevent administrators from silently altering approved historical assessment decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-001</td>
+    <td>Support asynchronous processing of large portfolio exports</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-002</td>
+    <td>Support asynchronous media processing</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-003</td>
+    <td>Apply appropriate database indexes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-004</td>
+    <td>Paginate portfolio lists and evidence searches</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-005</td>
+    <td>Avoid loading all evidence files into memory</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-006</td>
+    <td>Apply rate limits to sensitive endpoints</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-007</td>
+    <td>Support request tracing</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-008</td>
+    <td>Record application errors without leaking sensitive data</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-009</td>
+    <td>Monitor upload failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-010</td>
+    <td>Monitor export failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-011</td>
+    <td>Monitor integration errors</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-012</td>
+    <td>Support retry queues where required</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-013</td>
+    <td>Use idempotency protections for retried operations</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-014</td>
+    <td>Support graceful handling of unavailable external services</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-015</td>
+    <td>Support database migration verification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #2e9e4f"></span></td>
+    <td>POE-OPS-016</td>
+    <td>Provide health-check endpoints consistent with the existing architecture</td>
+    <td>no business-rule failure-path test (runtime service: access-control test also missing)</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-017</td>
+    <td>Support backup monitoring</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-018</td>
+    <td>Support configurable retention for operational logs</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-019</td>
+    <td>Test concurrent portfolio access</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-020</td>
+    <td>Test concurrent evidence uploads</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-021</td>
+    <td>Test large portfolio generation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-022</td>
+    <td>Test failure recovery</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-023</td>
+    <td>Document capacity assumptions and measured performance</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-OPS-024</td>
+    <td>Avoid claiming a concurrency limit has been validated without load-test results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-001</td>
+    <td>Unit-test portfolio lifecycle rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-002</td>
+    <td>Unit-test competency mapping</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-003</td>
+    <td>Unit-test evidence-quality checks</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-004</td>
+    <td>Unit-test assessment decision rules</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-005</td>
+    <td>Unit-test role and permission policies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-006</td>
+    <td>Integration-test portfolio persistence</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-007</td>
+    <td>Integration-test evidence uploads and retrieval</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-008</td>
+    <td>Integration-test portfolio submissions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-009</td>
+    <td>Integration-test assessor review</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-010</td>
+    <td>Integration-test internal verification</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-011</td>
+    <td>Integration-test gradebook synchronization</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-012</td>
+    <td>Integration-test VBL evidence ingestion</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-013</td>
+    <td>Integration-test notifications</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-014</td>
+    <td>Integration-test export and restore</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-015</td>
+    <td>Test that one learner cannot access another learner&#x27;s private portfolio</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-016</td>
+    <td>Test that unapproved users cannot change decisions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-017</td>
+    <td>Test that submitted evidence versions remain preserved</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-018</td>
+    <td>Test invalid and oversized uploads</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-019</td>
+    <td>Test duplicate integration events</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-020</td>
+    <td>Test rollback and recovery procedures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #2e9e4f"></span></td>
+    <td>POE-TST-021</td>
+    <td>Test accessible navigation</td>
+    <td>no business-rule failure-path test</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-022</td>
+    <td>Test mobile evidence submission</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-023</td>
+    <td>Test low-bandwidth recovery where applicable</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-024</td>
+    <td>Test retention and authorised disposal</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-025</td>
+    <td>Test the distinction between provisional and official results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-TST-026</td>
+    <td>Run relevant existing LMS regression tests</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-027</td>
+    <td>Report every failed or skipped test</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-028</td>
+    <td>Never fabricate test results</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-029</td>
+    <td>Require human review of regulatory mappings</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-TST-030</td>
+    <td>Produce a feature-by-feature acceptance report</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-001</td>
+    <td>Produce a subsystem architecture document</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-002</td>
+    <td>Produce a feature-code registry</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #111"></span></td>
+    <td>POE-DOC-003</td>
+    <td>Produce an existing-versus-new feature gap matrix</td>
+    <td>not BUILT: verified only against mocks of the real external system</td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-004</td>
+    <td>Produce a database schema and relationship document</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-005</td>
+    <td>Produce migration and rollback instructions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-006</td>
+    <td>Produce API contracts</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-007</td>
+    <td>Produce role-permission matrices</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-008</td>
+    <td>Produce assessment workflow diagrams</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-009</td>
+    <td>Produce configuration documentation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-010</td>
+    <td>Produce test execution instructions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-011</td>
+    <td>Produce a regulatory requirement traceability matrix</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-012</td>
+    <td>Cite official sources and record the applicable editions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-013</td>
+    <td>Document assumptions and unresolved regulatory questions</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-014</td>
+    <td>Document third-party dependencies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-015</td>
+    <td>Document storage and backup requirements</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-016</td>
+    <td>Document integration dependencies</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-017</td>
+    <td>Produce an installation guide</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-018</td>
+    <td>Produce a subsystem manifest</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-019</td>
+    <td>List every added, modified and deleted file</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-020</td>
+    <td>Deliver a subsystem-only ZIP</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-021</td>
+    <td>Preserve a clean separation between source files, generated files and documentation</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-022</td>
+    <td>Do not include node_modules or unnecessary build artifacts in the ZIP</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-023</td>
+    <td>Include only required configuration templates and never include secrets</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-DOC-024</td>
+    <td>Produce a final integration checklist</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-001</td>
+    <td>Evaluate automation rules against an event</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-002</td>
+    <td>Preview schedule fire times and downtime behaviour</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-003</td>
+    <td>Automatically assign an independent assessor on submission</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-004</td>
+    <td>Escalate overdue assessor reviews on a ladder</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-005</td>
+    <td>Queue deadline reminders with quiet-hours handling</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-006</td>
+    <td>Select decisions for internal verification automatically</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-007</td>
+    <td>Advance portfolio lifecycle automatically from the facts</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-008</td>
+    <td>Sweep for records past retention and propose disposal</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-009</td>
+    <td>Run, verify and rotate encrypted metadata backups</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-010</td>
+    <td>Recheck submission readiness when evidence changes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-011</td>
+    <td>Handle quarantined uploads and repeated scan failures</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-012</td>
+    <td>Triage dead-lettered jobs and stop poison loops</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-013</td>
+    <td>Expire time-limited evidence automatically</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-014</td>
+    <td>Build the daily pending-work digest per assessor and verifier</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-015</td>
+    <td>Business-hours SLA clock with pauses and holidays</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-016</td>
+    <td>Nudge dormant learners with escalating audiences</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-017</td>
+    <td>Scan for orphaned and inconsistent records</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-018</td>
+    <td>Supervise subsystem health and publish status changes</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-019</td>
+    <td>Protect integrations with circuit breakers</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-020</td>
+    <td>Prepare a signed export manifest when a portfolio is verified</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-021</td>
+    <td>Dispatch queued notifications with quiet hours and rate caps</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-022</td>
+    <td>Apply token-bucket rate limiting</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-023</td>
+    <td>Validate startup configuration before serving</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-024</td>
+    <td>Plan database migrations with drift and risk detection</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><span class="b" style="background: #1f6feb"></span></td>
+    <td>POE-AUTO-025</td>
+    <td>Compose a portfolio activity timeline with role-appropriate visibility</td>
+    <td></td>
+  </tr>
+</table>

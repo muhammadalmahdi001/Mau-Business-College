@@ -1,0 +1,138 @@
+{
+  "_note": "Manual status assignments that are NOT backed by a dedicated service file. 'file' entries are only honoured (as built) if the file exists. Every entry carries its reason.",
+  "partial": {
+    "POE-EVID-001": "Upload UI + type/size/content validation + resumable chunk tracking exist; file-store transport adapter is host-provided and not implemented",
+    "POE-EVID-002": "Same as EVID-001 (alt-text rule enforced by POE-EVID-036); storage adapter pending",
+    "POE-EVID-003": "Same as EVID-001 (caption/transcript rule enforced); storage adapter pending",
+    "POE-EVID-004": "Same as EVID-001 (transcript rule enforced); storage adapter pending",
+    "POE-EVID-005": "Same as EVID-001; spreadsheet type allowed by default policy; storage adapter pending",
+    "POE-EVID-006": "Same as EVID-001; storage adapter pending",
+    "POE-SEC-001": "Gateway accepts an actor resolved by the host's existing identity provider; adapter must be wired in the main repo",
+    "POE-SEC-002": "Role checks enforced on every service by defineService + tested for all restricted services; no persisted role administration",
+    "POE-SEC-010": "Server-side role enforcement is uniform and tested; object-level checks exist only in POE-SEC-009 and must be applied per endpoint",
+    "POE-INT-011": "Gateway contract (docs/API_CONTRACTS.md) is documented and tested; not verified against host conventions",
+    "POE-ACC-001": "Semantic HTML/labels used in components; keyboard behaviour not audited with assistive technology",
+    "POE-ACC-002": "ARIA roles/labels present; not screen-reader tested",
+    "POE-ACC-003": "Errors rendered with role=alert; not audited"
+  },
+  "built": {
+    "POE-TST-001": {
+      "reason": "Lifecycle rules unit-tested (tests/core-id-map.test.ts CORE-011/012/018)",
+      "file": "tests/core-id-map.test.ts"
+    },
+    "POE-TST-002": {
+      "reason": "Competency mapping unit-tested (MAP-013..027)",
+      "file": "tests/core-id-map.test.ts"
+    },
+    "POE-TST-003": {
+      "reason": "Evidence-quality checks unit-tested (QUAL-*)",
+      "file": "tests/evid-qual-fol.test.ts"
+    },
+    "POE-TST-005": {
+      "reason": "Role/permission policies unit-tested (SEC-009, gateway role matrix)",
+      "file": "tests/gateway.test.ts"
+    },
+    "POE-TST-018": {
+      "reason": "Invalid/oversized upload cases tested (EVID-037, SEC-014)",
+      "file": "tests/evid-qual-fol.test.ts"
+    },
+    "POE-TST-019": {
+      "reason": "Duplicate event handling tested (INT-012, VBL-003)",
+      "file": "tests/domain-c.test.ts"
+    },
+    "POE-TST-025": {
+      "reason": "Provisional vs official distinction tested (REP-030)",
+      "file": "tests/domain-c.test.ts"
+    },
+    "POE-DOC-001": {
+      "reason": "Architecture document",
+      "file": "docs/ARCHITECTURE.md"
+    },
+    "POE-DOC-002": {
+      "reason": "Feature-code registry (CSV/XLSX/HTML)",
+      "file": "registry/feature-register.csv"
+    },
+    "POE-DOC-004": {
+      "reason": "Schema and relationship document",
+      "file": "docs/DATABASE_SCHEMA.md"
+    },
+    "POE-DOC-005": {
+      "reason": "Migration and rollback instructions",
+      "file": "docs/MIGRATION_AND_ROLLBACK.md"
+    },
+    "POE-DOC-006": {
+      "reason": "API contracts",
+      "file": "docs/API_CONTRACTS.md"
+    },
+    "POE-DOC-007": {
+      "reason": "Role-permission matrix (generated from service metadata)",
+      "file": "docs/ROLE_PERMISSION_MATRIX.md"
+    },
+    "POE-DOC-008": {
+      "reason": "Workflow diagrams (Mermaid)",
+      "file": "docs/WORKFLOW_DIAGRAMS.md"
+    },
+    "POE-DOC-010": {
+      "reason": "Test execution instructions",
+      "file": "docs/TEST_REPORT.md"
+    },
+    "POE-DOC-013": {
+      "reason": "Assumptions and unresolved questions",
+      "file": "docs/ASSUMPTIONS_AND_LIMITATIONS.md"
+    },
+    "POE-DOC-014": {
+      "reason": "Third-party dependencies",
+      "file": "docs/ASSUMPTIONS_AND_LIMITATIONS.md"
+    },
+    "POE-DOC-017": {
+      "reason": "Installation guide",
+      "file": "docs/INTEGRATION_PLAN.md"
+    },
+    "POE-DOC-018": {
+      "reason": "Subsystem manifest",
+      "file": "MANIFEST.json"
+    },
+    "POE-DOC-019": {
+      "reason": "File list (all added; none modified or deleted)",
+      "file": "docs/FILES_ADDED_MODIFIED_DELETED.md"
+    },
+    "POE-DOC-020": {
+      "reason": "Subsystem-only ZIP delivered",
+      "file": "MANIFEST.json"
+    },
+    "POE-DOC-021": {
+      "reason": "Source/generated/docs separation (src, registry, docs)",
+      "file": "docs/ARCHITECTURE.md"
+    },
+    "POE-DOC-022": {
+      "reason": "ZIP excludes node_modules and build artefacts",
+      "file": "MANIFEST.json"
+    },
+    "POE-DOC-023": {
+      "reason": "No secrets included; templates only",
+      "file": "db/migrations/002_host_foreign_keys.template.sql"
+    },
+    "POE-DOC-024": {
+      "reason": "Integration checklist",
+      "file": "docs/INTEGRATION_PLAN.md"
+    }
+  },
+  "black": {
+    "POE-INT-001": "Pulls the student registry from the host LMS; field map and paging verified against a mock HTTP server, not the real LMS",
+    "POE-INT-002": "Pulls units and criteria from the host curriculum registry; verified against a mock server only",
+    "POE-INT-003": "Pulls the competency registry from the host; verified against a mock server only",
+    "POE-INT-004": "Pulls assessment tools from the host tool registry; verified against a mock server only",
+    "POE-INT-005": "Posts approved outcomes to the host gradebook with idempotency keys, retry and dead-letter; verified against a mock gradebook only",
+    "POE-INT-006": "Mirrors encrypted blobs to the host file-storage service; verified against a mock object store only",
+    "POE-INT-007": "Reports and tests the host notification service; verified against a mock server only",
+    "POE-INT-008": "Pulls industrial-attachment placements from the host; verified against a mock server only",
+    "POE-INT-009": "Imports completed Virtual Business Lab activities as simulated evidence; verified against a mock lab API only",
+    "POE-INT-010": "Forwards the audit chain to the host audit service with hash acknowledgement; verified against a mock server only",
+    "POE-SEC-001": "Turns host identity-provider tokens into actors; HS256 verified with generated tokens, not against the real identity provider or an RS256 key",
+    "POE-VBL-001": "Integrates with the Virtual Business Lab through a documented, verified contract; sync is blocked until verified. Tested against a mock lab only, not the real VBL",
+    "POE-DEC-013": "Gradebook contract is documented, verified from a real sample and used to translate outcomes; tested against a mock gradebook only, not the real LMS gradebook",
+    "POE-APPEAL-014": "Hands complaints to the college complaint system with idempotency and retry; tested against a mock complaint system only",
+    "POE-TST-026": "Runs the host LMS regression suites through the host test endpoint; tested against a mock host only, the host test suite itself is not in this package",
+    "POE-DOC-003": "Existing-versus-new gap matrix from host repository files supplied to it; tested on synthetic host files, the real host repository was not available"
+  }
+}
