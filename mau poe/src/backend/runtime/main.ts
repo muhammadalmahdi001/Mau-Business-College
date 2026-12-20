@@ -1,5 +1,6 @@
 import { createApp } from "./app";
 import { createHttpServer, gracefulClose } from "./server";
+import { restoreFromMirror, startMirror } from "./pgmirror";
 import { loadServerConfig } from "./config";
 import { startLoop } from "./loop";
 import { C } from "./collections";
@@ -103,6 +104,15 @@ async function main() {
     const r = await checkStorage(remoteStore, { dataDir, deep: args.includes("--deep") });
     for (const l of r.lines) console.log(l);
     process.exit(r.ok ? 0 : 1);
+  }
+  // On hosts with a throw-away disk, bring the data back from PostgreSQL before the store is opened.
+  if (cmd === "serve" || cmd === undefined) {
+    try {
+      console.log(JSON.stringify({ level: "info", msg: "database mirror", result: await restoreFromMirror(dataDir) }));
+    } catch (e: any) {
+      console.error(`database mirror could not be read: ${e.message}`);
+      process.exit(1); // starting empty would let the next sync overwrite the good copy
+    }
   }
   const app = createApp({
     secret,
@@ -319,6 +329,7 @@ async function main() {
     process.exit(1);
   });
 
+  const mirror = startMirror(dataDir);
   let stopping = false;
   const stop = async (sig: string) => {
     if (stopping) return;
@@ -333,6 +344,7 @@ async function main() {
     const clean = await loop.stop(cfg.shutdownGraceMs);
     if (!clean) console.error("a loop pass was still running at shutdown");
     app.close();
+    await mirror?.stop();
     process.exit(clean ? 0 : 1);
   };
   process.on("SIGINT", () => void stop("SIGINT"));
