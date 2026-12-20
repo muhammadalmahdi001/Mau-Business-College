@@ -1,8 +1,7 @@
 import { getRole } from "../lib/api";
 
 // Spandrel AI assistant. It runs as its own service so it stays reachable when this portal is down.
-const SPANDREL_URL =
-  (import.meta.env.VITE_SPANDREL_URL as string | undefined) || "https://spandrel.onrender.com";
+const SPANDREL_URL = "https://spandrel.onrender.com";
 
 // Spandrel sign-in is currently set up for the super administrator only. Add roles here once
 // portal single sign-on for them is switched on in Spandrel.
