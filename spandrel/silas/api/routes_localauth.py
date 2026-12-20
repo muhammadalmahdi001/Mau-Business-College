@@ -1,10 +1,13 @@
 """Standalone sign-in for Spandrel (works even when the main college portal is down).
 
-One or more administrators are configured through the environment:
+One administrator is configured through the environment:
   SPANDREL_ADMIN_EMAIL          the sign-in email
   SPANDREL_ADMIN_PASSWORD_HASH  scrypt$<salt hex>$<hash hex>   (n=2**14, r=8, p=1, 32 bytes)
   SPANDREL_ADMIN_NAME           display name (optional)
 The password itself is never stored or logged. Failed attempts are rate-limited per address and per email.
+
+Optional: SPANDREL_GEMINI_API_KEY registers a Gemini provider (and model) on first sign-in so the assistant has a
+language model without anyone pasting a key into the UI. The key lives only in the service environment.
 """
 from __future__ import annotations
 
@@ -22,6 +25,8 @@ _lock = threading.Lock()
 _fails: dict[str, list[float]] = {}
 WINDOW_S, MAX_FAILS = 900, 8
 _DUMMY = "scrypt$" + "00" * 16 + "$" + "00" * 32
+_GEMINI_PROVIDER_ID = "prv_gemini_env"
+_GEMINI_MODELS = ("gemini-2.5-flash",)
 
 
 def _verify(password: str, stored: str) -> bool:
@@ -49,6 +54,25 @@ def _note_fail(*keys: str) -> None:
             _fails.setdefault(k, []).append(time.time())
 
 
+def _seed_gemini(app, tenant: str, actor: str) -> None:
+    """Idempotently register the environment-supplied Gemini key. Never raises: sign-in must not depend on it."""
+    key = os.environ.get("SPANDREL_GEMINI_API_KEY", "").strip()
+    reg = getattr(app, "model_registry", None)
+    if not key or reg is None:
+        return
+    try:
+        if not reg.db.one("SELECT id FROM model_providers WHERE id=?", [_GEMINI_PROVIDER_ID]):
+            reg.register_provider(tenant, "gemini", "Google Gemini (free tier)", api_key=key, provider_id=_GEMINI_PROVIDER_ID, actor=actor)
+        for name in _GEMINI_MODELS:
+            try:
+                reg.register_model(tenant, _GEMINI_PROVIDER_ID, name, task="chat", capabilities=["chat", "stream"],
+                                   context_window=1048576, max_output=8192, actor=actor)
+            except Exception:
+                pass  # already registered
+    except Exception:
+        pass
+
+
 @R.add("POST", "/auth/login", auth=False)
 def local_login(req, ctx):
     app = req.environ["silas.app"]
@@ -74,5 +98,6 @@ def local_login(req, ctx):
     user = app.users.upsert_external(tenant, "local:" + cfg_email, role="admin", email=cfg_email, display_name=name)
     principal = app.users.principal(user["id"])
     principal.via = "local_login"
+    _seed_gemini(app, tenant, user["id"])
     app.audit.record("auth.local_login", actor=user["id"], tenant_id=tenant, detail={"role": "admin", "ip": ip})
     return Response(200, {"data": {"token": app.tokens.issue(principal), "user": {"id": user["id"], "role": "admin", "name": name, "tenant": tenant}}})
