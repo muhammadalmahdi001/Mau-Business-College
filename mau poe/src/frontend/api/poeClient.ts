@@ -9,6 +9,9 @@ export class PoeApiError extends Error {
     this.name = "PoeApiError";
   }
 }
+// The standalone console can be hosted apart from the API: the build bakes the API address in (POE_API_BASE), otherwise calls are same-origin.
+declare const __POE_API_BASE__: string | undefined;
+const DEFAULT_BASE = typeof __POE_API_BASE__ === "string" && __POE_API_BASE__ ? __POE_API_BASE__ : "/api/poe";
 export interface PoeClientOptions {
   baseUrl?: string;
   getHeaders?: () => Record<string, string>;
@@ -22,14 +25,14 @@ export class PoeClient {
     this.opts = { ...this.opts, getHeaders: fn };
   }
   get baseUrl() {
-    return this.opts.baseUrl ?? "/api/poe";
+    return this.opts.baseUrl ?? DEFAULT_BASE;
   }
   async call<O = any, I = unknown>(code: string, input: I, signal?: any): Promise<O> {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), this.opts.timeoutMs ?? 20000);
     signal?.addEventListener?.("abort", () => ctl.abort());
     try {
-      const res = await fetch(`${this.opts.baseUrl ?? "/api/poe"}/services/${code}`, {
+      const res = await fetch(`${this.opts.baseUrl ?? DEFAULT_BASE}/services/${code}`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", ...(this.opts.getHeaders?.() ?? {}) },

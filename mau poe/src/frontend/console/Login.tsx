@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { login, type Session } from "./session";
+import { useEffect, useState } from "react";
+import { finishSso, login, ssoStartUrl, type Session } from "./session";
 export function Login({ onDone }: { onDone: (s: Session) => void }) {
   const [u, setU] = useState("");
   const [p, setP] = useState("");
@@ -7,6 +7,20 @@ export function Login({ onDone }: { onDone: (s: Session) => void }) {
   const [mfa, setMfa] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sso, setSso] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void finishSso().then((r) => {
+      if (!live || !r) return;
+      if (r.session) onDone(r.session);
+      else if (r.error) setErr(r.error);
+    });
+    void ssoStartUrl().then((u) => live && setSso(u));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const submit = async (e: { preventDefault(): void }) => {
     e.preventDefault();
     setBusy(true);
@@ -25,6 +39,14 @@ export function Login({ onDone }: { onDone: (s: Session) => void }) {
       <h1>MAU Business College</h1>
       <h2>Portfolio of Evidence</h2>
       <p className="muted">Sign in with your college account.</p>
+      {sso && (
+        <>
+          <a className="primary sso" href={sso}>
+            Sign in with the main portal
+          </a>
+          <p className="muted">or use your Portfolio of Evidence username and password</p>
+        </>
+      )}
       <form onSubmit={submit}>
         <div className="field">
           <label htmlFor="u">Username</label>
