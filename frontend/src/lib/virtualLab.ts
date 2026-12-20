@@ -1,23 +1,24 @@
 import { apiFetch } from "./api";
 
-// Opens the Virtual Business Lab in a new tab, signed in via a short-lived portal-issued
-// assertion (no second password). Returns an error message, or null on success.
+// Opens the MAU Virtual Labs (Virtual Business Lab + Virtual Technology Lab) in a new tab, signed in to BOTH via one
+// short-lived portal-issued assertion (no second password). The assertion travels in the URL fragment, so it is never sent
+// to a server in a request line or logged; the labs' home page redeems it once and removes it. Returns an error message,
+// or null on success.
+export function labsLaunchUrl(labUrl: string, assertion: string): string {
+  return `${labUrl.replace(/\/$/, "")}/platform/#assertion=${encodeURIComponent(assertion)}`;
+}
+
 export async function launchVirtualLab(): Promise<string | null> {
   try {
     const { assertion, labUrl } = await apiFetch<{ assertion: string; labUrl: string | null }>(
       "/integration/v1/sso/assertion",
       { method: "POST" },
     );
-    if (!labUrl)
-      return "The Virtual Business Lab address is not configured yet. Ask an administrator.";
-    window.open(
-      `${labUrl.replace(/\/$/, "")}/lab?assertion=${encodeURIComponent(assertion)}`,
-      "_blank",
-      "noopener",
-    );
+    if (!labUrl) return "The Virtual Labs address is not configured yet. Ask an administrator.";
+    window.open(labsLaunchUrl(labUrl, assertion), "_blank", "noopener");
     return null;
   } catch (err) {
-    return err instanceof Error ? err.message : "Could not open the Virtual Business Lab.";
+    return err instanceof Error ? err.message : "Could not open the Virtual Labs.";
   }
 }
 

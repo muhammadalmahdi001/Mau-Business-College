@@ -14,11 +14,18 @@ describe("virtual labs launch", () => {
   });
 
   it("opens the labs in a new tab without an opener", async () => {
-    (apiFetch as ReturnType<typeof vi.fn>).mockResolvedValue({ assertion: "a.b", labUrl: "https://labs.example.org" });
+    (apiFetch as ReturnType<typeof vi.fn>).mockResolvedValue({
+      assertion: "a.b",
+      labUrl: "https://labs.example.org",
+    });
     const open = vi.fn();
     vi.stubGlobal("window", { open });
     expect(await launchVirtualLab()).toBeNull();
-    expect(open).toHaveBeenCalledWith("https://labs.example.org/platform/#assertion=a.b", "_blank", "noopener");
+    expect(open).toHaveBeenCalledWith(
+      "https://labs.example.org/platform/#assertion=a.b",
+      "_blank",
+      "noopener",
+    );
   });
 
   it("explains when the labs address is not configured", async () => {
