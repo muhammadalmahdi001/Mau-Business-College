@@ -3,6 +3,17 @@
 // read at all; it is used only to get a fresh access token (POST /api/auth/refresh).
 let access: string | null = null;
 let pending: Promise<boolean> | null = null;
+// The app now draws before the session check returns (a sleeping server can take a minute to answer).
+// Route guards wait on this flag instead of redirecting a signed-in person to /login too early.
+let sessionReady = false;
+const sessionListeners = new Set<() => void>();
+export const isSessionReady = (): boolean => sessionReady;
+export const subscribeSession = (cb: () => void): (() => void) => {
+  sessionListeners.add(cb);
+  return () => {
+    sessionListeners.delete(cb);
+  };
+};
 export const getToken = (): string | null => access;
 export const setToken = (t: string) => {
   access = t;
@@ -35,12 +46,16 @@ export function refreshToken(): Promise<boolean> {
     });
   return pending;
 }
-/** Run once before the app draws. A token left in localStorage by an older version is dropped. */
-export async function restoreSession() {
+/** Run once at start-up, in the background. A token left in localStorage by an older version is dropped.
+ *  Resolves true when a signed-in session was restored. */
+export async function restoreSession(): Promise<boolean> {
   try {
     localStorage.removeItem("kvbdtc_token");
   } catch {
     /* ignore */
   }
-  await refreshToken();
+  const ok = await refreshToken();
+  sessionReady = true;
+  sessionListeners.forEach((cb) => cb());
+  return ok;
 }

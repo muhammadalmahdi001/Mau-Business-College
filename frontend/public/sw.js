@@ -2,7 +2,7 @@
 // list is available). API data is NOT cached here (see sw-rules.js): offline lessons are stored per-device in
 // IndexedDB by lib/offline-sync.ts and cleared at sign-out. Offline navigation falls back to the cached shell.
 importScripts("/sw-rules.js");
-const CACHE_NAME = "measur-shell-v4";
+const CACHE_NAME = "measur-shell-v5";
 const SHELL = "/index.html";
 
 self.addEventListener("install", (event) => {
@@ -54,18 +54,22 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (SwRules.isNavigation(req.mode, req.destination)) {
+    // Network first, but never wait more than 3 s for a slow or sleeping server when a cached shell exists.
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("/", copy));
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match("/").then((cached) => cached || caches.match(SHELL) || Response.error()),
-        ),
+      caches.match("/").then((cached) => {
+        const network = fetch(req)
+          .then((res) => {
+            if (res.status === 200) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put("/", copy));
+            }
+            return res;
+          })
+          .catch(() => cached || caches.match(SHELL) || Response.error());
+        if (!cached) return network;
+        const timeout = new Promise((resolve) => setTimeout(() => resolve(cached), 3000));
+        return Promise.race([network, timeout]);
+      }),
     );
     return;
   }

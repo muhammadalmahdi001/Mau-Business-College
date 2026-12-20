@@ -44,6 +44,13 @@ server {
         try_files $uri =404;
     }
 
+    # Logos, icons and other static files in /public change rarely; let browsers keep them.
+    location ~* \.(png|jpg|jpeg|svg|webp|ico|woff2)$ {
+        expires 30d;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+
     # index.html must always be revalidated so a deploy is picked up immediately.
     location = /index.html {
         expires -1;

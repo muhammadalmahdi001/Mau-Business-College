@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
@@ -21,13 +21,26 @@ if ("serviceWorker" in navigator) {
 
 startA43Client();
 
-void restoreSession().finally(() =>
-  ReactDOM.createRoot(document.getElementById("root")!).render(
-    <React.StrictMode>
-      <BrowserRouter>
-        <App />
-        <A43Banners />
-      </BrowserRouter>
-    </React.StrictMode>,
-  ),
+// The page draws straight away. The session check (POST /api/auth/refresh) runs in the background: on a slow network or a
+// server that is waking up it used to hold the whole site on a blank screen. Protected routes show "Signing you in…"
+// until it answers; when a session is restored the tree is rebuilt once so every screen reads the new token.
+function Root() {
+  const [restored, setRestored] = useState(0);
+  React.useEffect(() => {
+    void restoreSession().then((ok) => {
+      if (ok) setRestored(1);
+    });
+  }, []);
+  return (
+    <BrowserRouter>
+      <App key={restored} />
+      <A43Banners />
+    </BrowserRouter>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <Root />
+  </React.StrictMode>,
 );
