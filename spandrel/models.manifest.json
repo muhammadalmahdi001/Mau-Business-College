@@ -1,0 +1,100 @@
+{
+ "_comment": "Hugging Face repos to download with `python -m silas.cli hf-pull`. Sizes are approximate. Pick the chat model to fit the hardware; all models run offline after download.",
+ "embedding": [
+  "sentence-transformers/all-MiniLM-L6-v2"
+ ],
+ "rerank": [
+  "cross-encoder/ms-marco-MiniLM-L-6-v2"
+ ],
+ "chat": [
+  "Qwen/Qwen2.5-1.5B-Instruct"
+ ],
+ "alternatives": {
+  "chat_cpu_small": [
+   "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "chat_gpu_8gb": [
+   "Qwen/Qwen2.5-7B-Instruct",
+   "meta-llama/Llama-3.1-8B-Instruct (gated)",
+   "mistralai/Mistral-7B-Instruct-v0.3 (gated)"
+  ],
+  "embedding_multilingual": [
+   "BAAI/bge-m3",
+   "intfloat/multilingual-e5-base"
+  ]
+ },
+ "edu_recommended": {
+  "_comment": "EDU (batch 2) works with any instruction model that can follow JSON-only prompts. Quality of tutoring, question generation and translation rises sharply with model size; verify with the benchmark endpoint before relying on a model (docs/EDU_MODULE.md).",
+  "chat_8gb_gpu": [
+   "Qwen/Qwen2.5-7B-Instruct"
+  ],
+  "chat_cpu": [
+   "Qwen/Qwen2.5-3B-Instruct"
+  ],
+  "multilingual_embedding": [
+   "BAAI/bge-m3"
+  ],
+  "vision_alt_text": [
+   "Qwen/Qwen2-VL-2B-Instruct",
+   "HuggingFaceTB/SmolVLM-Instruct"
+  ],
+  "kiswahili_note": "Test Kiswahili translation/explanation quality explicitly; Qwen2.5 and Llama-3.1 are usable but not perfect. Consider a Kiswahili-tuned model if results are weak."
+ },
+ "doc_res_recommended": {
+  "_comment": "DOC and RES (batch 3) reuse the same Hugging Face models as the rest of SILAS; nothing is downloaded at request time. Pull once with `python -m silas.cli hf-pull`, then run offline (HF_HUB_OFFLINE=1). The tasks below are the [doc-task:*] / [res-task:*] markers sent in each system prompt, so an operator can route or monitor them.",
+  "chat_8gb_gpu": "Qwen/Qwen2.5-7B-Instruct  (recommended for DOC002 summaries, DOC003/DOC021 answers, DOC005 translation, RES004/RES006 drafting; JSON-schema output is validated and repaired)",
+  "chat_cpu": "Qwen/Qwen2.5-1.5B-Instruct  (the default in this manifest; adequate for extraction-style tasks, weaker for translation and long synthesis)",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2 or the multilingual option; used by DOC017 semantic re-ranking when registered (BLK-HF-EMBED)",
+  "tasks_doc": [
+   "summarize",
+   "summarize-map",
+   "summarize-repair",
+   "doc-qa",
+   "compare-narrate",
+   "translate",
+   "rewrite",
+   "entities",
+   "classify",
+   "extract-fields",
+   "chat-rewrite",
+   "doc-reason"
+  ],
+  "tasks_res": [
+   "assistant-answer",
+   "topic-title",
+   "rq-generate",
+   "query-expand",
+   "proposal-section",
+   "review-section",
+   "evidence-extract",
+   "contradiction-adjudicate",
+   "gap-statements",
+   "stats-explain",
+   "report-discussion",
+   "fact-check"
+  ],
+  "kiswahili_note": "Translation to and from Kiswahili (DOC005) must be evaluated with a Kiswahili-capable model before it is trusted for official documents; numbers, dates and amounts are protected and verified regardless of the model."
+ },
+ "ana_timeseries": [
+  "amazon/chronos-t5-small"
+ ],
+ "ana_recommended": {
+  "_comment": "ANA (batch 4) never uses a model to compute a figure. Models are used in four optional, number-verified places (natural-language question planning, explanation wording, report-summary wording, column-description drafts) and one optional forecaster. Nothing is downloaded at request time: pull once with `python scripts/download_models.py --only ana_timeseries` (and the chat model with --only chat), then run offline with HF_HUB_OFFLINE=1.",
+  "chat_8gb_gpu": "Qwen/Qwen2.5-7B-Instruct  (better question planning and wording than the 1.5B default; JSON plans are validated against the dataset's columns either way)",
+  "chat_cpu": "Qwen/Qwen2.5-1.5B-Instruct  (the default in this manifest; adequate for the constrained JSON question plan, plainer wording)",
+  "timeseries": "amazon/chronos-t5-small  (ANA014 optional forecaster, ~190 MB; needs `pip install chronos-forecasting torch`; it competes in the same rolling-origin backtest as the classical methods and is recommended only if it wins on the college's own data). Larger checkpoints: amazon/chronos-t5-base, amazon/chronos-t5-large.",
+  "tasks_ana": [
+   "nlq-plan",
+   "explain",
+   "report-summary",
+   "column-descriptions"
+  ],
+  "never_used_for": [
+   "computing any statistic or total",
+   "writing SQL",
+   "choosing a statistical test",
+   "deciding what a recommendation says"
+  ]
+ }
+}

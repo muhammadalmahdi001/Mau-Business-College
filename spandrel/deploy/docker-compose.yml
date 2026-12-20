@@ -1,0 +1,30 @@
+# Production-shaped topology: edge gateway + four microservices + worker, PostgreSQL(pgvector) and Redis.
+x-silas: &silas
+  build: {context: .., dockerfile: deploy/Dockerfile, args: {WITH_HF: "${WITH_HF:-0}"}}
+  env_file: [env.production]
+  depends_on: {db: {condition: service_healthy}, redis: {condition: service_started}}
+  volumes: ["silas-data:/data", "hf-models:/models"]
+  restart: unless-stopped
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: silas, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}", POSTGRES_DB: silas}
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U silas"], interval: 10s, retries: 10}
+  redis: {image: "redis:7-alpine", restart: unless-stopped}
+  platform:  {<<: *silas, command: ["serve", "--service", "platform", "--port", "8810"], environment: {PORT: "8810"}}
+  models:    {<<: *silas, command: ["serve", "--service", "models", "--port", "8811"], environment: {PORT: "8811"}}
+  chat:      {<<: *silas, command: ["serve", "--service", "chat", "--port", "8812"], environment: {PORT: "8812"}}
+  knowledge: {<<: *silas, command: ["serve", "--service", "knowledge", "--port", "8813"], environment: {PORT: "8813"}}
+  edu: {<<: *silas, command: ["serve", "--service", "edu", "--port", "8814"], environment: {PORT: "8814"}}
+  doc: {<<: *silas, command: ["serve", "--service", "doc", "--port", "8815"], environment: {PORT: "8815"}}
+  res: {<<: *silas, command: ["serve", "--service", "res", "--port", "8816"], environment: {PORT: "8816"}}
+  ana: {<<: *silas, command: ["serve", "--service", "ana", "--port", "8817"], environment: {PORT: "8817"}}
+  worker:    {<<: *silas, command: ["worker", "--workers", "4"]}
+  gateway:
+    <<: *silas
+    command: ["gateway", "--port", "8800"]
+    environment:
+      SILAS_UPSTREAMS: '{"platform":"http://platform:8810","models":"http://models:8811","chat":"http://chat:8812","knowledge":"http://knowledge:8813","edu":"http://edu:8814","doc":"http://doc:8815","res":"http://res:8816","ana":"http://ana:8817"}'
+    ports: ["8800:8800"]
+volumes: {silas-data: {}, hf-models: {}, pg-data: {}}

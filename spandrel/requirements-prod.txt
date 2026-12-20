@@ -1,0 +1,13 @@
+-r requirements.txt
+psycopg[binary]>=3.1,<4.0      # PostgreSQL (BLK-POSTGRES)
+redis>=5.0,<6.0                # queue backend (BLK-REDIS)
+pypdf>=4.2                     # PDF text layer fallback
+pymupdf>=1.24                  # preferred PDF extractor (BLK-PYMUPDF)
+pillow>=10.3                   # OCR (BLK-OCR)
+pytesseract>=0.3.10            # OCR (BLK-OCR)
+numpy>=1.26
+reportlab>=4.0                  # DOC016/RES025 PDF export (a built-in fallback writer exists)
+python-docx>=1.1               # DOC016/RES025 Word export
+python-pptx>=0.6.23            # DOC016 PowerPoint export
+openpyxl>=3.1                  # DOC009/DOC016 Excel (tables) reading in KNO; DOC writes .xlsx itself
+gunicorn>=22.0                 # production WSGI server for each service

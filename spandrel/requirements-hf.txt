@@ -1,0 +1,11 @@
+# Hugging Face local inference stack (BLK-HF-INFERENCE / BLK-HF-DOWNLOAD)
+-r requirements.txt
+huggingface_hub>=0.24,<1.0
+transformers>=4.44,<5.0
+sentence-transformers>=3.0,<4.0
+torch>=2.3          # install the CPU or CUDA wheel that matches the host: https://pytorch.org/get-started/locally/
+accelerate>=0.33
+numpy>=1.26         # also accelerates the built-in exact vector search
+# optional 4-bit quantisation on NVIDIA GPUs:
+# bitsandbytes>=0.43
+chronos-forecasting>=1.2,<2.0   # ANA014 optional time-series forecaster (download weights with scripts/download_models.py --only ana_timeseries)

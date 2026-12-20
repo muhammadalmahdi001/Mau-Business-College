@@ -1,0 +1,58 @@
+/* Design tokens drawn from the Spandrel mark: night-black field, deep navy bodies, steel-blue rim light, silver crescents. */
+:root {
+  --bg-0: #04060b;
+  --bg-1: #070b14;
+  --bg-2: #0a111e;
+  --panel: #0c1424;
+  --panel-2: #101b30;
+  --panel-3: #15233d;
+  --line: rgba(124, 160, 215, 0.14);
+  --line-2: rgba(146, 180, 232, 0.26);
+  --line-3: rgba(176, 202, 244, 0.42);
+
+  --ink: #e9eff9;
+  --ink-2: #aab7cd;
+  --ink-3: #75839c;
+  --ink-4: #4d5a72;
+
+  --navy-900: #0a1a35;
+  --navy-800: #0f2548;
+  --navy-700: #15305c;
+  --blue-600: #24539b;
+  --blue-500: #2f66b3;
+  --blue-400: #4f86c6;
+  --blue-300: #7fb0e8;
+  --blue-200: #b2d0f3;
+  --silver-100: #eef1f6;
+  --silver-300: #c6ccd8;
+  --silver-500: #8b94a5;
+
+  --ok: #62c3a0;
+  --ok-bg: rgba(98, 195, 160, 0.12);
+  --warn: #e3b560;
+  --warn-bg: rgba(227, 181, 96, 0.12);
+  --bad: #e8767f;
+  --bad-bg: rgba(232, 118, 127, 0.12);
+  --info: #7fb0e8;
+  --info-bg: rgba(127, 176, 232, 0.12);
+
+  --grad-accent: linear-gradient(135deg, #5b93d1 0%, #2a5aa3 55%, #163563 100%);
+  --grad-panel: linear-gradient(180deg, rgba(21, 35, 61, 0.72) 0%, rgba(12, 20, 36, 0.72) 100%);
+  --grad-silver: linear-gradient(135deg, #f1f4f9 0%, #aab2c1 55%, #7a8394 100%);
+  --glow: 0 0 0 1px var(--line-2), 0 10px 40px -12px rgba(47, 102, 179, 0.45);
+
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 16px;
+  --r-4: 24px;
+
+  --font-ui: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -14px rgba(0, 0, 0, 0.8);
+  --shadow-2: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+  --sidebar-w: 272px;
+  --topbar-h: 60px;
+  color-scheme: dark;
+}

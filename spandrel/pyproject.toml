@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silas"
+version = "1.0.0b1"
+description = "S.I.L.A.S. - Systematic Information-Learning and Analysis Software for MAU BUSINESS COLLEGE"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42.0"]
+
+[project.optional-dependencies]
+hf = ["huggingface_hub>=0.24", "transformers>=4.44", "sentence-transformers>=3.0", "torch>=2.3", "accelerate>=0.33", "numpy>=1.26"]
+prod = ["psycopg[binary]>=3.1", "redis>=5.0", "pypdf>=4.2", "pymupdf>=1.24", "pillow>=10.3", "pytesseract>=0.3.10", "numpy>=1.26", "gunicorn>=22.0"]
+
+[project.scripts]
+silas = "silas.cli:main"
+silas-service = "silas.services.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["silas*"]

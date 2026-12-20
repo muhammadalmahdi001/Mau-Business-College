@@ -1,0 +1,2 @@
+# Core runtime: SILAS has NO mandatory third-party packages beyond `cryptography` (API-key encryption, RS256 SSO).
+cryptography>=42.0
