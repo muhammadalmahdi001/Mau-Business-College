@@ -1,0 +1,8 @@
+{
+  "Frontend files": 226,
+  "Non-blank lines, all frontend files": 24967,
+  "JavaScript lines": 21863,
+  "CSS lines": 3050,
+  "HTML and other lines": 54,
+  "Batch L2 additions are the files under js/learn, js/views/learn, css/learn.css, css/contrast.css, css/print.css, js/room/captions.js, js/room/learner-notes.js, js/room/mobile-dock.js and js/locales/learn-sw.js": true
+}

@@ -1,0 +1,8727 @@
+{
+  "total": 1848,
+  "covered": 734,
+  "uncovered": 1114,
+  "groups": [
+    {
+      "group": "sessions/:sid/b11",
+      "routes": 37,
+      "reads": 20,
+      "writes": 17,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff", "member", "access"]
+    },
+    {
+      "group": "b9/cap",
+      "routes": 32,
+      "reads": 18,
+      "writes": 14,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin", "none"]
+    },
+    {
+      "group": "b9/proof",
+      "routes": 31,
+      "reads": 3,
+      "writes": 28,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any", "auditor"]
+    },
+    {
+      "group": "sessions/:sid/b7",
+      "routes": 25,
+      "reads": 17,
+      "writes": 8,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff", "teaching", "member", "access"]
+    },
+    {
+      "group": "sessions/:sid/b4",
+      "routes": 21,
+      "reads": 20,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["member", "staff", "teaching"]
+    },
+    {
+      "group": "sessions/:sid/b5",
+      "routes": 21,
+      "reads": 20,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff", "any"]
+    },
+    {
+      "group": "b9/reports",
+      "routes": 20,
+      "reads": 20,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/learners",
+      "routes": 19,
+      "reads": 19,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b8/comms",
+      "routes": 19,
+      "reads": 12,
+      "writes": 7,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b8/secure",
+      "routes": 18,
+      "reads": 14,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b8/ops",
+      "routes": 18,
+      "reads": 12,
+      "writes": 4,
+      "machine": 0,
+      "drills": 2,
+      "needs": ["admin"]
+    },
+    {
+      "group": "sessions/:sid/l4",
+      "routes": 18,
+      "reads": 5,
+      "writes": 13,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["member", "teaching"]
+    },
+    {
+      "group": "b8/sched",
+      "routes": 15,
+      "reads": 13,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b8/assess",
+      "routes": 15,
+      "reads": 14,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b5/learners",
+      "routes": 14,
+      "reads": 14,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b8/reports",
+      "routes": 14,
+      "reads": 14,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b9/assess",
+      "routes": 14,
+      "reads": 14,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/ops",
+      "routes": 13,
+      "reads": 9,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b9/attend",
+      "routes": 13,
+      "reads": 12,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "sessions/:sid/b3",
+      "routes": 12,
+      "reads": 10,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["access", "teaching", "staff"]
+    },
+    {
+      "group": "b6/security",
+      "routes": 12,
+      "reads": 10,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b6/admin",
+      "routes": 12,
+      "reads": 5,
+      "writes": 7,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b9/sched",
+      "routes": 12,
+      "reads": 12,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "sessions/:sid/b8",
+      "routes": 11,
+      "reads": 10,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["teaching", "member"]
+    },
+    {
+      "group": "b8/attend",
+      "routes": 11,
+      "reads": 11,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b9/live",
+      "routes": 11,
+      "reads": 10,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b10/sec",
+      "routes": 11,
+      "reads": 3,
+      "writes": 8,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b5/student",
+      "routes": 10,
+      "reads": 10,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b5/quality",
+      "routes": 10,
+      "reads": 10,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/privacy",
+      "routes": 10,
+      "reads": 5,
+      "writes": 5,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/drill",
+      "routes": 10,
+      "reads": 0,
+      "writes": 0,
+      "machine": 0,
+      "drills": 10,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b9/ops",
+      "routes": 10,
+      "reads": 9,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b3/sched",
+      "routes": 9,
+      "reads": 8,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "sessions/:sid/b6",
+      "routes": 9,
+      "reads": 8,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["member", "staff"]
+    },
+    {
+      "group": "b8/live",
+      "routes": 9,
+      "reads": 9,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b9/secure",
+      "routes": 9,
+      "reads": 9,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/drill",
+      "routes": 9,
+      "reads": 0,
+      "writes": 0,
+      "machine": 0,
+      "drills": 9,
+      "needs": ["admin", "staff", "any"]
+    },
+    {
+      "group": "sessions/:sid/assess",
+      "routes": 8,
+      "reads": 7,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["teaching"]
+    },
+    {
+      "group": "b5/assessment",
+      "routes": 8,
+      "reads": 8,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/observe",
+      "routes": 8,
+      "reads": 8,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b6/docs",
+      "routes": 8,
+      "reads": 8,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b8/browser",
+      "routes": 8,
+      "reads": 5,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b9/comms",
+      "routes": 8,
+      "reads": 8,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b9/me",
+      "routes": 8,
+      "reads": 8,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b10/media",
+      "routes": 8,
+      "reads": 3,
+      "writes": 5,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any", "none"]
+    },
+    {
+      "group": "b10/ops",
+      "routes": 7,
+      "reads": 2,
+      "writes": 1,
+      "machine": 0,
+      "drills": 4,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/ledger",
+      "routes": 7,
+      "reads": 6,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b3/attendance",
+      "routes": 7,
+      "reads": 7,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b5/governance",
+      "routes": 7,
+      "reads": 7,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b5/reports",
+      "routes": 7,
+      "reads": 7,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b6/storage",
+      "routes": 7,
+      "reads": 2,
+      "writes": 5,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/portal",
+      "routes": 7,
+      "reads": 3,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b12/arch",
+      "routes": 7,
+      "reads": 4,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "sessions/:sid/b12",
+      "routes": 7,
+      "reads": 5,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["access", "staff"]
+    },
+    {
+      "group": "b3/reports",
+      "routes": 6,
+      "reads": 6,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/quality",
+      "routes": 6,
+      "reads": 6,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b5/trainer",
+      "routes": 6,
+      "reads": 6,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b5/comms",
+      "routes": 6,
+      "reads": 6,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b5/platform",
+      "routes": 6,
+      "reads": 6,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/resilience",
+      "routes": 6,
+      "reads": 4,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/portal",
+      "routes": 6,
+      "reads": 3,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/learn",
+      "routes": 6,
+      "reads": 4,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/trainer",
+      "routes": 6,
+      "reads": 5,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/layout",
+      "routes": 6,
+      "reads": 3,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/privacy",
+      "routes": 6,
+      "reads": 3,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b12/channels",
+      "routes": 6,
+      "reads": 2,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "sessions/:sid/recordings",
+      "routes": 5,
+      "reads": 3,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["access", "staff"]
+    },
+    {
+      "group": "b4/support",
+      "routes": 5,
+      "reads": 4,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/governance",
+      "routes": 5,
+      "reads": 5,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/capacity",
+      "routes": 5,
+      "reads": 5,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b4/embed",
+      "routes": 5,
+      "reads": 4,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none", "admin"]
+    },
+    {
+      "group": "b5/integration",
+      "routes": 5,
+      "reads": 3,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/service",
+      "routes": 5,
+      "reads": 2,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "none", "any"]
+    },
+    {
+      "group": "b6/sso",
+      "routes": 5,
+      "reads": 1,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/analytics",
+      "routes": 5,
+      "reads": 5,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/platform",
+      "routes": 5,
+      "reads": 5,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "none"]
+    },
+    {
+      "group": "sessions/:sid/b10",
+      "routes": 5,
+      "reads": 3,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["access", "staff", "member"]
+    },
+    {
+      "group": "b11/audio",
+      "routes": 5,
+      "reads": 2,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b11/a11y",
+      "routes": 5,
+      "reads": 4,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/ledger",
+      "routes": 5,
+      "reads": 2,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b11/lab",
+      "routes": 5,
+      "reads": 4,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b12/tenants",
+      "routes": 5,
+      "reads": 1,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/rest",
+      "routes": 5,
+      "reads": 2,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/keys",
+      "routes": 5,
+      "reads": 1,
+      "writes": 4,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "sessions/:sid/wb",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["member", "staff"]
+    },
+    {
+      "group": "b3/ics",
+      "routes": 4,
+      "reads": 3,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "none"]
+    },
+    {
+      "group": "b3/integrity",
+      "routes": 4,
+      "reads": 4,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/reports",
+      "routes": 4,
+      "reads": 4,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/derivatives",
+      "routes": 4,
+      "reads": 3,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/credentials",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "none", "admin"]
+    },
+    {
+      "group": "b7/comms",
+      "routes": 4,
+      "reads": 2,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/docs",
+      "routes": 4,
+      "reads": 4,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/client",
+      "routes": 4,
+      "reads": 3,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "none"]
+    },
+    {
+      "group": "b11/recordings",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/acceptance",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/sdlc",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b12/legal-basis",
+      "routes": 4,
+      "reads": 1,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "sessions/:sid/polls",
+      "routes": 3,
+      "reads": 0,
+      "writes": 3,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["teaching"]
+    },
+    {
+      "group": "b3/drain",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/config-profiles",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/portal",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b4/comms",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b4/platform",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/data",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/me",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/sms",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/security",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "auth/oidc",
+      "routes": 3,
+      "reads": 0,
+      "writes": 0,
+      "machine": 3,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b11/devices",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/turn",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/origins",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/roles",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/templates",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/profiles",
+      "routes": 3,
+      "reads": 2,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/ha",
+      "routes": 3,
+      "reads": 3,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "none"]
+    },
+    {
+      "group": "b11/migrations",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/edge",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/dr",
+      "routes": 3,
+      "reads": 2,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/api",
+      "routes": 3,
+      "reads": 2,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/internal",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b12/transfers",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b12/retention",
+      "routes": 3,
+      "reads": 1,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "classes/:cid",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "trainer"]
+    },
+    {
+      "group": "b3/alerts",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "public/b3",
+      "routes": 2,
+      "reads": 0,
+      "writes": 0,
+      "machine": 2,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b3/export",
+      "routes": 2,
+      "reads": 0,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/i18n",
+      "routes": 2,
+      "reads": 2,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "none"]
+    },
+    {
+      "group": "b3/smtp",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/refresh",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/maintenance",
+      "routes": 2,
+      "reads": 0,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/rollout",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "auth/sso",
+      "routes": 2,
+      "reads": 0,
+      "writes": 0,
+      "machine": 2,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b4/integration",
+      "routes": 2,
+      "reads": 2,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "any"]
+    },
+    {
+      "group": "b4/assessment",
+      "routes": 2,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 1,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/exports",
+      "routes": 2,
+      "reads": 2,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/roles",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/auth",
+      "routes": 2,
+      "reads": 0,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "none"]
+    },
+    {
+      "group": "b6/limits",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/portal",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/ui-contract",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b7/embed-theme",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/reports",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b7/push",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/unsubscribe",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b11/media-fallback",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b11/spa",
+      "routes": 2,
+      "reads": 2,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin", "none"]
+    },
+    {
+      "group": "b11/troubleshoot",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b11/mail",
+      "routes": 2,
+      "reads": 0,
+      "writes": 2,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/deploy",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/pg",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/tenant",
+      "routes": 2,
+      "reads": 2,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "b12/tests",
+      "routes": 2,
+      "reads": 1,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any", "admin"]
+    },
+    {
+      "group": "portal/adapter",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "sessions/:sid/revoke",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "integration/contract",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "integration/replay-authz",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "integration/attendance",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "integration/timetable",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "integration/health",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "substitutions/:id",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "sessions/:sid/media",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "sessions/:sid/members",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "sessions/:sid/recording",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "links/rec",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "sessions/:sid/materials",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["teaching"]
+    },
+    {
+      "group": "links/mat",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "health",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "admin/compliance",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "register",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b3/catalog",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/cron",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/engagement",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "sessions/:sid/questions",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "sessions/:sid/chat",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "b3/assess",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/links",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/watermark",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/certificate",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/evidence-manifest",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/openapi.json",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/data-cost",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/media",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/clock",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/ws",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "auth/refresh",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b3/logs",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "metrics",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b3/metrics-preview",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/health",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "healthz",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b3/latency",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/store-stats",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/archive",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b3/sso",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b5/cohort-snapshots",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/sensitive-routes",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/retention",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b6/media",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b6/me",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "integration/b7",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b7/embed-theme.css",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b7/charts",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b7/consent-receipt",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b7/csp-report",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b8/public",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "links/recd",
+      "routes": 1,
+      "reads": 0,
+      "writes": 0,
+      "machine": 1,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b10/integ",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/my-recordings",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/bandwidth",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/stream",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "b11/av",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/ws",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "openapi.json",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b11/openapi",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/security",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/keys",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/validation",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b11/failover-counts",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["none"]
+    },
+    {
+      "group": "b12/ledger",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/recording-alerts",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "b12/corrections",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "learner/prefs",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "sessions/:sid/l3",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["staff"]
+    },
+    {
+      "group": "learner/week-email",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["any"]
+    },
+    {
+      "group": "l3/week-review",
+      "routes": 1,
+      "reads": 0,
+      "writes": 1,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["admin"]
+    },
+    {
+      "group": "l4/library",
+      "routes": 1,
+      "reads": 1,
+      "writes": 0,
+      "machine": 0,
+      "drills": 0,
+      "needs": ["trainer"]
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/ops/instance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/tail-repair",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/portal/adapter",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/revoke/:uid",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/contract",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integration/replay-authz",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/attendance/:sessionId",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integration/timetable",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integration/health",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/classes/:cid",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/substitutions/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/media/quality-summary",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/wb/op",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/wb/page",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/wb/snapshot",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/wb/export",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/members/:uid/unsuspend",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/recording/mine-active",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/sessions/:sid/polls/:pid",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/links/rec/:token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/polls/:pid/mark/:rid",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/materials/:mid/versions",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/links/mat/:token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/compliance/processors",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/register",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/catalog/summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/alerts",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/alerts/:id/ack",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/substitutes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/cron/preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/workload",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/cohort-load",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/student-clashes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/back-to-back",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/impact",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/rooms",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/ics/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/ics/rotate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/ics/me/download",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/ics/:token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b3/sched/term",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sched/teaching-weeks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/punctuality",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/streaks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/trend",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/lateness-pattern",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/forecast",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/shared-signatures",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/attendance/trainer-punctuality",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/engagement/badges/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/questions/clusters",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/chat/topics",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/recordings/:rid/chapters",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/reliability",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/distractors",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/:sid/assess/outcomes",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/outcomes",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/reteach",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/timing",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/similarity",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/assess/gain",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/assess/boundaries",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/links/check",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/focus",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/watermark/trace",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/b3/certificate/:token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/b3/certificate/:token/print",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/certificate/:n/revoke",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/integrity/consent-gaps",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/integrity/retention-forecast",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/integrity/hold-impact",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/integrity/holds-review",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/evidence-manifest",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/evidence-manifest/download",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/evidence-manifest/verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/export/pdf",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/attendance.pdf",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/export/xlsx",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/attendance.xlsx",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/attendance-long.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/cohort-card.pdf",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/kpi-series",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/feedback-analysis",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/reports/term-summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/openapi.json",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/i18n/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/i18n/:lang",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/data-cost",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b3/captions/compile",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/devices",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/mesh-load",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b3/media-directive",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/quality-score",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/network-blame",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/permission-failures",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b3/bandwidth-advice",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/media/turn-readiness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/clock/skewed",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/ws/status",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/smtp/status",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/smtp/test",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/refresh/revoke-user",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/refresh/stats",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/logs/tail",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/metrics",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/metrics-preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/health/deep",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/healthz",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/drain",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/drain/on",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/drain/off",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/maintenance",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b3/maintenance/:id",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/rollout/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b3/rollout",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/latency",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/store-stats",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/archive/verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/config-profiles",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b3/config-profiles/:name",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/config-profiles/:name/apply",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/portal/sync",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/attendance-quiz",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b3/portal/validate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/portal/timetable-diff",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b3/sso/status",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sso/start",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sso/callback",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/quadrants",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/volatility",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/heatmap",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/size-participation",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/comebacks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/momentum",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/shared-absence",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/silent",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/retention-curve",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/overruns",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/timeline",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/benchmark",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/quiz-pacing",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/lateness-trend",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/holiday-bridge",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/quiz-trend",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/trainer-effect",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/learners/quality-link",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/speaker-queue",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/poll-gaps",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/agenda-fit",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/multi-device",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b4/multi-device/:uid/reset",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/reconnects",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/expected-arrivals",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/exit-ticket",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/support/catch-up",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/support/weak-outcomes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/support/retest-set",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/support/review/due",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b4/support/review/grade",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/consent-gate",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/governance/access-review",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/governance/role-conflicts",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/governance/audit-coverage",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/governance/policy-drift",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/transcript-redacted",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/governance/mfa-coverage",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/capacity/peak-concurrency",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/wilson",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/capacity/bandwidth-budget",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/absence-runs",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/capacity/fatigue",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/early-dropout",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/capacity/density",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/position-decay",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/lateness-histogram",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/capacity/cancellations",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/early-leavers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/quiz-outliers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/p-chart",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/rescue-index",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/markov",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/duplicate-sessions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/excused-share",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/roster-drift",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/late-streaks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/attendance-integrity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/quiz-gap",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/timestamps",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/learners/interaction-rate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/orphans",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/name-check",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/quality/duplicate-students",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/chat-repeats",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/quiz-validate",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/poll-lint",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/quiz-time-fit",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/quorum",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/join-curve",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/poll-cadence",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/hand-backlog",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/share-ledger",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/answer-latency",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/staff-ratio",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/cutoff-advice",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/dropoff",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/silent-now",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/comms/audience",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/headroom",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/wait-times",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/comms/fatigue",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/comms/template-lint",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/pulse",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/readability",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/timeline",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/timezone-clarity",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/platform/trace",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/platform/config-check",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/platform/default-credentials",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/integration/reconcile",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/recap",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/integration/grade-payload",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/cohort-snapshots",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b4/embed/token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/embed/token/contract",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/embed/config",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/embed/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/embed/sdk/:file",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/outcome-coverage",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/prep",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/assessment/load",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/agenda-budget",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/rescore",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/outcome-coverage",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/assessment/item-reuse",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/private-sla",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/energy",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/handover",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/cohort-standing",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/question-hotspots",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b5/agenda-carry",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/contribution",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/reports/accreditation",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/trainer/feedback-trend",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/reports/contact-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/reports/corrections",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b4/reports/week-diff",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/caption-qc",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/target",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b4/caption-gaps",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/streaks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/punctuality",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/next-class",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/engagement",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/feedback-owed",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/replay-log",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/connection-coach",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/requests",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/student/week-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/duplicate-notifications",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/missing-attendance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/recording-length",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/attempt-integrity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/chat-timestamps",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/duplicate-poll-responses",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/feedback",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/substitution",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/policy-sanity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/quality/member-attendance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/audit-summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/footprint",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/recording-access",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/hold-gaps",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/retention-overdue",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/pii-metadata",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/governance/dormant-accounts",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b5/announcement-reads",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/read-latency",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/lead-time",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/ics-hygiene",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/translation-coverage",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/email-backlog",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/comms/quiet-hours",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/portal-circuit",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/table-sizes",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/resources",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/disk-areas",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/ratelimit-pressure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/platform/route-errors",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/integration/passback/preview",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b5/integration/passback/commit",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/integration/attendance-batch",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b5/integration/attendance-batch/commit",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/integration/id-format",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/partial-credit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/difficulty-band",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/rapid-guess",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/straight-lining",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/retake-candidates",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/curve",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/time-on-task",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/assessment/poll-quiz",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/attendance-grid",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/attendance-grid/csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/trainer-hours",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/feedback-themes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/enrolment-funnel",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/participant-hours",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b5/reports/dataset-manifest",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/append-only",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/ledger/append-only",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/witness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/integrity-failures",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/sensitive-routes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/residual-risks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/ledger/seal-verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/retention/kinds",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/storage/tiers",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/storage/archive",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/storage/restore",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/exports/recent",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/exports/trace",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/derivatives/transcript",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/derivatives",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/derivatives/:id",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/derivatives/:id/verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/storage/orphans",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/storage/orphans/quarantine",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/roles/capabilities",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/roles/capabilities",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/service/identities",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/service/identities",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/service/identities/:id/revoke",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/service/report",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/service/activity",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/media/publish-refusals",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/revocations",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/turn",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/device-failures",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/uplink-budget",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/auth/refresh/issue",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/auth/refresh",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/mfa-status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/replay-guard",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/dependencies",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/source-scan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/secret-scan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/ledger-pii",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/upload-refusals",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/clamav",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/tls",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/security/webhook",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/security/webhook/test",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/security/webhook/deliveries",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/limits",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/limits",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/resilience/policy",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/resilience/degraded",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/resilience/degraded",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/resilience/flush",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/resilience/restore",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/resilience/failure-modes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/privacy/legal-basis",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/privacy/erase",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/privacy/outbound",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/privacy/dpia",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/privacy/monitoring-gate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/privacy/monitoring-gate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b6/privacy/monitoring-gate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/privacy/retention-proposals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/privacy/retention-proposals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/privacy/retention-proposals/:id/decide",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/admin/ledger-retention",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/admin/ledger-retention",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/admin/ledger-retention/segment",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/admin/endpoints",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/admin/endpoints",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/admin/maintenance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/admin/maintenance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b6/admin/maintenance",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/admin/exports",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/admin/exports",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/admin/exports/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/admin/exports/:id/download",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/routes",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/slow",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/errors",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/logs",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/env-parity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/contrast",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/chatter",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/observe/caption-coverage",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/portal/deprecations",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/portal/deprecations",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/sso/mapping",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/sso/mapping",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/sso/mapping/dry-run",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b6/sso/provider",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/sso/verify",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/classes/:cid/b6/recurrence",
+      "need": "trainer",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b6/series-edit",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/polls/:pid/b6/schedule",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/poll-schedule",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/hub",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/me/submissions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/materials/:mid/pages",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b6/controls",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/architecture",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/entities",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/traceability",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/threats",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/unfinished",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/env-spec",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/storage-estimate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/docs/route-roles",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/data/postgres-ddl",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/data/postgres-export",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b6/data/constraints",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/storage/presign",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b6/storage/upload",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/shutdowns",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/route-counters",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/config-history",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/ops/config-history/rollback",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/route-diff",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/ops/route-baseline",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/ui-contract/run",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ui-contract/last",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/readiness",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/deadline",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b7/ops/deadline",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/ledger",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/ledger-index",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/logs",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/seat-race",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/restart-rehearsal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/load-ramp",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/sse-fanout",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/ledger-tamper",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/media-failure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/double-submit",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/authz-matrix",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/idempotency",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/drill/hostile-input",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/portal/breaker",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/portal/breaker/reset",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integration/b7/portal-events",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/portal/inbound",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/embed-theme",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/embed-theme.css",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b7/embed-theme",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/portal/jwks",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/portal/jwks/refresh",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/portal/cohort-remap",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/learn/bank",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/assemble",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/corrected-scores",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b7/learn/extra-time",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/learn/extra-time",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/learn/bands",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b7/learn/bands",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/competency",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/competency",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/peer-pair",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/peer-gain",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/analytics/quiz-time-of-day",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/copy-rings",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/learn/pass-mark",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/analytics/item-position",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/me/since-last-visit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/reports/transcript",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/trainer/leave",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/trainer/leave",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/trainer/slot-suggestions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/trainer/late-start",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/trainer/late-start-pattern",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/audio-idle",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/crosstalk",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/network-type",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/grace-what-if",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/analytics/chat-language",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/similar-questions",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/analytics/excuse-reasons",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/feedback-sentiment",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/trainer/reschedule-estimate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/analytics/cost-per-attendee-hour",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/materials/:mid/schedule",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/sessions/:sid/b7/materials/:mid/schedule",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/material-reach",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/charts/attendance.svg",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/reports/research-export",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/credentials/issue",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/credentials/verify",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/credentials/key",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/credentials/revoke",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/me/data-pack",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/me/consent-receipt",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/consent-receipt/verify",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/push/mine",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/push/test",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/sms/start",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/sms/confirm",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/sms/status",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/comms/template-proposals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/comms/template-proposals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/comms/template-proposals/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/unsubscribe",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/unsubscribe",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/comms/unsubscribe/stats",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/csp-report",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/security/csp",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/ops/upload-quota",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b7/ops/upload-quota",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/security/token-binding",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/security/trusted-proxies",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/recordings/:rid/inspect",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/recordings/:rid/heat",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/recordings/:rid/event-chapters",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/clips",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/clips",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/clips/:cid/file",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b7/pdf-check",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/docs/postman.json",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/docs/client.mjs",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/docs/webhook-samples",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/docs/registry-diff",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/platform/compression",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/platform/etag",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/platform/shell-manifest",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/client/errors",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b7/client/vitals",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/client/vitals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/platform/version",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/client/transport",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b7/platform/pg/ping",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b7/sfu-token",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/cohort-daily-load",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/trainer-weekly-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/rest-gaps",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/holiday-shifts",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/sched/holiday-shifts/apply",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/quiet-windows",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/slot-fairness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/duration-outliers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/orphans",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/series-gaps",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/series-shift/preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/sched/series-shift/apply",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/unit-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/late-notice",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/sched/peak-concurrency",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/late-causes",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/early-exits",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/heatmap",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/goal",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/lateness-notices",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/excusal-backlog",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/attendance-confidence",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/account-sharing",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/trainer-baseline",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/arrival-curve",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/catch-up-plan",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/nudge-uplift",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/roll-reconcile",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/attend/punctuality-bands",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/prox",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/multiselect-audit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/remark/preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/assess/remark/apply",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/retire-items",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/grade-scale",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/percentile",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/rush-answers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/score-trend",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/growth-index",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/exposure",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/blueprint-conformity",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/retake-eligibility",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/stem-similarity",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/assess/cut-score",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/parking-lot",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/idle-polls",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/breakout-recall",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/chat-governor",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/hand-aging",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/agenda-drift",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/catchup-card",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/share-dwell",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/turnout",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/talk-pace",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/wb-autosnapshot",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/live/question-dupes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/priority",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/language",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/language/render",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/delivery-analytics",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/segment",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/segment/send",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/readiness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/stale",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/send-time",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/coverage-gap",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/bounces",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/bounces",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/bounces/lift",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/plain-language",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/weekly-summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/weekly-summary/send",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/prep-digest",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/comms/prep-digest/send",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/comms/quiet-escalation",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/register.pdf",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/timesheet",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/timesheet.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/closing",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/closing.html",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/recordings",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/retention-proof",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/outcome-evidence",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/evidence-completeness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/one-pager.pdf",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/chat-redacted",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/statement.pdf",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/public/statement-check",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/late-starts",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/late-starts.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/data-dictionary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/reports/audit-pack.zip",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/token-ips",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/login-ip-churn",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/default-credentials",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/lockouts",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/secure/lockouts/unlock",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/privilege-diff",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/secure/privilege-diff/propose",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/secure/privilege-diff/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/inactive-admins",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/secure/inactive-admins/deactivate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/chat-secrets",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/download-bursts",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/consent-refresh",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/material-types",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/hash-reverify",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/ledger-growth",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/session-probing",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/secure/data-exports",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/disk-forecast",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/table-growth",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/asset-integrity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/ops/asset-integrity/accept",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/automation-drift",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/memory-trend",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/config-lint",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/self-test",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/ops/self-test",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/dangling",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/ops/dangling/mark",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/flag-staleness",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/webhook-plan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/ops/webhook-plan/requeue",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/portal-drift",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b8/ops/portal-drift/accept",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/connections",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/ops/write-latency",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b8/offline-flush",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/offline-usage",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/browser/ping",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/browser/rtt-summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b8/browser/theme",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b8/away",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b8/browser/timer-thresholds",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/browser/webrtc-summary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/browser/probe",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b8/browser/bandwidth-summary",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b8/browser/announcer",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/lunch-break",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/working-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/weekends",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/reschedule-churn",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/sequence-audit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/lead-time",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/weekday-balance",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/length-standard",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/quiet-weekdays",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/cadence",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/trainer-dependency",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/sched/overrun-league",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/thin-presence",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/overrides",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/perfect",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/excuse-follow-through",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/first-class-noshows",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/never-attended",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/weekday-absences",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/confidence-band",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/flip-rate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/last-seen",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/incident-excusals",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/attend/incident-excusals",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/attend/monthly-mix",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/guess-corrected",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/blanks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/time-score",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/mean-ladder",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/missed-quizzes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/z-scores",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/most-missed",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/unit-pass-rates",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/consistency",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/time-tightness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/late-submissions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/lint",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/ceiling-floor",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/assess/bottom-quartile",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/question-ratio",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/reply-latency",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/chat-peak",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/moderation-load",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/poll-response-rate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/poll-left-open",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/live/poll-left-open/close",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/feedback-rate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/feedback-correlation",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/repeat-messages",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/live/poll-chat-lift",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/volume",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/unread-backlog",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/mute-coverage",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/same-title-burst",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/audience-mix",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/noisy-classes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/template-leaks",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/comms/email-health",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/cohort-roll",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/cohort-roll.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/quiz-items",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/quiz-items.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/absence-notices",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/absence-notices/file",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/answer-sheet",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/answer-sheet/file",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/teaching-log",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/teaching-log.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/bulletin",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/bulletin/file",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/quiz-matrix",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/quiz-matrix.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/paper-register",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/paper-register/file",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/late-arrivals",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/late-arrivals.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/unit-attendance",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/reports/unit-attendance.csv",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/failed-login-hours",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/admin-actions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/off-hours-admin",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/invite-misuse",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/replay-concentration",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/actor-dominance",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/permission-changes",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/concurrent-memberships",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/secure/student-staff-actions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/oversized-rows",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/duplicate-identities",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/automation-load",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/stale-memberships",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/ops/stale-memberships/fix",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/kv-footprint",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/runtime",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/future-dated",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/id-format",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/ops/table-share",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/week-ahead",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/attendance-by-unit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/catch-up",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/weak-questions",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/reach-target",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/feedback-vs-class",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/notification-digest",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/me/lateness-profile",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/camera-neutral",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/biometric-scan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/secret-exposure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/validation-map",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/csrf",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/injection",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/evidence-delete",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/audit-coverage",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/duplicate-identity",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/class-isolation",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/internet-loss",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/device-change",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/notification-failure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/storage-unavailable",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/recording-failure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/store-recovery",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/audit-write-failure",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/attendance-recompute",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/recording-lifecycle",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/recording-access",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/retention-disposal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/migration-rehearsal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/privileged-abuse",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/export-verification",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/write-authz-matrix",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/proof/acceptance-script",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/proof/acceptance-script/file",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/proof/readiness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/readiness/review",
+      "need": "auditor",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/material-access",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/keys",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/keys",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/keys/revoke",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/keys/procedure",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/findings",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/findings",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/findings/close",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/media-architecture",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/media-architecture/record",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/portability",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/media/settings",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b9/cap/media/settings",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/media/test",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/media/ice",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/authority-boundary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/release",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/release",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/rec-ticket",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/rec-ticket/check",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b9/cap/rec-ingest/:n",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/av-sync",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/process-topology",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/proof/low-bandwidth",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/browser-matrix",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/browser-matrix",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/device-budget",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/device-budget",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/a11y",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/a11y",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/annotations",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b9/cap/annotations",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b9/cap/annotations/:id",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b9/cap/annotations/svg",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/media/turn/plan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/media/turn/apply",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/media/egress-capacity",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/media/effective/check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/sec/ntp",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/ntp/check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/pii-scan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/xss-scan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/tls-proxy",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/sec/offsite",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/offsite/run",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/sec/append-only",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/append-only/lock",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/append-only/unlock",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/sec/dr-drill",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/ops/resources",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/ops/resources/simulate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/ops/crash-probe",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/ops/crash-drill",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/ops/load-drill",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/ops/route-contract",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b10/derivatives/:did",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b10/derivatives/:did/link",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/links/recd/:token",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/recordings/:rid/b10/watermark",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/media/watermark/lookup",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/recordings/:rid/b10/redact",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/media/sfu/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b10/sfu-sync",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b10/media/sfu-webhook",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/media/egress",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b10/presentation/:mid/info",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b10/presentation/:mid/page/:n",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b10/integ/oidc/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/start",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/callback",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/oidc/exchange",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/devices/microphone",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/devices/camera",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/permission-summary",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/prejoin-status",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/devices/speaker",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/self-mute",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/self-mute",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/camera",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/camera",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/speaker/level",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/speaker",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/layout/tiles/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/layout/tiles/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/layout/speaker/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/layout/speaker/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/layout/gallery/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/layout/gallery/pref",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/pin",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/:sid/b11/pin",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/:sid/b11/pin/forced",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/quality",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/quality",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/disconnect-policy",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/connection-stage",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/reconnect-plan",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/reconnect-done",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/reconnect-stats",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/ice-restart",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/ice-restarts",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/audio/constraints",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/audio/constraints",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/audio/negotiate",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/audio/applied-check",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/audio/applied-summary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/listen-only",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/listen-only",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/media-fallback",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/media-fallback/seen",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/controls",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/student-panel",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/spa/check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/spa/manifest",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/share/surface",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/share/outcome",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/share/outcomes",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/share/heartbeat",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/share/state",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/recordings/:rid/b11/cue",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/recordings/:rid/b11/caption-access",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/my-recordings",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/assessment-feed",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/agenda-plan",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/prejoin-materials",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/prejoin-materials/:mid/link",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/a11y/keyboard",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/a11y/names",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/a11y/announcements/rehearse",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/a11y/contrast",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/audio-only",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b11/audio-only",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/bandwidth",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/bandwidth/preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/stream/backoff",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/troubleshoot",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/troubleshoot/summary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/a11y/responsive",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/portal/contract-suite",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/portal/live-verify",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/portal/timetable-writeback",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/portal/eligibility",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/portal/assignment-check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/portal/events/ping",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/portal/events/verify",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/mail/dkim-keygen",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/mail/check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/av/check",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/turn/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/turn/start",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/turn/stop",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ws/duplex-status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/origins",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/origins",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b11/origins",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/roles/matrix",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/roles/matrix",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/roles/matrix/reset",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/openapi/summary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/templates/propose",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/templates/proposals",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/templates/proposals/:id/decide",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/profiles",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/profiles/:name",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/profiles/drift",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/privacy/breach-package/:iid",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/privacy/breach-package/:iid/send",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/privacy/consent-mode",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b11/privacy/consent-mode",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b11/recording-consent",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/privacy/region-table",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/privacy/endpoints",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/security/node",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/deploy/releases",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/deploy",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ledger/remote-witness",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/ledger/remote-witness/send",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/ledger/remote-witness/verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/keys/envelope-test",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/recordings/encryption",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/recordings/:rid/encrypt",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/recordings/:rid/seal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/recordings/:rid/object-lock",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ledger/seal",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/ledger/seal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ha/leader",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ha/ready",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/pg/primary",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/pg/primary/write",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/ha/lease",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/migrations",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/migrations/undo-last",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/migrations/restore",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/edge/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/edge/drain",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/edge/secret",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/validation/schemas",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/reconnect-race",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/smtp-outage",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/full-disk",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/failover-counts",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/failover",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/media-crash/start",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/drill/media-crash",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/drill/recorder-crash",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/drill/remote/report",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/drill/remote/judge",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/dr/plan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/dr/report",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/dr/history",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/lab/a11y",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/lab/a11y",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/lab/browsers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/lab/network",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/lab/device",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/acceptance/scenarios",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/acceptance/scenarios",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/acceptance/scenarios/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/acceptance/run",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b11/api/snapshots",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/api/snapshots",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b11/api/diff",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/tenants",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/tenant/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/tenants",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/tenants/:tid/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/tenants/:tid/members",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/tenants/:tid/classes",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/tenant/guard",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/rest/status",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/rest/rewrite",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/rest/verify",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/rest/recordings",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/rest/recordings/seal",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/internal/jobs",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/internal/jobs/:id/run",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/internal/heartbeat",
+      "need": null,
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/arch/processes",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/arch/audit-service",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/arch/audit-service/mode",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/arch/topology",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/ledger/health",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/arch/ledger-full-disk-drill",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/arch/capacity-model",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/arch/capacity-drill",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b12/annotated/:mid/page/:n",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b12/avsync/config",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b12/lms-links/:id/open",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/channels/config",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b12/channels/config",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/channels/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/b12/channels/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/channels/me/verify",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/b12/channels/me",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b12/recording-alerts",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b12/recording-alerts/:rid/ack",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/recording-alerts",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/corrections/mine",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/b12/corrections/bulk",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/b12/agenda",
+      "need": "access",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/keys/plan",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/keys/:key/request",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/keys/requests/:id/reject",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/keys/requests/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/keys/requests/:id/step",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/sdlc",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/sdlc/gate",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/sdlc/releases",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/sdlc/releases/:id/signoff",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/legal-basis",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/legal-basis",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/legal-basis/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/legal-basis/:id/reject",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/transfers",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/transfers",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/transfers/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/retention",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/retention/propose",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/retention/:id/approve",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/b12/tests/unit",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/b12/tests/unit/run",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/learner/prefs",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l3/stream/watching",
+      "need": "staff",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/learner/week-email/preview",
+      "need": "any",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/l3/week-review/send",
+      "need": "admin",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l4/pages",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l4/geometry/catalogue",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/geometry/preview",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/math/formula",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/math/graph-check",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/math/fit",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l4/dictation",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/:sid/l4/dictation/release",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/l4/library/:id",
+      "need": "trainer",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/roster/pick",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/roster/groups",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/turn/request",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l4/turn",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/turn/grant",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/turn/revoke",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/sessions/:sid/l4/sticky/settings",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/sticky/:oid/:decision",
+      "need": "teaching",
+      "covered": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/sessions/:sid/l4/live/state",
+      "need": "member",
+      "covered": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/sessions/:sid/l4/poll-chart",
+      "need": "teaching",
+      "covered": false
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+/* Class desk: trainer screens for the live class. */
+.desk-verdict {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.desk-verdict p {
+  margin: 4px 0 0;
+}
+.desk-mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--info-bg);
+  color: var(--info);
+}
+.desk-verdict.desk-ok {
+  background: var(--covered-bg);
+  border-color: var(--covered);
+}
+.desk-verdict.desk-ok .desk-mark {
+  background: var(--covered);
+  color: #fff;
+}
+.desk-verdict.desk-warn {
+  background: var(--waiting-bg);
+  border-color: var(--waiting);
+}
+.desk-verdict.desk-warn .desk-mark {
+  background: var(--waiting);
+  color: #fff;
+}
+.desk-verdict.desk-bad {
+  background: var(--problem-bg);
+  border-color: var(--problem);
+}
+.desk-verdict.desk-bad .desk-mark {
+  background: var(--problem-solid);
+  color: #fff;
+}
+.desk-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.desk-figure {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.desk-figure-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.desk-figure-label {
+  color: var(--graphite);
+  font-size: var(--fs-small);
+}
+.desk-figure.desk-ok .desk-figure-value {
+  color: var(--covered);
+}
+.desk-figure.desk-warn .desk-figure-value {
+  color: var(--amber-deep);
+}
+.desk-figure.desk-bad .desk-figure-value {
+  color: var(--problem);
+}
+.desk-bar {
+  display: grid;
+  gap: 4px;
+}
+.desk-bar-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-small);
+}
+.desk-bar-track {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.desk-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--green);
+}
+.desk-bar-fill.desk-warn {
+  background: var(--amber);
+}
+.desk-bar-fill.desk-bad {
+  background: var(--problem-solid);
+}
+.desk-panel-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.desk-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.desk-note {
+  border-left: 4px solid var(--mint-line);
+  padding: 6px 12px;
+  background: var(--mint);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.desk-grid-cell {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: 6px;
+  font-size: var(--fs-small);
+  overflow: hidden;
+}
+.desk-layout {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  width: 100%;
+}
+.desk-layout > div {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid var(--green);
+  background: var(--mint);
+  border-radius: 4px;
+  font-size: 12px;
+  overflow: hidden;
+}
+.desk-layout > div.desk-main {
+  background: var(--green);
+  color: var(--ink-on-green);
+}
+@media (max-width: 640px) {
+  .desk-figures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

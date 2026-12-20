@@ -1,0 +1,40 @@
+{
+  "name": "measur-live-class",
+  "version": "0.12.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "register": "node tools/register.js",
+    "smoke": "node tools/smoke.js",
+    "smoke3": "node tools/smoke3.js",
+    "bootcheck": "node tools/bootcheck.js",
+    "mock-portal": "node tools/mock-portal.js",
+    "smoke4": "node tools/smoke4.js",
+    "smoke5": "node tools/smoke5.js",
+    "smoke6": "node tools/smoke6.js",
+    "smoke7": "node tools/smoke7.js",
+    "smoke8": "node tools/smoke8.js",
+    "smoke9": "node tools/smoke9.js",
+    "smoke10": "node tools/smoke10.js",
+    "smoke11": "node tools/smoke11.js",
+    "smoke12": "node tools/smoke12.js",
+    "gate": "node tools/release-gate.js",
+    "split": "node tools/split-run.js",
+    "unit": "node --test tools/unit/*.test.js",
+    "e2e:l2:demo": "node tools/e2e/serve-l2-demo.mjs 4301",
+    "e2e:l2": "python3 tools/e2e/learner_l2.py && python3 tools/e2e/offline_l2.py && python3 tools/e2e/responsive_l2.py",
+    "dom": "node --test tools/dom/*.test.js",
+    "a11y": "python3 tools/a11y/audit.py",
+    "e2e:embed": "node tools/e2e/embed-portal.mjs",
+    "e2e:sweep": "node tools/e2e/serve-l2-demo.mjs 4301 & sleep 6; python3 tools/e2e/sweep_sw.py; kill %1",
+    "ui:board": "node --test tools/ui/smoke.test.mjs tools/ui/board-flows.test.mjs tools/ui/board-room.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "axe-core": "^4.10.0"
+  }
+}
