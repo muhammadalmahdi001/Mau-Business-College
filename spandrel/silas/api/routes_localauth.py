@@ -26,7 +26,7 @@ _fails: dict[str, list[float]] = {}
 WINDOW_S, MAX_FAILS = 900, 8
 _DUMMY = "scrypt$" + "00" * 16 + "$" + "00" * 32
 _GEMINI_PROVIDER_ID = "prv_gemini_env"
-_GEMINI_MODELS = ("gemini-2.5-flash",)
+_GEMINI_MODELS = ("gemini-3.5-flash-lite", "gemini-3.5-flash")
 
 
 def _verify(password: str, stored: str) -> bool:
@@ -87,8 +87,8 @@ def _probe_gemini() -> None:
         return
     base = "https://generativelanguage.googleapis.com/v1beta/"
     gen = json.dumps({"contents": [{"role": "user", "parts": [{"text": "Say OK"}]}]}).encode()
-    tests = [("list_models", base + "models?pageSize=50", None)] + [
-        ("gen_" + m, base + "models/" + m + ":generateContent", gen) for m in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest")]
+    tests = [
+        ("gen_" + m, base + "models/" + m + ":generateContent", gen) for m in ("gemini-3.5-flash-lite", "gemini-3.5-flash")]
     for name, url, data in tests:
         req = urllib.request.Request(url, data=data, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="POST" if data else "GET")
         try:
