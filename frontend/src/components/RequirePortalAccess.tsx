@@ -3,6 +3,7 @@ import { canAccessPath, portalHomeForRole } from "../lib/role-access";
 import { getRole } from "../lib/api";
 import { useSessionReady } from "../lib/use-session-ready";
 import { LoadingState } from "./portal/StateViews";
+import AiAssistantButton from "./AiAssistantButton";
 
 export default function RequirePortalAccess() {
   const location = useLocation();
@@ -13,5 +14,10 @@ export default function RequirePortalAccess() {
   if (!canAccessPath(role, location.pathname)) {
     return <Navigate to={portalHomeForRole(role)} replace />;
   }
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <AiAssistantButton />
+    </>
+  );
 }
