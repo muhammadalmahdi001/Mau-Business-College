@@ -9,7 +9,7 @@
 //   A learner who escapes an AILAB notebook or a shell therefore lands in an account that cannot read the VBL/VTL databases,
 //   the integration database or the environment of the core processes.
 //   If the core exits the container exits (Render restarts it); a workbench service that exits is restarted with back-off.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 const E = process.env;
 const DATA = E.MAU_DATA_DIR || '/data';
@@ -72,4 +72,17 @@ process.on('SIGTERM', () => stop(0)); process.on('SIGINT', () => stop(0));
 // The core first (it owns the health check Render uses), then the workbench services.
 const core = { user: 'mau', cwd: '/app', args: ['launcher/platform.mjs', 'start', 'all', '--mode', 'production'], env: { ...E } };
 start('core', core, { restart: false });
-for (const name of Object.keys(services)) if (want.has(name)) start(name, services[name], { restart: true }); else log('supervisor', `${name} disabled (MAU_VTL_WORKBENCH)`);
+// The Terminal gives learners a real shell, so it refuses to run in production without kernel isolation (user namespaces).
+// Some hosts (Render among them) do not allow that. Say so once instead of crash-looping; TERM_ALLOW_UNSAFE=1 is the owner's explicit choice.
+function terminalHostOk() {
+  if (/^(1|true|yes|on)$/i.test(E.TERM_ALLOW_UNSAFE || '')) { log('supervisor', 'terminal: TERM_ALLOW_UNSAFE is set, so shells run WITHOUT namespace isolation'); return true; }
+  const r = spawnSync('setpriv', ['--reuid', 'term', '--regid', 'term', '--init-groups', 'unshare', '-Urmpf', '--kill-child', '--mount-proc', 'true'], { encoding: 'utf8', timeout: 8000 });
+  if (r.status === 0) return true;
+  log('supervisor', `terminal NOT started: this host does not allow user namespaces (${String(r.stderr || r.error || 'unshare failed').trim().split('\n')[0]}). Learners would share one account without isolation. Set TERM_ALLOW_UNSAFE=1 only if you accept that, or run the Terminal on a host that allows namespaces.`);
+  return false;
+}
+for (const name of Object.keys(services)) {
+  if (!want.has(name)) { log('supervisor', `${name} disabled (MAU_VTL_WORKBENCH)`); continue; }
+  if (name === 'terminal' && !terminalHostOk()) continue;
+  start(name, services[name], { restart: true });
+}
