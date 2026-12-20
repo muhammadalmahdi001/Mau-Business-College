@@ -74,9 +74,10 @@ def _seed_gemini(app, tenant: str, actor: str) -> None:
 
 
 def _probe_gemini() -> None:
-    """Log (never the key) whether Google accepts the configured key, on both the AI Studio and Vertex endpoints."""
+    """Log (never the key) how Google answers the configured key, so a failing model can be diagnosed."""
     import json
     import logging
+    import re
     import urllib.error
     import urllib.request
     log = logging.getLogger("silas.gemini_probe")
@@ -84,19 +85,19 @@ def _probe_gemini() -> None:
     if not key:
         log.info("gemini probe: no key configured")
         return
-    tests = {
-        "ai_studio": ("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-                      {"x-goog-api-key": key, "Content-Type": "application/json"}),
-        "vertex_express": ("https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=" + key,
-                           {"Content-Type": "application/json"}),
-    }
-    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": "Say OK"}]}]}).encode()
-    for name, (url, headers) in tests.items():
+    base = "https://generativelanguage.googleapis.com/v1beta/"
+    gen = json.dumps({"contents": [{"role": "user", "parts": [{"text": "Say OK"}]}]}).encode()
+    tests = [("list_models", base + "models?pageSize=50", None)] + [
+        ("gen_" + m, base + "models/" + m + ":generateContent", gen) for m in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest")]
+    for name, url, data in tests:
+        req = urllib.request.Request(url, data=data, headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="POST" if data else "GET")
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers, method="POST"), timeout=20) as r:
-                log.info("gemini probe %s: HTTP %s", name, r.status)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                txt = r.read().decode("utf-8", "replace")
+                names = re.findall(r'"name": "models/([^"]+)"', txt)
+                log.info("gemini probe %s: HTTP %s %s", name, r.status, ",".join(names[:40]) if names else re.sub(r"\s+", " ", txt)[:200])
         except urllib.error.HTTPError as e:
-            log.info("gemini probe %s: HTTP %s %s", name, e.code, e.read()[:300].decode("utf-8", "replace").replace(key, "***"))
+            log.info("gemini probe %s: HTTP %s %s", name, e.code, re.sub(r"\s+", " ", e.read().decode("utf-8", "replace")).replace(key, "***")[:300])
         except Exception as e:
             log.info("gemini probe %s: %s", name, str(e).replace(key, "***")[:200])
 
