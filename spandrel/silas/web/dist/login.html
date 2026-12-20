@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spandrel sign-in</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f8;--card:#fff;--ink:#14181f;--mut:#667085;--line:#d0d5dd;--accent:#2f5bd8}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--ink:#e8ebf0;--mut:#98a2b3;--line:#2b323d;--accent:#7a9bff}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+form{width:min(92vw,380px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:14px}
+h1{margin:0;font-size:24px}p{margin:0;color:var(--mut);font-size:14px}
+label{display:grid;gap:6px;font-size:14px}
+input[type=email],input[type=password]{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit}
+.row{display:flex;gap:8px;align-items:center;font-size:14px}
+button{padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.6}
+#err{color:#d92d20;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<form id="f">
+<div><h1>Spandrel</h1><p>MAU Business College &middot; direct sign-in</p></div>
+<label>Email<input id="email" type="email" autocomplete="username" required autofocus></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<label class="row"><input id="rem" type="checkbox"> Keep me signed in on this device</label>
+<div id="err" role="alert"></div>
+<button id="go" type="submit">Sign in</button>
+</form>
+<script>
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';go.disabled=true;
+  try{
+    const r=await fetch('/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('pw').value})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error&&j.error.message)||'Sign-in failed');
+    const tok=(j.data||j).token;
+    const remember=document.getElementById('rem').checked;
+    try{(remember?localStorage:sessionStorage).setItem('spandrel.token',tok);(remember?sessionStorage:localStorage).removeItem('spandrel.token');}catch(_){}
+    location.replace('/');
+  }catch(x){err.textContent=x.message;go.disabled=false;}
+});
+</script>
+</body>
+</html>
