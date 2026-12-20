@@ -7,3 +7,4 @@ dist-app/
 dist-server/
 data/
 backups/
+tests/b5/.screens/

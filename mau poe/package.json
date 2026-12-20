@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.sandbox.json",
     "gen:index": "node tools/gen-index.mjs",
     "build:console": "node tools/build-console.mjs",
-    "test": "tsx --test --test-concurrency=2 tests/*.test.ts tests/b5/*.test.ts tests/b6/*.test.ts tests/b7/*.test.ts tests/f1/*.test.ts tests/f4/*.test.ts tests/f5/*.test.ts tests/f6/*.test.ts tests/f7/*.test.ts tests/f8/*.test.ts tests/f9/*.test.ts",
+    "pretest": "node tools/build-console.mjs",
+    "test": "tsx --test --test-concurrency=2 tests/*.test.ts tests/b5/*.test.ts tests/b6/*.test.ts tests/b7/*.test.ts tests/f1/*.test.ts tests/f4/*.test.ts tests/f5/*.test.ts tests/f6/*.test.ts tests/f7/*.test.ts tests/f8/*.test.ts tests/f9/*.test.ts tests/f10/*.test.ts",
     "register": "python3 tools/build_register.py",
     "build:app": "node tools/build-app.mjs",
     "build:server": "node tools/build-server.mjs",
@@ -21,13 +22,16 @@
   },
   "devDependencies": {
     "@types/node": ">=20",
+    "@types/pg": "^8.23.1",
     "@types/react": ">=18",
     "axe-core": "^4.14.1",
+    "playwright": "~1.63.0",
     "tsx": ">=4",
     "typescript": ">=5.4"
   },
   "dependencies": {
     "esbuild": "^0.28.2",
+    "pg": "8.13.1",
     "react-dom": "^19.3.1"
   },
   "engines": {

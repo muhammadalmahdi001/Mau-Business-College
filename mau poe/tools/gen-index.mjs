@@ -1,7 +1,8 @@
+import { fileURLToPath } from "node:url";
 // Generates src/backend/services/index.ts from the files on disk, so the registry can never drift from the code.
 import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const root = new URL("../src/backend/services/", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../src/backend/services/", import.meta.url));
 const files = [];
 for (const ns of readdirSync(root, { withFileTypes: true })
   .filter((d) => d.isDirectory())

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Bundles the learner app (src/frontend/app) into dist/ with esbuild. Fonts referenced from fonts.css are copied next to the CSS.
 import { cpSync, copyFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -12,7 +13,7 @@ const { build } = (() => {
   }
   throw new Error("esbuild not found: run npm install");
 })();
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const out = `${root}dist-app`;
 mkdirSync(out, { recursive: true });
 const nodePaths = (process.env.NODE_PATH ?? "/opt/npm-tools/node_modules")
