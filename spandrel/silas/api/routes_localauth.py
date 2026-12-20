@@ -73,6 +73,37 @@ def _seed_gemini(app, tenant: str, actor: str) -> None:
         pass
 
 
+def _probe_gemini() -> None:
+    """Log (never the key) whether Google accepts the configured key, on both the AI Studio and Vertex endpoints."""
+    import json
+    import logging
+    import urllib.error
+    import urllib.request
+    log = logging.getLogger("silas.gemini_probe")
+    key = os.environ.get("SPANDREL_GEMINI_API_KEY", "").strip()
+    if not key:
+        log.info("gemini probe: no key configured")
+        return
+    tests = {
+        "ai_studio": ("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                      {"x-goog-api-key": key, "Content-Type": "application/json"}),
+        "vertex_express": ("https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=" + key,
+                           {"Content-Type": "application/json"}),
+    }
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": "Say OK"}]}]}).encode()
+    for name, (url, headers) in tests.items():
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers, method="POST"), timeout=20) as r:
+                log.info("gemini probe %s: HTTP %s", name, r.status)
+        except urllib.error.HTTPError as e:
+            log.info("gemini probe %s: HTTP %s %s", name, e.code, e.read()[:300].decode("utf-8", "replace").replace(key, "***"))
+        except Exception as e:
+            log.info("gemini probe %s: %s", name, str(e).replace(key, "***")[:200])
+
+
+threading.Thread(target=_probe_gemini, daemon=True).start()
+
+
 @R.add("POST", "/auth/login", auth=False)
 def local_login(req, ctx):
     app = req.environ["silas.app"]
