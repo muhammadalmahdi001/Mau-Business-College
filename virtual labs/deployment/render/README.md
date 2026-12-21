@@ -9,7 +9,7 @@ Two Docker web services, both built from the `virtual labs` directory (Render ro
 
 Users and the main portal only ever use the **frontend** URL.
 
-The repository-root `render.yaml` declares these existing service names and sets them to deploy from `main` after CI checks pass. Sync the Render Blueprint once after adding these service definitions if the services are not already managed by it. Their environment secrets and disk configuration remain Render-side settings and are not stored in this file.
+The repository-root `render.yaml` declares these existing service names and sets them to deploy from `main` after CI checks pass. Changes under `virtual labs/` trigger both services; unrelated LMS-only changes do not. Sync the Render Blueprint once after adding these service definitions if the services are not already managed by it. Their environment secrets and disk configuration remain Render-side settings and are not stored in this file.
 
 ## How the main portal connects
 1. A student or trainer clicks **Open the Virtual Labs** (portal pages *Virtual Business Lab*).

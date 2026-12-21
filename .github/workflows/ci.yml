@@ -27,6 +27,8 @@ jobs:
       - run: npx prisma validate
       - run: npx prisma generate
       - run: npx tsc --noEmit
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
       - run: node scripts/audit-routes.mjs
       - run: node scripts/audit-routes.mjs --ownership
       - run: node scripts/gen-openapi.mjs --check
