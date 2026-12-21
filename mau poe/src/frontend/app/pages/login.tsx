@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ApiError, brand, login } from "../api";
+import { ApiError, brand, login, readSsoError, ssoStartUrl } from "../api";
 import { Button, Checkbox, InlineAlert, Logo, TextField } from "../design";
 import { useT } from "../i18n/i18n";
 import { useSession } from "../session";
@@ -13,9 +13,18 @@ export function LoginPage() {
   const [needOtp, setNeedOtp] = useState(false);
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState<{ title: string; why: string; next: string } | null>(null);
+  const [err, setErr] = useState<{ title: string; why: string; next: string } | null>(
+    readSsoError()
+      ? { title: "We could not sign you in", why: readSsoError()!, next: "Try again, or use your POE username and password." }
+      : null,
+  );
+  const [sso, setSso] = useState(false);
   const [b, setB] = useState<{ name: string; tagline: string | null } | null>(null);
   useEffect(() => {
+    fetch(ssoStartUrl().replace("/start", "/config"))
+      .then((r) => r.json())
+      .then((c) => setSso(!!c?.enabled))
+      .catch(() => {});
     brand()
       .then(setB)
       .catch(() => {});
@@ -106,6 +115,13 @@ export function LoginPage() {
             {t("login.submit")}
           </Button>
         </form>
+        {sso ? (
+          <p className="poe-login__purpose" style={{ marginTop: 16 }}>
+            <a className="poe-link" href={ssoStartUrl()}>
+              Sign in with the main portal
+            </a>
+          </p>
+        ) : null}
       </div>
       <aside className="poe-login__aside" aria-hidden="true">
         <p className="poe-login__quote">{b?.tagline ?? "Skills for a Better Future"}</p>

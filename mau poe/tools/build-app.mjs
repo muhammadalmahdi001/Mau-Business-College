@@ -31,7 +31,10 @@ await build({
   loader: { ".css": "css", ".woff2": "file", ".woff": "file" },
   assetNames: "assets/[name]-[hash]",
   nodePaths,
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    __POE_API_ORIGIN__: JSON.stringify((process.env.POE_API_ORIGIN ?? "").replace(/\/+$/, "")),
+  },
   logLevel: "info",
   legalComments: "none",
 });
