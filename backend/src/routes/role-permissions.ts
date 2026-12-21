@@ -1,38 +1,12 @@
 import { Router } from "express";
 import { z } from "zod";
+import { Role } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { hasPermission } from "../lib/permissions.js";
 import { isSelfEscalation } from "../lib/authz-core.js";
 
-const ROLE_NAMES = new Set([
-  "SUPER_ADMIN",
-  "BOARD_MEMBER",
-  "PRINCIPAL",
-  "DEPUTY_PRINCIPAL",
-  "REGISTRAR",
-  "FINANCE_OFFICER",
-  "ACCOUNTANT",
-  "HR_OFFICER",
-  "QA_OFFICER",
-  "ICT_ADMIN",
-  "LIBRARIAN",
-  "ADMISSIONS_OFFICER",
-  "EXAMINATION_OFFICER",
-  "DEPARTMENT_HEAD",
-  "PROGRAMME_COORDINATOR",
-  "TRAINER",
-  "COUNSELLOR",
-  "CAREER_OFFICER",
-  "ATTACHMENT_OFFICER",
-  "STUDENT",
-  "APPLICANT",
-  "ALUMNUS",
-  "EXTERNAL_EXAMINER",
-  "EMPLOYER",
-  "AUDITOR",
-  "REGULATORY_INSPECTOR",
-]);
+const ROLE_NAMES = new Set<string>(Object.values(Role));
 
 // AD027 — Dynamic role permission management. RolePermission already
 // existed in the schema before this batch but had no routes anywhere,
