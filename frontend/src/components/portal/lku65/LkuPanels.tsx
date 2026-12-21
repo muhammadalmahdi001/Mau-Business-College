@@ -92,7 +92,7 @@ export function PersonActivityPanel() {
           <Section title="Account profile">
             <Loaded q={profile}>{() => <FactList data={profile.data} />}</Loaded>
           </Section>
-          <Section title="Sign-in and security activity">
+          <Section title="Sign in and security activity">
             <Loaded q={sec}>
               {() => (
                 <div className="space-y-2">

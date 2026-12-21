@@ -218,7 +218,10 @@ function Policies() {
       <Loaded q={list}>
         {(rows) =>
           rows.length === 0 ? (
-            <EmptyState title="No policies published" />
+            <EmptyState
+              title="No policies published"
+              hint="Published academic integrity policies will appear here."
+            />
           ) : (
             <ul className="space-y-2">
               {rows.map((p) => (

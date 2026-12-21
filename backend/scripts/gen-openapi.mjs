@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { inventory } from "./route-inventory.mjs";
 const PUBLIC =
-  /^(POST \/api\/(applications|complaints|rpl\/apply|auth\/(login|forgot-password|reset-password)|finance\/mpesa\/callback)|GET \/api\/(registry-certificates\/share\/[^/]+|compliance\/public-status|credentials\/verify|employers\/postings|exams\/admit-cards\/verify|media\/file|programmes|scorm\/content|settings\/public|notices\/active))/;
+  /^(POST \/api\/(applications|complaints|rpl\/apply|auth\/(login|forgot-password|reset-password)|finance\/mpesa\/callback)|GET \/api\/(registry-certificates\/share\/[^/]+|compliance\/public-status|credentials\/verify|employers\/postings|exams\/admit-cards\/verify|media\/file|programmes|scorm\/content|settings\/public|notices\/active)|(?:GET|POST) \/api\/sync\/(?:live|poe)\/(?:auth|sync|timetable-update|labs\/launch|oidc\/(?:\.well-known\/openid-configuration|jwks\.json|token|userinfo)))/;
 const paths = {};
 for (const r of inventory().filter((r) => r.path.startsWith("/api"))) {
   const p = r.path.replace(/:(\w+)/g, "{$1}").replace(/\/\*$/, "/{file}");

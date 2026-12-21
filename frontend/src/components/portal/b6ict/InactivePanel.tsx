@@ -1,5 +1,6 @@
 // Routes called: GET /registry-b6-ict/inactive, /inactive/preview?days=; POST /inactive, /inactive/:id/approve|refuse|cancel|execute
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useGet, day, words } from "../ui51";
 import { Figure, FigureRow } from "../ui56";
 import { Banner, DataTable, Empty, ToneBadge } from "../ui57";
@@ -150,8 +151,8 @@ export default function InactivePanel() {
                   {s.status === "approved" && d.canWork && (
                     <ActionButton
                       busy={act.busy}
-                      onClick={() => {
-                        if (window.confirm(`Disable up to ${s.candidates.length} accounts now?`))
+                      onClick={async () => {
+                        if (await confirmAction(`Disable up to ${s.candidates.length} accounts now?`))
                           void act
                             .run(`${BASE}/inactive/${s.id}/execute`, "POST", {}, "Sweep run.")
                             .then(() => q.reload());

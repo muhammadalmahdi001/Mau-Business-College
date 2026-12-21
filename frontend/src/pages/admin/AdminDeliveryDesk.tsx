@@ -180,7 +180,7 @@ function OverviewTab() {
       </Loaded>
       <Card title="Are the channels connected?">
         <ul className="divide-y divide-line">
-          {cfg("E-mail", rec(email.data), `from ${str(rec(email.data).from)}`)}
+          {cfg("Email", rec(email.data), `from ${str(rec(email.data).from)}`)}
           {cfg("Text messages", rec(sms.data), bool(rec(sms.data).sandbox) ? "test mode" : "live")}
           {cfg("Push notices", rec(push.data), "ready")}
         </ul>
@@ -405,7 +405,7 @@ function BounceTab() {
               value={chan}
               onChange={setChan}
               options={[
-                { id: "email", label: "E-mail" },
+                { id: "email", label: "Email" },
                 { id: "sms", label: "Text" },
               ]}
             />
@@ -563,7 +563,7 @@ function TemplatesTab() {
               value={f.channel}
               onChange={set("channel")}
               options={[
-                { id: "email", label: "E-mail" },
+                { id: "email", label: "Email" },
                 { id: "sms", label: "Text" },
                 { id: "push", label: "Push" },
                 { id: "in_app", label: "In the portal" },
@@ -891,7 +891,7 @@ function PersonTab({ dir }: { dir: Dir }) {
                 value={chan}
                 onChange={setChan}
                 options={[
-                  { id: "email", label: "E-mail" },
+                  { id: "email", label: "Email" },
                   { id: "sms", label: "Text" },
                   { id: "push", label: "Push" },
                 ]}
@@ -1096,7 +1096,7 @@ function OpsTab() {
       <ChipGroup
         labelText="Channels to keep an eye on"
         options={[
-          { id: "email", label: "E-mail" },
+          { id: "email", label: "Email" },
           { id: "sms", label: "Text" },
           { id: "push", label: "Push" },
         ]}

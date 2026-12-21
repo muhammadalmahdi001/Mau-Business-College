@@ -128,7 +128,7 @@ function InviteTab() {
             }
           }}
         >
-          <Field label="E-mail address" type="email" value={email} onChange={setEmail} required />
+          <Field label="Email address" type="email" value={email} onChange={setEmail} required />
           <Choose labelText="They join as" value={role} onChange={setRole} options={INVITE_ROLES} />
           {role === "STUDENT" && (
             <Field
@@ -309,7 +309,7 @@ function SsoTab({ dir }: { dir: Dir }) {
               hint="The name only, never the secret itself."
             />
             <Field
-              label="Sign-in address"
+              label="Sign in address"
               type="url"
               value={f.authUrl}
               onChange={set("authUrl")}
@@ -324,7 +324,7 @@ function SsoTab({ dir }: { dir: Dir }) {
             />
           </div>
           <TagInput
-            label="E-mail domains allowed"
+            label="Email domains allowed"
             tags={domains}
             onChange={setDomains}
             hint="For example school.ac.ke. Leave empty to allow any."

@@ -461,7 +461,10 @@ function Progress({ courseId }: { courseId: string }) {
                   <Notice msg={act.msg} err={act.err} />
                 </div>
                 {c.rows.length === 0 ? (
-                  <EmptyState title="No learners enrolled" />
+                  <EmptyState
+                    title="No learners enrolled"
+                    hint="Enrolled learners will appear here before you share a reading list."
+                  />
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">

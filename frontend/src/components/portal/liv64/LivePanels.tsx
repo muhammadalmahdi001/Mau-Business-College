@@ -3,6 +3,7 @@
 // POST /:id/remove, DELETE /:id/remove/:userId, POST /:id/recording/publish, POST /:id/recording/unpublish, GET /:id/recording/policy, GET /:id/changes,
 // POST /:id/lessons, DELETE /:id/lessons/:lessonId, GET /for-lesson/:lessonId.   Also reads GET /live-classes/mine.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -263,7 +264,7 @@ export function RemovalsPanel() {
         danger
         disabled={!!problem}
         onSubmit={async () => {
-          if (!window.confirm("Remove this person from the live class?")) return;
+          if (!(await confirmAction("Remove this person from the live class?"))) return;
           const ok = await act.run(
             L.postRemove(sid),
             "POST",

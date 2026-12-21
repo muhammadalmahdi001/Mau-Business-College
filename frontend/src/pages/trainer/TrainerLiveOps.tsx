@@ -484,7 +484,10 @@ function Polls({ s }: { s: Session }) {
       <Loaded q={q}>
         {(rows) =>
           rows.length === 0 ? (
-            <EmptyState title="No polls yet" />
+            <EmptyState
+              title="No polls yet"
+              hint="Create a poll during a live class to collect learner responses."
+            />
           ) : (
             <ul className="space-y-2">
               {rows.map((p) => (
@@ -553,7 +556,10 @@ function Breakouts({ s }: { s: Session }) {
       <Loaded q={q}>
         {(rows) =>
           rows.length === 0 ? (
-            <EmptyState title="No breakout rooms" />
+            <EmptyState
+              title="No breakout rooms"
+              hint="Breakout rooms for your live session will appear here."
+            />
           ) : (
             <>
               <div className="flex items-center justify-between">

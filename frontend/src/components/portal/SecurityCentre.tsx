@@ -43,7 +43,7 @@ const TABS = [
   { id: "verify", label: "Verify e-mail and phone" },
   { id: "twostep", label: "Two-step sign-in" },
   { id: "devices", label: "Devices and sessions" },
-  { id: "alerts", label: "Sign-in alerts" },
+  { id: "alerts", label: "Sign in alerts" },
   { id: "visibility", label: "Who sees my profile" },
   { id: "password", label: "Password" },
 ];
@@ -61,7 +61,7 @@ function OverviewTab({ go }: { go: (t: string) => void }) {
   const n = rec(notices.data);
   const sessions = asArr<Rec>(sess.data, "sessions", "items");
   const checks = [
-    { id: "email", label: "E-mail address verified", ok: bool(e.verified), tab: "verify" },
+    { id: "email", label: "Email address verified", ok: bool(e.verified), tab: "verify" },
     { id: "phone", label: "Mobile number verified", ok: bool(p.verified), tab: "verify" },
     { id: "mfa", label: "Two-step sign-in is on", ok: bool(m.enabled), tab: "twostep" },
     {
@@ -89,7 +89,7 @@ function OverviewTab({ go }: { go: (t: string) => void }) {
           hint="Checks passed"
         />
         <Figure
-          label="E-mail"
+          label="Email"
           value={bool(e.verified) ? "Verified" : "Not verified"}
           tone={bool(e.verified) ? "ok" : "warn"}
           hint={first(e.email)}
@@ -143,7 +143,7 @@ function EmailBox() {
   const send = useCall<Rec>();
   const e = rec(q.data);
   return (
-    <Card title="E-mail address" tone={bool(e.verified) ? "ok" : "warn"}>
+    <Card title="Email address" tone={bool(e.verified) ? "ok" : "warn"}>
       <Loaded q={q}>
         {() => (
           <div className="space-y-2 text-sm">
@@ -760,7 +760,7 @@ function VisibilityTab() {
   const rows: { k: keyof ReturnType<typeof seen>; l: string }[] = [
     { k: "name", l: "Name" },
     { k: "role", l: "Role" },
-    { k: "email", l: "E-mail" },
+    { k: "email", l: "Email" },
     { k: "phone", l: "Phone" },
     { k: "photo", l: "Photo" },
     { k: "lastSeen", l: "Last seen" },

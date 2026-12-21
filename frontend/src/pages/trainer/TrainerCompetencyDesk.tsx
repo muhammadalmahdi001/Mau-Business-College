@@ -713,7 +713,10 @@ function Scenarios() {
       <Loaded q={q}>
         {(rows) =>
           rows.length === 0 ? (
-            <EmptyState title="No scenarios yet" />
+            <EmptyState
+              title="No scenarios yet"
+              hint="Scenario sets assigned for your classes will appear here."
+            />
           ) : (
             <ul className="space-y-2">
               {rows.map((s) => (
@@ -1011,7 +1014,10 @@ function Moderation() {
       <Loaded q={q}>
         {(rows) =>
           rows.length === 0 ? (
-            <EmptyState title="No samples to moderate" />
+            <EmptyState
+              title="No samples to moderate"
+              hint="Submitted samples awaiting your review will appear here."
+            />
           ) : (
             <ul className="space-y-2">
               {rows.map((s) => (

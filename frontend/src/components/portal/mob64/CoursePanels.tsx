@@ -2,6 +2,7 @@
 // Real routes (under /registry-mob43): GET /courses/:id/tree, GET /lessons/:id/neighbours, GET /courses/:id/resources, GET /courses/:id/resource-totals,
 // GET /courses/:id/quizzes, GET /quizzes/:id/open, GET /assignments/:id, POST /assignments/:id/submit, PUT /assignments/:id/draft, GET /lessons/:id/media-plan.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, stamp } from "../ui56";
 import { Banner, Empty, asArr, bool, num, rec, str, type Rec } from "../ui57";
@@ -336,7 +337,7 @@ export function QuickSubmitPanel() {
                 err={act.err}
                 disabled={!!problem}
                 onSubmit={async () => {
-                  if (!window.confirm("Hand this in now?")) return;
+                  if (!(await confirmAction("Hand this in now?"))) return;
                   const ok = await act.run(
                     M43.postAssignmentsSubmit(id),
                     "POST",

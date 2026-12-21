@@ -41,7 +41,7 @@ const TABS = [
 ];
 const CHANNELS = [
   { id: "in_app", label: "In the portal" },
-  { id: "email", label: "E-mail" },
+  { id: "email", label: "Email" },
   { id: "sms", label: "Text" },
   { id: "push", label: "Push" },
 ];
@@ -318,7 +318,7 @@ function OneTab() {
             value={how}
             onChange={setHow}
             options={[
-              { id: "email", label: "E-mail" },
+              { id: "email", label: "Email" },
               { id: "sms", label: "Text" },
               { id: "push", label: "Push notice" },
             ]}

@@ -892,7 +892,7 @@ function DuplicatesTab({ dir }: { dir: Dir }) {
             });
           }}
         >
-          <Field label="E-mail" type="email" value={email} onChange={setEmail} required />
+          <Field label="Email" type="email" value={email} onChange={setEmail} required />
           <Field label="Phone" value={phone} onChange={setPhone} />
           <Field label="Full name" value={name} onChange={setName} />
           <div className="sm:col-span-3">

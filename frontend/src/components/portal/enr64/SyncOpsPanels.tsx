@@ -2,6 +2,7 @@
 // Real routes (under /enrolment-ops): GET /sync/failures, POST /sync/failures/:id/retry, POST /sync/failures/:id/resolve, POST /sync/alerts/run,
 // POST /sync/repair-withdrawals, GET /reconciliation.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Banner, Empty, asArr, num, rec, str, type Rec } from "../ui57";
 import { Go, Panel, Tally } from "../ui59";
@@ -71,9 +72,9 @@ export function SyncFailuresPanel() {
                     <Go
                       quiet
                       busy={act.busy}
-                      onClick={() => {
+                      onClick={async () => {
                         if (
-                          window.confirm(
+                          await confirmAction(
                             "Close this failure without sending it? Only do this if it no longer matters.",
                           )
                         )

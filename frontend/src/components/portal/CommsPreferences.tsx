@@ -47,7 +47,7 @@ const TABS = [
   { id: "exams", label: "Exam reminders" },
 ];
 const CHANNELS = [
-  { id: "email", label: "E-mail" },
+  { id: "email", label: "Email" },
   { id: "sms", label: "Text" },
   { id: "push", label: "Push" },
 ];
@@ -442,7 +442,7 @@ function ReachTab() {
         {() => (
           <Cols>
             {box(
-              "E-mail",
+              "Email",
               rec(d.email),
               "Check the address on your profile, then ask the ICT office to lift the pause.",
             )}

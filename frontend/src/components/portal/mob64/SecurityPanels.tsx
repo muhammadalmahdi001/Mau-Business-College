@@ -3,6 +3,7 @@
 // POST /devices/:id/sign-out, GET /devices/:id/key-material, POST /devices/:id/local-audit, POST /devices/:id/wipe, GET /devices/:id/wipe-check,
 // POST /devices/:id/wipe-confirm, GET /compatibility/requirements, POST /compatibility/probe.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, asArr, bool, num, rec, str, type Rec } from "../ui57";
@@ -296,8 +297,8 @@ export function LocalDataPanel() {
                   <Go
                     danger
                     busy={act.busy}
-                    onClick={() => {
-                      if (window.confirm("Remove everything saved on this browser by MAU Business College?"))
+                    onClick={async () => {
+                      if (await confirmAction("Remove everything saved on this browser by MAU Business College?"))
                         void wipeHere();
                     }}
                   >

@@ -16,7 +16,7 @@ import {
 } from "./SupplyPanels";
 
 const TABS = [
-  { id: "auth", label: "Sign-in checks" },
+  { id: "auth", label: "Sign in checks" },
   { id: "perm", label: "Permission checks" },
   { id: "contract", label: "API contract" },
   { id: "sandbox", label: "Sandboxes" },

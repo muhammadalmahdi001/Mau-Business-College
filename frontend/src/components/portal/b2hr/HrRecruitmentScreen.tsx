@@ -342,7 +342,7 @@ function Detail({ id, vacancy, onChanged }: { id: string; vacancy?: V; onChanged
               value={f.fullName}
               onChange={(v) => setF({ ...f, fullName: v })}
             />
-            <Field label="E-mail" value={f.email} onChange={(v) => setF({ ...f, email: v })} />
+            <Field label="Email" value={f.email} onChange={(v) => setF({ ...f, email: v })} />
             <Field label="Phone" value={f.phone} onChange={(v) => setF({ ...f, phone: v })} />
             <Field
               label="Where did they hear of it?"

@@ -1,6 +1,7 @@
 // A63 SUP — keeping the support service healthy: how long attachments are kept, and the numbers behind the service.
 // Real routes (under /registry-sup37): GET|POST /attachment-retention, POST /attachment-retention/sweep, GET /analytics, GET /analytics.csv.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { downloadFrom } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Meter } from "../ui56";
@@ -111,8 +112,8 @@ export function RetentionPanel() {
             quiet
             busy={sweep.busy}
             disabled={sweep.data === null || rec(sweep.data).dryRun === false}
-            onClick={() => {
-              if (window.confirm("Delete these attachments for good?"))
+            onClick={async () => {
+              if (await confirmAction("Delete these attachments for good?"))
                 void sweep.run(S.sweep, "POST", { dryRun: false });
             }}
           >

@@ -3,6 +3,7 @@
 // POST|GET /units/:id/change-requests (+ /units/change-requests, /decide, /cancel, /apply), POST|GET /assessments/:id/change-requests (+ /assessments/change-requests, /decide, /cancel, /apply),
 // POST|GET /courses/:id/revision-requests (+ /courses/revision-requests, /decide, /cancel, /apply).
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -250,9 +251,9 @@ export function ChangeRequestsPanel({
                         {st === "approved" && (
                           <Go
                             busy={act.busy}
-                            onClick={() => {
+                            onClick={async () => {
                               if (
-                                window.confirm(
+                                await confirmAction(
                                   "Apply this change now? It will change the live record.",
                                 )
                               )

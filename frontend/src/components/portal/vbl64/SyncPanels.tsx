@@ -3,6 +3,7 @@
 // POST /outbox/requeue-dead-letter, POST /students/:id/resync, POST /units/:id/resync, GET /units/:unitId/reconciliation,
 // GET|POST /credentials, POST /credentials/rotate, POST /credentials/:id/revoke.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, Segmented, asArr, num, rec, str, type Rec } from "../ui57";
@@ -441,9 +442,9 @@ export function KeysPanel() {
             disabled={g === null || g < 1 || g > 168}
             onClick={async () => {
               if (
-                !window.confirm(
+                !(await confirmAction(
                   "Replace the current key? The old one stops working after the grace period.",
-                )
+                ))
               )
                 return;
               const r = await make.run(V.postCredentialsRotate, "POST", {

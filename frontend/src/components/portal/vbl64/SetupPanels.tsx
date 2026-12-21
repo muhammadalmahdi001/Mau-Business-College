@@ -117,7 +117,7 @@ export function ConnectionPanel() {
                   tone: bool(secrets.webhookSecret) ? "ok" : "danger",
                 },
                 {
-                  k: "Sign-in secret",
+                  k: "Sign in secret",
                   v: bool(secrets.ssoSecret) ? "Set on the server" : "Missing",
                   tone: bool(secrets.ssoSecret) ? "ok" : "danger",
                 },

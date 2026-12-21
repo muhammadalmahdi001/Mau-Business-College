@@ -22,6 +22,7 @@ import { Go, ItemList } from "../ui59";
 import { FormCard, LineList, Select } from "../ui60";
 import { AutoTable } from "../ui61";
 import { ResultView, Section, Stat, Stats, useResult, type LessonPick } from "../ui62";
+import SandboxedHtmlPreview from "../SandboxedHtmlPreview";
 
 const B = "/registry-cnt43";
 
@@ -243,9 +244,10 @@ function RichText({ p }: { p: LessonPick }) {
           </Banner>
         )}
         {html ? (
-          <div
+          <SandboxedHtmlPreview
+            title="Lesson content preview"
             className="prose max-w-none border border-line bg-white p-3 text-sm"
-            dangerouslySetInnerHTML={{ __html: html }}
+            html={html}
           />
         ) : (
           <p className="text-sm text-ink/60">Press Preview to see the result.</p>
@@ -330,9 +332,10 @@ function TableBuilder() {
           </p>
         )}
         {html && (
-          <div
+          <SandboxedHtmlPreview
+            title="Formatted text preview"
             className="overflow-x-auto border border-line bg-white p-2 text-sm"
-            dangerouslySetInnerHTML={{ __html: html }}
+            html={html}
           />
         )}
         {r.data !== null && !html && <ResultView data={r.data} />}
@@ -389,9 +392,10 @@ function MathChecks({ p }: { p: LessonPick }) {
           </Banner>
         )}
         {str(d.html ?? d.rendered) && (
-          <div
+          <SandboxedHtmlPreview
+            title="Lesson summary preview"
             className="border border-line bg-white p-2"
-            dangerouslySetInnerHTML={{ __html: str(d.html ?? d.rendered) }}
+            html={str(d.html ?? d.rendered)}
           />
         )}
       </FormCard>

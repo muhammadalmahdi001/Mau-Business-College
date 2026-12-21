@@ -3,6 +3,7 @@
 // GET|POST /considerations, POST /considerations/mine, POST /considerations/:id/decide, GET|POST /integrity-links, POST /integrity-links/:id/clear,
 // GET /locks/:assessmentId/report, POST|DELETE /locks/:assessmentId, GET|POST /reopenings, POST /reopenings/sweep, POST /reopenings/:id/decide.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, Segmented, num, rec, str, type Rec } from "../ui57";
@@ -618,7 +619,7 @@ export function LocksPanel() {
                   err={act.err}
                   disabled={reason.trim().length < 5}
                   onSubmit={async () => {
-                    if (window.confirm("Lock the grades for this assessment?")) {
+                    if (await confirmAction("Lock the grades for this assessment?")) {
                       const ok = await act.run(
                         G.postLocks(aid),
                         "POST",

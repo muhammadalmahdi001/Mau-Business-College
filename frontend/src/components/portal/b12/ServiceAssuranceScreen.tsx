@@ -278,7 +278,7 @@ function Delivery() {
   }
   return (
     <div className="space-y-4">
-      <Card title="E-mail">
+      <Card title="Email">
         <Loaded q={em}>
           {(e) => (
             <div className="space-y-2">
@@ -504,7 +504,7 @@ export default function ServiceAssuranceScreen() {
         tabs={[
           { id: "docs", label: "Document expiry" },
           { id: "alerts", label: "Critical alerts" },
-          { id: "delivery", label: "E-mail and scanner" },
+          { id: "delivery", label: "Email and scanner" },
           { id: "exports", label: "Export limits" },
           { id: "tickets", label: "Ticket report" },
           { id: "lms", label: "LMS link" },

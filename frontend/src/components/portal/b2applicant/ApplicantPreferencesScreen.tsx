@@ -38,7 +38,7 @@ export default function ApplicantPreferencesScreen() {
               <Card title="Channels">
                 <div className="space-y-3">
                   <Check
-                    label="E-mail me"
+                    label="Email me"
                     checked={p.emailEnabled}
                     onChange={(v) => setP({ ...p, emailEnabled: v })}
                   />

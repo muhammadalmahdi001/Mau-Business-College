@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: mau-business-college-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: UPLOAD_DIR
+        value: /app/uploads
+      - key: DATABASE_URL
+        sync: false
+      - key: FRONTEND_ORIGIN
+        fromService:
+          type: web
+          name: mau-business-college-frontend
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_EMAIL
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: mau-business-college-frontend
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: API_UPSTREAM
+        fromService:
+          type: web
+          name: mau-business-college-api
+          property: host
+      - key: API_UPSTREAM_SCHEME
+        value: https

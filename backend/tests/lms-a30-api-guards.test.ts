@@ -17,8 +17,8 @@ const ops = Object.entries(spec.paths).flatMap(([path, m]) =>
   Object.entries(m).map(([method, op]) => ({ path, method: method.toUpperCase(), op })),
 );
 
-// Endpoints that are deliberately open (checked by hand at A30): public application/complaint forms, public
-// verification of documents, the public job board and notices, provider callbacks, and the RPL applicant tracker.
+// Endpoints deliberately open at the bearer-auth layer (checked by hand): public application/complaint forms,
+// provider callbacks, integration endpoints authenticated inside their handlers, and the RPL applicant tracker.
 // Adding a new open endpoint means adding it here on purpose. NOTE: POST /api/finance/mpesa/callback has no
 // signature (M-Pesa does not sign callbacks); it should be checked against a pending CheckoutRequestID.
 const PUBLIC_OK = new Set([
@@ -76,6 +76,19 @@ const PUBLIC_OK = new Set([
   "POST /api/intg45-public/sso/{id}/callback",
   "POST /api/registry-sec37/csp-report",
   "POST /api/registry-sec37/service-accounts/verify",
+  "POST /api/sync/live/auth",
+  "GET /api/sync/live/sync",
+  "POST /api/sync/live/timetable-update",
+  "POST /api/sync/live/labs/launch",
+  "GET /api/sync/live/oidc/.well-known/openid-configuration",
+  "GET /api/sync/live/oidc/jwks.json",
+  "POST /api/sync/live/oidc/token",
+  "GET /api/sync/live/oidc/userinfo",
+  "POST /api/sync/poe/auth",
+  "GET /api/sync/poe/oidc/.well-known/openid-configuration",
+  "GET /api/sync/poe/oidc/jwks.json",
+  "POST /api/sync/poe/oidc/token",
+  "GET /api/sync/poe/oidc/userinfo",
 ]);
 
 test("TST003: an unguarded endpoint is either on the public allow-list or it is a bug", () => {

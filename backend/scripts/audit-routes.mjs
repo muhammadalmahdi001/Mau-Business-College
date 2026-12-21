@@ -49,6 +49,19 @@ const PUBLIC_REVIEWED_OK = new Set([
   "POST /api/rpl/track/:code/evidence",
   "GET /api/rpl/track/:code",
   "POST /api/support-kb/bridge/inbound",
+  "POST /api/sync/live/auth",
+  "GET /api/sync/live/sync",
+  "POST /api/sync/live/timetable-update",
+  "POST /api/sync/live/labs/launch",
+  "GET /api/sync/live/oidc/.well-known/openid-configuration",
+  "GET /api/sync/live/oidc/jwks.json",
+  "POST /api/sync/live/oidc/token",
+  "GET /api/sync/live/oidc/userinfo",
+  "POST /api/sync/poe/auth",
+  "GET /api/sync/poe/oidc/.well-known/openid-configuration",
+  "GET /api/sync/poe/oidc/jwks.json",
+  "POST /api/sync/poe/oidc/token",
+  "GET /api/sync/poe/oidc/userinfo",
 ]);
 const none = rows.filter((r) => r.guard === "NONE" && !PUBLIC_OK.has(`${r.method} ${r.path}`) && !PUBLIC_REVIEWED_OK.has(`${r.method} ${r.path}`));
 // Reviewed batch 70: catalogue-style reads whose response is identical for every signed-in user and holds no personal data.

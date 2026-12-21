@@ -48,8 +48,8 @@ const PATTERN: Record<string, string> = {
   child_process: "Imports child_process",
   exec: "Runs a command",
   spawn: "Starts a process",
-  eval: "eval()",
-  new_function: "new Function()",
+  eval: "Evaluates code dynamically",
+  new_function: "Function constructor",
   vm: "Node vm module",
 };
 

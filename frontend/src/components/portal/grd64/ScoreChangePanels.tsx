@@ -2,6 +2,7 @@
 // Real routes (under /grade-ops): GET|POST /overrides, POST /overrides/:id/decide, GET /imports, POST /imports/preview, POST /imports/:id/commit,
 // GET /reconcile/assessment/:id, GET /reconcile/course/:id, GET /borderline/:assessmentId, POST /borderline/:submissionId/review.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, stamp } from "../ui56";
 import { Banner, Empty, Segmented, asArr, num, rec, str, type Rec } from "../ui57";
@@ -318,7 +319,7 @@ export function ImportPanel() {
             busy={commit.busy}
             disabled={!importId || ok.length === 0 || (errors.length > 0 && !partial)}
             onClick={async () => {
-              if (window.confirm(`Save ${ok.length} mark(s)?`)) {
+              if (await confirmAction(`Save ${ok.length} mark(s)?`)) {
                 const r = await commit.run(G.postImportsCommit(importId), "POST", {
                   allowPartial: partial,
                 });

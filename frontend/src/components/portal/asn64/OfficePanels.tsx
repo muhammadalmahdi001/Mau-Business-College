@@ -2,6 +2,7 @@
 // Real routes (under /registry-assignments): GET /late-requests, POST /late-requests/:id/decide, GET /assignments/:id/withdrawals,
 // GET /assignments/:id/export.csv, GET|PUT /retention, POST /retention/:id/run, GET /retention/:id/runs.
 import { useMemo, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { downloadFrom } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, stamp } from "../ui56";
@@ -464,7 +465,7 @@ export function RetentionPanel({ pick }: { pick: StaffPick }) {
                             busy={preview.busy && previewFor === id}
                             onClick={async () => {
                               if (
-                                window.confirm("Remove this work for good? This cannot be undone.")
+                                await confirmAction("Remove this work for good? This cannot be undone.")
                               ) {
                                 await preview.run(A.postRetentionRun(id), "POST", {
                                   dryRun: false,

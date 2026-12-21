@@ -3,6 +3,7 @@
 // GET /ai-confidence/calibration, GET /ai-confidence/message/:id, PUT /ai-consent/requirements, GET /ai-consent/report, GET /ai-retention, PUT /ai-retention, DELETE /ai-retention/:id,
 // POST /ai-retention/sweep, GET /ai-history/deletions/report, GET /ai-accessibility/adoption.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet, when } from "../ui51";
 import { Check, Field, Meter, TwoStep } from "../ui56";
 import { Banner, Segmented, asArr, label as words, num, rec, str, type Rec } from "../ui57";
@@ -464,8 +465,8 @@ export function RetentionPanel() {
             quiet
             busy={sweep.busy}
             disabled={sweep.data === null || sw.dryRun === false}
-            onClick={() => {
-              if (window.confirm("Delete these conversations for good?"))
+            onClick={async () => {
+              if (await confirmAction("Delete these conversations for good?"))
                 void sweep.run(T.sweep, "POST", { dryRun: false });
             }}
           >

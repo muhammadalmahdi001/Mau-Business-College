@@ -996,7 +996,15 @@ export default function StudentPathCoach() {
         intro="See exactly where you are on each learning path, why a step is locked, what to study next, and how to reach your goals."
       />
       <div className="mt-4 space-y-4">
-        <Loaded q={paths} empty={<EmptyState title="No learning paths yet" />}>
+        <Loaded
+          q={paths}
+          empty={
+            <EmptyState
+              title="No learning paths yet"
+              hint="Learning paths assigned to you will appear here."
+            />
+          }
+        >
           {() =>
             list.length === 0 ? (
               <EmptyState

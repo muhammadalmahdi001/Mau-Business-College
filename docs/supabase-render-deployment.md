@@ -63,12 +63,12 @@ If a database password or connection URI has already been pasted into chat, emai
 1. Confirm that the Git repository connected to Render contains `backend/Dockerfile`, `backend/package.json`, `backend/prisma/schema.prisma`, `backend/prisma/migrations/`, `frontend/Dockerfile`, and `frontend/nginx.conf.template`.
 2. Commit and push the deployment changes to the branch you intend to deploy. Render builds the Dockerfiles from the Git repository; it cannot deploy uncommitted workspace changes.
 3. If `backend/` and `frontend/` are directly at the repository root, use those exact paths below.
-4. If they are inside another directory in the repository, include that parent directory in each Render **Root Directory** (for example, `open-institute-updated/backend` and `open-institute-updated/frontend`).
+4. If they are inside another directory in the repository, include that parent directory in each Render **Root Directory**. In this repository, they are at the root.
 5. Do not add `.env`, passwords, database URIs, or local environment files to Git. The checked-in `.env.example` files are templates only.
 
 ### Recommended: deploy with the Render Blueprint
 
-The repository includes a Blueprint at its Git root: [`render.yaml`](../../render.yaml). It creates public backend and frontend web services, connects the frontend to the backend's public HTTPS hostname, and prompts for database/admin secrets. This free-demo setup has ephemeral backend storage and should not be used for production data.
+The repository includes a Blueprint at its Git root: [`render.yaml`](../render.yaml). It creates public backend and frontend web services, connects the frontend to the backend's public HTTPS hostname, and prompts for database/admin secrets. This free-demo setup has ephemeral backend storage and should not be used for production data.
 
 1. Push the commit containing `render.yaml` and the application files to the branch you want to deploy.
 2. In [Render Dashboard](https://dashboard.render.com), choose **New → Blueprint** (or **New → Blueprint Instance**, depending on the current dashboard label).
@@ -104,7 +104,7 @@ Create the frontend first so its public URL is available for the backend's allow
 4. In the service setup form, set:
    - **Name:** for example, `openinstitute-frontend`.
    - **Region:** select the same region you plan to use for the backend, preferably near the Supabase region.
-   - **Root Directory:** `open-institute-updated/frontend` for this repository layout.
+   - **Root Directory:** `frontend`.
    - **Runtime/Language:** **Docker**.
    - **Dockerfile Path:** `Dockerfile` (relative to the frontend Root Directory).
    - **Docker Context Directory:** `.` (relative to the frontend Root Directory). The frontend Dockerfile expects `package.json` and `package-lock.json` in this context.
@@ -127,7 +127,7 @@ Do not share this temporary site with users yet. Its `/api` proxy is not connect
 3. Configure:
    - **Name:** for example, `openinstitute-backend`.
    - **Region:** exactly the same Render region as the frontend (Render private networking requires services in the same region and workspace).
-   - **Root Directory:** `open-institute-updated/backend` for this repository layout.
+   - **Root Directory:** `backend`.
    - **Runtime/Language:** **Docker**.
    - **Dockerfile Path:** `Dockerfile` (relative to the backend Root Directory).
    - **Docker Context Directory:** `.` (relative to the backend Root Directory). The backend Dockerfile expects its package files and Prisma directory in this context.
@@ -271,9 +271,9 @@ The first deployment of the admissions/staff migration (`20261003173000_admissio
 After confirming the corrected commit is present in the backend service's deployed source, clear the failed attempt as rolled back, then apply the corrected migration. This does not delete application rows or reverse schema changes; `--rolled-back` only updates Prisma's migration bookkeeping so the corrected, idempotent SQL can run again.
 
 1. Confirm the backend's Render `DATABASE_URL` is the correct, current Supabase **Session pooler** URI. If the database password was ever shared, rotate it in Supabase first and update the Render secret. Never paste the URI into chat.
-2. On a trusted computer with the current repository checked out, configure the private `DATABASE_URL` in `open-institute-updated/backend/.env` (this file is git-ignored). Use the same current URI as Render. Do not place it in a command argument or commit it.
-3. Confirm the corrected migration file is present at `open-institute-updated/backend/prisma/migrations/20261003173000_admissions_staff_workflow/migration.sql`. It must not contain `Trainer.createdAt`.
-4. From `open-institute-updated/backend`, run:
+2. On a trusted computer with the current repository checked out, configure the private `DATABASE_URL` in `backend/.env` (this file is git-ignored). Use the same current URI as Render. Do not place it in a command argument or commit it.
+3. Confirm the corrected migration file is present at `backend/prisma/migrations/20261003173000_admissions_staff_workflow/migration.sql`. It must not contain `Trainer.createdAt`.
+4. From `backend`, run:
 
    ```sh
    npx prisma migrate resolve --rolled-back 20261003173000_admissions_staff_workflow

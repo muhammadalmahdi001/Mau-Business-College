@@ -35525,6 +35525,599 @@
     }
    }
   },
+  "/api/sync/live/labs/launch": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/labs/launch",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live-labs.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/auth": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/auth",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/sync": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/sync",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/timetable-update": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/timetable-update",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/config": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/config",
+    "x-guard": "auth",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/oidc/.well-known/openid-configuration": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/oidc/.well-known/openid-configuration",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/oidc/jwks.json": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/oidc/jwks.json",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/oidc/authorize": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/oidc/authorize",
+    "x-guard": "auth",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/oidc/token": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/oidc/token",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/oidc/userinfo": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/oidc/userinfo",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/auth": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/poe/auth",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/config": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/poe/config",
+    "x-guard": "auth",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/oidc/.well-known/openid-configuration": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/poe/oidc/.well-known/openid-configuration",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/oidc/jwks.json": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/poe/oidc/jwks.json",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/oidc/authorize": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/poe/oidc/authorize",
+    "x-guard": "auth",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/oidc/token": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/poe/oidc/token",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/poe/oidc/userinfo": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/poe/oidc/userinfo",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-poe.ts",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/integration/v1/lab-config": {
    "get": {
     "tags": [
@@ -42462,6 +43055,179 @@
       }
      }
     },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/cohorts/options": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/cohorts/options",
+    "x-guard": "role",
+    "x-source": "backend/src/routes/live-cohorts.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/cohorts": {
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/cohorts",
+    "x-guard": "role",
+    "x-source": "backend/src/routes/live-cohorts.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/cohorts",
+    "x-guard": "role",
+    "x-source": "backend/src/routes/live-cohorts.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/cohorts/{id}": {
+   "delete": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "DELETE /api/sync/live/cohorts/{id}",
+    "x-guard": "role",
+    "x-source": "backend/src/routes/live-cohorts.ts",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
     "responses": {
      "200": {
       "description": "Success",

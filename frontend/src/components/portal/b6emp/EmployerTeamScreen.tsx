@@ -1,6 +1,7 @@
 // B6 EMP-010 organisation users and supervisor assignments (employer portal).
 // Routes called: GET /registry-b6-emp/team, /team/assignments; POST /team/members, /team/members/:id/role, /team/members/:id/remove, /team/assignments, /team/assignments/:id/end
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, Tabs, TabPanel, useGet, day, words } from "../ui51";
 import { Card, Field } from "../ui56";
 import { Banner, DataTable, Empty, Hint, PageHeader, ToneBadge, type Column } from "../ui57";
@@ -215,8 +216,8 @@ function MemberTable({ d, reload }: { d: Team; reload: () => void }) {
           <button
             type="button"
             className="min-h-[44px] text-sm text-red-700 underline"
-            onClick={() => {
-              if (window.confirm(`Remove ${m.name} from your team? They lose access at once.`))
+            onClick={async () => {
+              if (await confirmAction(`Remove ${m.name} from your team? They lose access at once.`))
                 void act.run(`${BASE}/team/members/${m.id}/remove`, "POST", {}, "Removed.");
             }}
           >

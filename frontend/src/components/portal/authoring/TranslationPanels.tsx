@@ -8,6 +8,7 @@ import { Banner, Segmented, asArr, rec, str, type Rec } from "../ui57";
 import { FormCard, Select } from "../ui60";
 import { AutoTable } from "../ui61";
 import { ResultView, Section, useResult, type LessonPick } from "../ui62";
+import SandboxedHtmlPreview from "../SandboxedHtmlPreview";
 
 const B = "/registry-cnt43";
 
@@ -185,9 +186,10 @@ function Localise({ p }: { p: LessonPick }) {
           <Loaded q={view}>
             {(v) =>
               str(rec(v).body ?? rec(v).html) ? (
-                <div
+                <SandboxedHtmlPreview
+                  title="Translated lesson preview"
                   className="max-h-96 overflow-auto border border-line bg-white p-3 text-sm"
-                  dangerouslySetInnerHTML={{ __html: str(rec(v).html ?? rec(v).body) }}
+                  html={str(rec(v).html ?? rec(v).body)}
                 />
               ) : (
                 <ResultView data={v} />

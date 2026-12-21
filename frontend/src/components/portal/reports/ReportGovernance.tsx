@@ -90,7 +90,7 @@ function Permissions() {
                             <th className="py-1 font-normal">Role</th>
                             <th className="font-normal">View</th>
                             <th className="font-normal">Export</th>
-                            <th className="font-normal">E-mail</th>
+                            <th className="font-normal">Email</th>
                             <th />
                           </tr>
                         </thead>
@@ -290,7 +290,7 @@ const ACTION_WORDS: Record<string, string> = {
   export_pdf: "Exported as PDF",
   export_xlsx: "Exported as Excel",
   export_csv: "Exported as CSV",
-  email: "E-mailed",
+  email: "Email sent",
   denied: "Was refused",
 };
 

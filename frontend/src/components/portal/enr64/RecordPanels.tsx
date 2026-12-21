@@ -2,6 +2,7 @@
 // Real routes (under /enrolment-ops): GET /history/:enrollmentId, POST /status/:enrollmentId, GET|PUT|DELETE /window/:enrollmentId,
 // PUT /allocation/:enrollmentId, POST /transfer/:enrollmentId, GET /allocation/summary, GET /allocation/members.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso, isoToDateTimeLocal } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -314,9 +315,9 @@ function TransferSection({ e }: { e: EnrolRow }) {
       disabled={!!problem}
       onSubmit={async () => {
         if (
-          !window.confirm(
+          !(await confirmAction(
             "Move this learner to the other course? Their progress stays with the enrolment.",
-          )
+          ))
         )
           return;
         const ok = await act.run(

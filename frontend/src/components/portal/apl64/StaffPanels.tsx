@@ -3,6 +3,7 @@
 // POST /cases/:id/assign-independent, GET /cases/:id/conflicts/:reviewer, GET /cases/:id/candidates, POST /outcome/:id/notify, POST /confidential/:id, POST /confidential/:id/lift,
 // GET /confidential, POST /report, GET /retention/plan, POST /retention/enforce, GET|POST /workflow, GET /workflow/history, POST /workflow/rollback.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, asArr, bool, num, rec, str, type Rec } from "../ui57";
@@ -506,7 +507,7 @@ export function AppealRetentionPanel() {
               busy={res.busy}
               disabled={!sure || count === 0}
               onClick={async () => {
-                if (window.confirm(`Remove the text of ${count} appeal(s) for good?`)) {
+                if (await confirmAction(`Remove the text of ${count} appeal(s) for good?`)) {
                   await res.run(P.postRetentionEnforce, "POST", { confirm: true });
                   plan.reload();
                   setSure(false);

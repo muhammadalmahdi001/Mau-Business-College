@@ -58,7 +58,7 @@ export function AuthTestsPanel() {
   return (
     <div className="space-y-4">
       <Report
-        title="Sign-in rules audit"
+        title="Sign in rules audit"
         note="Reads the code to check that every protected route asks for a signed-in user, and that tokens are handled safely."
         path={`${B}/api-tests/auth`}
       />
@@ -129,7 +129,7 @@ export function PermissionTestsPanel() {
           label="Tokens"
           columns={[
             { key: "role", head: "Role" },
-            { key: "token", head: "Sign-in token", placeholder: "Paste a token" },
+            { key: "token", head: "Sign in token", placeholder: "Paste a token" },
           ]}
           rows={rows}
           onChange={setRows}

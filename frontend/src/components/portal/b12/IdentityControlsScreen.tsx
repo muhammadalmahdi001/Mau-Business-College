@@ -275,7 +275,7 @@ function SignIn() {
         <div className="space-y-3">
           <Stats
             items={[
-              { label: "Sign-in token", value: "Kept in memory" },
+              { label: "Sign in token", value: "Kept in memory" },
               { label: "Stay-signed-in credential", value: "Hidden from scripts" },
               {
                 label: "Confirm-it-is-you",
@@ -390,7 +390,7 @@ export default function IdentityControlsScreen() {
         tabs={[
           { id: "context", label: "Place and time rules" },
           { id: "perm", label: "Permissions" },
-          { id: "signin", label: "Sign-in security" },
+          { id: "signin", label: "Sign in security" },
           { id: "db", label: "Database access" },
         ]}
       />

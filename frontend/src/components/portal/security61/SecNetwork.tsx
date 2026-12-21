@@ -425,7 +425,7 @@ function Timeouts() {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <FormCard
-        title="Sign-in timeouts"
+        title="Sign in timeouts"
         note="How long someone stays signed in."
         submit="Save"
         busy={act.busy}
@@ -555,7 +555,7 @@ function Alerts() {
 const PARTS = [
   { id: "transport", label: "Connections and content" },
   { id: "limits", label: "Limits and blocking" },
-  { id: "timeouts", label: "Sign-in timeouts" },
+  { id: "timeouts", label: "Sign in timeouts" },
   { id: "alerts", label: "Alerts" },
 ];
 export default function SecNetwork() {
