@@ -25,6 +25,7 @@ import polls from '../room/polls.js';
 import quiz from '../room/quiz.js';
 import board from '../room/board.js';
 import materials from '../room/materials.js';
+import labs from '../room/labs.js';
 import agenda from '../room/agenda.js';
 import attendancePanel from '../room/attendance-panel.js';
 import recording from '../room/recording.js';
@@ -360,6 +361,7 @@ export default async function classroom({ root, me, params, scope, navigate }) {
       quiz,
       board,
       materials,
+      labs,
       agenda,
       learnerNotes,
       classNotes,
