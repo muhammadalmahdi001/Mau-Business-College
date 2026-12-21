@@ -132,6 +132,19 @@ export default function PortalShell({
             </svg>
           </button>
         </div>
+        {["Student portal", "Trainer portal", "Admin portal"].includes(role) && (
+          <div className="px-4 pt-3">
+            <a
+              href="/oidc/launch-poe.html"
+              target="_blank"
+              rel="noopener"
+              className="flex items-center justify-between rounded-md border border-gold/60 bg-gold/10 px-3 py-2 text-sm font-semibold text-navy-dark hover:bg-gold/20"
+            >
+              <span>Portfolio of Evidence</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
         <PortalSidebar links={visibleLinks} onNavigate={() => setMobileMenuOpen(false)} />
         <div className="mt-auto border-t border-line p-4">
           <Link to="/" className="text-xs text-ink/50 hover:text-ink">
