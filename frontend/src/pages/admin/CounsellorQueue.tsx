@@ -3,7 +3,6 @@ import PortalShell from "../../components/portal/PortalShell";
 import { Badge, PortalSection } from "../../components/portal/Primitives";
 import { EmptyState, ErrorState, LoadingState } from "../../components/portal/StateViews";
 import { apiFetch, getRole, useCurrentUserName } from "../../lib/api";
-import { A18_LINKS } from "../../lib/a18-links";
 
 // A24 (WEL001, WEL006, WEL007, WEL011, WEL012) — staff queue for counselling requests and accessibility accommodations.
 type Student = { id: string; fullName: string; cardId: string | null };
@@ -28,7 +27,19 @@ type Accommodation = {
   student: Student;
 };
 
-const links = [{ to: "/admin/dashboard", label: "Dashboard" }, ...A18_LINKS];
+const links = [
+  { to: "/admin/counsellor-queue", label: "Counselling & accommodations" },
+  { to: "/admin/counselling-casework-desk", label: "Counselling casework" },
+  { to: "/admin/wellbeing-desk", label: "Wellbeing" },
+  { to: "/admin/wellbeing-reporting-desk", label: "Wellbeing reporting" },
+  { to: "/admin/support-desk", label: "Support desk" },
+  { to: "/admin/support-actions-desk", label: "Support actions" },
+  { to: "/admin/support-tickets", label: "Support tickets" },
+  { to: "/admin/learner-support-desk", label: "Learner support" },
+  { to: "/admin/my-settings", label: "My settings" },
+  { to: "/admin/my-notifications", label: "My notifications" },
+  { to: "/admin/help-centre", label: "Help centre" },
+];
 const tone = (s: string) =>
   (s === "completed" || s === "approved" || s === "in_place"
     ? "ok"
