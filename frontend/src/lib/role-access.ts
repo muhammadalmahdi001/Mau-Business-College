@@ -34,6 +34,7 @@ const QUALITY = ["QA_OFFICER", "REGULATORY_INSPECTOR"] as const;
 const ACADEMIC_LEADS = ["DEPARTMENT_HEAD", "PROGRAMME_COORDINATOR", "REGISTRAR"] as const;
 const pathRoles: Record<string, readonly string[]> = {
   "/admin/dashboard": ALL_STAFF,
+  "/admin/accessibility-ops": ["SUPER_ADMIN", "REGISTRAR", "PRINCIPAL", "PROGRAMME_COORDINATOR", "QA_OFFICER", "AUDITOR", "DEPARTMENT_HEAD"],
   "/admin/my-files": ALL_STAFF,
   "/admin/my-settings": ALL_STAFF,
   "/admin/my-security": ALL_STAFF,
@@ -457,8 +458,8 @@ export function canAccessPath(role: string | null, path: string): boolean {
   if (path.startsWith("/employer/")) return role === "EMPLOYER";
   if (path.startsWith("/applicant/")) return role === "APPLICANT"; // B2 applicant journey
   if (path.startsWith("/alumni/")) return role === "ALUMNUS";
-  if (path.startsWith("/admin/f")) return rolePortal(role) === "admin"; // A48: designed feature pages, the API decides per action
-  if (path.startsWith("/admin/workspace")) return rolePortal(role) === "admin"; // A47: the API still decides per action
+  if (path === "/admin/f" || path.startsWith("/admin/f/")) return rolePortal(role) === "admin"; // A48: designed feature pages, the API decides per action
+  if (path === "/admin/workspace" || path.startsWith("/admin/workspace/")) return rolePortal(role) === "admin"; // A47: the API still decides per action
   if (path.startsWith("/admin/")) return (pathRoles[path] ?? []).includes(role);
   return true;
 }
