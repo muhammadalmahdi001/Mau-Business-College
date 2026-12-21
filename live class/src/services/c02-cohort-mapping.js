@@ -14,7 +14,10 @@ export default {
       cohorts:
         r.user.role === 'student'
           ? ctx.portal.cohortsOf(r.user.externalId)
-          : (ctx.portal.cohortIds?.() || ['C2026-ICT', 'C2026-BUS']).map(id => {
+          : (ctx.portal.cohortIds?.() || ['C2026-ICT', 'C2026-BUS'])
+              // trainers only see cohorts they can actually create a class for
+              .filter(id => r.user.role !== 'trainer' || ctx.portal.trainerAssigned(r.user.externalId, id))
+              .map(id => {
               const c = ctx.portal.cohort(id);
               return { cohortId: id, course: c.course, unit: c.unit, size: c.members.length };
             }),

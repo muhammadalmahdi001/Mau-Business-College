@@ -3,6 +3,7 @@ import { z } from "zod";
 import { integrationPoeRouter } from "./integration-poe.js"; // MAU Portfolio of Evidence contract + OIDC provider
 import { integrationLiveRouter } from "./integration-live.js"; // MAU Live Class contract + OIDC provider
 import { integrationLiveLabsRouter } from "./integration-live-labs.js"; // Live Class -> Virtual Labs launch
+import { addAdminCohorts, liveCohortsRouter } from "./live-cohorts.js"; // admin-made Live Class cohorts
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { objectsToCsv, csvFileName, sendCsv } from "../lib/csv-export.js";
 import {
@@ -25,6 +26,8 @@ import {
 export const syncContractRouter = Router();
 // MAU Live Class: portal contract + OpenID Connect provider, reachable at /api/sync/live/*
 syncContractRouter.use("/live/labs", integrationLiveLabsRouter);
+syncContractRouter.use("/live/cohorts", liveCohortsRouter);
+syncContractRouter.use("/live/sync", addAdminCohorts);
 syncContractRouter.use("/live", integrationLiveRouter);
 // MAU Portfolio of Evidence (POE): password check + OpenID Connect provider, reachable at /api/sync/poe/*
 syncContractRouter.use("/poe", integrationPoeRouter);
