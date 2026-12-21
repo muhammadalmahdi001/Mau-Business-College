@@ -3,6 +3,7 @@ import { notifyAccessRestricted } from "../lib/access-restriction-notification-s
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { Role } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { pagedWindow } from "../lib/batch73.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
@@ -20,7 +21,24 @@ usersRouter.get(
   requireRole("ICT_ADMIN", "SUPER_ADMIN", "HR_OFFICER"),
   async (req: AuthedRequest, res) => {
     const win = pagedWindow(req.query, 300);
+    // HR needs the staff directory, not learner accounts or privileged system-admin identities.
+    const where =
+      req.user!.role === "HR_OFFICER"
+        ? {
+            role: {
+              notIn: [
+                Role.SUPER_ADMIN,
+                Role.ICT_ADMIN,
+                Role.STUDENT,
+                Role.APPLICANT,
+                Role.ALUMNUS,
+                Role.EMPLOYER,
+              ],
+            },
+          }
+        : {};
     const users = await prisma.user.findMany({
+      where,
       select: {
         id: true,
         email: true,
@@ -37,7 +55,7 @@ usersRouter.get(
       skip: win.skip,
       take: win.take,
     });
-    if (win.paged) res.setHeader("X-Total-Count", String(await prisma.user.count()));
+    if (win.paged) res.setHeader("X-Total-Count", String(await prisma.user.count({ where })));
     res.json(users);
   },
 );
@@ -45,34 +63,7 @@ usersRouter.get(
 const createUserSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
-  role: z.enum([
-    "SUPER_ADMIN",
-    "BOARD_MEMBER",
-    "PRINCIPAL",
-    "DEPUTY_PRINCIPAL",
-    "REGISTRAR",
-    "FINANCE_OFFICER",
-    "ACCOUNTANT",
-    "HR_OFFICER",
-    "QA_OFFICER",
-    "ICT_ADMIN",
-    "LIBRARIAN",
-    "ADMISSIONS_OFFICER",
-    "EXAMINATION_OFFICER",
-    "DEPARTMENT_HEAD",
-    "PROGRAMME_COORDINATOR",
-    "TRAINER",
-    "COUNSELLOR",
-    "CAREER_OFFICER",
-    "ATTACHMENT_OFFICER",
-    "STUDENT",
-    "APPLICANT",
-    "ALUMNUS",
-    "EXTERNAL_EXAMINER",
-    "EMPLOYER",
-    "AUDITOR",
-    "REGULATORY_INSPECTOR",
-  ]),
+  role: z.nativeEnum(Role),
   fullName: z.string().min(2),
 });
 
@@ -129,7 +120,7 @@ usersRouter.post(
       let number: string | undefined;
       if (
         parsed.data.role === "TRAINER" ||
-        !["STUDENT", "APPLICANT", "EMPLOYER"].includes(parsed.data.role)
+        !["STUDENT", "APPLICANT", "ALUMNUS", "EMPLOYER"].includes(parsed.data.role)
       ) {
         const sequence = await tx.idSequence.upsert({
           where: { name: "staff" },
