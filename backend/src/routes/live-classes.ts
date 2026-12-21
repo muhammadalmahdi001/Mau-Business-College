@@ -19,7 +19,7 @@ import {
   visibleRecordings,
 } from "../lib/live-session-ops-service.js"; // A31 LIVE
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {

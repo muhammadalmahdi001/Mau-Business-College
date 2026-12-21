@@ -1,6 +1,6 @@
 // A18 (ENR005) — enrolment requests and approval. Mounted at /api/enrolment-requests.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import {
   cancel,

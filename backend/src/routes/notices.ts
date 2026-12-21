@@ -1,7 +1,7 @@
 // Batch 71 — KOBS-013/017/018: service incidents + maintenance notices.
 //   GET /active (public, so a login page can show it) · staff: GET / · POST / · PATCH /:id
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {

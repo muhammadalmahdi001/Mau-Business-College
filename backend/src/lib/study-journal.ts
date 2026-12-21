@@ -1,7 +1,7 @@
 // A9 (STU018) — the private study journal (Knowledge notebook). Rules in one place so create, edit and list agree.
 // Before: no edit, no length limit, no search, and a unit id that did not exist crashed the insert (500).
 // Pure functions, no database imports.
-import { z } from "zod";
+import { z } from "zod/v3";
 
 import {
   JOURNAL_CONTENT_MAX,

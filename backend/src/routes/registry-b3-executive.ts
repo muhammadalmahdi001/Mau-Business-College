@@ -1,6 +1,6 @@
 // B3 executive routes — /api/registry-b3-executive. Principal and Deputy Principal desks; self-service lists are open to staff.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { staffDirectory } from "../lib/hr-common.js";
 import * as trends from "../lib/exec-trends-service.js";

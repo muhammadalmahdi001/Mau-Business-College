@@ -1,6 +1,6 @@
 // A32 ACL013-016,021,030 — mounted at /api/access-ops.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { SCOPE_TYPES, PERMISSIONS } from "../lib/access-scope-rules.js";
 import { setInherit, listNonInheriting } from "../lib/access-inheritance-service.js";

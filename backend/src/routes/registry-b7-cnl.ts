@@ -1,6 +1,6 @@
 // B7 counselling routes (RESTRICTED-COUNSELLING): support plans (CNL-006), case closure (CNL-008), statistics (CNL-009), wellbeing report pack (CNL-010).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as P from "../lib/b7-spl-service.js";
 import * as C from "../lib/b7-ccl-service.js";

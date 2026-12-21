@@ -1,6 +1,6 @@
 // A46 INT — mounted at /api/registry-int46. INT024 authorised examination browser, INT026 privacy-aware proctoring, INT027 consent and disclosure, INT028 alternatives to proctoring.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";
 import * as browser from "../lib/authorised-examination-browser-integration-service.js";

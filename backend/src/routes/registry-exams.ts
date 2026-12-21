@@ -1,6 +1,6 @@
 // A33 EXM011,020,021,027,035,036,037,042,048 + ENR016 + GRD045 — mounted at /api/registry-exams.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, TEACH, OVERSIGHT } from "./a33-route-kit.js";
 import {
   approvePaperVersion,

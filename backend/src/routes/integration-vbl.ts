@@ -19,7 +19,7 @@ import {
 } from "../integration/sim-service.js"; // A16, A21
 import { Router } from "express";
 import { record as labAccess } from "../lib/lab-access-audit-service.js"; // A37 SIM020
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { getLabConnection } from "../integration/lab-config.js"; // A22 (DEV006)

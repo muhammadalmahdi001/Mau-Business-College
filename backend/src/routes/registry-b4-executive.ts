@@ -1,6 +1,6 @@
 // B4 executive desks: DIR-007 budget use by department.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as dept from "../lib/b4-exec-department-service.js";
 

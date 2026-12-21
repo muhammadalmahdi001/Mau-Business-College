@@ -1,6 +1,6 @@
 // A35 EXT001–EXT020 — mounted at /api/registry-ext. Examiner-facing endpoints are role EXTERNAL_EXAMINER only (and pass the live-appointment gate inside each service); office endpoints are role-gated here and re-checked inside the service.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE } from "./a33-route-kit.js";
 import {
   listExaminers,

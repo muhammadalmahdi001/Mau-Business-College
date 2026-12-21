@@ -1,6 +1,6 @@
 // B5 ICT desk: SCR-010 command injection review.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b5-scr-service.js";
 

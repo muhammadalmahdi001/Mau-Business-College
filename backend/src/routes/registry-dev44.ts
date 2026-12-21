@@ -1,6 +1,6 @@
 // A44 DEV — mounted at /api/registry-dev44. API authentication, authorization and contract tests, sandbox and test data, configuration docs, error monitoring, dependency inventory, SBOM and licences, build and deployment, code quality, static security, releases and rollback, release notes, migration rollback, secret scanning, API usage and runbooks.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a41-kit.js";
 import * as authTests from "../lib/api-authentication-testing-service.js";

@@ -1,6 +1,6 @@
 // B2 HR routes — /api/registry-b2-hr. Self-service routes are open to every staff role; desk routes go through the business-record gate in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { staffDirectory } from "../lib/hr-common.js";
 import { createVacancy, listVacancies, moveVacancy } from "../lib/hr-recruitment-service.js";

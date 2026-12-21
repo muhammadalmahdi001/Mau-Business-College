@@ -1,6 +1,6 @@
 // B10 — department and programme desks. Routes: /dept/*, /prog/*, /assignments.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b10-scope-service.js";
 

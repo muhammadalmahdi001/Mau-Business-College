@@ -1,6 +1,6 @@
 // A40 RPT — mounted at /api/registry-rpt40. Report catalogue, run, downloads (PDF / XLSX / CSV), periods, filters, permissions, calculation notes, versions, access log and failures.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as hub from "../lib/report-hub-service.js";
 import * as periods from "../lib/report-period-service.js";

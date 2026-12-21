@@ -1,6 +1,6 @@
 // A24 (LIVE026, LIVE027, CAL009, SUP032) — /api/office-hours. Slots are published through /api/trainer-self/office-hours (TP028).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {
   availability,

@@ -1,6 +1,6 @@
 // B10 — data-protection governance desk routes (/api/registry-b10-dpr).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as G from "../lib/b10-dpr-service.js";
 

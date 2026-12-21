@@ -1,6 +1,6 @@
 // A45 TST — mounted at /api/registry-tst45. One status route set per test pack (status, self-check, record a run, history, findings), plus the role matrix, the stored audit-chain check and the release verdict.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as roleMatrix from "../lib/tests-role-permission-matrix-service.js";
 import * as enrolment from "../lib/tests-course-enrolment-service.js";

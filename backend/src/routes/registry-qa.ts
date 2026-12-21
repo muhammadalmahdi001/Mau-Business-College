@@ -1,6 +1,6 @@
 // A34 QA007,008,009,012,013,014,020,021,022,027,028,029 — mounted at /api/registry-qa.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, OVERSIGHT, TEACH } from "./a33-route-kit.js";
 import { unitQualityDashboard } from "../lib/question-bank-quality-service.js";
 import {

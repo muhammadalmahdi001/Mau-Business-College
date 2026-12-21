@@ -1,6 +1,6 @@
 // A41 PORT — mounted at /api/registry-port41. Portfolio sections, tags, outcome mapping, versions, trainer and assessor feedback, visibility, export, sharing, completion, templates, archival and the access log.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as sections from "../lib/course-based-portfolio-section-service.js";
 import * as tags from "../lib/evidence-tagging-service.js";

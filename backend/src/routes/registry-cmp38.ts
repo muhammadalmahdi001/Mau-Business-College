@@ -1,6 +1,6 @@
 // A38 CMP — mounted at /api/registry-cmp38. Competency and curriculum mapping, prerequisites, reassessment, curriculum documents, moderation and grading scales.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as po from "../lib/programme-outcome-service.js";
 import * as lo from "../lib/lesson-outcome-map-service.js";

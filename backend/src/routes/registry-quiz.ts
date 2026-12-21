@@ -1,6 +1,6 @@
 // A34 QUIZ004,010,013,025,029,032,038,044,046,049,050,054,057 — staff endpoints, mounted at /api/registry-quiz. Learner endpoints live in routes/quiz-attempts.ts.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, TEACH, OVERSIGHT } from "./a33-route-kit.js";
 import {
   archiveTemplate,

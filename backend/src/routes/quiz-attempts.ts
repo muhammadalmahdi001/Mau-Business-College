@@ -8,7 +8,7 @@
 //   POST /report                     QZ078  report an error in a question
 
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { isEnrolledInCourse } from "../lib/course-access.js";

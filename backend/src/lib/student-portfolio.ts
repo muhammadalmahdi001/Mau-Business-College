@@ -3,7 +3,7 @@
 // rendered it straight into an <a href> (a stored script link on a page employers may open); items could not be edited;
 // there was no cap on how many items one account could hold.
 // Pure functions, no database imports.
-import { z } from "zod";
+import { z } from "zod/v3";
 import { LINK_MAX, safeWebLink } from "./web-link.js";
 import { MAX_PORTFOLIO_FILES } from "./portfolio-review-rules.js";
 

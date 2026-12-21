@@ -1,6 +1,6 @@
 // A35 DATA024/026/028/030/032/033 — mounted at /api/registry-dex. Staff create export jobs; the same person polls and downloads with the one-time token; learners fetch their own portability package.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, OFFICE } from "./a33-route-kit.js";
 import { cancelJob, createJob, jobStatus, myJobs } from "../lib/export-job-service.js";
 import { downloadExport, downloadLog, revokeExport } from "../lib/export-download-service.js";

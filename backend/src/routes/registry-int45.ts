@@ -1,6 +1,6 @@
 // A45 INT — mounted at /api/registry-int45. INT001 INT002 INT003 INT004 INT005 INT008 INT011 INT014 INT015 INT017 INT019 INT020 INT021 INT023 INT029 INT030.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";
 import * as policy from "../lib/academic-integrity-policy-display-service.js";

@@ -1,6 +1,6 @@
 // A33 ASN006,007,014,015,022,023,028,032,034,035,039,040,041,042,044,045,051,055 — mounted at /api/registry-assignments.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, OFFICE, OVERSIGHT, sendError } from "./a33-route-kit.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { listObjectives, setObjectives } from "../lib/assignment-objectives-service.js";

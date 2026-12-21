@@ -1,6 +1,6 @@
 // A32 EXM — mounted at /api/exam-ops. Thin: auth + validation here, the services own the behaviour.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { getExamPolicy, saveExamPolicy } from "../lib/exam-policy-service.js";
 import { accessLog } from "../lib/exam-access-log-service.js";

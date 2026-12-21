@@ -1,6 +1,6 @@
 // A40 DASH — mounted at /api/registry-dash40. One endpoint per role dashboard (each its own service), the guardian summary and saved layouts.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as coordinator from "../lib/academic-coordinator-dashboard-service.js";
 import * as courseManager from "../lib/course-manager-dashboard-service.js";

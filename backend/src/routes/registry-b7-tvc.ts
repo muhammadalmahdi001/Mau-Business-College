@@ -1,6 +1,6 @@
 // B7 compliance routes: TVC-017 candidate and assessor records, TVC-028 ODeL monitoring, TVC-030 TVETS mapping, TVC-033 finance-based access policy, TVC-034 official timetable and feed.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, sendError } from "./a33-route-kit.js";
 import * as C from "../lib/b7-car-service.js";
 import * as O from "../lib/b7-odm-service.js";

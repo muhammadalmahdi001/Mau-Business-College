@@ -1,6 +1,6 @@
 // A37 SEC — mounted at /api/registry-sec37. Thin wrappers over the SEC services. The CSP report and the service-account verify endpoints are public: the browser / the integration cannot send a user token.
 import express, { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import { setConfig as setHttps, transportReport } from "../lib/https-enforcement-service.js";
 import { setEnabled as setCsrf, report as csrfReport } from "../lib/csrf-protection-service.js";

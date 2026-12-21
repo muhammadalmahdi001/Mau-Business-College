@@ -1,6 +1,6 @@
 import { idempotent } from "../lib/idempotency.js";
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { customAlphabet } from "nanoid";
 import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";

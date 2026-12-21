@@ -1,6 +1,6 @@
 // B9 — internal audit desk and regulator inspection desk.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as A from "../lib/b9-audit-service.js";
 import * as I from "../lib/b9-inspection-service.js";

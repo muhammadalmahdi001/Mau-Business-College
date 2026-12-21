@@ -1,6 +1,6 @@
 // A43 LIVE — mounted at /api/registry-live43. Provider join (video/audio/screen), chat, breakouts, polls, whiteboard, files, recording expiry and download rules, participation and late-join analytics, cancellation, recurrence, calendar, accessibility, captions, transcripts, low bandwidth, feedback, incidents, meeting security.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, STAFF_ALL, date, sendError } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a42-kit.js";
 import * as video from "../lib/video-conferencing-integration-service.js";

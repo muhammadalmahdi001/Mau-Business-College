@@ -1,6 +1,6 @@
 // A42 SKL — mounted at /api/registry-skl42. Practice activities of every kind, skill lessons, live helpers (spreadsheet evaluation, referencing preview, break-even, entry checks), attempts, mastery, trainer grading, accessibility adjustments, reports and the signed code-runner callback.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, STAFF_ALL } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a42-kit.js";
 import * as core from "../lib/a42-skl-core.js";

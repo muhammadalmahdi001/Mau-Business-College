@@ -1,6 +1,6 @@
 // A42 PATH — mounted at /api/registry-path42. Unlock rules (prerequisite, sequential, completion, score, release, competency), optional/mandatory steps, remedial and enrichment paths, recommendations, goals, certificates, revisions, trainer assignment, analytics, diagnostics, RPL integration, referrals, accessibility options and export.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, STAFF_ALL } from "./a33-route-kit.js";
 import { sendTable, mustManagePath } from "../lib/a42-kit.js";
 import * as prereq from "../lib/prerequisite-based-progression-service.js";

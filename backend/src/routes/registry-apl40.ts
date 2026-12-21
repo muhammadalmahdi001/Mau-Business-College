@@ -1,6 +1,6 @@
 // A40 APL — mounted at /api/registry-apl40. Appeal services: requests, evidence, deadlines, eligibility, case and reviewer assignment, conflict checks, confidentiality, notifications, reporting, retention and workflow configuration.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as clarification from "../lib/grade-clarification-request-service.js";
 import * as markingReview from "../lib/marking-review-request-service.js";

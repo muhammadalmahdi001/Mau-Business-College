@@ -1,6 +1,6 @@
 // A31 CBA005 — mounted at /api/workplace-assignments
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {
   competencyChoices,

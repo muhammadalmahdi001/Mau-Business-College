@@ -11,7 +11,7 @@
 //   WFL-013 reversal             POST /instances/:id/reverse
 //   case view                    GET /instances/:id/case, GET /instances/my-requests, GET /instances/search
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { setStageApprovers, listStageApprovers } from "../lib/wf-stage-approver-service.js";
 import {

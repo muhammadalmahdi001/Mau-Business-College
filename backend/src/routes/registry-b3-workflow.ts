@@ -5,7 +5,7 @@
 //   DIR-018 policy approvals    GET /policies, /policies/{summary,workflows}, /policies/:id; POST /policies, /policies/:id/{edit,submit,publish,retire,reopen}
 //   ROOT-030 chain integrity    GET /integrity/{summary,findings}; POST /integrity/scan, /integrity/findings/:id/handle
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { staffDirectory } from "../lib/hr-common.js";
 import {

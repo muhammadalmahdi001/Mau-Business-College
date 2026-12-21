@@ -1,6 +1,6 @@
 // A41 WEL — mounted at /api/registry-wel41. Student support: difficulty and barrier reports, study-skills / time-management / exam-preparation resources, self-help guides and the resource catalogue, private messages, confidentiality, outcome reviews, escalation, reminders, satisfaction, workload analytics and the audit trail.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as difficulty from "../lib/academic-difficulty-reporting-service.js";
 import * as studySkills from "../lib/study-skills-resource-service.js";

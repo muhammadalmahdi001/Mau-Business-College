@@ -3,7 +3,7 @@
 // GET  /api/at-risk?courseId=…   one course (403 when it is outside the caller's scope)
 // POST /api/at-risk/notify       send the in-app alert now for the caller's own scope (the daily job does every course; it needs REMINDER_SCHEDULER_ENABLED=true)
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { COURSE_REPORT_ROLES } from "../lib/report-rules.js";
 import { riskOverview, sendRiskAlerts } from "../lib/at-risk-service.js";

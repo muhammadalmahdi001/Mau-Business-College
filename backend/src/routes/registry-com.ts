@@ -1,6 +1,6 @@
 // A35 COM002–COM035 — mounted at /api/registry-com. Person-level endpoints (my consent, quiet hours, devices, deliveries) accept any signed-in user; sending, templates, bulk, bounces and audit are role-gated inside each service. One public endpoint: the bounce webhook, authenticated by BOUNCE_WEBHOOK_SECRET.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE } from "./a33-route-kit.js";
 import { emailStatus, sendEmailToUser, sendTestEmail } from "../lib/email-notification-service.js";
 import { previewSms, sendSmsToUser, sendTestSms, smsStatus } from "../lib/sms-gateway-service.js";

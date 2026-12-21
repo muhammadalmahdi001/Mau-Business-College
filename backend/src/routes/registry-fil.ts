@@ -1,6 +1,6 @@
 // A36 FIL — mounted at /api/registry-fil. Thin wrappers: each endpoint calls exactly one FIL service (the services own every permission check).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import {
   scanAsset,

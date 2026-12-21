@@ -3,7 +3,7 @@
 // what GET /api/sync/live/sync returns, with the chosen trainer assigned so that trainer may create classes.
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, type AuthedRequest } from "../middleware/auth.js";
 import { personOf } from "./integration-live.js";

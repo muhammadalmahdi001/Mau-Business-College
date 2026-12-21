@@ -1,6 +1,6 @@
 // A41 GAM — mounted at /api/registry-gam41. Optional gamification: points, streaks, challenges, milestones, celebrations, goals, leaderboards and their privacy, private comparisons, trainer rules, badge eligibility, accessibility controls, non-competitive alternatives, analytics, notifications, anti-abuse and configuration.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as points from "../lib/learning-achievement-point-service.js";
 import * as streak from "../lib/learning-streak-service.js";

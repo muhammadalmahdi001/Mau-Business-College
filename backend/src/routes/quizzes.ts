@@ -12,7 +12,7 @@
 //     approved questions; a formative quiz may use the trainer's own;
 //   * a quiz can't be published empty or with a broken multiple-choice item.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";

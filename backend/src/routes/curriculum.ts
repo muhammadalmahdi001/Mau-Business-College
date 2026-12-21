@@ -3,7 +3,7 @@ import {
   markUnitChangeApplied,
 } from "../lib/curriculum-change-approval-service.js"; // A34 QA027
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import {
   semesterProblem,
   durationProblem,

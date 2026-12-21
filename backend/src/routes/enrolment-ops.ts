@@ -1,6 +1,6 @@
 // A32 ENR — mounted at /api/enrolment-ops. Thin: every route does auth + validation, the services own the behaviour.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
 import { changeStatus, history } from "../lib/enrolment-status-history-service.js";

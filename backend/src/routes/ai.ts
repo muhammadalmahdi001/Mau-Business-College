@@ -2,7 +2,7 @@ import { providerStatus } from "../lib/ai-provider-rules.js";
 import { buildStudyPlan, renderStudyPlan } from "../lib/study-plan-rules.js";
 import { STEP_BY_STEP_INSTRUCTION, toNumberedSteps } from "../lib/ai-guidance-rules.js";
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { canTeachCourse } from "../lib/course-access.js";

@@ -10,7 +10,7 @@
 // (AI tutor grounding, older screens, exports) keeps working without knowing
 // blocks exist.
 
-import { z } from "zod";
+import { z } from "zod/v3";
 
 export function isHttpUrl(value: string): boolean {
   try {

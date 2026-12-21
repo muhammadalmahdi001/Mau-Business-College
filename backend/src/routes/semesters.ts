@@ -1,6 +1,6 @@
 // LMS003 — Semester Management: full CRUD for configuring semesters per programme
 import { Router, Request, Response } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
 import { isEightWeekTerm, normalizeTermSetup } from "../lib/term-registration.js";

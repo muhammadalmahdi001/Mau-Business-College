@@ -28,7 +28,7 @@ import type { Readable } from "node:stream";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import AdmZip from "adm-zip";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";

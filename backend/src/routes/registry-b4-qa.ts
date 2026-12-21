@@ -1,6 +1,6 @@
 // B4 quality desk: QMS-018 root-cause analysis.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b4-qa-rca-service.js";
 

@@ -1,6 +1,6 @@
 // A40 PERF — mounted at /api/registry-perf40. Test plans, regression gate, DR validation, queue priority and the infrastructure readiness services. Role checks live in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as load from "../lib/load-testing-service.js";
 import * as stress from "../lib/stress-testing-service.js";

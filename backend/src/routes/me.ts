@@ -6,7 +6,7 @@ import {
 import { assessmentVisibleToStudent } from "../lib/grade-visibility.js"; // Batch 76 / A13
 import { getGradeBands, getPassMarkPercent } from "../lib/settings.js"; // A13
 import { Response, Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { mergeActivity, percent } from "../lib/dashboard-rules.js";
 import { lessonProgressFor, programmeProgress } from "../lib/student-course-scope.js";

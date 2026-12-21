@@ -1,6 +1,6 @@
 import { Router } from "express";
 import type { Role } from "@prisma/client";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {

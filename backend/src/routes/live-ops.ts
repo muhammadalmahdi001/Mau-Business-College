@@ -1,6 +1,6 @@
 // A31 LIVE — mounted at /api/live-ops
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import * as S from "../lib/live-session-ops-service.js";
 

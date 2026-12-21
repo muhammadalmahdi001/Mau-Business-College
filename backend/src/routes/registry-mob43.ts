@@ -1,6 +1,6 @@
 // A43 MOB — mounted at /api/registry-mob43. Mobile dashboard, navigation, resources, assignment submission, quizzes, notifications and push, calendar, progress, chunked uploads and recovery, camera evidence, offline packs, offline progress, sync and conflicts, assessment recovery, image optimisation, deferred media, PWA files and app updates.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import express from "express";
 import { ep, sendError, actorOf } from "./a33-route-kit.js";
 import { requireAuth } from "../middleware/auth.js";

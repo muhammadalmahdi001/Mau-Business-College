@@ -1,6 +1,6 @@
 // A42 ANA — mounted at /api/registry-ana42. Completion prediction (train, score, validate), model monitoring with drift, and fairness review.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as predict from "../lib/completion-prediction-service.js";
 import * as monitor from "../lib/model-monitoring-service.js";

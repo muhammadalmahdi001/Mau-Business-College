@@ -1,6 +1,6 @@
 // A42 ACC — mounted at /api/registry-acc42. Source audits, media alternatives (captions, transcripts, audio description, languages), document guidance, text presentation, exam arrangements, alternative assessment formats, accommodation confidentiality, issue reporting and remediation, assistive-technology tests, WCAG runs and the audit report. Report endpoints return JSON, or a download with ?format=csv|pdf|xlsx.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, STAFF_ALL } from "./a33-route-kit.js";
 import { sendTable, sourceTable } from "../lib/a42-kit.js";
 import * as kbd from "../lib/keyboard-accessible-navigation-service.js";

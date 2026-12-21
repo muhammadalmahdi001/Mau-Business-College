@@ -2,7 +2,7 @@ import { Router } from "express";
 import crypto from "node:crypto";
 import { canApproveAmount } from "../lib/access-log.js";
 import { getSetting } from "../lib/settings.js";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { FINANCE_STAFF } from "../lib/access.js";
 import { idempotent } from "../lib/idempotency.js";
 import { prisma } from "../lib/prisma.js";

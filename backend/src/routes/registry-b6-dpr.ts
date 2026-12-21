@@ -1,6 +1,6 @@
 // B6 data-protection routes: lawful basis (DPR-004/007), DPIA (DPR-035/036/037), vendors (DPR-045/046/047), retention reviews and deletion evidence (DPR-030/031/032).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { DPR_DECIDE, DPR_READ, DPR_WORK } from "../lib/b4-dpr-service.js";
 import * as L from "../lib/b6-lbs-service.js";

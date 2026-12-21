@@ -7,7 +7,7 @@ import {
   markCourseRevisionApplied,
 } from "../lib/course-revision-approval-service.js"; // A34 QA029
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { canTeachCourse, canViewCourseAsStaff, isLearnerRole } from "../lib/course-access.js";

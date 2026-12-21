@@ -1,6 +1,6 @@
 // A39 BKP — mounted at /api/registry-bkp39. Thin wrappers over the backup-and-recovery services (one service per feature). Role checks live in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as dbJobs from "../lib/database-backup-job-service.js";
 import * as fileJobs from "../lib/file-storage-backup-service.js";

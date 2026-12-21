@@ -1,6 +1,6 @@
 // Batch 69 — KFEAT-066/070/073/059: validated, admin-editable settings with defaults and a short cache.
 import { applyRetentionSetting } from "./retention-schedule.js"; // A19
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "./prisma.js";
 import { TtlCache } from "./ttl-cache.js";
 import { PASS_MARK_PERCENT, GRADE_BANDS, type GradeBand } from "./grade-scale.js";

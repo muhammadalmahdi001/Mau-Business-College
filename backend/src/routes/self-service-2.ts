@@ -4,7 +4,7 @@
 import { releasedAnnouncementWhere } from "../lib/announcement-visibility.js";
 import { loadStudentCourseScope } from "../lib/student-course-scope-db.js";
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { badRequest, notFound } from "../middleware/error-handler.js";

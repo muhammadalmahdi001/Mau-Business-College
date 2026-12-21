@@ -1,6 +1,6 @@
 // A44 EXTN — mounted at /api/registry-extn44. Plugin architecture, permissions, configuration, version compatibility, security review, installation approval, removal, integrations, custom activity types, report definitions, course and assessment templates, grading scales, learning policies, metadata fields, notification templates, language expansion and the extension audit trail.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a41-kit.js";
 import * as plugins from "../lib/plugin-architecture-service.js";

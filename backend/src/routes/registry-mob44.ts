@@ -1,6 +1,6 @@
 // A44 MOB — mounted at /api/registry-mob44. Mobile security controls, local-data protection and remote wipe, offline content expiry, offline assessment restrictions, device compatibility probes and privacy-safe usage analytics.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as security from "../lib/mobile-security-controls-service.js";
 import * as local from "../lib/local-data-protection-service.js";

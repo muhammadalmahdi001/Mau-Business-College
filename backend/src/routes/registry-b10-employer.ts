@@ -1,6 +1,6 @@
 // B10 — employer desk. Routes: /org, /supervisors, /trainees, /logbook/:id/sign-off, /competencies/:id/verify, /placements/:id/verify
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as E from "../lib/b10-employer-service.js";
 

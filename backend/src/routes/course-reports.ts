@@ -1,7 +1,7 @@
 // A17 — course reports (ANA001-004, 006, 008, 013-017, 023, 025, 027, 034, 036; RPT002-006, 009, 010, 013-016, 033, 034, 039).
 // Service: lib/report-service.ts; rules: lib/report-rules.ts. Mounted at /api/course-reports.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { sendCsv } from "../lib/csv-export.js";

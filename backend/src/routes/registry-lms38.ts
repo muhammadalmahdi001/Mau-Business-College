@@ -1,7 +1,7 @@
 // A38 LMS — mounted at /api/registry-lms38. Thin wrappers over the LMS platform services (one service per feature). Two endpoints are public by design: /public-config (maintenance status,
 // wording, formats) and /backups/report (the backup job, authenticated by BACKUP_HOOK_TOKEN inside the handler).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, sendError } from "./a33-route-kit.js";
 import * as campus from "../lib/campus-service.js";
 import * as termCtx from "../lib/term-context-service.js";

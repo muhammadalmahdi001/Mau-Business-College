@@ -1,6 +1,6 @@
 // B4 department head desk: HOD-012 programme resource requests.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b4-hod-resource-service.js";
 

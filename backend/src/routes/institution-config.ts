@@ -1,6 +1,6 @@
 // A31 EXTN016 / EXTN018 — mounted at /api/institution-config
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { cloneProgramme, listWorkflows, saveSettings } from "../lib/institution-config-service.js";
 

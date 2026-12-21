@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { firstOrder, nextOrder, parseSettings } from "../lib/workflow-config-rules.js"; // A31 EXTN016
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";

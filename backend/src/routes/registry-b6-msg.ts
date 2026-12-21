@@ -1,6 +1,6 @@
 // B6 messaging routes: ALU-006 alumni broadcasts and inbox, EMP-009 employer conversations.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b6-msg-service.js";
 

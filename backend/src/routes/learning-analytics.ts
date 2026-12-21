@@ -7,7 +7,7 @@
 // a real per-student and per-course view instead of that being an
 // aspirational, unbuilt "analytics" label.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { canAccessCourseContent, canViewCourseAsStaff } from "../lib/course-access.js";

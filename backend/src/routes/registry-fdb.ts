@@ -1,6 +1,6 @@
 // A35 FDB002–FDB025 — mounted at /api/registry-fdb. Learner endpoints (forms and answers) accept any signed-in user; the service checks enrolment/audience. Staff endpoints are role-gated and each calls one feature service.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, OVERSIGHT, TEACH, actorOf, sendError } from "./a33-route-kit.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { questionsOf, submitResponse, surveyOf } from "../lib/survey-core.js";

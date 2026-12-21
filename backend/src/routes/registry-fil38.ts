@@ -1,6 +1,6 @@
 // A38 FIL / LIB / QBN — mounted at /api/registry-fil38. Secure delivery, previews, shared course files, media jobs, library guides, referencing tools, public-domain collections and question translation.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as delivery from "../lib/content-delivery-service.js";
 import * as preview from "../lib/file-preview-service.js";

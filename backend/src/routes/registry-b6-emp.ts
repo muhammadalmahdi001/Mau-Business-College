@@ -1,6 +1,6 @@
 // B6 employer portal routes: EMP-006 feedback, EMP-008 completion, EMP-010 organisation users, EMP-012 assigned trainees.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b6-emp-service.js";
 

@@ -1,7 +1,7 @@
 // A37 IAM — mounted at /api/registry-iam37. Thin wrappers over the IAM services. Public endpoints (invitation accept, SSO start/callback, provider list) carry their own credential
 // (link token / OIDC state) and a per-network throttle.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import {
   setPolicy as setStaffMfa,

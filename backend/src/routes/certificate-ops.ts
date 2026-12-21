@@ -1,6 +1,6 @@
 // A32 CER — mounted at /api/certificate-ops.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
 import { canTeachCourse } from "../lib/course-access.js";

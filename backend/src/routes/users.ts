@@ -2,7 +2,7 @@ import { guardLastSuperAdmin } from "../lib/account-archive-service.js"; // A36 
 import { notifyAccessRestricted } from "../lib/access-restriction-notification-service.js"; // A35 COM019
 import { Router } from "express";
 import bcrypt from "bcryptjs";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { Role } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { pagedWindow } from "../lib/batch73.js";

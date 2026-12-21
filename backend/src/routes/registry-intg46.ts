@@ -1,6 +1,6 @@
 // A46 INTG — mounted at /api/registry-intg46 (signed-in) and /api/registry-intg46-public (callbacks from outside systems, each secured by its own signature or single-use id). INTG012 virtual labs, INTG027 external assessment systems, INTG028 standards tools, INTG031 LTI, INTG032 QTI, INTG033 Common Cartridge.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, sendError } from "./a33-route-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";
 import * as lti from "../lib/lti-integration-service.js";

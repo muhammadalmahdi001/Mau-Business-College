@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { appealReviewerConflict } from "../lib/exam-rules.js"; // A30 APL014
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { APPEAL_OUTCOMES } from "../lib/exam-rules.js";

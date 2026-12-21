@@ -3,7 +3,7 @@
 // GET  /api/content-admin/courses/:id/lessons   lessons of one course with publish/review state
 // POST /api/content-admin/lessons/:id/unpublish   hide a published lesson; reason required; audit entry written
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { prisma } from "../lib/prisma.js";
 import {

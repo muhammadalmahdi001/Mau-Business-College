@@ -1,6 +1,6 @@
 // A34 TRN003,012,015,021,024,027,030,032,036,038,040,042,043,044,045,046,047,049,050 — mounted at /api/registry-trn.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
 import { ep, date, sendError, OFFICE, OVERSIGHT, TEACH } from "./a33-route-kit.js";
 import { listAssignedClasses } from "../lib/assigned-class-listing-service.js";

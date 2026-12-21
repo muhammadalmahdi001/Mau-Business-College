@@ -1,6 +1,6 @@
 // A36 SEC — mounted at /api/registry-sec36. Thin wrappers: each endpoint calls one SEC service (services own permission checks).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import {
   registerKey,

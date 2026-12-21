@@ -1,6 +1,6 @@
 // B6 ICT routes: domain TLS checks (ICT-012), patch tracker (ICT-017), secret rotation (ICT-021), inactive accounts (IAM-030), compromised-account response (IAM-032).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as T from "../lib/b6-tls-service.js";
 import * as P from "../lib/b6-pat-service.js";

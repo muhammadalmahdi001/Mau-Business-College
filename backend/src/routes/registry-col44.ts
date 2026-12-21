@@ -1,6 +1,6 @@
 // A44 COL — mounted at /api/registry-col44. Discussion topics and prompts, attachments, notifications, search, restricted and anonymous posting, moderation, reports, escalation, harassment reporting, edit history, grading and rubrics, peer feedback, retention, guidelines, groups, study groups, workspaces, contributions, team learning, brainstorming and archival.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, TEACH } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a41-kit.js";
 import * as topics from "../lib/topic-discussion-spaces-service.js";

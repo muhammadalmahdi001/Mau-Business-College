@@ -1,6 +1,6 @@
 // A45 AI trust — mounted at /api/registry-aitrust45. AI057 AI059 AI060 AI061 AI062 AI063 AI064 AI065 AI066.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";
 import * as injection from "../lib/ai-retrieved-content-injection-service.js";

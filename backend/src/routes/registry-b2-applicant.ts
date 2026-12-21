@@ -1,7 +1,7 @@
 // B2 applicant journey routes — /api/registry-b2-applicant
 //  Applicant (role APPLICANT): /me/...   Staff (admissions roles): /staff/..., /applications/:id/...
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ADM_STAFF_ROLES } from "../lib/adm-common.js";
 import { dashboard, timeline, applicationSummary } from "../lib/applicant-dashboard-service.js";

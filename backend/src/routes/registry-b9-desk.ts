@@ -1,6 +1,6 @@
 // B9 — service requests, staff notices, development needs, career desk.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as R from "../lib/b9-request-service.js";
 import * as S from "../lib/b9-staff-service.js";

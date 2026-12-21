@@ -1,6 +1,6 @@
 // A39 ONB — mounted at /api/registry-onb39. Thin wrappers over the onboarding and help services (one service per feature). Role checks live in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as studentOnb from "../lib/student-onboarding-service.js";
 import * as trainerOnb from "../lib/trainer-onboarding-service.js";

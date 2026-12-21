@@ -1,6 +1,6 @@
 // A33 CBA004,010,014,015,017,021,022,023,024,025,029,030,032,033,034 — mounted at /api/registry-cba.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, OVERSIGHT } from "./a33-route-kit.js";
 import {
   authoriseAssessor,

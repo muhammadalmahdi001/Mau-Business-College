@@ -1,6 +1,6 @@
 // A41 SRCH — mounted at /api/registry-srch41. Global, course, assignment, discussion and glossary search; filters, sorting, autocomplete, typo tolerance, synonyms, index build and refresh, relevance tuning, analytics, zero-result reporting, history controls, privacy self-test, AI source attribution and health.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as globalSearch from "../lib/global-lms-search-service.js";
 import * as courses from "../lib/course-search-service.js";

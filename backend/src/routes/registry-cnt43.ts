@@ -1,6 +1,6 @@
 // A43 CNT — mounted at /api/registry-cnt43. Content authoring and delivery: archive, rich text, tables, embeds, maths, prerequisites, time, annotations, comparison, co-editing, release, visibility, expiry, reuse, ownership, licence, attribution, citations, accessibility, review, export, print, translation, localisation, activities, self-checks, glossary, summary, further reading, objectives, change alerts.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, STAFF_ALL, date } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a42-kit.js";
 import * as archive from "../lib/lesson-archive-service.js";

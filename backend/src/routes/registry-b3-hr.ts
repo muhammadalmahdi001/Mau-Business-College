@@ -1,6 +1,6 @@
 // B3 HR routes — /api/registry-b3-hr. Desks need an HR role; self-service (corrections, own access requests) is open to staff.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { staffDirectory } from "../lib/hr-common.js";
 import * as access from "../lib/hr-doc-access-service.js";

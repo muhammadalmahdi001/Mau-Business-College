@@ -1,6 +1,6 @@
 // B10 — registration slips and event engagement (/api/registry-b10-engage).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as G from "../lib/b10-engage-service.js";
 

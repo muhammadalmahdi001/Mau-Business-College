@@ -1,6 +1,6 @@
 // A45 INTG — mounted at /api/registry-intg45 (signed-in) and /api/intg45-public (providers calling us, sign-in start/callback). INTG002 INTG006 INTG007 INTG009 INTG015 INTG016 INTG017 INTG018 INTG022 INTG023 INTG024 INTG026 INTG035 INTG043 INTG049.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, sendError } from "./a33-route-kit.js";
 import { ALL_ROLES } from "./../lib/a45-tst-rules.js";
 import { timingSafeEqual } from "node:crypto";

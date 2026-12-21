@@ -1,6 +1,6 @@
 // A34 CAL001,004,006,008,010,011,012,013,015,016,020,025 — mounted at /api/registry-cal; the public subscription feed is /api/calendar-feed/:token.ics.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, sendError, OFFICE, OVERSIGHT } from "./a33-route-kit.js";
 import { calendarView } from "../lib/learning-calendar-service.js";
 import { quizDeadlines } from "../lib/quiz-deadline-display-service.js";

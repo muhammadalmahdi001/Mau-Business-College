@@ -1,6 +1,6 @@
 // A32 GRD — mounted at /api/grade-ops.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { decideOverride, listOverrides, requestOverride } from "../lib/grade-override-service.js";
 import { commitImport, listImports, previewImport } from "../lib/grade-import-service.js";

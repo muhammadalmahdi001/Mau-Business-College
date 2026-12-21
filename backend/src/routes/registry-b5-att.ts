@@ -1,6 +1,6 @@
 // B5 attachment desk: ATT-011 workplace visit records, ATT-012 incident escalation.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b5-att-service.js";
 

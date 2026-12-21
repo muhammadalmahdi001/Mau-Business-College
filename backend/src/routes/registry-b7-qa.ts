@@ -1,6 +1,6 @@
 // B7 quality assurance routes: QMS-007 delivery observations, QMS-013 results checks, QMS-020 policy review, QMS-029 audit closure, QMS-033 evidence register.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as T from "../lib/b7-tdr-service.js";
 import * as Q from "../lib/b7-rqc-service.js";

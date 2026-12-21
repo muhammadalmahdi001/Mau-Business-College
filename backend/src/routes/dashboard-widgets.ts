@@ -1,6 +1,6 @@
 // A31 DASH015-029 — mounted at /api/dashboard-widgets (students)
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {
   getPrefs,

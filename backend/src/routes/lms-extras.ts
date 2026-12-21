@@ -9,7 +9,7 @@
 
 import { scheduleProblem } from "../lib/lesson-publication.js";
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";

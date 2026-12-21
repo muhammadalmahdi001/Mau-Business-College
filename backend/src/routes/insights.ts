@@ -6,7 +6,7 @@
 // Batch 70 adds /assessment/:id/analytics /security /operations /data-requests.
 // Batch 69 adds /kpis /library /jobs /reconcile-invoices /retention/purge /library/check-links; roles come from lib/insight-roles.ts.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest, JWT_SECRET } from "../middleware/auth.js";
 import { classifyInvoice, retentionSummary, pseudonymise } from "../lib/quickwins.js";

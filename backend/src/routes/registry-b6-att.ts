@@ -1,6 +1,6 @@
 // B6 attachment routes: agreements (ATT-005), logbook review (ATT-008), outcome reports (ATT-016).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as A from "../lib/b6-agr-service.js";
 import * as L from "../lib/b6-lgr-service.js";

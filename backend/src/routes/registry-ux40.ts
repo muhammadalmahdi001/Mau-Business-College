@@ -1,6 +1,6 @@
 // A40 UX — mounted at /api/registry-ux40. Usability services: feedback, guidance, contextual help, formats, cache policy, announcements, audits and usability tests.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as unsaved from "../lib/unsaved-change-warning-service.js";
 import * as searchBar from "../lib/search-filter-usability-service.js";

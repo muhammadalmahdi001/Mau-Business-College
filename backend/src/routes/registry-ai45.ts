@@ -1,6 +1,6 @@
 // A45 AI — mounted at /api/registry-ai45. AI051 AI052 AI068 AI071 AI072 AI073 AI074 AI075 AI076 AI077 AI078 AI080–AI087 AI091–AI094 AI099 AI100.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a41-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";

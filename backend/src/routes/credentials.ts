@@ -2,7 +2,7 @@ import { resolvePseudonymSecret } from "../lib/pseudonym-secret.js";
 import { pseudonymise } from "../lib/quickwins.js";
 import { JWT_SECRET } from "../middleware/auth.js";
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { rateLimit } from "../integration/rate-limit.js";

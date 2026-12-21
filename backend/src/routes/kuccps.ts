@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { objectsToCsv } from "../lib/csv-export.js"; // A15: formula-safe CSV
 import { parse } from "csv-parse/sync";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 

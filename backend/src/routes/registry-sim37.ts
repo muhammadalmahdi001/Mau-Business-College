@@ -1,6 +1,6 @@
 // A37 SIM — mounted at /api/registry-sim37. Thin wrappers over the SIM services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import { launch, markOpened, myLabLessons } from "../lib/lab-launch-service.js";
 import {

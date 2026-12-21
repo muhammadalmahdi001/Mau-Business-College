@@ -1,6 +1,6 @@
 // A41 ANA — mounted at /api/registry-ana41. Discussion participation, lesson engagement, learning-path completion, progression, intervention outcomes, data-quality validation, calculation documentation and retention controls. Report endpoints return JSON, or a download with ?format=csv|pdf|xlsx.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { sendTable } from "../lib/a41-kit.js";
 import * as participation from "../lib/discussion-participation-analytics-service.js";

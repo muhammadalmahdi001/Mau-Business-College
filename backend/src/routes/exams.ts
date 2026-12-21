@@ -6,7 +6,7 @@ import { recordDiagnosticAttempt, diagnosticConfig } from "../lib/diagnostic-qui
 import { settingsForSitting } from "../lib/quiz-accessibility-service.js"; // A34 QUIZ054
 import { eligibilityBlock } from "../lib/exam-eligibility-service.js"; // A33 EXM004
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { Prisma } from "@prisma/client";
 import { gradingGate, assessmentGate } from "../lib/grade-lock.js";
 import { bankAccessProblem } from "../lib/exam-bank-access-service.js"; // A32 EXM043

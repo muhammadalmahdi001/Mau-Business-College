@@ -1,6 +1,6 @@
 // A31 REG — mounted at /api/audit-packs
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { allowed, download, generate, list, verify } from "../lib/audit-pack-service.js";
 

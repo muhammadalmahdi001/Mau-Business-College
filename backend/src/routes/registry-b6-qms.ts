@@ -1,6 +1,6 @@
 // B6 quality and compliance routes: quality objectives (QMS-002), regulatory calendar (TVC-007), ODeL service incidents (TVC-029).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as O from "../lib/b6-obj-service.js";
 import * as D from "../lib/b6-dln-service.js";

@@ -1,6 +1,6 @@
 // B7 attachment routes: ATT-003 employer verification, ATT-010 feedback chasing, ATT-011/012 follow-up tracker, ATT-014 assessment coordination.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as V from "../lib/b7-env-service.js";
 import * as F from "../lib/b7-vfu-service.js";

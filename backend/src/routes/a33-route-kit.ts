@@ -1,7 +1,7 @@
 // A33 — shared route plumbing: one place for the error shape, role sets and a thin "validated endpoint" helper.
 import { isArchived } from "../lib/course-archival-management-service.js"; // A39 ADM032
 import type { Router } from "express";
-import { z, type ZodTypeAny } from "zod";
+import { z, type ZodTypeAny } from "zod/v3";
 import { requireAuth, requireRole, type AuthedRequest } from "../middleware/auth.js";
 import { canTeachCourse } from "../lib/course-access.js";
 

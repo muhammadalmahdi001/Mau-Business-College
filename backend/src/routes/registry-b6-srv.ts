@@ -1,6 +1,6 @@
 // B6 survey engine routes (CAR-005, CAR-010, ALU-004).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b6-srv-service.js";
 

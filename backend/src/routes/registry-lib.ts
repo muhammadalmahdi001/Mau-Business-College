@@ -1,6 +1,6 @@
 // A36 LIB — mounted at /api/registry-lib. Thin wrappers: each endpoint calls one LIB service (services own permission checks).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { setEditionAndDate } from "../lib/resource-edition-date-service.js";
 import {

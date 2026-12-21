@@ -1,6 +1,6 @@
 // A33 CER007, CER012, CER013, CER015 — mounted at /api/registry-certificates (the public share view needs no login).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, OFFICE, OVERSIGHT, sendError } from "./a33-route-kit.js";
 import {
   chainStatus,

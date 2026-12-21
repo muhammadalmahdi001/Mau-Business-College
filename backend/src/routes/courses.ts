@@ -6,7 +6,7 @@ import {
 } from "../lib/course-certificate-service.js";
 import { gateIssue } from "../lib/certificate-issuance-gate-service.js"; // A32 CER025/CER006
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {

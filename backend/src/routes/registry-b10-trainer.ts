@@ -1,6 +1,6 @@
 // B10 — trainer desk. Routes: /qualification, /tasks, /students, /students/:id/open, /access-history, /placements, /placements/:id/visit
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as T from "../lib/b10-trainer-service.js";
 

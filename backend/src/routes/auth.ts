@@ -3,7 +3,7 @@ import { notifyLockedByEmail } from "../lib/access-restriction-notification-serv
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { createHash, randomBytes } from "node:crypto";
 import { JWT_SECRET, requireAuth, AuthedRequest } from "../middleware/auth.js";

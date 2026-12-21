@@ -1,6 +1,6 @@
 // A41 REL — mounted at /api/registry-rel41. Release versioning, notes and approval; test/staging deployment; secrets; migrations; smoke tests; rollback plans; audit chain; staged feature rollout; maintenance windows and downtime notices; dependency updates; production incident rollback.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as versioning from "../lib/release-versioning-service.js";
 import * as notes from "../lib/release-notes-service.js";

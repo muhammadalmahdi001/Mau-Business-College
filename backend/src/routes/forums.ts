@@ -1,6 +1,6 @@
 import { statesFor, displayBody, threadLockedFor } from "../lib/forum-moderation-service.js"; // A34 TRN027
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { canAccessCourseContent, canViewCourseAsStaff, courseGate } from "../lib/course-access.js";

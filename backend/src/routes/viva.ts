@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { hasPermission } from "../lib/permissions.js";
 import { callAiModel } from "../lib/ai-gateway.js";

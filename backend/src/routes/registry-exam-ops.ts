@@ -1,6 +1,6 @@
 // A33 EXM002,004,005,006,013,016,026 + GRD042 — mounted at /api/registry-exam-ops.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, OVERSIGHT, sendError } from "./a33-route-kit.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import {

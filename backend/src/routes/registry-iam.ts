@@ -1,6 +1,6 @@
 // A36 IAM — mounted at /api/registry-iam. Thin wrappers: each endpoint calls one IAM service (services own permission checks). The few public endpoints (e-mail link, MFA second step) are plain handlers: the link or challenge is the credential.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, sendError } from "./a33-route-kit.js";
 import {
   requestVerification,

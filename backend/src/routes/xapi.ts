@@ -6,7 +6,7 @@
 // rather than claimed as full spec compliance.
 import { Router } from "express";
 import type { Prisma } from "@prisma/client";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { canTeachCourse } from "../lib/course-access.js";

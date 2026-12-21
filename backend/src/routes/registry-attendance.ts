@@ -1,6 +1,6 @@
 // A33 ATT009, ATT018, ATT019 — mounted at /api/registry-attendance.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, TEACH, OVERSIGHT, requireTeaches } from "./a33-route-kit.js";
 import { prisma } from "../lib/prisma.js";
 import { addEvidence, listEvidence } from "../lib/attendance-evidence-service.js";

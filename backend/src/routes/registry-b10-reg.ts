@@ -1,6 +1,6 @@
 // B10 — registry change control. Routes: /catalogue, /students, /requests, /requests/:id/decide, /versions/:studentId, /reconciliation
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as G from "../lib/b10-registry-service.js";
 

@@ -1,6 +1,6 @@
 // A46 AI — mounted at /api/registry-ai46. AI002 AI008 AI009 AI011 AI012 AI013 AI016 AI018 AI019 AI020 AI021 AI022 AI023 AI024 AI026 AI027 AI029 AI030 AI033 AI034 AI036 AI037 AI038 AI039 AI040 AI041 AI042 AI043 AI044 AI045 AI088 AI089 AI095 AI096 AI097 AI098. Every generator makes a draft that a person approves (AI095 plans and content, AI096 assessment content) before learners or the question bank see it.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ALL_ROLES } from "../lib/a45-tst-rules.js";
 import * as adaptRec from "../lib/adaptive-learning-recommendations-service.js";

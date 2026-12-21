@@ -1,6 +1,6 @@
 // A40 CAL — mounted at /api/registry-cal40. Thin wrappers over the calendar services (one service per feature). Learner routes work for the signed-in learner only; sync routes are for administrators.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as revision from "../lib/revision-session-service.js";
 import * as filter from "../lib/calendar-filter-service.js";

@@ -1,6 +1,6 @@
 // B5 regulatory inspector desk: RIN-010 inspection findings, RIN-011 official responses.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b5-rin-service.js";
 import { DRAFTERS, SIGNERS } from "../lib/b5-rin-rules.js";

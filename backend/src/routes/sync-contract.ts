@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { integrationPoeRouter } from "./integration-poe.js"; // MAU Portfolio of Evidence contract + OIDC provider
 import { integrationLiveRouter } from "./integration-live.js"; // MAU Live Class contract + OIDC provider
 import { integrationLiveLabsRouter } from "./integration-live-labs.js"; // Live Class -> Virtual Labs launch

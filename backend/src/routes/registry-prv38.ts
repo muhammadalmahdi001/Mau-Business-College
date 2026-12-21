@@ -1,6 +1,6 @@
 // A38 PRV — mounted at /api/registry-prv38. Learner-facing privacy centre endpoints (notices, settings, sharing, deletion, withdrawal, AI choices, chat history) and the privacy team's tools.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as notice from "../lib/collection-notice-service.js";
 import * as inventory from "../lib/data-inventory-report-service.js";

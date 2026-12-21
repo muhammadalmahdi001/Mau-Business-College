@@ -1,6 +1,6 @@
 // A18 (CMP035, REG008, REG009) — mounted at /api/compliance-mapping.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import {
   addMapping,

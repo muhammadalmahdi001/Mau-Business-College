@@ -1,6 +1,6 @@
 // A35 SEC026/028/029/030/036/037 — mounted at /api/registry-sec. Reporting an incident is open to any signed-in user; everything else is the ICT office, principal and (read-only) auditors.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import { sealNowManual, sealStatus, verifyAuditChain } from "../lib/audit-log-seal-service.js";
 import {

@@ -1,6 +1,6 @@
 // A37 DATA — mounted at /api/registry-data37. Thin wrappers over the DATA services (the import itself still runs through POST /api/data-import).
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { ENTITIES, mayImport } from "../lib/data-import-rules.js";
 import { describe as describeSession, failedRowsCsv } from "../lib/partial-import-service.js";

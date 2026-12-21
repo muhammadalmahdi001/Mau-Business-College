@@ -1,6 +1,6 @@
 // A34 STU006,010,011,012,014,015,026,029,030,034,035,038,040,043,045,046,049 — learner endpoints, mounted at /api/student-hub.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, type AuthedRequest } from "../middleware/auth.js";
 import { ep, date, sendError } from "./a33-route-kit.js";
 import { resumeAnywhere, resumeCourse } from "../lib/resume-learning-service.js";

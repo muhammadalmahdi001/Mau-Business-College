@@ -1,7 +1,7 @@
 import { assertIdentifiersFree, syncMeta } from "../lib/library-policy-core.js"; // A36 LIB
 import { announceNewInSubject } from "../lib/library-availability-notification-service.js"; // A36 LIB040
 import { Router, type Response } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { federatedLibrarySearch } from "../lib/repositories/federated.js";

@@ -1,6 +1,6 @@
 // B2 governance routes — /api/registry-b2-governance
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as strategy from "../lib/gov-strategy-service.js";
 import * as committee from "../lib/gov-committee-service.js";

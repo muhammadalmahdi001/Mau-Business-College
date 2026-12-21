@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { DEFAULT_SETTING, evaluationState, isEarliestResponse, settingProblems, submissionBlock, summarise, MAX_COMMENT_LENGTH } from "../lib/course-evaluation.js";

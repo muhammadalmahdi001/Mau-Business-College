@@ -1,6 +1,6 @@
 // B6 consent and preference engine: ALU-008 contact preferences (alumni and staff view), EMP-011 data-sharing notices and authorisation.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b6-pref-service.js";
 

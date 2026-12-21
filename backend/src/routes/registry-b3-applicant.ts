@@ -9,7 +9,7 @@
 //  ADS-011/APP-009/APP-008      /staff/comms/..., /me/applications/:id/correspondence
 //  APP-010 data-protection      /me/notice{,/acknowledge}, /staff/notice/...
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { prisma } from "../lib/prisma.js";
 import { ADM_OVERRIDE_ROLES, ADM_STAFF_ROLES } from "../lib/adm-common.js";

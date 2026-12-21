@@ -1,6 +1,6 @@
 // B6 retention routes: ATT-015 attachment evidence, CNL-012 counselling case closure and retention.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as S from "../lib/b6-ret-service.js";
 

@@ -1,6 +1,6 @@
 // A39 ADM — mounted at /api/registry-adm39. Thin wrappers over the admin-console services (one service per feature). Role checks live in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as categories from "../lib/course-category-service.js";
 import * as grading from "../lib/grading-policy-admin-service.js";

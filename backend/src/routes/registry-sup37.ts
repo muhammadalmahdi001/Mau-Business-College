@@ -1,6 +1,6 @@
 // A37 SUP — mounted at /api/registry-sup37. Thin wrappers over the SUP services; the file upload itself uses the normal media endpoint.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import {
   list as listRules,

@@ -16,7 +16,7 @@ import {
   mondayKey,
 } from "../lib/quickwins.js";
 import { notFound } from "../middleware/error-handler.js";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { getSetting } from "../lib/settings.js";
 import { idempotent } from "../lib/idempotency.js";
 import { DATA_REQUEST_TYPES, dueDateFor, requestUrgency } from "../lib/data-requests.js";

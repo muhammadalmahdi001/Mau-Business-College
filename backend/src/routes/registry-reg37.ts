@@ -1,6 +1,6 @@
 // A37 REG — mounted at /api/registry-reg37. Thin wrappers over the compliance-register services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as cit from "../lib/requirement-citation-service.js";
 import * as ver from "../lib/requirement-version-service.js";

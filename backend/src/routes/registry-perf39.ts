@@ -1,6 +1,6 @@
 // A39 PERF — mounted at /api/registry-perf39. Thin wrappers over the performance, capacity and resilience services (one service per feature). Role checks live in the services.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as queryOpt from "../lib/database-query-optimization-service.js";
 import * as pool from "../lib/connection-pool-service.js";

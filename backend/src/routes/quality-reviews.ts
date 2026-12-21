@@ -2,7 +2,7 @@
 // Rules: lib/quality-review-rules.ts. Service: lib/quality-review-service.ts. Mounted at /api/quality-reviews.
 // Service errors carry a status and message, which the shared error handler turns into the JSON response.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { sendCsv, csvFileName } from "../lib/csv-export.js";
 import { toCsv } from "../lib/quiz-engine.js";

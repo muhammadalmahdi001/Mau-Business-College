@@ -1,6 +1,6 @@
 // A31 ANA — mounted at /api/analytics-compare
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import {
   accessLog,

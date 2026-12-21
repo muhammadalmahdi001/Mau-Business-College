@@ -1,5 +1,5 @@
 import { Router, type Response } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, type AuthedRequest } from "../middleware/auth.js";
 import { BLOOM_LEVELS } from "../lib/curriculum-coverage.js";

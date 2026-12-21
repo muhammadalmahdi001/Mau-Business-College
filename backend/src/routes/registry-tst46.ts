@@ -1,6 +1,6 @@
 // A46 TST — mounted at /api/registry-tst46. One status route set per new test pack (status, self-check, record a run, history, findings, details) plus the few pack-specific tools: route-map journey check, source scans, load and drill verdicts, user-acceptance results.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import * as e2e from "../lib/tests-end-to-end-service.js";
 import * as examWf from "../lib/tests-examination-workflow-service.js";

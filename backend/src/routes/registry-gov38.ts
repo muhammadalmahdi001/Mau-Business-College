@@ -1,7 +1,7 @@
 // A38 GOV — mounted at /api/registry-gov38. Data governance: asset register, ownership, stewardship, quality, lineage, archival, holds, disposal, exports, sharing approvals, processors, reconciliation,
 // dictionary, ownership transfer, governance audit trail.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date } from "./a33-route-kit.js";
 import * as assets from "../lib/data-asset-register-service.js";
 import * as owners from "../lib/data-ownership-service.js";

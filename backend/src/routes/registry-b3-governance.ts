@@ -1,6 +1,6 @@
 // B3 governance routes — /api/registry-b3-governance. The services apply the business-record gate; routes only narrow by role.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep } from "./a33-route-kit.js";
 import { staffDirectory } from "../lib/hr-common.js";
 import * as reports from "../lib/gov-report-register-service.js";

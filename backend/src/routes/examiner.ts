@@ -2,7 +2,7 @@
 // Mounted at /api/examiner. Managers appoint and end appointments; an examiner accepts, reads the papers they are
 // appointed to, and writes feedback.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { OUTCOMES } from "../lib/examiner-rules.js";
 import {

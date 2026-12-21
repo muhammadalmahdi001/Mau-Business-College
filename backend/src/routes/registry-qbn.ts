@@ -1,6 +1,6 @@
 // A33 QBN010,014,015,016,019,020,021,022,025,026,027,028,030,035 — mounted at /api/registry-qbn.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { ep, date, OFFICE, OVERSIGHT, sendError } from "./a33-route-kit.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 import { mostReused, reuseFor } from "../lib/question-reuse-tracking-service.js";

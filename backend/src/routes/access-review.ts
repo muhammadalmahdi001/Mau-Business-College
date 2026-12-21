@@ -1,6 +1,6 @@
 // A19 (ADM031) — user access review. Rules: lib/access-review-rules.ts. Service: lib/access-review-service.ts. Mounted at /api/access-review.
 import { Router } from "express";
-import { z } from "zod";
+import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
 import { sendCsv, csvFileName } from "../lib/csv-export.js";
 import { toCsv } from "../lib/quiz-engine.js";
