@@ -885,6 +885,7 @@ model Enrollment {
   vblSyncedAt DateTime?
 
   @@unique([studentId, unitId, semester])
+  @@index([courseId])
 }
 
 model Question {
@@ -6517,7 +6518,7 @@ model AssignmentGroupAuthorization {
   status String @default("pending")
   decidedAt DateTime?
   createdAt DateTime @default(now())
-  @@unique([groupId,memberUserId,submitterUserId])
+  @@unique([groupId,memberUserId,submitterUserId], map: "AssignmentGroupAuthorization_groupId_memberUserId_submitterUser")
   @@index([groupId,status])
 }
 
@@ -6977,7 +6978,7 @@ model QuestionTiming {
   seconds Float @default(0)
   visits Int @default(1)
   updatedAt DateTime @default(now())
-  @@unique([assessmentId,studentUserId,questionId,attemptKey])
+  @@unique([assessmentId,studentUserId,questionId,attemptKey], map: "QuestionTiming_assessmentId_studentUserId_questionId_attemptKey")
   @@index([assessmentId,questionId])
 }
 
@@ -7497,7 +7498,7 @@ model AssessmentEventReminder {
   kind String
   offsetMinutes Int
   createdAt DateTime @default(now())
-  @@unique([userId,assessmentId,kind,offsetMinutes])
+  @@unique([userId,assessmentId,kind,offsetMinutes], map: "AssessmentEventReminder_userId_assessmentId_kind_offsetMinutes_")
   @@index([assessmentId])
 }
 
@@ -10121,7 +10122,7 @@ model ActivityOutcomeMap {
   activityId String
   learningOutcomeId String
   createdAt DateTime @default(now())
-  @@unique([activityType,activityId,learningOutcomeId])
+  @@unique([activityType,activityId,learningOutcomeId], map: "ActivityOutcomeMap_activityType_activityId_learningOutcomeId_ke")
 }
 
 // A38 CMP013 — competency that must come first
