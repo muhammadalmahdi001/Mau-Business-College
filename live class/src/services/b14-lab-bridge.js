@@ -5,6 +5,8 @@
 //   POST /api/v1/sessions/:sid/lab/present  (staff) tell the room the labs are open
 //   POST /api/v1/sessions/:sid/lab/close    (staff) close them for the room
 //   POST /api/v1/sessions/:sid/lab/launch   (member) get this person's own sign-in link to the labs
+// LC_LAB_FRAME=1 shows the labs inside the room; by default they open in their own window (the labs do not allow framing
+// until their frame-ancestors policy is widened for this origin) and the trainer shares that window to demonstrate.
 // Needs: LC_PORTAL_URL + LC_PORTAL_KEY (the portal mints the link), LC_LAB_ORIGINS (origins allowed to be framed).
 const ROLES = new Set(['student', 'trainer']);
 export default {
@@ -36,7 +38,7 @@ export default {
     const need = r => {
       if (!ctx.rbac.isStaff(r)) throw new ctx.HttpError(403, 'staff_only');
     };
-    ctx.route('GET', '/api/v1/sessions/:sid/lab', { need: 'member' }, r => ({ ...st(r.session.id), configured: configured() }));
+    ctx.route('GET', '/api/v1/sessions/:sid/lab', { need: 'member' }, r => ({ ...st(r.session.id), configured: configured(), frame: process.env.LC_LAB_FRAME === '1' }));
     ctx.route('POST', '/api/v1/sessions/:sid/lab/present', { need: 'member' }, r => {
       need(r);
       if (!configured()) throw new ctx.HttpError(503, 'labs_not_configured');
