@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Bundles the server (src/backend/runtime/main.ts) into one file, dist-server/main.mjs, so production runs plain `node` with no
 // TypeScript runtime and no dev dependencies. Optional browser tooling (playwright) stays external and is only loaded when used.
 import { createRequire } from "node:module";
@@ -13,7 +14,7 @@ const { build } = (() => {
   }
   throw new Error("esbuild not found: run npm install");
 })();
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const out = `${root}dist-server`;
 mkdirSync(out, { recursive: true });
 const result = await build({
@@ -28,7 +29,7 @@ const result = await build({
   minify: false,
   logLevel: "info",
   metafile: true,
-  external: ["playwright", "playwright-core", "pg", "react", "react-dom"],
+  external: ["playwright", "playwright-core", "pg-native", "react", "react-dom"],
   // ES modules have no require() or __filename; some bundled code expects them.
   banner: {
     js: "import { createRequire as __cr } from 'node:module'; import { fileURLToPath as __fu } from 'node:url'; const require = __cr(import.meta.url); const __filename = __fu(import.meta.url);",

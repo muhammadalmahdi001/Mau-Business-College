@@ -273,7 +273,7 @@ dl {
 }
 .kv {
   display: grid;
-  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
   gap: 0.5rem;
   padding: 0.2rem 0;
   border-bottom: 1px solid var(--line);
@@ -284,7 +284,14 @@ dl {
 }
 .kv dd {
   margin: 0;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
 }
 .nest {
   margin-left: 1rem;
@@ -404,3 +411,4 @@ progress {
     transition: none !important;
   }
 }
+a.primary.sso { display: block; text-align: center; text-decoration: none; padding: .65rem 1rem; margin: .5rem 0 .75rem; }

@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { integrationPoeRouter } from "./integration-poe.js"; // MAU Portfolio of Evidence contract + OIDC provider
 import { integrationLiveRouter } from "./integration-live.js"; // MAU Live Class contract + OIDC provider
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { objectsToCsv, csvFileName, sendCsv } from "../lib/csv-export.js";
@@ -23,6 +24,8 @@ import {
 export const syncContractRouter = Router();
 // MAU Live Class: portal contract + OpenID Connect provider, reachable at /api/sync/live/*
 syncContractRouter.use("/live", integrationLiveRouter);
+// MAU Portfolio of Evidence (POE): password check + OpenID Connect provider, reachable at /api/sync/poe/*
+syncContractRouter.use("/poe", integrationPoeRouter);
 const STAFF = [
   "REGISTRAR",
   "HR_OFFICER",

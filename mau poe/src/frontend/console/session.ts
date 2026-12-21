@@ -53,3 +53,32 @@ export async function login(username: string, password: string, otp?: string): P
   saveSession(s);
   return s;
 }
+
+/** Where "Sign in with the main portal" starts (null when the server has no portal configured). */
+export async function ssoStartUrl(): Promise<string | null> {
+  try {
+    const r = await fetch(`${poe.baseUrl}/auth/sso/config`);
+    const b = await r.json();
+    return r.ok && b.enabled ? String(b.startUrl) : null;
+  } catch {
+    return null;
+  }
+}
+/** Reads the result of a portal sign-in from the address (#sso=... or #sso_error=...) and removes it from the address bar. */
+export async function finishSso(): Promise<{ session?: Session; error?: string } | null> {
+  const h = location.hash;
+  const m = /^#(sso|sso_error)=(.*)$/.exec(h);
+  if (!m) return null;
+  safe(() => history.replaceState(null, "", location.pathname + location.search), undefined);
+  if (m[1] === "sso_error") return { error: decodeURIComponent(m[2].replace(/\+/g, " ")) };
+  try {
+    const t = JSON.parse(atob(m[2].replace(/-/g, "+").replace(/_/g, "/")));
+    const me = await fetch(`${poe.baseUrl}/me`, { headers: { Authorization: `Bearer ${t.token}` } });
+    if (!me.ok) throw new Error();
+    const s: Session = { token: t.token, actor: (await me.json()).actor, expiresAt: t.expiresAt };
+    saveSession(s);
+    return { session: s };
+  } catch {
+    return { error: "Sign-in through the main portal could not be completed." };
+  }
+}

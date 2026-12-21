@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 // Bundles the standalone console (src/frontend/console) into dist/ with esbuild. React comes from node_modules (or NODE_PATH).
 import { copyFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -13,7 +14,7 @@ const { build } = (() => {
   }
   throw new Error("esbuild not found: run npm install");
 })();
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 mkdirSync(`${root}dist`, { recursive: true });
 const nodePaths = (process.env.NODE_PATH ?? "/opt/npm-tools/node_modules")
   .split(":")
@@ -29,7 +30,10 @@ await build({
   sourcemap: true,
   loader: { ".css": "css" },
   nodePaths,
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    __POE_API_BASE__: JSON.stringify((process.env.POE_API_BASE ?? "").replace(/\/+$/, "")),
+  },
   logLevel: "info",
   legalComments: "none",
 });

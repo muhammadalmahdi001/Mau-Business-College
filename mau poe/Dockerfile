@@ -5,7 +5,8 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# `npm install` (not `npm ci`): the lockfile predates the `pg` dependency; regenerate it with `npm install` and switch back to `npm ci`.
+RUN npm install --no-audit --no-fund
 COPY . .
 RUN npm run typecheck && npm run build
 

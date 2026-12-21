@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync, chmodSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, chmodSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -82,8 +82,10 @@ export function startTempPg(): TempPg {
       "-t",
       "-A",
     ];
+    // A script file is read here and piped in on stdin: the database user (`postgres` when this process runs as root) may not be
+    // allowed to read the directory the package sits in, and a path with spaces needs no quoting this way.
     const r = o.file
-      ? run(join(bin, "psql"), [...args, "-f", o.file])
+      ? run(join(bin, "psql"), [...args, "-f", "-"], readFileSync(o.file, "utf8"))
       : run(join(bin, "psql"), [...args, "-c", sql]);
     return { ok: r.status === 0, out: (r.stdout ?? "").trim(), err: (r.stderr ?? "").trim() };
   };

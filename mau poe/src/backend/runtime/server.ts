@@ -21,6 +21,8 @@ import { handleBff, publicBrand } from "../bff";
 import { suspendedIds } from "../bff/admin";
 import { ctEqual } from "../core/crypto";
 import { startPlatformMetrics } from "./platform-metrics";
+import { handleSso, portalPreLogin } from "./sso";
+import sec001 from "../services/sec/POE-SEC-001";
 
 const SYSTEM: Actor = { id: "system:server", roles: ["system_admin"] };
 
@@ -213,6 +215,36 @@ export function createHttpServer(app: PoeApp, so: ServerOptions = {}): Server {
 
         if (path === "/api/poe/v1/public/brand" && method === "GET")
           return send(200, publicBrand(app));
+        if (path.startsWith("/api/poe/auth/sso/") && method === "GET") {
+          const r = await handleSso(
+            app,
+            req,
+            path,
+            url.searchParams,
+            signingSecret(app),
+            (actorId, roles) =>
+              sec001.execute(
+                {
+                  op: "issue",
+                  actorId,
+                  roles,
+                  secret: signingSecret(app),
+                  issuer: "poe-standalone",
+                  audience: "poe",
+                  ttlSec: 8 * 3600,
+                },
+                { now: () => app.rt.clock() } as any,
+              ) as { token: string; expiresAt: string },
+          );
+          if (r) {
+            m.inc("poe_sso_total", "Sign-in through the main portal", { status: String(r.status) });
+            if (r.body === undefined) {
+              res.writeHead(r.status, { "Cache-Control": "no-store", ...securityHeaders({ hsts: !!so.hsts }), ...base, ...r.headers });
+              return void res.end();
+            }
+            return send(r.status, r.body, r.headers);
+          }
+        }
         if (path === "/api/poe/auth/login" && method === "POST") {
           const per = so.loginAttemptsPerMinute ?? 10;
           if (!(await throttle(`login-ip:${ip}`, per))) {
@@ -238,6 +270,11 @@ export function createHttpServer(app: PoeApp, so: ServerOptions = {}): Server {
               { error: "RATE_LIMITED", message: "too many sign-in attempts; wait a minute" },
               { "Retry-After": "30" },
             );
+          }
+          const pre = await portalPreLogin(app, String(b.username ?? "").trim(), String(b.password ?? ""));
+          if (pre.action === "deny") {
+            m.inc("poe_logins_total", "Sign-in attempts", { result: "failed" });
+            return send(401, { error: "LOGIN_FAILED", message: pre.message, mfaRequired: false });
           }
           const r = await app.rt.call<any>(
             "POE-SEC-022",
