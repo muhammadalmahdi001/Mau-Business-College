@@ -28,7 +28,7 @@ type Accommodation = {
 };
 
 const links = [
-  ...(getRole() === "COUNSELLOR" ? [] : [{ to: "/admin/dashboard", label: "Dashboard" }]),
+  { to: "/admin/dashboard", label: "Dashboard" },
   { to: "/admin/counsellor-queue", label: "Counselling & accommodations" },
   { to: "/admin/counselling-casework-desk", label: "Counselling casework" },
   { to: "/admin/wellbeing-desk", label: "Wellbeing" },
