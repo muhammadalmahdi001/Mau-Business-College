@@ -99,6 +99,28 @@ export default function CounsellorQueue() {
           {notice}
         </p>
       )}
+      {accommodations && (
+        <section aria-label="Support workload summary" className="mt-6 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-line bg-white p-4">
+            <p className="text-xs text-ink/60">Accommodation requests</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums">{accommodations.length}</p>
+          </div>
+          {canCounsel && counselling && (
+            <>
+              <div className="rounded-lg border border-line bg-white p-4">
+                <p className="text-xs text-ink/60">Counselling requests</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">{counselling.length}</p>
+              </div>
+              <div className="rounded-lg border border-line bg-white p-4">
+                <p className="text-xs text-ink/60">Waiting 3+ days</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">
+                  {counselling.filter((request) => request.overdue).length}
+                </p>
+              </div>
+            </>
+          )}
+        </section>
+      )}
       {!accommodations && !error && <LoadingState />}
 
       {canCounsel && counselling && (
