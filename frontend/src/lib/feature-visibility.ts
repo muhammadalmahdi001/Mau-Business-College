@@ -31,8 +31,19 @@ const TECHNICAL = words(`platform backups dev44 dev44-more developer-docs releas
 
 const TECH_ROLES = ["SUPER_ADMIN", "ICT_ADMIN"];
 
+// The admin feature catalogue is shared by staff, so these roles need explicit
+// feature lists instead of inheriting every non-technical admin page.
+const ROLE_FEATURES: Record<string, Set<string>> = {
+  COUNSELLOR: words(`onboarding-help support-desk support-desk-more wellbeing wellbeing-more`),
+  QA_OFFICER: words(`feedback privacy governance accreditation compliance-checks external-examiners
+    quality-assurance question-bank exams-hub files`),
+  AUDITOR: words(`privacy governance access-control accounts-access accreditation compliance-checks
+    external-examiners quality-assurance security-checks security-controls files`),
+};
+
 export function canSeeFeaturePage(portal: Portal, role: string | null, slug: string): boolean {
   if (portal === "student") return STUDENT.has(slug);
   if (portal === "trainer") return TRAINER.has(slug);
+  if (role && ROLE_FEATURES[role]) return ROLE_FEATURES[role].has(slug);
   return !TECHNICAL.has(slug) || (role !== null && TECH_ROLES.includes(role));
 }
