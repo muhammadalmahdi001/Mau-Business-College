@@ -6,4 +6,5 @@ export const A19_LINKS = [
   { to: "/admin/support-analytics", label: "Learning Support Analytics" }, // A28
   { to: "/admin/record-exchange", label: "Record Exchange" }, // A29
   { to: "/admin/counsellor-queue", label: "Counselling & Accommodations" }, // A24
+  { to: "/admin/live-control", label: "Live Class Control Room" }, // live class cohorts are created here
 ];
