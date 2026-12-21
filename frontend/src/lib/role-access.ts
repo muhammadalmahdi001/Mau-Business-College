@@ -33,7 +33,7 @@ const EXAMS = ["EXAMINATION_OFFICER", "REGISTRAR"] as const;
 const QUALITY = ["QA_OFFICER", "REGULATORY_INSPECTOR"] as const;
 const ACADEMIC_LEADS = ["DEPARTMENT_HEAD", "PROGRAMME_COORDINATOR", "REGISTRAR"] as const;
 const pathRoles: Record<string, readonly string[]> = {
-  "/admin/dashboard": ALL_STAFF,
+  "/admin/dashboard": ALL_STAFF.filter((r) => r !== "COUNSELLOR"),
   "/admin/accessibility-ops": ["SUPER_ADMIN", "REGISTRAR", "PRINCIPAL", "PROGRAMME_COORDINATOR", "QA_OFFICER", "AUDITOR", "DEPARTMENT_HEAD"],
   "/admin/my-files": ALL_STAFF,
   "/admin/my-settings": ALL_STAFF,
@@ -41,7 +41,7 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/my-privacy": ALL_STAFF,
   "/admin/my-notifications": ALL_STAFF,
   "/admin/help-centre": ALL_STAFF,
-  "/admin/dashboard": ALL_STAFF,
+  "/admin/dashboard": ALL_STAFF.filter((r) => r !== "COUNSELLOR"),
   "/admin/command-centre": [...LEADERSHIP, "SUPER_ADMIN", "ICT_ADMIN"],
   "/admin/decision-centre": [...LEADERSHIP, "SUPER_ADMIN"],
   "/admin/institutional-analytics": [...LEADERSHIP, "SUPER_ADMIN", "REGISTRAR", "QA_OFFICER"],
