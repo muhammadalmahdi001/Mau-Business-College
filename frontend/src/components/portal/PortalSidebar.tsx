@@ -93,6 +93,20 @@ export default function PortalSidebar({
   }
   return (
     <nav aria-label="Portal navigation" className="flex flex-col px-3 pb-4">
+      {(portal === "student" || portal === "trainer") && (
+        <div className="px-1 pt-3">
+          {/* MAU Live Class: a separate door from the portal's own live class pages (BigBlueButton / meeting links).
+              A full page load: /oidc/launch.html signs the person in to the Live Class through the portal. */}
+          <a
+            href="/oidc/launch.html"
+            data-testid="go-live-class"
+            className="flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-navy px-3 py-2 text-sm font-semibold text-paper transition-colors hover:bg-navy-dark"
+          >
+            <NavIcon name="play" />
+            Go to Live Class
+          </a>
+        </div>
+      )}
       <div className="px-1 py-3">
         <label className="sr-only" htmlFor="portal-menu-search">
           Search menu
