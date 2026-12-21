@@ -24,7 +24,18 @@ usersRouter.get(
     // HR needs the staff directory, not learner accounts or privileged system-admin identities.
     const where =
       req.user!.role === "HR_OFFICER"
-        ? { role: { notIn: ["SUPER_ADMIN", "ICT_ADMIN", "STUDENT", "APPLICANT", "ALUMNUS", "EMPLOYER"] as Role[] } }
+        ? {
+            role: {
+              notIn: [
+                Role.SUPER_ADMIN,
+                Role.ICT_ADMIN,
+                Role.STUDENT,
+                Role.APPLICANT,
+                Role.ALUMNUS,
+                Role.EMPLOYER,
+              ],
+            },
+          }
         : {};
     const users = await prisma.user.findMany({
       where,
