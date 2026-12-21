@@ -9,6 +9,8 @@ Two Docker web services, both built from the `virtual labs` directory (Render ro
 
 Users and the main portal only ever use the **frontend** URL.
 
+The repository-root `render.yaml` declares these existing service names and sets them to deploy from `main` after CI checks pass. Sync the Render Blueprint once after adding these service definitions if the services are not already managed by it. Their environment secrets and disk configuration remain Render-side settings and are not stored in this file.
+
 ## How the main portal connects
 1. A student or trainer clicks **Open the Virtual Labs** (portal pages *Virtual Business Lab*).
 2. The portal API (`POST /api/integration/v1/sso/assertion`) signs a 60-second assertion with `PORTAL_SSO_SECRET`.

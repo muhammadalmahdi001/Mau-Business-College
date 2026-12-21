@@ -4,6 +4,7 @@ services:
     runtime: docker
     plan: free
     region: frankfurt
+    autoDeployTrigger: checksPass
     rootDir: backend
     dockerfilePath: ./Dockerfile
     dockerContext: .
@@ -36,6 +37,7 @@ services:
     runtime: docker
     plan: free
     region: frankfurt
+    autoDeployTrigger: checksPass
     rootDir: frontend
     dockerfilePath: ./Dockerfile
     dockerContext: .
@@ -47,3 +49,25 @@ services:
           property: host
       - key: API_UPSTREAM_SCHEME
         value: https
+
+  - type: web
+    name: mau-virtual-labs-api
+    runtime: docker
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass
+    rootDir: virtual labs
+    dockerfilePath: deployment/render/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+
+  - type: web
+    name: mau-virtual-labs-web
+    runtime: docker
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass
+    rootDir: virtual labs
+    dockerfilePath: deployment/render/frontend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /platform/healthz.txt
