@@ -95,9 +95,10 @@ export class PackageService extends EventEmitter {
           if (process.getuid?.() === 0) { try { fs.chownSync(path.join(full, 'package.json'), ctx.uid, ctx.gid); } catch { /* best effort */ } }
         }
       }
+      const npmPrefix = global ? ['--prefix', `${ctx.home}/.npm-global`] : [];
       argv = action === 'uninstall'
-        ? ['npm', 'uninstall', ...(global ? ['-g'] : []), ...pkgs]
-        : ['npm', 'install', ...(global ? ['-g'] : []), ...(isDev ? ['--save-dev'] : []), '--no-audit', ...pkgs];
+        ? ['npm', ...npmPrefix, 'uninstall', ...(global ? ['-g'] : []), ...pkgs]
+        : ['npm', ...npmPrefix, 'install', ...(global ? ['-g'] : []), ...(isDev ? ['--save-dev'] : []), '--no-audit', ...pkgs];
     }
 
     const job = {
@@ -191,7 +192,7 @@ export class PackageService extends EventEmitter {
       if (!global && !fs.existsSync(path.join(full, 'package.json'))) {
         return { cwd: toRel(ctx.wsDir, full), packages: [], exists: fs.existsSync(full), note: 'No package.json here yet. The first install creates one.' };
       }
-      const run = runSandboxed(this.m, ctx, ['npm', 'ls', '--depth=0', '--json', ...(global ? ['-g'] : [])], { timeoutMs: 60000, cwd: wd });
+      const run = runSandboxed(this.m, ctx, ['npm', ...(global ? ['--prefix', `${ctx.home}/.npm-global`] : []), 'ls', '--depth=0', '--json', ...(global ? ['-g'] : [])], { timeoutMs: 60000, cwd: wd });
       const r = await run.done;
       let tree = {};
       try { tree = JSON.parse(r.output.slice(r.output.indexOf('{'))); } catch { /* empty */ }

@@ -114,10 +114,10 @@ test('INT-153: the staff worklist lists evidence awaiting a decision (latest ver
   assert.equal(worklist(S.store, { ...S.assessor, institution_code: 'OTHER' }).awaiting_decision.length, 0, 'institution scoped');
 });
 test('INT-154: deep links are only ever relative, only to /app and /vtl, and strictly validated', () => {
-  assert.equal(resolveLink({ lab: 'vtl', service: 'EVL-004' }).path, '/vtl/#EVL-004'); assert.equal(resolveLink({ lab: 'vtl' }).path, '/vtl/'); assert.equal(resolveLink({ lab: 'vbl', page: 'assessments', id: 'abc_1' }).path, '/app#/assessments/abc_1'); assert.equal(resolveLink({ lab: 'vbl' }).path, '/app');
+  assert.equal(resolveLink({ lab: 'vtl', service: 'EVL-004' }).path, '/vtl/learner/#/feature/EVL-004'); assert.equal(resolveLink({ lab: 'vtl' }).path, '/vtl/learner/'); assert.equal(resolveLink({ lab: 'vbl', page: 'assessments', id: 'abc_1' }).path, '/app#/assessments/abc_1'); assert.equal(resolveLink({ lab: 'vbl' }).path, '/app');
   for (const bad of [{ lab: 'vtl', service: 'evl-004' }, { lab: 'vtl', service: 'EVL-004/../x' }, { lab: 'vbl', page: '../etc' }, { lab: 'vbl', page: 'https://evil.test' }, { lab: 'vbl', page: '//evil.test' }, { lab: 'vbl', page: 'assessments', id: '<script>' }, { lab: 'x' }, {}]) assert.throws(() => resolveLink(bad), (e) => e.status === 400, JSON.stringify(bad));
   for (const ok of [resolveLink({ lab: 'vbl', page: 'attachments/pid-1' }).path]) assert.ok(/^\/(app|vtl)/.test(ok) && !ok.startsWith('//'));
-  const S = seedStore(), u = unitLinks(S.store, S.student, 'ICT101'); assert.deepEqual(u.links.map((l) => l.path).sort(), ['/app#/assessments', '/vtl/#EVL-004']); assert.throws(() => unitLinks(S.store, S.student, 'NOPE'), /not in the loaded/);
+  const S = seedStore(), u = unitLinks(S.store, S.student, 'ICT101'); assert.deepEqual(u.links.map((l) => l.path).sort(), ['/app#/assessments', '/vtl/learner/#/feature/EVL-004']); assert.throws(() => unitLinks(S.store, S.student, 'NOPE'), /not in the loaded/);
 });
 test('INT-176: every table and column of the live schema is classified in the personal-data inventory', () => {
   const S = seedStore(); const c = checkCoverage(S.store); assert.deepEqual(c.problems, []); assert.ok(c.ok && c.tables >= 14);

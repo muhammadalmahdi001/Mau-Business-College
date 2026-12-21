@@ -258,12 +258,12 @@ export async function render(ctx) {
   const colBtn = h('button', { class: 'btn', onClick: () => collectionPicker(id) }, icon('layers', { size: 16 }), 'Collections');
   const timerBtn = h('button', { class: 'btn', onClick: () => { startTimer(id); toastOk('Study timer started'); } }, icon('clock', { size: 16 }), 'Start timer');
   const nav = h('div', { class: 'btn-group' },
-    h('a', { class: ['btn', !f.prev && 'ghost'], href: f.prev ? `#/feature/${f.prev.id}` : null, 'aria-disabled': String(!f.prev), title: f.prev ? `${f.prev.id} ${f.prev.title}` : 'First in this lab' }, icon('chevron-left', { size: 14 }), 'Prev'),
-    h('a', { class: ['btn', !f.next && 'ghost'], href: f.next ? `#/feature/${f.next.id}` : null, 'aria-disabled': String(!f.next), title: f.next ? `${f.next.id} ${f.next.title}` : 'Last in this lab' }, 'Next', icon('chevron-right', { size: 14 })));
+    h('a', { class: ['btn', !f.prev && 'ghost'], href: f.prev ? `#/feature/${f.prev.id}` : null, 'aria-disabled': String(!f.prev), title: f.prev ? f.prev.title : 'First in this lab' }, icon('chevron-left', { size: 14 }), 'Prev'),
+    h('a', { class: ['btn', !f.next && 'ghost'], href: f.next ? `#/feature/${f.next.id}` : null, 'aria-disabled': String(!f.next), title: f.next ? f.next.title : 'Last in this lab' }, 'Next', icon('chevron-right', { size: 14 })));
   const inter = INTERACTIVE[id] ? h('a', { class: 'btn', href: INTERACTIVE[id][0] }, icon('globe', { size: 16 }), INTERACTIVE[id][1]) : null;
 
   const unbind = bind('mod+enter', 'Run the feature on this page', () => run(), { allowTyping: true, group: 'Workbench' });
-  const head = pageHead({ title: `${f.id} · ${f.title}`, sub: f.summary, crumbs: [{ label: 'Labs', href: '#/labs' }, { label: labName(f.lab), href: `#/labs/${f.lab}` }, { label: f.id }], actions: [inter, favBtn, colBtn, timerBtn, helpBtn, nav] });
+  const head = pageHead({ title: f.title, sub: f.summary, crumbs: [{ label: 'Labs', href: '#/labs' }, { label: labName(f.lab), href: `#/labs/${f.lab}` }], actions: [inter, favBtn, colBtn, timerBtn, helpBtn, nav] });
   const wrap = h('div', { class: 'page wide' }, head, tabBar, panels.run, panels.history, panels.notes, panels.about);
   cleanups.push(unbind, () => saveDraft.flush(form.getValues()));
   if (shared) { status.textContent = 'Inputs loaded from a shared link. Press Run to see the result.'; }

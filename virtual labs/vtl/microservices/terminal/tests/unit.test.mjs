@@ -222,6 +222,8 @@ test('shell env: venv and node_modules first on PATH, caches in HOME, proxy only
   const cfg = loadConfig({ TERM_DATA: '/x', TERM_CA_BUNDLE: process.execPath }); // any existing file will do for the pass-through check
   const env = buildEnv(cfg, { user: { id: 'u1', role: 'student' }, home: '/mnt', proxyUrl: 'http://u1:s@127.0.0.1:1', token: 't' });
   assert.ok(env.PATH.startsWith('/mnt/.venv/bin:/mnt/.npm-global/bin:/mnt/node_modules/.bin'));
+  assert.equal(env.VTL_PATH, env.PATH);
+  assert.ok(!('NPM_CONFIG_PREFIX' in env), 'NVM must be able to initialize in the learner shell');
   assert.equal(env.NPM_CONFIG_CACHE, '/mnt/.cache/npm');
   assert.equal(env.HTTPS_PROXY, 'http://u1:s@127.0.0.1:1');
   assert.equal(env.NODE_EXTRA_CA_CERTS, process.execPath);
@@ -233,6 +235,8 @@ test('shell env: venv and node_modules first on PATH, caches in HOME, proxy only
   const e2 = buildEnv(open, { user: { id: 'u1', role: 'student' }, home: '/mnt', proxyUrl: 'http://x' });
   assert.ok(!e2.HTTPS_PROXY && e2.PIP_NO_INDEX === '1');
   assert.match(bashrc({ welcome: false }), /__vtl_prompt/);
+  assert.match(bashrc({ welcome: false }), /PATH="\$VTL_PATH"; export PATH; unset VTL_PATH/);
+  assert.match(bashrc({ welcome: false }), /command npm --prefix "\$HOME\/\.npm-global" "\$@"/);
   assert.ok(!bashrc({ welcome: false }).includes('Technology Lab terminal'));
   assert.match(bashrc(), /VTL_BANNER/); // banner is switched by the environment, so the file is the same for every session
 });

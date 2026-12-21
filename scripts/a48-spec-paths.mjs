@@ -9,7 +9,7 @@ const dir = resolve("frontend/src/lib/features");
 const out = mkdtempSync(join(tmpdir(), "a48-"));
 const res = [];
 for (const f of readdirSync(dir).filter(
-  (x) => x.endsWith(".ts") && x !== "index.ts" && x !== "friendly.ts" && !x.endsWith(".test.ts"),
+  (x) => x.endsWith(".ts") && x !== "index.ts" && x !== "friendly.ts" && x !== "tidy.ts" && !x.endsWith(".test.ts"),
 )) {
   if (process.env.A49_HAND_ONLY && readFileSync(join(dir, f), "utf8").startsWith("// GENERATED"))
     continue; // A49: the generator asks only about hand-written pages
@@ -28,6 +28,7 @@ for (const f of readdirSync(dir).filter(
     logLevel: "silent",
   });
   const spec = (await import(pathToFileURL(file).href)).default;
+  if (!spec || !Array.isArray(spec.tabs)) throw new TypeError(`${f} does not export a feature spec with tabs`);
   const kit = join(out, "kit.mjs");
   await build({
     entryPoints: [resolve("frontend/src/lib/feature-kit.ts")],

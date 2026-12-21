@@ -38,7 +38,7 @@ async function loadFeatures() {
   if (featureCache) return featureCache;
   try {
     const r = await api.catalogue({ limit: 500 });
-    featureCache = r.items.map((f) => ({ kind: 'Feature', label: `${f.id}  ${f.title}`, hint: labName(f.lab), iconName: 'flask', run: () => navigate(`/feature/${f.id}`), search: `${f.id} ${f.title} ${f.lab} ${labName(f.lab)}` }));
+    featureCache = r.items.map((f) => ({ kind: 'Feature', label: f.title, hint: labName(f.lab), iconName: 'flask', run: () => navigate(`/feature/${f.id}`), search: `${f.id} ${f.title} ${f.lab} ${labName(f.lab)}` }));
   } catch { featureCache = []; }
   return featureCache;
 }

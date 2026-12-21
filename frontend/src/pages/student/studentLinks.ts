@@ -53,6 +53,7 @@ export const studentLinks = [
   { to: "/student/job-matches", label: "Job Matches" },
   { to: "/student/simulation", label: "Business Simulation Lab" },
   { to: "/student/virtual-lab", label: "Virtual Business Lab" },
+  { to: "/student/technology-labs", label: "Virtual Technology Labs" },
   { to: "/student/viva", label: "AI Viva Practice" },
   { to: "/student/passport", label: "Competency Passport" },
   { to: "/student/grades", label: "Grades & Transcript" },

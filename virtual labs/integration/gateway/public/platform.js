@@ -1,6 +1,7 @@
 // Platform home: unified sign-in. Writes the two tokens into sessionStorage under the exact keys each frontend already
 // reads (VBL: "vbl.token", VTL: "vtl-token"), so both open already signed in on this one origin. No subsystem file is changed.
 import { t, applyI18n, mountSwitcher } from '/platform/i18n.js';
+import { resolveVtlTarget } from './vtl-targets.mjs';
 const $ = (id) => document.getElementById(id), API = '/api/v1/integration';
 let MODE = {};
 const KEYS = { vbl: 'vbl.token', vtl: 'vtl-token', session: 'mau.session' };
@@ -29,14 +30,27 @@ if (MAU) {
   const tb = $('themeBtn'); tb.textContent = MAU.themeGlyph(); MAU.bindShell($('appShell')); MAU.bindMenuSearch($('menuQ'), $('menu'));
 }
 
-const LAB_URL = { vbl: '/app', vtl: '/vtl/' };
+const LAB_URL = { vbl: '/app', vtl: '/vtl/learner/' };
+let DIRECT_ERROR = '';
 function store(s) { set(KEYS.vbl, s.vbl.token); set(KEYS.vtl, s.vtl.access ? s.vtl.token : null); set(KEYS.session, JSON.stringify({ unified_id: s.unified.unified_id, role: s.unified.role, vtl: s.vtl.access ? 'ok' : s.vtl.reason })); }
 // Hand-off (new tab) and portal return: both arrive as a URL fragment, are consumed once, and the fragment is removed before anything else runs.
 async function boot() {
   const h = new URLSearchParams(location.hash.slice(1)); if (![...h.keys()].length) return;
   history.replaceState(null, '', location.pathname + location.search);
   if (h.get('handoff')) { const r = await j('/auth/handoff/redeem', { method: 'POST', body: JSON.stringify({ code: h.get('handoff') }) }); if (r.ok) { set(KEYS.vbl, r.body.vbl_token); set(KEYS.vtl, r.body.vtl_token); const p = h.get('path'), to = p && /^\/(app|vtl\/)[A-Za-z0-9#/_.-]{0,120}$/.test(p) && !p.includes('..') ? p : LAB_URL[h.get('to')]; if (to) { location.replace(to); return 'redirect'; } } else $('msg').textContent = 'That link has expired. Open the lab again from the platform home.'; }
-  if (h.get('assertion')) { const r = await j('/auth/portal-sso', { method: 'POST', body: JSON.stringify({ assertion: h.get('assertion') }) }); if (r.ok) store(r.body); else $('msg').textContent = (r.body && r.body.error) || t('err.portal'); }
+  if (h.get('assertion')) {
+    const r = await j('/auth/portal-sso', { method: 'POST', body: JSON.stringify({ assertion: h.get('assertion') }) });
+    if (r.ok) {
+      store(r.body);
+      const target = h.get('target');
+      if (h.has('target')) {
+        const destination = resolveVtlTarget(target);
+        if (!destination) DIRECT_ERROR = 'That lab link is not valid. Open Labs from your portal.';
+        else if (!r.body.vtl?.access) DIRECT_ERROR = 'Virtual Technology Labs are not enabled for this account.';
+        else { location.replace(destination); return 'redirect'; }
+      }
+    } else $('msg').textContent = (r.body && r.body.error) || t('err.portal');
+  }
 }
 async function chrome() {
   const m = await j('/auth/mode'); if (!m.ok) return; MODE = m.body;
@@ -79,7 +93,7 @@ async function goTo(link) { const r = await j(`/links/resolve?lab=${link.lab}${l
 $('searchForm').addEventListener('submit', async (ev) => {
   ev.preventDefault(); const q = $('q').value.trim(), out = $('searchOut'); if (q.length < 2) { out.replaceChildren(li(t('search.short'))); return; }
   const r = await j(`/search?q=${encodeURIComponent(q)}`, { headers: { Authorization: `Bearer ${get(KEYS.vbl)}` } }); if (!r.ok) { out.replaceChildren(li(t('search.short'))); return; }
-  out.replaceChildren(...(r.body.items.length ? r.body.items.map((x) => { const e = li(''); e.append(el('span', { class: 'tag' }, x.kind), document.createTextNode(x.title + (x.snippet ? ` · ${x.snippet}` : ''))); if (x.kind === 'unit') { const b = el('button', { type: 'button', class: 'link' }, ` ${t('search.open')}`); b.addEventListener('click', async () => { const u = await j(`/links/unit/${encodeURIComponent(x.key)}`, { headers: { Authorization: `Bearer ${get(KEYS.vbl)}` } }); if (u.ok && u.body.links.length) { const l = u.body.links[0]; await goTo({ lab: l.lab, path: l.path, service: l.path.startsWith('/vtl/#') ? l.path.slice(6) : undefined, page: l.path.startsWith('/app#/') ? l.path.slice(6) : undefined }); } }); e.append(b); } return e; }) : [li(t('search.none'))]));
+  out.replaceChildren(...(r.body.items.length ? r.body.items.map((x) => { const e = li(''); e.append(el('span', { class: 'tag' }, x.kind), document.createTextNode(x.title + (x.snippet ? ` · ${x.snippet}` : ''))); if (x.kind === 'unit') { const b = el('button', { type: 'button', class: 'link' }, ` ${t('search.open')}`); b.addEventListener('click', async () => { const u = await j(`/links/unit/${encodeURIComponent(x.key)}`, { headers: { Authorization: `Bearer ${get(KEYS.vbl)}` } }); if (u.ok && u.body.links.length) { const l = u.body.links[0], service = /^\/vtl\/learner\/#\/feature\/([A-Z]{2,6}-\d{3})$/.exec(l.path)?.[1] || (l.path.startsWith('/vtl/#') ? l.path.slice(6) : undefined); await goTo({ lab: l.lab, path: l.path, service, page: l.path.startsWith('/app#/') ? l.path.slice(6) : undefined }); } }); e.append(b); } return e; }) : [li(t('search.none'))]));
 });
 $('tlKind').addEventListener('change', () => { const tok = get(KEYS.vbl); if (tok) renderTimeline({ Authorization: `Bearer ${tok}` }); });
 $('ics').addEventListener('click', async () => { const r = await fetch(`${API}/me/timetable.ics`, { headers: { Authorization: `Bearer ${get(KEYS.vbl)}` } }); if (!r.ok) return; const url = URL.createObjectURL(await r.blob()), a = el('a', { href: url, download: 'mau-timetable.ics' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); });
@@ -90,6 +104,7 @@ async function renderHome() {
   const me = await j('/me', { headers: auth });
   if (!me.ok) { set(KEYS.vbl, null); set(KEYS.vtl, null); set(KEYS.session, null); return show('signin'); }
   show('home'); $('who').textContent = `${me.body.role.replace('_', ' ')} · ${me.body.institution_code}`; if (MAU) $('avatar').textContent = MAU.initials(me.body.role.replace('_', ' '));
+  $('directError').textContent = DIRECT_ERROR; $('directError').hidden = !DIRECT_ERROR;
   const env = await j('/practice/environments', { headers: auth });
   if (env.ok) {
     $('basis').textContent = env.body.basis;
@@ -124,7 +139,7 @@ $('loginForm').addEventListener('submit', async (ev) => {
 });
 $('signout').addEventListener('click', async () => {
   const headers = {}; if (get(KEYS.vbl)) headers.Authorization = `Bearer ${get(KEYS.vbl)}`; if (get(KEYS.vtl)) headers['X-VTL-Token'] = get(KEYS.vtl);
-  await j('/auth/logout', { method: 'POST', headers }).catch(() => {}); for (const k of Object.values(KEYS)) set(k, null); show('signin');
+  await j('/auth/logout', { method: 'POST', headers }).catch(() => {}); for (const k of Object.values(KEYS)) set(k, null); DIRECT_ERROR = ''; $('directError').hidden = true; show('signin');
 });
 $('signoutTop').addEventListener('click', () => $('signout').click());
 $('newTabVbl').addEventListener('click', () => openInNewTab('vbl')); $('newTabVtl').addEventListener('click', () => openInNewTab('vtl'));

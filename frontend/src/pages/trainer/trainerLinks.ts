@@ -63,6 +63,7 @@ export const trainerLinks = [
   { to: "/trainer/forums", label: "Discussion Forums" },
   { to: "/trainer/at-risk", label: "At-Risk Students" },
   { to: "/trainer/virtual-lab", label: "Virtual Business Lab" },
+  { to: "/trainer/technology-labs", label: "Virtual Technology Labs" },
   { to: "/trainer/ai-assistant", label: "AI Assistant" },
   { to: "/trainer/cpd", label: "CPD Tracker" },
   { to: "/trainer/performance", label: "Performance Profile" },

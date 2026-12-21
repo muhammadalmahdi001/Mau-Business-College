@@ -284,6 +284,21 @@ test('npm install in the shell works through the proxy and the module runs', { s
   await api(users.ana, 'DELETE', `/sessions/${id}`);
 });
 
+test('global npm packages install and list from the learner workspace', { skip: !online && 'registries unreachable', timeout: 120000 }, async () => {
+  const started = await api(users.ana, 'POST', '/packages/jobs', { manager: 'npm', packages: ['is-number'], global: true });
+  assert.equal(started.status, 202, JSON.stringify(started.data));
+  let job;
+  for (let i = 0; i < 90; i++) {
+    job = (await api(users.ana, 'GET', `/packages/jobs/${started.data.id}`)).data;
+    if (job.state !== 'running') break;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  assert.equal(job.state, 'done', job.log?.slice(-800));
+  const listed = await api(users.ana, 'GET', '/packages/npm?global=1');
+  assert.equal(listed.status, 200, JSON.stringify(listed.data));
+  assert.ok(listed.data.packages.some((p) => p.name === 'is-number'));
+});
+
 test('pip install of numpy and scipy via the API job, then scipy runs in the shell', { skip: !online && 'registries unreachable', timeout: 300000 }, async () => {
   const bad = await api(users.ana, 'POST', '/packages/jobs', { manager: 'pip', packages: ['--index-url=http://evil'] });
   assert.equal(bad.status, 400);
@@ -317,7 +332,7 @@ test('starter templates run for real: Node project with its tests, and the SciPy
   const id = (await api(users.ana, 'POST', '/sessions', {})).data.id;
   const t = await term(users.ana, id);
   await t.waitFor(/learner@vtl/);
-  t.send('cd ~/projects/nodeproj && node index.js > /dev/null; echo NODE=$?; node --test 2>&1 | grep -E "^# (pass|fail)"; echo DONE7\n');
+  t.send('cd ~/projects/nodeproj && node index.js > /dev/null; echo NODE=$?; node --test --test-reporter=tap 2>&1 | grep -E "^# (pass|fail)"; echo DONE7\n');
   await t.waitFor(/\nDONE7\r?\n/, 60000);
   assert.match(t.out, /NODE=0/);
   assert.match(t.out, /# pass [1-9]/);

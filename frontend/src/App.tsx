@@ -43,6 +43,7 @@ const StudentCareer = lazy(() => import("./pages/student/StudentCareer"));
 const StudentSimulation = lazy(() => import("./pages/student/StudentSimulation"));
 const StudentViva = lazy(() => import("./pages/student/StudentViva"));
 const StudentVirtualLab = lazy(() => import("./pages/student/StudentVirtualLab"));
+const StudentTechnologyLabs = lazy(() => import("./pages/student/StudentTechnologyLabs"));
 const StudentPassport = lazy(() => import("./pages/student/StudentPassport"));
 const RoleDashboardPage = lazy(() => import("./pages/shared/RoleDashboardPage")); // A40 DASH
 const StudentAppeals = lazy(() => import("./pages/student/StudentAppeals"));
@@ -107,6 +108,7 @@ const TrainerCourses = lazy(() => import("./pages/trainer/TrainerCourses"));
 const TrainerGradebook = lazy(() => import("./pages/trainer/TrainerGradebook"));
 const TrainerAtRisk = lazy(() => import("./pages/trainer/TrainerAtRisk"));
 const TrainerVirtualLab = lazy(() => import("./pages/trainer/TrainerVirtualLab"));
+const TrainerTechnologyLabs = lazy(() => import("./pages/trainer/TrainerTechnologyLabs"));
 const TrainerRoster = lazy(() => import("./pages/trainer/TrainerRoster"));
 const TrainerAnalytics = lazy(() => import("./pages/trainer/TrainerAnalytics"));
 const TrainerCommunication = lazy(() => import("./pages/trainer/TrainerCommunication"));
@@ -797,6 +799,7 @@ export default function App() {
         <Route path="/student/simulation" element={<StudentSimulation />} />
         <Route path="/student/viva" element={<StudentViva />} />
         <Route path="/student/virtual-lab" element={<StudentVirtualLab />} />
+        <Route path="/student/technology-labs" element={<StudentTechnologyLabs />} />
         <Route path="/student/passport" element={<StudentPassport />} />
         <Route path="/student/appeals" element={<StudentAppeals />} />
         <Route path="/dashboard/role/:slug" element={<RoleDashboardPage />} /> {/* A40 DASH004-009 */}
@@ -849,6 +852,7 @@ export default function App() {
         <Route path="/trainer/gradebook" element={<TrainerGradebook />} />
         <Route path="/trainer/at-risk" element={<TrainerAtRisk />} />
         <Route path="/trainer/virtual-lab" element={<TrainerVirtualLab />} />
+        <Route path="/trainer/technology-labs" element={<TrainerTechnologyLabs />} />
         <Route path="/trainer/ai-assistant" element={<TrainerAiAssistant />} />
         <Route path="/trainer/attendance" element={<TrainerAttendance />} />
         <Route path="/trainer/calendar" element={<TrainerCalendar />} />

@@ -1,13 +1,13 @@
 // @ts-check
 // INT-154 (PRD-UXA-06): contextual lab switching. A unit, a VTL service or a VBL page becomes a plain deep link; no state is shared
-// between the labs. VTL opens a service when the URL hash is its service id (vtl/web/app.js); VBL routes on "#/path" (static/app/app.js).
+// between the labs. VTL uses its learner feature route; VBL routes on "#/path" (static/app/app.js).
 // Only relative targets inside /app and /vtl/ are ever produced, so this can never be used as an open redirect.
 import { HttpError } from '../sso/sso.mjs';
 import { list } from '../data-exchange/exchange.mjs';
 export const VTL_SERVICE = /^[A-Z]{2,6}-\d{3}$/, VBL_PAGE = /^[a-z][a-z0-9-]{0,40}(\/[A-Za-z0-9_-]{1,64}){0,2}$/;
 /** @param {{lab?: string, service?: string, page?: string, id?: string}} [q] */
 export function resolveLink({ lab, service, page, id } = {}) {
-  if (lab === 'vtl') { if (service === undefined || service === '') return { lab, path: '/vtl/' }; if (!VTL_SERVICE.test(String(service))) throw new HttpError(400, 'service must look like EVL-004'); return { lab, path: `/vtl/#${service}` }; }
+  if (lab === 'vtl') { if (service === undefined || service === '') return { lab, path: '/vtl/learner/' }; if (!VTL_SERVICE.test(String(service))) throw new HttpError(400, 'service must look like EVL-004'); return { lab, path: `/vtl/learner/#/feature/${service}` }; }
   if (lab === 'vbl') {
     if (!page) return { lab, path: '/app' }; const pg = String(page); if (!VBL_PAGE.test(pg) || pg.includes('..')) throw new HttpError(400, 'page is not a valid Business Lab page');
     if (id !== undefined && id !== '') { if (!/^[A-Za-z0-9_-]{1,64}$/.test(String(id))) throw new HttpError(400, 'id is not valid'); return { lab, path: `/app#/${pg}/${id}` }; } return { lab, path: `/app#/${pg}` };

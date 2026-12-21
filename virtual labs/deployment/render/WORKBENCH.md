@@ -12,7 +12,7 @@ The backend image also runs VTL's three workbench microservices next to the core
 VTL core already proxies `/api/v1/{terminal,ailab,netlab}/*`, `/ailab/ui/`, `/netlab/ui/` and `/ws/*` to those ports. Two things were missing and are added at image build time by `patches/workbench.mjs` (the delivered files stay untouched; the build fails if an anchor changes):
 
 * the gateway refused every VTL API call except a short allow-list, and served only its curated UI. It now also lets `learner/*`, `terminal/*`, `ailab/*`, `netlab/*` through (the lab authenticates each call) and serves `/vtl/learner/`, `/vtl/ailab/ui/`, `/vtl/netlab/ui/` from the lab. `/auth/*`, `/portal/*`, `/autopilot/*` and hidden service ids stay refused.
-* the labs home page gets a **Technology workbench** tile (`/vtl/learner/`).
+* the platform's Virtual Technology Lab tile opens the learner portal (`/vtl/learner/`), and a second **Lab command terminal** tile opens its guided command runner (`/vtl/learner/#/terminal/labs`). The LMS Labs dashboard also deep-links to the 18 named practice areas, AI Lab, NETLAB projects and trainer review.
 
 ## Isolation
 Learners' shells and AILAB notebooks never run as the core's user. Directories under `/data` are mode 700 per service; the Terminal additionally uses user/mount/pid namespaces when the platform allows them. Shell environments are scrubbed (no `MAU_*`). The network is not restricted: a shell can reach anything the container can.

@@ -35,15 +35,15 @@ if (parts.includes('gateway')) {
 if (parts.includes('shell')) {
   edit('gateway/public/index.html', [
     ['tile', '<span class="pill" id="pillVtl"></span></a>\n',
-      '<span class="pill" id="pillVtl"></span></a>\n        <a id="tileWb" class="tile" href="/vtl/learner/"><h2 data-i18n="tile.wb.title">Technology workbench</h2><p data-i18n="tile.wb.text">Terminal and code workspace, network lab (NETLAB) and AI lab (AILAB).</p><span class="pill" id="pillWb"></span></a>\n', 'id="tileWb"'],
+      '<span class="pill" id="pillVtl"></span></a>\n        <a id="tileWb" class="tile" href="/vtl/learner/#/terminal/labs"><h2 data-i18n="tile.wb.title">Lab command terminal</h2><p data-i18n="tile.wb.text">Run guided commands for practical lab work.</p><span class="pill" id="pillWb"></span></a>\n', 'id="tileWb"'],
   ]);
   edit('gateway/public/platform.js', [
     ['tiles', "['vtl', 'tileVtl', 'pillVtl']]) {", "['vtl', 'tileVtl', 'pillVtl'], ['vtl', 'tileWb', 'pillWb']]) {", "'tileWb', 'pillWb'"],
   ]);
   const p = join(root, 'gateway/public/i18n.js'); let s = readFileSync(p, 'utf8');
   if (!s.includes("'tile.wb.title'")) {
-    const adds = ["'tile.wb.title': 'Technology workbench', 'tile.wb.text': 'Terminal and code workspace, network lab (NETLAB) and AI lab (AILAB).', ",
-                  "'tile.wb.title': 'Kituo cha teknolojia', 'tile.wb.text': 'Terminali na nafasi ya msimbo, maabara ya mtandao (NETLAB) na maabara ya AI (AILAB). ', "];
+    const adds = ["'tile.wb.title': 'Lab command terminal', 'tile.wb.text': 'Run guided commands for practical lab work.', ",
+                  "'tile.wb.title': 'Terminali ya maabara', 'tile.wb.text': 'Endesha maagizo elekezi ya mazoezi ya vitendo.', "];
     const chunks = s.split("'tile.vtl.text':");
     if (chunks.length !== 3) { console.error('workbench patch: expected two tile.vtl.text entries in i18n.js'); process.exit(1); }
     s = chunks[0] + adds[0] + "'tile.vtl.text':" + chunks[1] + adds[1] + "'tile.vtl.text':" + chunks[2];

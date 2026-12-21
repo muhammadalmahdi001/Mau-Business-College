@@ -45,9 +45,9 @@ export async function render(ctx) {
     const quizHits = quizzes.quizzes.filter((z) => hit(q, z.title));
     const termHits = GLOSSARY.filter((g) => hit(q, g.term, g.aka.join(' '), g.def));
     const total = cat.total + trackHits.length + quizHits.length + termHits.length + notes.notes.length;
-    if (!total) { out.replaceChildren(emptyState({ iconName: 'search', title: `Nothing found for “${q}”`, body: 'Try fewer words, or a feature code such as IPL-003.' })); return; }
+    if (!total) { out.replaceChildren(emptyState({ iconName: 'search', title: `Nothing found for “${q}”`, body: 'Try fewer words or another topic.' })); return; }
     out.replaceChildren(
-      section('Features', cat.total, [...cat.items.map((f) => row(`#/feature/${f.id}`, 'flask', [h('span', { class: 'mono' }, f.id), ' ', ...highlight(f.title, q)], `${labName(f.lab)} · ${f.summary.slice(0, 110)}`)), cat.total > cat.items.length ? h('a', { class: 'list-item', href: `#/labs?q=${encodeURIComponent(q)}` }, h('span', { class: 'grow' }, `See all ${cat.total} in the catalogue`), icon('chevron-right', { size: 14 })) : null]),
+      section('Features', cat.total, [...cat.items.map((f) => row(`#/feature/${f.id}`, 'flask', highlight(f.title, q), `${labName(f.lab)} · ${f.summary.slice(0, 110)}`)), cat.total > cat.items.length ? h('a', { class: 'list-item', href: `#/labs?q=${encodeURIComponent(q)}` }, h('span', { class: 'grow' }, `See all ${cat.total} in the catalogue`), icon('chevron-right', { size: 14 })) : null]),
       section('Learning tracks', trackHits.length, trackHits.map((t) => row(`#/tracks/${t.id}`, 'route', highlight(t.title, q), `${t.done}/${t.total} steps · ${t.blurb}`))),
       section('Quizzes', quizHits.length, quizHits.map((z) => row('#/quizzes', 'help', highlight(z.title, q), z.best === null ? 'Not taken' : `Best ${z.best}%`))),
       section('Glossary', termHits.length, termHits.slice(0, 10).map((g) => row(`#/glossary?q=${encodeURIComponent(g.term)}`, 'bookmark', highlight(g.term, q), g.def))),

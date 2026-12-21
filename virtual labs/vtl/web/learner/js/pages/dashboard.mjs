@@ -93,7 +93,7 @@ export async function render(ctx) {
     h('div', { class: 'card-body' }, heatmap(o.grid)));
 
   const favs = o.favourites.length ? h('div', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, t('dash.favourites'))),
-    h('ul', { class: 'list' }, o.favourites.slice(0, 6).map((f) => h('a', { class: 'list-item', href: `#/feature/${f.id}` }, icon('star', { size: 16 }), h('div', { class: 'grow truncate' }, h('span', { class: 'mono' }, f.id), ` ${f.title}`))))) : null;
+    h('ul', { class: 'list' }, o.favourites.slice(0, 6).map((f) => h('a', { class: 'list-item', href: `#/feature/${f.id}` }, icon('star', { size: 16 }), h('div', { class: 'grow truncate' }, f.title))))) : null;
 
   const ach = h('div', { class: 'card' }, h('div', { class: 'card-head' }, h('h2', null, t('dash.achievements')), h('span', { class: 'small mut' }, `${o.achievements.unlocked}/${o.achievements.total}`), h('a', { class: 'btn sm ghost', href: '#/achievements' }, 'View all')),
     o.achievements.recent.length ? h('ul', { class: 'list' }, o.achievements.recent.map((a) => h('li', { class: 'list-item' }, icon('award', { size: 18 }), h('div', { class: 'grow' }, h('div', { class: 'title' }, a.title), h('div', { class: 'meta' }, a.description))))) : h('div', { class: 'card-body mut' }, 'Run your first feature to earn your first achievement.'));
