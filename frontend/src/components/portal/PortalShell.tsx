@@ -6,6 +6,7 @@ import NoticeBanner from "./NoticeBanner";
 import { GlobalSearch, NotificationBell, ThemeToggle } from "./HeaderTools";
 import { Logo, PrintLetterhead } from "../Logo";
 import { canAccessPath } from "../../lib/role-access";
+import { isHiddenNav } from "../../lib/nav-visibility";
 import { mergeNavLinks } from "../../lib/nav-links"; // A26 UX001
 import PortalSidebar from "./PortalSidebar"; // A55 NAV-GRP
 import { locationFor, portalOf } from "../../lib/nav-groups";
@@ -51,12 +52,11 @@ export default function PortalShell({
           : null; // A47
   const base = role === "Admin portal" ? mergeNavLinks(links, A18_LINKS) : links;
   const allLinks = wsPortal
-    ? mergeNavLinks(base, [
-        { to: `/${wsPortal}/f`, label: "Feature pages" },
-        { to: `/${wsPortal}/workspace`, label: "All Features" },
-      ])
+    ? mergeNavLinks(base, [{ to: `/${wsPortal}/f`, label: "More tools" }])
     : base;
-  const visibleLinks = allLinks.filter((link) => canAccessPath(userRole, link.to));
+  const visibleLinks = allLinks.filter(
+    (link) => canAccessPath(userRole, link.to) && !isHiddenNav(link.to),
+  );
   const { branding } = settings;
   const where = locationFor(portalOf(pathname), pathname, visibleLinks); // A55 — "Finance & Assets › General Ledger"
   const initials =
