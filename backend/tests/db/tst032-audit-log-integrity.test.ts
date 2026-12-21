@@ -7,6 +7,14 @@ const prisma = await useDb();
 const admin = { id: "tst-admin", role: "SUPER_ADMIN" } as never;
 dbTest("a sealed audit log verifies, and an edited entry breaks the chain", async () => {
   await resetDb(prisma);
+  await prisma.user.create({
+    data: {
+      id: "u1",
+      email: "audit-log-integrity@test.local",
+      passwordHash: "test",
+      role: "SUPER_ADMIN",
+    },
+  });
   const old = new Date(Date.now() - 3_600_000);
   for (let i = 0; i < 4; i++)
     await prisma.auditLog.create({
