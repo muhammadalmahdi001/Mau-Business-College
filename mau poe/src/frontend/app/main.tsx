@@ -10,6 +10,7 @@ import { SessionProvider, useSession } from "./session";
 import { Shell } from "./shell";
 import { LoginPage } from "./pages/login";
 import { PageSkeleton } from "./ui";
+import { startSsoCheck } from "./api";
 import { LearnerGate, GATE_EXEMPT } from "./f6/LearnerGate";
 import { AccessDenied, NotFound, Redirect } from "./access/pages";
 import { TITLES, fallbackFor, ownersOf, routesFor } from "./routing";
@@ -100,6 +101,7 @@ function Gate() {
   return <Routes />;
 }
 
+startSsoCheck(); // a sign-in that came back from the main portal is picked up before the session starts
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <I18nProvider>
