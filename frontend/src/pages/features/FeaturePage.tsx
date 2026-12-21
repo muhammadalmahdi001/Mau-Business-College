@@ -4,10 +4,12 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import PortalShell from "../../components/portal/PortalShell";
 import Panel from "../../components/feature/Panels";
 import { EmptyState, ErrorState, LoadingState } from "../../components/portal/StateViews";
-import { useCurrentUserName } from "../../lib/api";
+import { getRole, useCurrentUserName } from "../../lib/api";
+import { canSeeFeaturePage } from "../../lib/feature-visibility";
 import { A18_LINKS } from "../../lib/a18-links";
 import { STUDENT_LINKS_A24 } from "../../lib/student-links";
 import { FEATURE_INDEX, useSpec } from "../../lib/features";
+import { tidy } from "../../lib/features/tidy";
 import type { Portal } from "../../lib/feature-kit";
 
 const SHELL: Record<Portal, string> = {
@@ -15,11 +17,16 @@ const SHELL: Record<Portal, string> = {
   trainer: "Trainer portal",
   admin: "Admin portal",
 };
+const CODES = /^(?:[A-Z]{2,6}\d{1,4}(?:\s*[,/&]\s*)?)+\s*:\s*/;
+/** Panel hints start with register codes ("ADM027: ..."); show only the plain words. */
+const scrub = <T extends { hint?: string }>(p: T): T =>
+  p.hint ? { ...p, hint: p.hint.replace(CODES, "") } : p;
 const linksFor = (p: Portal) =>
   p === "admin" ? A18_LINKS : p === "student" ? STUDENT_LINKS_A24 : [];
 
 function SpecView({ portal, slug }: { portal: Portal; slug: string }) {
-  const { spec, err } = useSpec(slug);
+  const { spec: rawSpec, err } = useSpec(slug);
+  const spec = rawSpec && { ...rawSpec, ...tidy(rawSpec.title, rawSpec.blurb) };
   const [sp, setSp] = useSearchParams();
   const [rev, setRev] = useState(0);
   const tabs = useMemo(
@@ -81,10 +88,10 @@ function SpecView({ portal, slug }: { portal: Portal; slug: string }) {
           className="mt-4 space-y-4"
           key={tab.id}
         >
-          <p className="text-xs text-ink/50">Features on this tab: {tab.codes.join(", ")}</p>
-          {tab.panels.map((p, i) => (
-            <Panel key={tab.id + i} p={p} rev={rev} bump={() => setRev((r) => r + 1)} />
-          ))}
+          {tab.panels.map((raw, i) => {
+            const p = scrub(raw);
+            return <Panel key={tab.id + i} p={p} rev={rev} bump={() => setRev((r) => r + 1)} />;
+          })}
         </div>
       )}
     </>
@@ -95,7 +102,10 @@ export default function FeaturePage({ portal }: { portal: Portal }) {
   const userName = useCurrentUserName();
   const { slug } = useParams();
   const [find, setFind] = useState("");
-  const all = FEATURE_INDEX.filter((f) => f.portals.includes(portal));
+  const role = getRole();
+  const all = FEATURE_INDEX.filter(
+    (f) => f.portals.includes(portal) && canSeeFeaturePage(portal, role, f.slug),
+  ).map((f) => ({ ...f, ...tidy(f.title, f.blurb) }));
   const q = find.trim().toLowerCase();
   const list = q
     ? all.filter((f) => `${f.title} ${f.blurb} ${f.slug}`.toLowerCase().includes(q))
@@ -105,16 +115,15 @@ export default function FeaturePage({ portal }: { portal: Portal }) {
     <PortalShell role={SHELL[portal]} links={linksFor(portal)} userName={userName}>
       <nav aria-label="Breadcrumb" className="mb-3 text-sm text-ink/60">
         <Link to={`/${portal}/f`} className="underline">
-          Feature pages
+          More tools
         </Link>
         {meta && <> / {meta.title}</>}
       </nav>
       {!slug && (
         <>
-          <h1 className="font-display text-2xl">Feature pages</h1>
+          <h1 className="font-display text-2xl">More tools</h1>
           <p className="mt-1 max-w-2xl text-sm text-ink/70">
-            Purpose-built screens for the learning system. Each page groups related features by what
-            you want to do.
+            Extra screens for things you may need now and then, grouped by what you want to do.
           </p>
           <label className="mt-4 block max-w-md text-sm">
             <span className="sr-only">Find a feature page</span>
