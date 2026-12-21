@@ -49,7 +49,6 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/admin-assistant": ["SUPER_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "ICT_ADMIN"],
   "/admin/ai-governance": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER"],
   "/admin/ai-operations": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER"],
-  "/admin/access-desk": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "HR_OFFICER", "AUDITOR", "PRINCIPAL"],
   "/admin/identity-desk": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "HR_OFFICER", "PRINCIPAL", "AUDITOR"],
   "/admin/data-desk": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "HR_OFFICER", "EXAMINATION_OFFICER", "ADMISSIONS_OFFICER", "LIBRARIAN"],
   "/admin/continuity-desk": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "AUDITOR", "QA_OFFICER"],
@@ -62,10 +61,8 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/wellbeing-desk": ["SUPER_ADMIN", "COUNSELLOR", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "PROGRAMME_COORDINATOR", "DEPARTMENT_HEAD", "ICT_ADMIN"],
   "/admin/examiner-office": ["SUPER_ADMIN", "REGISTRAR", "PRINCIPAL", "EXAMINATION_OFFICER", "QA_OFFICER", "DEPUTY_PRINCIPAL", "AUDITOR"],
   "/admin/regulatory-register": ["SUPER_ADMIN", "QA_OFFICER", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR", "REGULATORY_INSPECTOR", "ICT_ADMIN"],
-  "/admin/compliance-evidence": ["SUPER_ADMIN", "QA_OFFICER", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR", "REGULATORY_INSPECTOR", "ICT_ADMIN"],
   "/admin/feedback-office": ["SUPER_ADMIN", "QA_OFFICER", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "PROGRAMME_COORDINATOR", "EXAMINATION_OFFICER"],
   "/admin/delivery-desk": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR"],
-  "/admin/message-studio": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "FINANCE_OFFICER", "EXAMINATION_OFFICER", "ADMISSIONS_OFFICER", "PROGRAMME_COORDINATOR", "DEPARTMENT_HEAD"],
   "/admin/my-security": ALL_STAFF,
   "/admin/my-privacy": ALL_STAFF,
   "/admin/my-notifications": ALL_STAFF,
@@ -74,9 +71,6 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/admissions": ["SUPER_ADMIN", ...ADMISSIONS],
   "/admin/students": ["SUPER_ADMIN", ...ADMISSIONS, ...REGISTRY, "ATTACHMENT_OFFICER"],
   "/admin/registry": ["SUPER_ADMIN", ...REGISTRY, ...ADMISSIONS, ...EXAMS, "ATTACHMENT_OFFICER"],
-  "/admin/academic-calendar": ["SUPER_ADMIN", ...REGISTRY, ...ACADEMIC_LEADS, "EXAMINATION_OFFICER"],
-  "/admin/timetable-admin": ["SUPER_ADMIN", ...REGISTRY, ...ACADEMIC_LEADS, "EXAMINATION_OFFICER"],
-  "/admin/semesters": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", ...REGISTRY],
   "/admin/curriculum": ["SUPER_ADMIN", ...ACADEMIC_LEADS],
   "/admin/courses": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", ...ACADEMIC_LEADS, ...REGISTRY],
   "/admin/exams": ["SUPER_ADMIN", ...EXAMS, ...QUALITY],
@@ -132,7 +126,6 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/testing-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "AUDITOR"], // A62
   "/admin/authoring-studio": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "PROGRAMME_COORDINATOR"], // A62
   "/admin/administration-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "AUDITOR"], // A62
-  "/admin/discussion-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "PROGRAMME_COORDINATOR"], // A62
   "/admin/developer-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "AUDITOR"], // A62
   "/admin/release-desk": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "QA_OFFICER"], // A62
   "/admin/ai-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "EXAMINATION_OFFICER", "PROGRAMME_COORDINATOR", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "AUDITOR"], // A62
