@@ -160,10 +160,10 @@ export default function PortalShell({
         <header className="flex h-16 items-center justify-between gap-2 border-b border-line bg-white px-3 sm:px-6 print:hidden portal-chrome">
           <button
             type="button"
-            aria-label="Open navigation menu"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="portal-sidebar"
-            className="shrink-0 rounded p-2 text-ink/70 hover:bg-navy/[0.06] lg:hidden"
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-ink/70 hover:bg-navy/[0.06] lg:hidden"
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
             <svg
@@ -173,29 +173,34 @@ export default function PortalShell({
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
+              strokeLinecap="round"
             >
-              <path d="M4 6h16M4 12h16M4 18h16" />
+              {mobileMenuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
             </svg>
           </button>
           <button
             type="button"
-            aria-label={collapsed ? "Show sidebar" : "Hide sidebar"}
-            aria-pressed={collapsed}
-            className="hidden shrink-0 rounded p-2 text-ink/70 hover:bg-navy/[0.06] lg:block"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
+            aria-controls="portal-sidebar"
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="hidden min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-ink/70 hover:bg-navy/[0.06] lg:flex"
             onClick={toggleCollapsed}
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="h-5 w-5"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
-              strokeLinejoin="round"
             >
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <path d="M9 4v16" />
+              <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
           {where ? (
