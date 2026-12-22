@@ -13,6 +13,7 @@ import { overview } from "../lib/exec-overview-service.js";
 export const registryB3ExecutiveRouter = Router();
 const r = registryB3ExecutiveRouter;
 const EXEC = ["PRINCIPAL", "DEPUTY_PRINCIPAL", "SUPER_ADMIN"] as const;
+const BUDGET = [...EXEC, "FINANCE_OFFICER", "ACCOUNTANT"] as const;
 const STAFF = [
   ...EXEC,
   "QA_OFFICER",
@@ -62,14 +63,14 @@ ep(r, "get", "/retention", EXEC, null, ({ actor, q }) =>
   delivery.retention(actor, q("programmeId")),
 );
 
-ep(r, "get", "/budget/periods", EXEC, null, ({ actor }) => budget.periods(actor));
-ep(r, "get", "/budget", EXEC, null, ({ actor, q }) => budget.board(actor, q("period") ?? ""));
-ep(r, "get", "/budget/thresholds", EXEC, null, ({ actor }) => budget.thresholds(actor));
+ep(r, "get", "/budget/periods", BUDGET, null, ({ actor }) => budget.periods(actor));
+ep(r, "get", "/budget", BUDGET, null, ({ actor, q }) => budget.board(actor, q("period") ?? ""));
+ep(r, "get", "/budget/thresholds", BUDGET, null, ({ actor }) => budget.thresholds(actor));
 ep(
   r,
   "post",
   "/budget/thresholds",
-  EXEC,
+  BUDGET,
   z.object({
     warnPercent: z.number().int(),
     criticalPercent: z.number().int(),

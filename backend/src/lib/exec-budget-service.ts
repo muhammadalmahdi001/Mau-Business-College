@@ -1,7 +1,7 @@
 // B3 DIR-007 — read-only view of approved budgets against expenses. Finance owns both tables; nothing here writes to them.
 // Expenses carry no department, so utilisation is by category for the whole institution.
 import { prisma } from "./prisma.js";
-import { assertExec, audit, fail, type Actor } from "./exec-common.js";
+import { assertBudgetAccess, audit, fail, type Actor } from "./exec-common.js";
 import {
   DEFAULTS,
   elapsedShare,
@@ -23,7 +23,7 @@ async function thresholdsFor(): Promise<Thresholds> {
 }
 
 export async function periods(actor: Actor) {
-  assertExec(actor);
+  assertBudgetAccess(actor);
   const rows = await prisma.budget.findMany({
     where: { status: "approved" },
     select: { fiscalPeriod: true },
@@ -35,7 +35,7 @@ export async function periods(actor: Actor) {
 }
 
 export async function board(actor: Actor, period: string) {
-  assertExec(actor);
+  assertBudgetAccess(actor);
   const range = periodRange(period);
   if (!range) fail(400, "Choose a budget period such as 2026-S1.");
   const now = new Date();
@@ -71,7 +71,7 @@ export async function board(actor: Actor, period: string) {
 }
 
 export async function setThresholds(actor: Actor, t: Thresholds) {
-  assertExec(actor);
+  assertBudgetAccess(actor);
   const bad = thresholdProblem(t);
   if (bad) fail(400, bad);
   await prisma.govBudgetThreshold.upsert({
@@ -84,6 +84,6 @@ export async function setThresholds(actor: Actor, t: Thresholds) {
 }
 
 export async function thresholds(actor: Actor) {
-  assertExec(actor);
+  assertBudgetAccess(actor);
   return thresholdsFor();
 }

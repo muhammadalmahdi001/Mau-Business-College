@@ -13,6 +13,7 @@ import { locationFor, portalOf } from "../../lib/nav-groups";
 import { portalNavLinks } from "../../lib/portal-nav-links";
 import { getRole, signOut } from "../../lib/api";
 import { loadAndApplyAccessibility } from "../../lib/accessibility";
+import { useEffectiveRoles } from "./EffectiveRoleContext";
 
 export type PortalLink = { to: string; label: string; icon?: ReactNode };
 
@@ -41,6 +42,7 @@ export default function PortalShell({
   }, []); // A10 — saved text size, contrast, font and motion apply on every portal page
   const settings = usePublicSettings();
   const userRole = getRole();
+  const effectiveRoles = useEffectiveRoles();
   // A26 UX001: admin pages kept their own lists, so newer screens were missing from most menus; every admin page now also gets the shared list.
   const pathPortal = portalOf(pathname);
   const wsPortal =
@@ -58,7 +60,7 @@ export default function PortalShell({
     ? mergeNavLinks(base, [{ to: `/${wsPortal}/f`, label: "More tools" }])
     : base;
   const visibleLinks = allLinks.filter(
-    (link) => canAccessPath(userRole, link.to) && !isHiddenNav(link.to),
+    (link) => canAccessPath(userRole, link.to, effectiveRoles) && !isHiddenNav(link.to),
   );
   const { branding } = settings;
   const where = locationFor(portalOf(pathname), pathname, visibleLinks); // A55 — "Finance & Assets › General Ledger"

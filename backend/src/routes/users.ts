@@ -3,7 +3,7 @@ import { notifyAccessRestricted } from "../lib/access-restriction-notification-s
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod/v3";
-import { Role } from "@prisma/client";
+import { Role, type Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { pagedWindow } from "../lib/batch73.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
@@ -14,6 +14,31 @@ import { primaryOrigin } from "../lib/cors-origins.js";
 import { canManageRole } from "../lib/account-provisioning.js";
 
 export const usersRouter = Router();
+
+usersRouter.get(
+  "/role-grant-targets",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req, res) => {
+    const query = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 120) : "";
+    const matchingRole = Object.values(Role).find((role) => role === query.toUpperCase());
+    const where: Prisma.UserWhereInput = query
+      ? {
+          OR: [
+            { email: { contains: query, mode: "insensitive" } },
+            ...(matchingRole ? [{ role: matchingRole }] : []),
+          ],
+        }
+      : {};
+    const users = await prisma.user.findMany({
+      where,
+      select: { id: true, email: true, role: true, isActive: true },
+      orderBy: { email: "asc" },
+      take: 50,
+    });
+    res.json(users);
+  },
+);
 
 usersRouter.get(
   "/",
@@ -229,5 +254,136 @@ usersRouter.patch(
     });
 
     res.json({ id: user.id, isActive: user.isActive });
+  },
+);
+
+const roleGrantSchema = z.object({
+  role: z.nativeEnum(Role).refine(
+    (role) => role !== Role.SUPER_ADMIN && role !== Role.OBSERVER,
+    {
+      message: "SUPER_ADMIN and OBSERVER are primary-only roles.",
+    },
+  ),
+  expiresAt: z.union([z.string().datetime(), z.null()]),
+  reason: z.string().trim().max(300).optional(),
+});
+
+usersRouter.get(
+  "/:id/role-grants",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req, res) => {
+    const target = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, role: true },
+    });
+    if (!target) return res.status(404).json({ message: "User not found." });
+    const grants = await prisma.userRoleGrant.findMany({
+      where: { userId: target.id },
+      include: {
+        grantedBy: { select: { email: true } },
+        revokedBy: { select: { email: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    res.json({ primaryRole: target.role, grants });
+  },
+);
+
+usersRouter.post(
+  "/:id/role-grants",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req: AuthedRequest, res) => {
+    const parsed = roleGrantSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({
+        message: "Choose a role and either a future expiry time or persistent access.",
+      });
+    }
+    if (req.params.id === req.user!.id) {
+      return res.status(400).json({ message: "You cannot grant additional roles to yourself." });
+    }
+    const target = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, role: true },
+    });
+    if (!target) return res.status(404).json({ message: "User not found." });
+    if (target.role === parsed.data.role) {
+      return res.status(409).json({ message: "This is already the user's primary role." });
+    }
+    const expiresAt = parsed.data.expiresAt ? new Date(parsed.data.expiresAt) : null;
+    if (expiresAt && expiresAt <= new Date()) {
+      return res.status(400).json({ message: "Temporary access must expire in the future." });
+    }
+    const existing = await prisma.userRoleGrant.findFirst({
+      where: {
+        userId: target.id,
+        role: parsed.data.role,
+        revokedAt: null,
+        OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+      },
+      select: { id: true },
+    });
+    if (existing) {
+      return res.status(409).json({ message: "The user already has this active role grant." });
+    }
+
+    const grant = await prisma.$transaction(async (tx) => {
+      const created = await tx.userRoleGrant.create({
+        data: {
+          userId: target.id,
+          role: parsed.data.role,
+          grantedById: req.user!.id,
+          expiresAt,
+          reason: parsed.data.reason || null,
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          userId: req.user!.id,
+          action: "USER_ROLE_GRANTED",
+          entityType: "UserRoleGrant",
+          entityId: created.id,
+          metadata: {
+            targetUserId: target.id,
+            role: created.role,
+            expiresAt: created.expiresAt?.toISOString() ?? null,
+            reason: created.reason,
+          },
+        },
+      });
+      return created;
+    });
+    res.status(201).json(grant);
+  },
+);
+
+usersRouter.delete(
+  "/:id/role-grants/:grantId",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req: AuthedRequest, res) => {
+    const grant = await prisma.userRoleGrant.findFirst({
+      where: { id: req.params.grantId, userId: req.params.id, revokedAt: null },
+    });
+    if (!grant) return res.status(404).json({ message: "Active role grant not found." });
+    const revokedAt = new Date();
+    await prisma.$transaction(async (tx) => {
+      await tx.userRoleGrant.update({
+        where: { id: grant.id },
+        data: { revokedAt, revokedById: req.user!.id },
+      });
+      await tx.auditLog.create({
+        data: {
+          userId: req.user!.id,
+          action: "USER_ROLE_REVOKED",
+          entityType: "UserRoleGrant",
+          entityId: grant.id,
+          metadata: { targetUserId: grant.userId, role: grant.role },
+        },
+      });
+    });
+    res.json({ id: grant.id, revokedAt });
   },
 );

@@ -1,7 +1,8 @@
 // Batch 69 — resolves batch 68's "role lists are guesses": defaults live here, env can override per area,
 // and SUPER_ADMIN can still narrow any role with a RolePermission row (resource "INSIGHTS", action = area).
 import type { NextFunction, Response } from "express";
-import { hasPermission } from "./permissions.js";
+import { hasUserPermission } from "./permissions.js";
+import { effectiveRoleNames, getActiveUserRoleGrants } from "./user-role-grants.js";
 import type { AuthedRequest } from "../middleware/auth.js";
 
 export type InsightArea =
@@ -65,14 +66,27 @@ export function requireInsight(area: InsightArea) {
   return async (req: AuthedRequest, res: Response, next: NextFunction) => {
     if (!req.user)
       return res.status(401).json({ message: "Not authenticated.", code: "UNAUTHENTICATED" });
-    if (
-      !rolesFor(area).includes(req.user.role) ||
-      !(await hasPermission(req.user.role, "INSIGHTS", area))
-    ) {
-      return res
-        .status(403)
-        .json({ message: "You don't have permission to do that.", code: "FORBIDDEN" });
+    const primaryRole = req.user.primaryRole ?? req.user.role;
+    try {
+      const grants = await getActiveUserRoleGrants(req.user.id);
+      const allowedRoles = rolesFor(area);
+      const matchingRole = effectiveRoleNames(primaryRole, grants).find((role) =>
+        allowedRoles.includes(role),
+      );
+      if (!matchingRole) {
+        return res
+          .status(403)
+          .json({ message: "You don't have permission to do that.", code: "FORBIDDEN" });
+      }
+      if (!allowedRoles.includes(req.user.role)) req.user.role = matchingRole;
+      if (!(await hasUserPermission(req.user.id, primaryRole, "INSIGHTS", area))) {
+        return res
+          .status(403)
+          .json({ message: "You don't have permission to do that.", code: "FORBIDDEN" });
+      }
+      return next();
+    } catch (error) {
+      return next(error);
     }
-    next();
   };
 }

@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useState } from "react";
 import PortalShell from "../../components/portal/PortalShell";
 import { PortalSection, Badge } from "../../components/portal/Primitives";
 import { apiFetch, useCurrentUserName } from "../../lib/api";
+import RoleGrantMatrix from "./RoleGrantMatrix";
 
 const links = [
   { to: "/admin/dashboard", label: "Dashboard" },
@@ -82,6 +83,7 @@ type Override = {
 export default function AdminRolePermissions() {
   const userName = useCurrentUserName();
   const [overrides, setOverrides] = useState<Override[] | null>(null);
+  const [roles, setRoles] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [roleName, setRoleName] = useState("");
   const [resourceType, setResourceType] = useState("");
@@ -99,6 +101,11 @@ export default function AdminRolePermissions() {
       );
   }
   useEffect(load, [filterRole]);
+  useEffect(() => {
+    apiFetch<string[]>("/role-permissions/catalog")
+      .then(setRoles)
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not load the role catalog."));
+  }, []);
 
   async function saveOverride(e: FormEvent) {
     e.preventDefault();
@@ -139,26 +146,29 @@ export default function AdminRolePermissions() {
 
   return (
     <PortalShell role="Admin portal" links={links} userName={userName}>
-      <h1 className="font-display text-2xl">Role permissions</h1>
+      <h1 className="font-display text-2xl">Role register and permissions</h1>
       <p className="mt-2 max-w-prose text-sm text-ink/60">
-        Fine-grained overrides on top of the built-in role checks. Each row is a (role, resource,
-        action) triple with a granted/denied flag — other features consult this before gating
-        access. Super Admin only.
+        Review each role’s screens and assign persistent or temporary access to an individual user.
+        Super Admin only.
       </p>
 
       {error && <p className="mt-4 text-sm text-navy-dark">{error}</p>}
 
+      <RoleGrantMatrix />
+
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <PortalSection title="Add or update an override">
           <form onSubmit={saveOverride} className="space-y-3">
-            <input
+            <select
               aria-label="Role name"
               value={roleName}
               onChange={(e) => setRoleName(e.target.value)}
-              placeholder='Role name, e.g. "TRAINER"'
               className="input"
               required
-            />
+            >
+              <option value="">Choose a role</option>
+              {(roles ?? []).map((role) => <option key={role} value={role}>{role}</option>)}
+            </select>
             <input
               aria-label="Resource type"
               value={resourceType}

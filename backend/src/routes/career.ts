@@ -2,7 +2,7 @@ import { Router } from "express";
 import { z } from "zod/v3";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
-import { hasPermission } from "../lib/permissions.js";
+import { hasUserPermission } from "../lib/permissions.js";
 import { callAiModel } from "../lib/ai-gateway.js";
 
 export const careerRouter = Router();
@@ -68,7 +68,7 @@ const cvSchema = z.object({
 // grounded in their own input, not invented achievements.
 careerRouter.post("/cv-draft", requireAuth, async (req: AuthedRequest, res) => {
   // AI005 — was previously ungated by any fine-grained AI permission.
-  if (!(await hasPermission(req.user!.role, "AI", "CV_DRAFT"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "CV_DRAFT"))) {
     return res.status(403).json({ message: "AI CV drafting is disabled for your role." });
   }
   const parsed = cvSchema.safeParse(req.body);
@@ -136,7 +136,7 @@ const interviewSchema = z.object({
 // last answer — never scores the student's employability, just practices.
 careerRouter.post("/mock-interview", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasPermission(req.user!.role, "AI", "MOCK_INTERVIEW"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "MOCK_INTERVIEW"))) {
     return res.status(403).json({ message: "The AI mock interview is disabled for your role." });
   }
   const parsed = interviewSchema.safeParse(req.body);

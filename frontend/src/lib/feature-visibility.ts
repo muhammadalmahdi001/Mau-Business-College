@@ -1,6 +1,6 @@
-// Which "More tools" pages each portal and role may list. Anything not named for students or trainers is hidden;
-// admin pages that are purely technical show only to ICT and super administrators.
+// Allowlisted generated feature pages. Admin features fail closed unless the role has access.
 import type { Portal } from "./feature-kit";
+import { FEATURE_INDEX } from "./features";
 
 const words = (s: string) => new Set(s.split(/\s+/).filter(Boolean));
 
@@ -22,17 +22,10 @@ const TRAINER = words(`onboarding-help library feedback training communications 
   courses-more scorm-more media media-more badges-more simulation-more skl42-more col44-more viva-more
   documents-more results-approval-more support-workflow-more enrolment-ops-more`);
 
-const TECHNICAL = words(`platform backups dev44 dev44-more developer-docs releases releases-more tst45-more
-  tst46-more extn44-more performance-ops performance-checks security-ops security-controls security-events-more
-  access-control access-control-more access-ops access-ops-more access-review-more role-permissions
-  role-permissions-more auth-more accounts-access file-controls search-arch integration-vbl integration-vbl-more
-  xapi admin-overview admin-overview-more ops ops-more mob44 data37 data37-more data-export-more gov38 governance
-  governance-more audit-more mob44-more`);
-
 const TECH_ROLES = ["SUPER_ADMIN", "ICT_ADMIN"];
 
-// The admin feature catalogue is shared by staff, so these roles need explicit
-// feature lists instead of inheriting every non-technical admin page.
+// Generated admin forms are opt-in per role; dedicated portal screens remain
+// available through their separate, role-checked routes.
 const ROLE_FEATURES: Record<string, Set<string>> = {
   COUNSELLOR: words(`onboarding-help support-desk support-desk-more wellbeing wellbeing-more`),
   QA_OFFICER: words(`feedback privacy governance accreditation compliance-checks external-examiners
@@ -41,9 +34,24 @@ const ROLE_FEATURES: Record<string, Set<string>> = {
     external-examiners quality-assurance security-checks security-controls files`),
 };
 
-export function canSeeFeaturePage(portal: Portal, role: string | null, slug: string): boolean {
-  if (portal === "student") return STUDENT.has(slug);
-  if (portal === "trainer") return TRAINER.has(slug);
-  if (role && ROLE_FEATURES[role]) return ROLE_FEATURES[role].has(slug);
-  return !TECHNICAL.has(slug) || (role !== null && TECH_ROLES.includes(role));
+export function canSeeFeaturePage(
+  portal: Portal,
+  role: string | null,
+  slug: string,
+  additionalRoles: readonly string[] = [],
+): boolean {
+  if (portal === "student") return role === "STUDENT" && STUDENT.has(slug);
+  if (portal === "trainer") return role === "TRAINER" && TRAINER.has(slug);
+  if (!role) return false;
+
+  const effectiveRoles = [role, ...additionalRoles];
+  if (effectiveRoles.some((effectiveRole) => TECH_ROLES.includes(effectiveRole))) return true;
+  return effectiveRoles.some((effectiveRole) => ROLE_FEATURES[effectiveRole]?.has(slug));
+}
+
+export function featurePagePathsForRole(portal: Portal, role: string): string[] {
+  return FEATURE_INDEX.filter(
+    (feature) =>
+      feature.portals.includes(portal) && canSeeFeaturePage(portal, role, feature.slug),
+  ).map(({ slug }) => `/${portal}/f/${slug}`);
 }

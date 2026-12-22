@@ -3,7 +3,7 @@ import { z } from "zod/v3";
 import { Role } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
-import { hasPermission } from "../lib/permissions.js";
+import { hasUserPermission } from "../lib/permissions.js";
 import { isSelfEscalation } from "../lib/authz-core.js";
 
 const ROLE_NAMES = new Set<string>(Object.values(Role));
@@ -14,6 +14,15 @@ const ROLE_NAMES = new Set<string>(Object.values(Role));
 // data. This file is the CRUD + the read-only check endpoint other
 // features (AI005) call before gating a feature.
 export const rolePermissionsRouter = Router();
+
+rolePermissionsRouter.get(
+  "/catalog",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  (_req: AuthedRequest, res) => {
+    res.json(Object.values(Role));
+  },
+);
 
 rolePermissionsRouter.get(
   "/",
@@ -112,7 +121,7 @@ rolePermissionsRouter.delete(
   },
 );
 
-// Any authenticated user can check whether their OWN role has a
+// Any authenticated user can check whether their effective roles have a
 // restriction on a given resource/action — used by the frontend to
 // grey out a feature it already knows will 403.
 rolePermissionsRouter.get("/check", requireAuth, async (req: AuthedRequest, res) => {
@@ -120,6 +129,12 @@ rolePermissionsRouter.get("/check", requireAuth, async (req: AuthedRequest, res)
   if (typeof resourceType !== "string" || typeof action !== "string") {
     return res.status(400).json({ message: "Provide resourceType and action." });
   }
-  const granted = await hasPermission(req.user!.role, resourceType, action);
-  res.json({ roleName: req.user!.role, resourceType, action, granted });
+  const primaryRole = req.user!.primaryRole ?? req.user!.role;
+  const granted = await hasUserPermission(
+    req.user!.id,
+    primaryRole,
+    resourceType,
+    action,
+  );
+  res.json({ roleName: primaryRole, resourceType, action, granted });
 });

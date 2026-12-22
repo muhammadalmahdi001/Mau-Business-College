@@ -5,6 +5,11 @@ export { fail };
 
 export const EXEC_ROLES = ["PRINCIPAL", "DEPUTY_PRINCIPAL", "SUPER_ADMIN"] as const;
 export const isExec = (role: string) => (EXEC_ROLES as readonly string[]).includes(role);
+export function assertBudgetAccess(actor: Actor): void {
+  if (!isExec(actor.role) && !["FINANCE_OFFICER", "ACCOUNTANT"].includes(actor.role)) {
+    fail(403, "This desk is for Finance, the Principal and the Deputy Principal.");
+  }
+}
 export function assertExec(actor: Actor): void {
   if (!isExec(actor.role)) fail(403, "This desk is for the Principal and Deputy Principal.");
 }

@@ -6,7 +6,7 @@ import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { federatedLibrarySearch } from "../lib/repositories/federated.js";
 import { searchInternalCatalogue } from "../lib/repositories/internal-fulltext.js";
-import { hasPermission } from "../lib/permissions.js";
+import { hasUserPermission } from "../lib/permissions.js";
 import { callAiModel } from "../lib/ai-gateway.js";
 import {
   applyFilter,
@@ -365,7 +365,7 @@ libraryRouter.delete(
 // ---------------------------------------------------------------------------
 libraryRouter.get("/semantic-search", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasPermission(req.user!.role, "AI", "SEMANTIC_SEARCH"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "SEMANTIC_SEARCH"))) {
     return res.status(403).json({ message: "AI semantic search is disabled for your role." });
   }
   const q = typeof req.query.q === "string" ? req.query.q.trim() : "";

@@ -11,6 +11,7 @@ import { STUDENT_LINKS_A24 } from "../../lib/student-links";
 import { FEATURE_INDEX, useSpec } from "../../lib/features";
 import { tidy } from "../../lib/features/tidy";
 import type { Portal } from "../../lib/feature-kit";
+import { useEffectiveRoles } from "../../components/portal/EffectiveRoleContext";
 
 const SHELL: Record<Portal, string> = {
   student: "Student portal",
@@ -103,8 +104,11 @@ export default function FeaturePage({ portal }: { portal: Portal }) {
   const { slug } = useParams();
   const [find, setFind] = useState("");
   const role = getRole();
+  const effectiveRoles = useEffectiveRoles();
   const all = FEATURE_INDEX.filter(
-    (f) => f.portals.includes(portal) && canSeeFeaturePage(portal, role, f.slug),
+    (f) =>
+      f.portals.includes(portal) &&
+      canSeeFeaturePage(portal, role, f.slug, effectiveRoles),
   ).map((f) => ({ ...f, ...tidy(f.title, f.blurb) }));
   const q = find.trim().toLowerCase();
   const list = q

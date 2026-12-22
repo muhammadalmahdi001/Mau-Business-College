@@ -1,4 +1,5 @@
 import { prisma } from "./prisma.js";
+import { effectiveRoleNames, getActiveUserRoleGrants } from "./user-role-grants.js";
 
 // AD027 — Dynamic role-based permissions on top of the fixed Role enum.
 // RolePermission rows are restrictions, not grants: the base Role enum
@@ -20,4 +21,18 @@ export async function hasPermission(
   });
   if (!override) return true; // no explicit restriction configured — default allow
   return override.isGranted;
+}
+
+export async function hasUserPermission(
+  userId: string,
+  primaryRole: string,
+  resourceType: string,
+  action: string,
+): Promise<boolean> {
+  const grants = await getActiveUserRoleGrants(userId);
+  const roles = effectiveRoleNames(primaryRole, grants);
+  const checks = await Promise.all(
+    roles.map((role) => hasPermission(role, resourceType, action)),
+  );
+  return checks.some(Boolean);
 }

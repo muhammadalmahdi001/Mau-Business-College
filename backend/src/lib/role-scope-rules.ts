@@ -154,3 +154,7 @@ export function roleAllowedForScope(role: string, path: string): boolean {
   const scope = adminScopes.find((item) => matches(path, item.prefix));
   return !scope || scope.roles.includes(role);
 }
+
+export function roleAllowedForAnyScope(roles: readonly string[], path: string): boolean {
+  return roles.some((role) => roleAllowedForScope(role, path));
+}

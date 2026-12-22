@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
-import { hasPermission } from "../lib/permissions.js";
+import { hasUserPermission } from "../lib/permissions.js";
 import { callAiModel } from "../lib/ai-gateway.js";
 import { prisma } from "../lib/prisma.js";
 import { canReviewSessionOf } from "../integration/sim-service.js"; // A16
@@ -53,7 +53,7 @@ const turnSchema = z.object({
 
 simulationRouter.post("/turn", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasPermission(req.user!.role, "AI", "SIMULATION"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "SIMULATION"))) {
     return res
       .status(403)
       .json({ message: "The AI business simulation is disabled for your role." });

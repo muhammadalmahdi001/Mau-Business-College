@@ -162,8 +162,8 @@ export default function AdminUsers() {
     <PortalShell role="Admin portal" links={links} userName={userName}>
       <h1 className="font-display text-2xl">Users &amp; role-based access</h1>
       <p className="mt-2 max-w-prose text-sm text-ink/60">
-        Every account here carries exactly one role from the RBAC schema. Deactivating an account
-        here blocks sign-in immediately.
+        Every account keeps one primary role. Super Admin can add persistent or temporary roles in
+        the Role register; deactivating an account here blocks sign-in immediately.
       </p>
 
       {error && <p className="mt-6 text-sm text-navy-dark">{error}</p>}

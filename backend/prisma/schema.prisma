@@ -93,6 +93,9 @@ model User {
   ticketsRaised HelpdeskTicket[] @relation("TicketRaisedBy")
   notificationPreference NotificationPreference? // Batch 69
   dataRequests DataRequest[] // Batch 70
+  roleGrantsReceived UserRoleGrant[] @relation("UserRoleGrantsReceived")
+  roleGrantsIssued   UserRoleGrant[] @relation("UserRoleGrantsIssued")
+  roleGrantsRevoked  UserRoleGrant[] @relation("UserRoleGrantsRevoked")
   
   // Batch 43 relations
   tutorSessions     TutorSession[] @relation("TutorSessions")
@@ -3391,6 +3394,24 @@ model RolePermission {
   
   @@unique([roleName, resourceType, action])
   @@index([roleName])
+}
+
+model UserRoleGrant {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation("UserRoleGrantsReceived", fields: [userId], references: [id], onDelete: Cascade)
+  role        Role
+  grantedById String?
+  grantedBy   User?     @relation("UserRoleGrantsIssued", fields: [grantedById], references: [id], onDelete: SetNull)
+  revokedById String?
+  revokedBy   User?     @relation("UserRoleGrantsRevoked", fields: [revokedById], references: [id], onDelete: SetNull)
+  expiresAt   DateTime?
+  revokedAt   DateTime?
+  reason      String?
+  createdAt   DateTime  @default(now())
+
+  @@index([userId, revokedAt, expiresAt])
+  @@index([role])
 }
 
 // RG008 — Credit Transfer Request workflow

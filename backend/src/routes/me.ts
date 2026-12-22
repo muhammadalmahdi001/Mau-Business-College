@@ -39,8 +39,19 @@ import {
 } from "../lib/course-ops.js";
 import { syncMoodleEnrolment } from "../lib/course-enrolment-sync.js";
 import { parseProfilePatch, profileReply } from "../lib/student-profile-rules.js"; // was used but never imported: PATCH /me/profile threw a ReferenceError
+import { effectiveRoleNames, getActiveUserRoleGrants } from "../lib/user-role-grants.js";
 
 export const meRouter = Router();
+
+meRouter.get("/access", requireAuth, async (req: AuthedRequest, res) => {
+  const primaryRole = req.user!.primaryRole ?? req.user!.role;
+  const grants = await getActiveUserRoleGrants(req.user!.id);
+  res.json({
+    primaryRole,
+    roles: effectiveRoleNames(primaryRole, grants),
+    grants: grants.map(({ role, expiresAt }) => ({ role, expiresAt })),
+  });
+});
 
 // SP002 — personalized welcome, for real, across every portal (student,
 // trainer, admin/staff, employer). Every portal page was hardcoding a

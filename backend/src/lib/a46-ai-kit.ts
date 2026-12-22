@@ -2,7 +2,7 @@
 export * from "./a45-ai-kit.js";
 import { prisma } from "./prisma.js";
 import { callAiModel, type AiCallParams, type AiCallResult } from "./ai-gateway.js";
-import { hasPermission } from "./permissions.js";
+import { hasUserPermission } from "./permissions.js";
 import * as injection from "./ai-retrieved-content-injection-service.js";
 import * as authorised from "./ai-authorized-resources-service.js";
 import {
@@ -53,13 +53,13 @@ export const REVIEW_CODES = [
 
 /** Trainer-side generators: the person must be allowed trainer AI help and teach (or oversee) the course. */
 export async function mustGenerate(actor: Actor, courseId: string) {
-  if (!(await hasPermission(actor.role, "AI", "TRAINER_ASSIST").catch(() => false)))
+  if (!(await hasUserPermission(actor.id, actor.role, "AI", "TRAINER_ASSIST").catch(() => false)))
     fail(403, "AI drafting is not switched on for your role.");
   await mustTeachCourse(actor, courseId);
 }
 /** Learner-side helpers: the person must be allowed AI practice help and be able to open the course. */
 export async function mustUseLearnerAi(actor: Actor, courseId: string) {
-  if (!(await hasPermission(actor.role, "AI", "PRACTICE_GENERATOR").catch(() => false)))
+  if (!(await hasUserPermission(actor.id, actor.role, "AI", "PRACTICE_GENERATOR").catch(() => false)))
     fail(403, "AI study help is not switched on for your role.");
   await mustOpenCourse(actor, courseId);
 }

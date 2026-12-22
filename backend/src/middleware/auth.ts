@@ -2,9 +2,19 @@ import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { verifyAccessToken } from "../lib/jwt-claims.js";
 import { resolveJwtSecret } from "../lib/jwt-secret.js";
+import {
+  firstAuthorizedGrantRole,
+  getActiveUserRoleGrants,
+} from "../lib/user-role-grants.js";
 
 export type AuthedRequest = Request & {
-  user?: { id: string; role: string; email: string; mustChangePassword?: boolean };
+  user?: {
+    id: string;
+    role: string;
+    primaryRole?: string;
+    email: string;
+    mustChangePassword?: boolean;
+  };
 };
 
 // Batch 66 — throws in production when JWT_SECRET is missing or a placeholder (lib/jwt-secret.ts).
@@ -27,6 +37,7 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
     req.user = {
       id: payload.sub,
       role: payload.role,
+      primaryRole: payload.role,
       email: payload.email,
       mustChangePassword: payload.mustChangePassword,
     };
@@ -45,12 +56,20 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
 }
 
 export function requireRole(...roles: string[]) {
-  return (req: AuthedRequest, res: Response, next: NextFunction) => {
+  return async (req: AuthedRequest, res: Response, next: NextFunction) => {
     if (!req.user) return res.status(401).json({ message: "Not authenticated." });
-    if (!roles.includes(req.user.role)) {
-      return res.status(403).json({ message: "You don't have permission to do that." });
+    if (roles.includes(req.user.role)) return next();
+    try {
+      const grants = await getActiveUserRoleGrants(req.user.id);
+      const grantRole = firstAuthorizedGrantRole(roles, grants);
+      if (!grantRole) {
+        return res.status(403).json({ message: "You don't have permission to do that." });
+      }
+      req.user.role = grantRole;
+      return next();
+    } catch (error) {
+      return next(error);
     }
-    next();
   };
 }
 

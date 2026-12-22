@@ -11,6 +11,7 @@ import { groupNavLinks, type NavGroup } from "../../lib/nav-groups"; // A55
 import { mergeNavLinks } from "../../lib/nav-links";
 import LmsAtAGlance from "../../components/portal/LmsAtAGlance"; // A19
 import AtRiskPanel from "../../components/portal/AtRiskPanel"; // A25
+import { useEffectiveRoles } from "../../components/portal/EffectiveRoleContext";
 
 const links = [
   { to: "/admin/dashboard", label: "Dashboard" },
@@ -164,10 +165,11 @@ function SectionCard({ group }: { group: NavGroup }) {
 export default function AdminDashboard() {
   const userName = useCurrentUserName();
   const role = getRole();
-  const canViewStudents = canAccessPath(role, "/admin/students");
-  const canManageCourses = canAccessPath(role, "/admin/courses");
-  const canManageTerms = canAccessPath(role, "/admin/semesters");
-  const canSeeSystem = !!role && OVERVIEW_ROLES.includes(role);
+  const effectiveRoles = useEffectiveRoles();
+  const canViewStudents = canAccessPath(role, "/admin/students", effectiveRoles);
+  const canManageCourses = canAccessPath(role, "/admin/courses", effectiveRoles);
+  const canManageTerms = canAccessPath(role, "/admin/semesters", effectiveRoles);
+  const canSeeSystem = effectiveRoles.some((effectiveRole) => OVERVIEW_ROLES.includes(effectiveRole));
   const [students, setStudents] = useState<StudentRow[] | null>(null);
   const [activeTerms, setActiveTerms] = useState<ActiveTerm[] | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -217,9 +219,9 @@ export default function AdminDashboard() {
     () =>
       groupNavLinks(
         "admin",
-        mergeNavLinks(links, A18_LINKS).filter((l) => canAccessPath(role, l.to)),
+        mergeNavLinks(links, A18_LINKS).filter((l) => canAccessPath(role, l.to, effectiveRoles)),
       ),
-    [role],
+    [effectiveRoles, role],
   );
   const groupOf = (key: string) => groups.find((x) => x.key === key);
   const tabs: { key: TabKey; label: string }[] = [
@@ -263,7 +265,7 @@ export default function AdminDashboard() {
           >
             Refresh
           </button>
-          {canAccessPath(role, "/admin/data-export") && (
+          {canAccessPath(role, "/admin/data-export", effectiveRoles) && (
             <Link
               to="/admin/data-export"
               className="inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink/40"

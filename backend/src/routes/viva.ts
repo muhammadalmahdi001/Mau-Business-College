@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod/v3";
 import { requireAuth, AuthedRequest } from "../middleware/auth.js";
-import { hasPermission } from "../lib/permissions.js";
+import { hasUserPermission } from "../lib/permissions.js";
 import { callAiModel } from "../lib/ai-gateway.js";
 import { findRelevantTopics } from "../lib/curriculum.js";
 import { prisma } from "../lib/prisma.js";
@@ -49,7 +49,7 @@ const EXAMINER_SYSTEM = (unit: string, context: string) =>
   `Unit syllabus reference:\n${context}`;
 
 vivaRouter.post("/turn", requireAuth, async (req: AuthedRequest, res) => {
-  if (!(await hasPermission(req.user!.role, "AI", "USE_TUTOR"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_TUTOR"))) {
     return res.status(403).json({ message: "The AI viva is disabled for your role." });
   }
   const parsed = turnSchema.safeParse(req.body);

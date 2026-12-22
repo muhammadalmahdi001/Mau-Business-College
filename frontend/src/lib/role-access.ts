@@ -1,4 +1,11 @@
-export type PortalKind = "student" | "trainer" | "admin" | "employer" | "alumni" | "applicant";
+export type PortalKind =
+  | "student"
+  | "trainer"
+  | "admin"
+  | "employer"
+  | "alumni"
+  | "applicant"
+  | "observer";
 
 const ALL_STAFF = [
   "SUPER_ADMIN",
@@ -130,7 +137,7 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/release-desk": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "QA_OFFICER"], // A62
   "/admin/ai-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "EXAMINATION_OFFICER", "PROGRAMME_COORDINATOR", "REGISTRAR", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "AUDITOR"], // A62
   "/admin/security-desk": ["SUPER_ADMIN", "ICT_ADMIN", "AUDITOR"], // A61 SEC
-  "/admin/data-governance": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "PRINCIPAL", "AUDITOR", "QA_OFFICER", "DATA_PROTECTION_OFFICER"], // A60 GOV
+  "/admin/data-governance": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "PRINCIPAL", "AUDITOR", "QA_OFFICER"], // A60 GOV
   "/admin/reports-hub": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "REGISTRAR", "QA_OFFICER", "AUDITOR", "EXAMINATION_OFFICER"], // A60 RPT
   "/admin/export-desk": ["SUPER_ADMIN", "ICT_ADMIN", "REGISTRAR", "AUDITOR", "EXAMINATION_OFFICER", "QA_OFFICER", "PROGRAMME_COORDINATOR", "PRINCIPAL"], // A60 DATA
   "/admin/platform-desk": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "REGISTRAR"], // A60 LMS004-LMS040
@@ -182,7 +189,7 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/accessibility-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "REGISTRAR", "AUDITOR", "EXAMINATION_OFFICER", "PROGRAMME_COORDINATOR", "DEPARTMENT_HEAD", "COUNSELLOR"], // A63
   "/admin/onboarding-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "REGISTRAR", "PROGRAMME_COORDINATOR", "DEPARTMENT_HEAD", "HR_OFFICER"], // A63
   "/admin/integrity-desk": ["SUPER_ADMIN", "REGISTRAR", "EXAMINATION_OFFICER", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL", "DEPARTMENT_HEAD", "AUDITOR", "REGULATORY_INSPECTOR"], // A63
-  "/admin/support-desk": ["SUPER_ADMIN", "REGISTRAR", "STUDENT_SERVICES", "COUNSELLOR", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "QA_OFFICER"], // A63
+  "/admin/support-desk": ["SUPER_ADMIN", "REGISTRAR", "COUNSELLOR", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "QA_OFFICER"], // A63
   "/admin/gamification-desk": ["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "PROGRAMME_COORDINATOR", "QA_OFFICER", "DEPARTMENT_HEAD"], // A63
   "/admin/ai-trust-desk": ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER", "AUDITOR", "PRINCIPAL", "DEPUTY_PRINCIPAL"], // A63
   "/admin/search-desk": ["SUPER_ADMIN", "ICT_ADMIN", "LIBRARIAN", "QA_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL"], // A63
@@ -324,11 +331,11 @@ const pathRoles: Record<string, readonly string[]> = {
   "/admin/exec-overview": ["DEPUTY_PRINCIPAL", "PRINCIPAL", "SUPER_ADMIN"], // B3 executive
   "/admin/exec-trends": ["DEPUTY_PRINCIPAL", "PRINCIPAL", "SUPER_ADMIN"], // B3 executive
   "/admin/exec-delivery": ["DEPUTY_PRINCIPAL", "PRINCIPAL", "SUPER_ADMIN"], // B3 executive
-  "/admin/exec-budget": ["DEPUTY_PRINCIPAL", "PRINCIPAL", "SUPER_ADMIN"], // B3 executive
+  "/admin/exec-budget": ["ACCOUNTANT", "DEPUTY_PRINCIPAL", "FINANCE_OFFICER", "PRINCIPAL", "SUPER_ADMIN"], // B3 executive
   "/admin/exec-risks": ["ACCOUNTANT", "ADMISSIONS_OFFICER", "ATTACHMENT_OFFICER", "AUDITOR", "CAREER_OFFICER", "COUNSELLOR", "DEPARTMENT_HEAD", "DEPUTY_PRINCIPAL", "EXAMINATION_OFFICER", "FINANCE_OFFICER", "HR_OFFICER", "ICT_ADMIN", "LIBRARIAN", "PRINCIPAL", "PROGRAMME_COORDINATOR", "QA_OFFICER", "REGISTRAR", "SUPER_ADMIN", "TRAINER"], // B3 executive
   "/admin/exec-staff-performance": ["AUDITOR", "DEPUTY_PRINCIPAL", "HR_OFFICER", "PRINCIPAL", "QA_OFFICER", "SUPER_ADMIN"], // B3 executive
   "/admin/board-reports": ["ADMISSIONS_OFFICER", "BOARD_MEMBER", "DEPUTY_PRINCIPAL", "HR_OFFICER", "PRINCIPAL", "QA_OFFICER", "REGISTRAR", "SUPER_ADMIN"], // B3 governance
-  "/admin/service-requests": ["SUPER_ADMIN", "REGISTRAR", "FINANCE_OFFICER", "COUNSELLOR", "CAREER_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL"], // B9
+  "/admin/service-requests": ["SUPER_ADMIN", "REGISTRAR", "FINANCE_OFFICER", "CAREER_OFFICER", "PRINCIPAL", "DEPUTY_PRINCIPAL"], // B9
   "/admin/staff-notices": ["SUPER_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "REGISTRAR", "HR_OFFICER", "DEPARTMENT_HEAD", "QA_OFFICER", "COUNSELLOR", "CAREER_OFFICER", "FINANCE_OFFICER", "ADMISSIONS_OFFICER", "PROGRAMME_COORDINATOR", "ATTACHMENT_OFFICER", "ICT_ADMIN", "LIBRARIAN", "EXAMINATION_OFFICER", "ACCOUNTANT", "AUDITOR"], // B9
   "/admin/development-needs": ["SUPER_ADMIN", "DEPARTMENT_HEAD", "DEPUTY_PRINCIPAL", "PRINCIPAL", "HR_OFFICER"], // B9
   "/admin/department-desk": ["SUPER_ADMIN", "DEPARTMENT_HEAD", "DEPUTY_PRINCIPAL", "PRINCIPAL", "REGISTRAR"], // B10
@@ -431,6 +438,7 @@ export function rolePortal(role: string | null): PortalKind | null {
   if (role === "EMPLOYER") return "employer";
   if (role === "ALUMNUS") return "alumni";
   if (role === "APPLICANT") return "applicant";
+  if (role === "OBSERVER") return "observer"; // A37 IAM009
   if (role && (ALL_STAFF as readonly string[]).includes(role)) return "admin";
   return null;
 }
@@ -439,21 +447,36 @@ export function portalHomeForRole(role: string | null): string {
   return (role && portalHome[role]) || "/login";
 }
 
-export function canAccessPath(role: string | null, path: string): boolean {
-  if (!role) return false;
-  if (role === "SUPER_ADMIN") return true;
+export function roleScreenPaths(role: string): string[] {
+  return Object.entries(pathRoles)
+    .filter(([, allowedRoles]) => allowedRoles.includes(role))
+    .map(([path]) => path)
+    .sort();
+}
 
-  if (path === "/notifications") return rolePortal(role) !== null;
-  if (path.startsWith("/transcript/")) return role === "STUDENT";
-  if (path.startsWith("/student/")) return role === "STUDENT";
-  if (path.startsWith("/trainer/")) return role === "TRAINER";
-  if (path.startsWith("/observer/")) return role === "OBSERVER"; // A37 IAM009
-  if (path.startsWith("/employer/")) return role === "EMPLOYER";
-  if (path.startsWith("/applicant/")) return role === "APPLICANT"; // B2 applicant journey
-  if (path.startsWith("/alumni/")) return role === "ALUMNUS";
-  if (path === "/admin/f" || path.startsWith("/admin/f/")) return rolePortal(role) === "admin"; // A48: designed feature pages, the API decides per action
-  if (path === "/admin/workspace" || path.startsWith("/admin/workspace/")) return rolePortal(role) === "admin"; // A47: the API still decides per action
-  if (path.startsWith("/admin/")) return (pathRoles[path] ?? []).includes(role);
+export function canAccessPath(
+  role: string | null,
+  path: string,
+  additionalRoles: readonly string[] = [],
+): boolean {
+  if (!role) return false;
+  const roles = new Set([role, ...additionalRoles]);
+  if (roles.has("SUPER_ADMIN")) return true;
+
+  if (path === "/notifications") return [...roles].some((r) => rolePortal(r) !== null);
+  if (path.startsWith("/transcript/")) return roles.has("STUDENT");
+  if (path.startsWith("/student/")) return roles.has("STUDENT");
+  if (path.startsWith("/trainer/")) return roles.has("TRAINER");
+  if (path.startsWith("/observer/")) return roles.has("OBSERVER"); // A37 IAM009
+  if (path.startsWith("/employer/")) return roles.has("EMPLOYER");
+  if (path.startsWith("/applicant/")) return roles.has("APPLICANT"); // B2 applicant journey
+  if (path.startsWith("/alumni/")) return roles.has("ALUMNUS");
+  if (path === "/admin/f" || path.startsWith("/admin/f/"))
+    return [...roles].some((r) => rolePortal(r) === "admin"); // A48: designed feature pages, the API decides per action
+  if (path === "/admin/workspace" || path.startsWith("/admin/workspace/"))
+    return [...roles].some((r) => rolePortal(r) === "admin"); // A47: the API still decides per action
+  if (path.startsWith("/admin/"))
+    return (pathRoles[path] ?? []).some((allowedRole) => roles.has(allowedRole));
   return true;
 }
 

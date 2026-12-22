@@ -1,15 +1,26 @@
 // Batch A4 — IAM/ACL: session revocation, role hierarchy for provisioning, role-scope probe, identity matching, portal routing.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Role } from "@prisma/client";
 import { evaluateAccountState } from "../src/lib/account-state.js";
 import { canManageRole } from "../src/lib/account-provisioning.js";
-import { roleAllowedForScope } from "../src/lib/role-scope-rules.js";
+import { roleAllowedForAnyScope, roleAllowedForScope } from "../src/lib/role-scope-rules.js";
 import {
   canAccessPath,
   portalHomeForRole,
   rolePortal,
 } from "../../frontend/src/lib/role-access.ts";
 import { tokenExpired } from "../../frontend/src/lib/session.ts";
+import { firstAuthorizedGrantRole, effectiveRoleNames } from "../src/lib/user-role-grants.js";
+import { assertBudgetAccess } from "../src/lib/exec-common.js";
+import { adminLinks } from "../../frontend/src/pages/admin/adminLinks.ts";
+import { A18_LINKS } from "../../frontend/src/lib/a18-links.ts";
+import { groupNavLinks } from "../../frontend/src/lib/nav-groups.ts";
+import { mergeNavLinks } from "../../frontend/src/lib/nav-links.ts";
+import {
+  canSeeFeaturePage,
+  featurePagePathsForRole,
+} from "../../frontend/src/lib/feature-visibility.ts";
 
 const ALL_ROLES = [
   "SUPER_ADMIN",
@@ -38,7 +49,12 @@ const ALL_ROLES = [
   "EMPLOYER",
   "AUDITOR",
   "REGULATORY_INSPECTOR",
+  "OBSERVER",
 ];
+
+test("the frontend role set matches every persisted role", () => {
+  assert.deepEqual([...ALL_ROLES].sort(), Object.values(Role).sort());
+});
 
 test("tokens issued before sessionsValidFrom are revoked; newer ones and untouched accounts are fine", () => {
   const acct = (v: Date | null) => ({ isActive: true, role: "TRAINER", sessionsValidFrom: v });
@@ -74,13 +90,99 @@ test("role-permissions/check is open to every role; management routes stay admin
   assert.equal(roleAllowedForScope("ICT_ADMIN", "/role-permissions"), true);
 });
 
-test("every one of the 26 roles lands on a portal page it is allowed to open", () => {
+test("every one of the 27 roles lands on a portal page it is allowed to open", () => {
   for (const r of ALL_ROLES) {
     const home = portalHomeForRole(r);
     assert.notEqual(home, "/login", `${r} has no portal home`);
     assert.ok(rolePortal(r) !== null, `${r} has no portal`);
     if (r !== "APPLICANT") assert.equal(canAccessPath(r, home), true, `${r} cannot open ${home}`);
   }
+});
+
+test("staff screens stay role-specific, with granted roles enabling their own screens", () => {
+  assert.equal(canAccessPath("COUNSELLOR", "/admin/admissions"), false);
+  assert.equal(canAccessPath("COUNSELLOR", "/admin/finance"), false);
+  assert.equal(canAccessPath("COUNSELLOR", "/admin/service-requests"), false);
+  assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "feedback"), false);
+  assert.equal(
+    canSeeFeaturePage("admin", "COUNSELLOR", "feedback", ["COUNSELLOR", "QA_OFFICER"]),
+    true,
+  );
+  assert.equal(canAccessPath("EXAMINATION_OFFICER", "/admin/finance"), false);
+  assert.equal(
+    canAccessPath("EXAMINATION_OFFICER", "/admin/finance", [
+      "EXAMINATION_OFFICER",
+      "FINANCE_OFFICER",
+    ]),
+    true,
+  );
+  assert.equal(
+    canAccessPath("STUDENT", "/admin/finance", ["STUDENT", "FINANCE_OFFICER"]),
+    true,
+  );
+  assert.equal(roleAllowedForScope("EXAMINATION_OFFICER", "/finance/balances"), false);
+  assert.equal(
+    roleAllowedForAnyScope(["EXAMINATION_OFFICER", "FINANCE_OFFICER"], "/finance/balances"),
+    true,
+  );
+  assert.equal(roleAllowedForAnyScope(["COUNSELLOR"], "/finance/balances"), false);
+});
+
+test("registrars and finance roles see their full assigned sidebar categories", () => {
+  const groups = groupNavLinks("admin", mergeNavLinks(adminLinks, A18_LINKS));
+  const allowedCount = (category: string, role: string) =>
+    groups
+      .find((group) => group.label === category)!
+      .links.filter((link) => canAccessPath(role, link.to)).length;
+  const categorySize = (category: string) =>
+    groups.find((group) => group.label === category)!.links.length;
+
+  assert.equal(allowedCount("Admissions & Registry", "REGISTRAR"), categorySize("Admissions & Registry"));
+  assert.equal(allowedCount("Finance & Assets", "FINANCE_OFFICER"), categorySize("Finance & Assets"));
+  assert.equal(allowedCount("Finance & Assets", "ACCOUNTANT"), categorySize("Finance & Assets"));
+  assert.equal(canAccessPath("FINANCE_OFFICER", "/admin/exec-budget"), true);
+  assert.doesNotThrow(() => assertBudgetAccess({ id: "finance-user", role: "FINANCE_OFFICER" }));
+  assert.doesNotThrow(() => assertBudgetAccess({ id: "accountant-user", role: "ACCOUNTANT" }));
+  assert.throws(() => assertBudgetAccess({ id: "counsellor-user", role: "COUNSELLOR" }));
+});
+
+test("generated admin pages are restricted to explicit effective roles", () => {
+  assert.equal(canSeeFeaturePage("admin", "FINANCE_OFFICER", "finance-more"), false);
+  assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "wellbeing"), true);
+  assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "security-controls"), false);
+  assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "privacy", ["AUDITOR"]), true);
+  assert.equal(
+    canSeeFeaturePage("admin", "COUNSELLOR", "security-controls", ["ICT_ADMIN"]),
+    true,
+  );
+  assert.ok(featurePagePathsForRole("admin", "QA_OFFICER").includes("/admin/f/quality-assurance"));
+  assert.ok(!featurePagePathsForRole("admin", "FINANCE_OFFICER").includes("/admin/f/finance-more"));
+  assert.ok(featurePagePathsForRole("admin", "ICT_ADMIN").includes("/admin/f/finance-more"));
+});
+
+test("persistent and temporary user grants respect revocation and expiry", () => {
+  const now = new Date("2027-12-14T12:00:00.000Z");
+  const grants = [
+    { role: "FINANCE_OFFICER", expiresAt: null, revokedAt: null },
+    {
+      role: "QA_OFFICER",
+      expiresAt: new Date("2027-12-15T12:00:00.000Z"),
+      revokedAt: null,
+    },
+    {
+      role: "REGISTRAR",
+      expiresAt: new Date("2027-12-13T12:00:00.000Z"),
+      revokedAt: null,
+    },
+    { role: "TRAINER", expiresAt: null, revokedAt: now },
+  ];
+  assert.deepEqual(effectiveRoleNames("EXAMINATION_OFFICER", grants, now), [
+    "EXAMINATION_OFFICER",
+    "FINANCE_OFFICER",
+    "QA_OFFICER",
+  ]);
+  assert.equal(firstAuthorizedGrantRole(["QA_OFFICER"], grants, now), "QA_OFFICER");
+  assert.equal(firstAuthorizedGrantRole(["REGISTRAR", "TRAINER"], grants, now), null);
 });
 
 test("client-side expiry check reads the exp claim", () => {
