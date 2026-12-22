@@ -72,7 +72,13 @@ const links = [
 ];
 
 type DeptProgramme = { id: string; name: string; unitCount: number };
-type Department = { id: string; name: string; programmes?: DeptProgramme[]; unitCount?: number };
+type Department = {
+  id: string;
+  name: string;
+  roles?: string[];
+  programmes?: DeptProgramme[];
+  unitCount?: number;
+};
 type ProgrammeOption = { id: string; name: string };
 type TaskRow = {
   id: string;
@@ -86,6 +92,8 @@ export default function AdminDepartments() {
   const userName = useCurrentUserName();
   const [departments, setDepartments] = useState<Department[] | null>(null);
   const [deptName, setDeptName] = useState("");
+  const [newDepartmentRoles, setNewDepartmentRoles] = useState<string[]>([]);
+  const [staffRoles, setStaffRoles] = useState<string[]>([]);
   const [tasks, setTasks] = useState<TaskRow[] | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
   const [assignedToId, setAssignedToId] = useState("");
@@ -95,6 +103,7 @@ export default function AdminDepartments() {
   const [editing, setEditing] = useState<string | null>(null);
   const [editName, setEditName] = useState("");
   const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [pickedRoles, setPickedRoles] = useState<Set<string>>(new Set());
   const [allProgrammes, setAllProgrammes] = useState<ProgrammeOption[]>([]);
 
   function loadDepartments() {
@@ -113,12 +122,16 @@ export default function AdminDepartments() {
     apiFetch<ProgrammeOption[]>("/curriculum/programmes")
       .then(setAllProgrammes)
       .catch(() => setAllProgrammes([]));
+    apiFetch<string[]>("/departments/role-catalog")
+      .then(setStaffRoles)
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not load staff roles."));
   }, []);
 
   function startEdit(d: Department) {
     setEditing(d.id);
     setEditName(d.name);
     setPicked(new Set((d.programmes ?? []).map((p) => p.id)));
+    setPickedRoles(new Set(d.roles ?? []));
   }
   async function saveEdit(d: Department) {
     setError(null);
@@ -131,6 +144,10 @@ export default function AdminDepartments() {
       await apiFetch(`/departments/${d.id}/programmes`, {
         method: "PUT",
         body: JSON.stringify({ programmeIds: [...picked] }),
+      });
+      await apiFetch(`/departments/${d.id}/roles`, {
+        method: "PUT",
+        body: JSON.stringify({ roles: [...pickedRoles] }),
       });
       setEditing(null);
       loadDepartments();
@@ -153,8 +170,12 @@ export default function AdminDepartments() {
     e.preventDefault();
     setError(null);
     try {
-      await apiFetch("/departments", { method: "POST", body: JSON.stringify({ name: deptName }) });
+      await apiFetch("/departments", {
+        method: "POST",
+        body: JSON.stringify({ name: deptName, roles: newDepartmentRoles }),
+      });
       setDeptName("");
+      setNewDepartmentRoles([]);
       loadDepartments();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create department.");
@@ -237,6 +258,29 @@ export default function AdminDepartments() {
                         <p className="text-xs text-ink/50">No programmes found.</p>
                       )}
                     </fieldset>
+                    <fieldset className="max-h-40 space-y-1 overflow-auto rounded border border-line p-2">
+                      <legend className="px-1 text-xs text-ink/55">Staff roles in this department</legend>
+                      {staffRoles.map((role) => (
+                        <label key={role} className="flex items-center gap-2 text-xs">
+                          <input
+                            type="checkbox"
+                            checked={pickedRoles.has(role)}
+                            onChange={(e) =>
+                              setPickedRoles((prev) => {
+                                const next = new Set(prev);
+                                if (e.target.checked) next.add(role);
+                                else next.delete(role);
+                                return next;
+                              })
+                            }
+                          />
+                          {role.replace(/_/g, " ")}
+                        </label>
+                      ))}
+                      {staffRoles.length === 0 && (
+                        <p className="text-xs text-ink/50">No staff roles found.</p>
+                      )}
+                    </fieldset>
                     <div className="flex gap-3">
                       <button
                         onClick={() => saveEdit(d)}
@@ -261,6 +305,9 @@ export default function AdminDepartments() {
                         {(d.programmes ?? []).length > 0 &&
                           ` — ${(d.programmes ?? []).map((p) => p.name).join(", ")}`}
                       </p>
+                      <p className="mt-1 text-xs text-ink/55">
+                        Roles: {(d.roles ?? []).map((role) => role.replace(/_/g, " ")).join(", ") || "None assigned"}
+                      </p>
                     </div>
                     <div className="flex shrink-0 gap-3">
                       <button
@@ -284,16 +331,37 @@ export default function AdminDepartments() {
               <p className="text-sm text-ink/50">No departments yet.</p>
             )}
           </ul>
-          <form onSubmit={addDepartment} className="mt-4 flex gap-2">
+          <form onSubmit={addDepartment} className="mt-4 space-y-3">
             <input
               aria-label="Department name"
+              required
+              minLength={2}
               value={deptName}
               onChange={(e) => setDeptName(e.target.value)}
               placeholder="Department name"
-              className="input flex-1"
+              className="input w-full"
             />
-            <button type="submit" className="btn-secondary shrink-0">
-              Add
+            <fieldset className="max-h-40 space-y-1 overflow-auto rounded border border-line p-2">
+              <legend className="px-1 text-xs text-ink/55">Staff roles in this department</legend>
+              {staffRoles.map((role) => (
+                <label key={role} className="flex min-h-11 items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={newDepartmentRoles.includes(role)}
+                    onChange={(e) =>
+                      setNewDepartmentRoles((previous) =>
+                        e.target.checked
+                          ? [...new Set([...previous, role])]
+                          : previous.filter((item) => item !== role),
+                      )
+                    }
+                  />
+                  {role.replace(/_/g, " ")}
+                </label>
+              ))}
+            </fieldset>
+            <button type="submit" className="btn-secondary">
+              Add department
             </button>
           </form>
         </PortalSection>

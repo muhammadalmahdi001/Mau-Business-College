@@ -454,29 +454,59 @@ export function roleScreenPaths(role: string): string[] {
     .sort();
 }
 
+type ScopedRoleGrant = { role: string; screenPaths: readonly string[] };
+
+function routeTemplateMatches(path: string, template: string): boolean {
+  const actualParts = path.split("/").filter(Boolean);
+  const templateParts = template.split("/").filter(Boolean);
+  return (
+    actualParts.length === templateParts.length &&
+    templateParts.every((part, index) => part.startsWith(":") || part === actualParts[index])
+  );
+}
+
+function screenIsBlocked(path: string, deniedScreens: readonly string[]): boolean {
+  return deniedScreens.some((screen) => path === screen || path.startsWith(`${screen}/`));
+}
+
+function roleCanOpenPath(role: string, path: string): boolean {
+  if (role === "SUPER_ADMIN") return true;
+  if (path === "/notifications") return rolePortal(role) !== null;
+  if (path.startsWith("/transcript/")) return role === "STUDENT";
+  if (path.startsWith("/student/")) return role === "STUDENT";
+  if (path.startsWith("/trainer/")) return role === "TRAINER";
+  if (path.startsWith("/observer/")) return role === "OBSERVER";
+  if (path.startsWith("/employer/")) return role === "EMPLOYER";
+  if (path.startsWith("/applicant/")) return role === "APPLICANT";
+  if (path.startsWith("/alumni/")) return role === "ALUMNUS";
+  if (path === "/admin/f" || path.startsWith("/admin/f/")) return rolePortal(role) === "admin";
+  if (path === "/admin/workspace" || path.startsWith("/admin/workspace/"))
+    return rolePortal(role) === "admin";
+  if (path.startsWith("/admin/")) {
+    return Object.entries(pathRoles).some(
+      ([template, allowedRoles]) =>
+        allowedRoles.includes(role) && routeTemplateMatches(path, template),
+    );
+  }
+  return true;
+}
+
 export function canAccessPath(
   role: string | null,
   path: string,
   additionalRoles: readonly string[] = [],
+  scopedGrants: readonly ScopedRoleGrant[] = [],
+  deniedScreens: readonly string[] = [],
 ): boolean {
   if (!role) return false;
-  const roles = new Set([role, ...additionalRoles]);
-  if (roles.has("SUPER_ADMIN")) return true;
-
-  if (path === "/notifications") return [...roles].some((r) => rolePortal(r) !== null);
-  if (path.startsWith("/transcript/")) return roles.has("STUDENT");
-  if (path.startsWith("/student/")) return roles.has("STUDENT");
-  if (path.startsWith("/trainer/")) return roles.has("TRAINER");
-  if (path.startsWith("/observer/")) return roles.has("OBSERVER"); // A37 IAM009
-  if (path.startsWith("/employer/")) return roles.has("EMPLOYER");
-  if (path.startsWith("/applicant/")) return roles.has("APPLICANT"); // B2 applicant journey
-  if (path.startsWith("/alumni/")) return roles.has("ALUMNUS");
-  if (path === "/admin/f" || path.startsWith("/admin/f/"))
-    return [...roles].some((r) => rolePortal(r) === "admin"); // A48: designed feature pages, the API decides per action
-  if (path === "/admin/workspace" || path.startsWith("/admin/workspace/"))
-    return [...roles].some((r) => rolePortal(r) === "admin"); // A47: the API still decides per action
-  if (path.startsWith("/admin/"))
-    return (pathRoles[path] ?? []).some((allowedRole) => roles.has(allowedRole));
-  return true;
+  if (screenIsBlocked(path, deniedScreens)) return false;
+  if (roleCanOpenPath(role, path)) return true;
+  return scopedGrants.some(
+    (grant) =>
+      additionalRoles.includes(grant.role) &&
+      roleCanOpenPath(grant.role, path) &&
+      (grant.screenPaths.some((screen) => routeTemplateMatches(path, screen)) ||
+        (path === "/admin/f" && grant.screenPaths.some((screen) => screen.startsWith("/admin/f/")))),
+  );
 }
 

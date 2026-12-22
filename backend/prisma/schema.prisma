@@ -10,6 +10,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum UserAccessScope {
+  SCREEN
+  API_OPERATION
+  PERMISSION
+}
+
 // ---------------------------------------------------------------------------
 // IDENTITY & ACCESS
 // ---------------------------------------------------------------------------
@@ -68,6 +74,8 @@ model User {
   phone        String?   @unique
   passwordHash String
   role         Role
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
   isActive     Boolean   @default(true)
   mustChangePassword Boolean @default(false)
   mfaEnabled   Boolean   @default(false)
@@ -96,6 +104,8 @@ model User {
   roleGrantsReceived UserRoleGrant[] @relation("UserRoleGrantsReceived")
   roleGrantsIssued   UserRoleGrant[] @relation("UserRoleGrantsIssued")
   roleGrantsRevoked  UserRoleGrant[] @relation("UserRoleGrantsRevoked")
+  accessOverrides UserAccessOverride[]
+  accessOverridesCreated UserAccessOverride[] @relation("UserAccessOverrideCreator")
   
   // Batch 43 relations
   tutorSessions     TutorSession[] @relation("TutorSessions")
@@ -2048,8 +2058,21 @@ model Department {
   name      String   @unique
   headStaffId String?
   createdAt DateTime @default(now())
+  users     User[]
+  roles     DepartmentRole[]
   // LMS003 — programmes (and through them units/courses) belong to a department.
   programmes Programme[]
+}
+
+model DepartmentRole {
+  id           String     @id @default(cuid())
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  role         Role
+  createdAt    DateTime   @default(now())
+
+  @@unique([departmentId, role])
+  @@index([role])
 }
 
 model Task {
@@ -3408,10 +3431,29 @@ model UserRoleGrant {
   expiresAt   DateTime?
   revokedAt   DateTime?
   reason      String?
+  screenPaths String[]  @default([])
+  apiPermissions String[] @default([])
   createdAt   DateTime  @default(now())
 
   @@index([userId, revokedAt, expiresAt])
   @@index([role])
+}
+
+model UserAccessOverride {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scope       UserAccessScope
+  scopeKey    String
+  isAllowed   Boolean         @default(false)
+  reason      String?
+  createdById String?
+  createdBy   User?           @relation("UserAccessOverrideCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@unique([userId, scope, scopeKey])
+  @@index([userId, scope, isAllowed])
 }
 
 // RG008 — Credit Transfer Request workflow

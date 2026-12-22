@@ -53,7 +53,7 @@ const turnSchema = z.object({
 
 simulationRouter.post("/turn", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "SIMULATION"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "SIMULATION", req))) {
     return res
       .status(403)
       .json({ message: "The AI business simulation is disabled for your role." });

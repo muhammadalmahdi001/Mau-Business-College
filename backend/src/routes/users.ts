@@ -12,6 +12,7 @@ import { invalidateAccountState } from "../middleware/session-guard.js";
 import { dispatchNotification } from "../lib/notify.js";
 import { primaryOrigin } from "../lib/cors-origins.js";
 import { canManageRole } from "../lib/account-provisioning.js";
+import { getApiPermissionCatalog, isKnownApiPermission } from "../lib/user-access.js";
 
 export const usersRouter = Router();
 
@@ -32,11 +33,127 @@ usersRouter.get(
       : {};
     const users = await prisma.user.findMany({
       where,
-      select: { id: true, email: true, role: true, isActive: true },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isActive: true,
+        department: { select: { id: true, name: true } },
+      },
       orderBy: { email: "asc" },
       take: 50,
     });
     res.json(users);
+  },
+);
+
+const screenPathSchema = z
+  .array(
+    z.string().regex(/^\/(admin|student|trainer|employer|alumni|applicant|observer)\/[a-zA-Z0-9_:/-]+$/),
+  )
+  .max(5000);
+const apiPermissionSchema = z
+  .string()
+  .regex(/^(GET|POST|PUT|PATCH|DELETE):\/api\/[a-zA-Z0-9_{}:./~-]+$/i);
+const accessOverridesSchema = z.object({
+  blockedScreens: screenPathSchema,
+  blockedApiPermissions: z.array(apiPermissionSchema).max(5000),
+  reason: z.string().trim().max(300).optional(),
+});
+
+usersRouter.get(
+  "/:id/access-overrides",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req, res) => {
+    const target = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, role: true, department: { select: { id: true, name: true } } },
+    });
+    if (!target) return res.status(404).json({ message: "User not found." });
+    const overrides = await prisma.userAccessOverride.findMany({
+      where: { userId: target.id, isAllowed: false, scope: { in: ["SCREEN", "API_OPERATION"] } },
+      orderBy: [{ scope: "asc" }, { scopeKey: "asc" }],
+    });
+    res.json({
+      user: target,
+      blockedScreens: overrides
+        .filter(({ scope }) => scope === "SCREEN")
+        .map(({ scopeKey }) => scopeKey),
+      blockedApiPermissions: overrides
+        .filter(({ scope }) => scope === "API_OPERATION")
+        .map(({ scopeKey }) => scopeKey),
+    });
+  },
+);
+
+usersRouter.put(
+  "/:id/access-overrides",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req: AuthedRequest, res) => {
+    const parsed = accessOverridesSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Choose valid screens and permissions." });
+    if (req.params.id === req.user!.id) {
+      return res.status(400).json({ message: "You cannot restrict access on your own account." });
+    }
+    const target = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, role: true },
+    });
+    if (!target) return res.status(404).json({ message: "User not found." });
+    const blockedScreens = [...new Set(parsed.data.blockedScreens)];
+    const blockedApiPermissions = [...new Set(parsed.data.blockedApiPermissions)];
+    if (blockedApiPermissions.some((permission) => !isKnownApiPermission(permission))) {
+      return res.status(400).json({ message: "One or more API permissions are not in the catalog." });
+    }
+    await prisma.$transaction(async (tx) => {
+      await tx.userAccessOverride.deleteMany({
+        where: {
+          userId: target.id,
+          scope: { in: ["SCREEN", "API_OPERATION"] },
+        },
+      });
+      for (const scopeKey of blockedScreens) {
+        await tx.userAccessOverride.create({
+          data: {
+            userId: target.id,
+            scope: "SCREEN",
+            scopeKey,
+            isAllowed: false,
+            reason: parsed.data.reason || null,
+            createdById: req.user!.id,
+          },
+        });
+      }
+      for (const scopeKey of blockedApiPermissions) {
+        await tx.userAccessOverride.create({
+          data: {
+            userId: target.id,
+            scope: "API_OPERATION",
+            scopeKey,
+            isAllowed: false,
+            reason: parsed.data.reason || null,
+            createdById: req.user!.id,
+          },
+        });
+      }
+      await tx.auditLog.create({
+        data: {
+          userId: req.user!.id,
+          action: "USER_ACCESS_RESTRICTED",
+          entityType: "User",
+          entityId: target.id,
+          metadata: {
+            role: target.role,
+            blockedScreens,
+            blockedApiPermissions,
+            reason: parsed.data.reason || null,
+          },
+        },
+      });
+    });
+    res.json({ blockedScreens, blockedApiPermissions });
   },
 );
 
@@ -75,6 +192,7 @@ usersRouter.get(
         staff: { select: { staffNumber: true } },
         trainer: { select: { staffNumber: true } },
         student: { select: { studentNumber: true } },
+        department: { select: { id: true, name: true } },
       },
       orderBy: { createdAt: "desc" },
       skip: win.skip,
@@ -89,6 +207,7 @@ const createUserSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   role: z.nativeEnum(Role),
+  departmentId: z.string().min(1),
   fullName: z.string().min(2),
 });
 
@@ -99,7 +218,7 @@ const createUserSchema = z.object({
 usersRouter.post(
   "/",
   requireAuth,
-  requireRole("ICT_ADMIN", "SUPER_ADMIN"),
+  requireRole("ICT_ADMIN", "SUPER_ADMIN", "HR_OFFICER"),
   async (req: AuthedRequest, res) => {
     const parsed = createUserSchema.safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ message: "Invalid user details." });
@@ -110,6 +229,18 @@ usersRouter.post(
           message: `Only a super admin can create a ${parsed.data.role.replace(/_/g, " ").toLowerCase()} account.`,
           code: "ROLE_NOT_ASSIGNABLE",
         });
+    }
+    const departmentRole = await prisma.departmentRole.findUnique({
+      where: {
+        departmentId_role: { departmentId: parsed.data.departmentId, role: parsed.data.role },
+      },
+      include: { department: { select: { name: true } } },
+    });
+    if (!departmentRole) {
+      return res.status(400).json({
+        message: "Choose a role that belongs to the selected department.",
+        code: "ROLE_DEPARTMENT_MISMATCH",
+      });
     }
 
     // KSEC-003 — password policy + configurable bcrypt cost (was: min 8 chars, cost 10).
@@ -140,7 +271,13 @@ usersRouter.post(
 
     const { id: userId, staffNumber } = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
-        data: { email, passwordHash, role: parsed.data.role, mustChangePassword: true },
+        data: {
+          email,
+          passwordHash,
+          role: parsed.data.role,
+          departmentId: parsed.data.departmentId,
+          mustChangePassword: true,
+        },
       });
       let number: string | undefined;
       if (
@@ -159,12 +296,18 @@ usersRouter.post(
               userId: user.id,
               fullName: parsed.data.fullName,
               staffNumber: number,
+              department: departmentRole.department.name,
               qualifications: [],
             },
           });
         } else {
           await tx.staffProfile.create({
-            data: { userId: user.id, fullName: parsed.data.fullName, staffNumber: number },
+            data: {
+              userId: user.id,
+              fullName: parsed.data.fullName,
+              staffNumber: number,
+              department: departmentRole.department.name,
+            },
           });
         }
       }
@@ -174,7 +317,10 @@ usersRouter.post(
           action: "USER_CREATED",
           entityType: "User",
           entityId: user.id,
-          metadata: { role: parsed.data.role },
+          metadata: {
+            role: parsed.data.role,
+            department: departmentRole.department.name,
+          },
         },
       });
       return { id: user.id, staffNumber: number };
@@ -185,12 +331,13 @@ usersRouter.post(
       channel: "email",
       to: email,
       title: "Your MAU Business College account",
-      body: `An account has been created for you (${parsed.data.role.replace(/_/g, " ").toLowerCase()}${staffNumber ? `, staff number ${staffNumber}` : ""}).\n\nSign in at ${primaryOrigin(process.env.FRONTEND_ORIGIN)}/login with the temporary password your administrator gave you. You will be asked to choose your own password straight away.`,
+      body: `An account has been created for you (${parsed.data.role.replace(/_/g, " ").toLowerCase()} in ${departmentRole.department.name}${staffNumber ? `, staff number ${staffNumber}` : ""}).\n\nSign in at ${primaryOrigin(process.env.FRONTEND_ORIGIN)}/login with the temporary password your administrator gave you. You will be asked to choose your own password straight away.`,
     });
     res.status(201).json({
       id: userId,
       email,
       role: parsed.data.role,
+      department: departmentRole.department.name,
       staffNumber,
       emailStatus: mail.sent ? "sent" : "not_sent",
     });
@@ -266,6 +413,12 @@ const roleGrantSchema = z.object({
   ),
   expiresAt: z.union([z.string().datetime(), z.null()]),
   reason: z.string().trim().max(300).optional(),
+  screenPaths: z
+    .array(
+      z.string().regex(/^\/(admin|student|trainer|employer|alumni|applicant|observer)\/[a-zA-Z0-9_:/-]+$/),
+    )
+    .max(5000),
+  apiPermissions: z.array(apiPermissionSchema).max(5000),
 });
 
 usersRouter.get(
@@ -298,7 +451,7 @@ usersRouter.post(
     const parsed = roleGrantSchema.safeParse(req.body);
     if (!parsed.success) {
       return res.status(400).json({
-        message: "Choose a role and either a future expiry time or persistent access.",
+        message: "Choose a role, screens, API permissions, and a future expiry or persistent access.",
       });
     }
     if (req.params.id === req.user!.id) {
@@ -311,6 +464,16 @@ usersRouter.post(
     if (!target) return res.status(404).json({ message: "User not found." });
     if (target.role === parsed.data.role) {
       return res.status(409).json({ message: "This is already the user's primary role." });
+    }
+    const screenPaths = [...new Set(parsed.data.screenPaths)];
+    const apiPermissions = [...new Set(parsed.data.apiPermissions)];
+    if (!screenPaths.length || !apiPermissions.length) {
+      return res.status(400).json({
+        message: "Select at least one screen and one API permission before assigning a role.",
+      });
+    }
+    if (apiPermissions.some((permission) => !isKnownApiPermission(permission))) {
+      return res.status(400).json({ message: "One or more API permissions are not in the catalog." });
     }
     const expiresAt = parsed.data.expiresAt ? new Date(parsed.data.expiresAt) : null;
     if (expiresAt && expiresAt <= new Date()) {
@@ -337,6 +500,8 @@ usersRouter.post(
           grantedById: req.user!.id,
           expiresAt,
           reason: parsed.data.reason || null,
+          screenPaths,
+          apiPermissions,
         },
       });
       await tx.auditLog.create({
@@ -348,6 +513,8 @@ usersRouter.post(
           metadata: {
             targetUserId: target.id,
             role: created.role,
+            screenPaths,
+            apiPermissions,
             expiresAt: created.expiresAt?.toISOString() ?? null,
             reason: created.reason,
           },
@@ -356,6 +523,57 @@ usersRouter.post(
       return created;
     });
     res.status(201).json(grant);
+  },
+);
+
+const roleGrantScopeSchema = z.object({
+  screenPaths: roleGrantSchema.shape.screenPaths,
+  apiPermissions: roleGrantSchema.shape.apiPermissions,
+  reason: z.string().trim().max(300).optional(),
+});
+
+usersRouter.patch(
+  "/:id/role-grants/:grantId",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  async (req: AuthedRequest, res) => {
+    const parsed = roleGrantScopeSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Choose valid screens and permissions." });
+    const grant = await prisma.userRoleGrant.findFirst({
+      where: { id: req.params.grantId, userId: req.params.id, revokedAt: null },
+    });
+    if (!grant) return res.status(404).json({ message: "Active role grant not found." });
+    const screenPaths = [...new Set(parsed.data.screenPaths)];
+    const apiPermissions = [...new Set(parsed.data.apiPermissions)];
+    if (!screenPaths.length || !apiPermissions.length) {
+      return res.status(400).json({
+        message: "Select at least one screen and one API permission before saving.",
+      });
+    }
+    if (apiPermissions.some((permission) => !isKnownApiPermission(permission))) {
+      return res.status(400).json({ message: "One or more API permissions are not in the catalog." });
+    }
+    const updated = await prisma.$transaction(async (tx) => {
+      const result = await tx.userRoleGrant.update({
+        where: { id: grant.id },
+        data: {
+          screenPaths,
+          apiPermissions,
+          reason: parsed.data.reason ?? grant.reason,
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          userId: req.user!.id,
+          action: "USER_ROLE_SCOPE_UPDATED",
+          entityType: "UserRoleGrant",
+          entityId: grant.id,
+          metadata: { targetUserId: grant.userId, role: grant.role, screenPaths, apiPermissions },
+        },
+      });
+      return result;
+    });
+    res.json(updated);
   },
 );
 

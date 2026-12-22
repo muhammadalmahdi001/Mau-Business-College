@@ -79,7 +79,7 @@ export function requireInsight(area: InsightArea) {
           .json({ message: "You don't have permission to do that.", code: "FORBIDDEN" });
       }
       if (!allowedRoles.includes(req.user.role)) req.user.role = matchingRole;
-      if (!(await hasUserPermission(req.user.id, primaryRole, "INSIGHTS", area))) {
+      if (!(await hasUserPermission(req.user.id, primaryRole, "INSIGHTS", area, req))) {
         return res
           .status(403)
           .json({ message: "You don't have permission to do that.", code: "FORBIDDEN" });

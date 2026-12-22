@@ -9,7 +9,14 @@ import { alumniLinks } from "../alumni/alumniLinks";
 import { applicantLinks } from "../applicant/applicantLinks";
 import { Badge, PortalSection } from "../../components/portal/Primitives";
 
-type UserRow = { id: string; email: string; role: string; isActive: boolean };
+type UserRow = {
+  id: string;
+  email: string;
+  role: string;
+  isActive: boolean;
+  department: { id: string; name: string } | null;
+};
+type ApiOperation = { key: string; method: string; resource: string; path: string; summary: string };
 type RoleGrant = {
   id: string;
   role: string;
@@ -18,8 +25,144 @@ type RoleGrant = {
   createdAt: string;
   reason: string | null;
   grantedBy: { email: string } | null;
+  screenPaths: string[];
+  apiPermissions: string[];
 };
 type UserGrants = { primaryRole: string; grants: RoleGrant[] };
+type UserOverrides = {
+  blockedScreens: string[];
+  blockedApiPermissions: string[];
+};
+
+function toggleEntry(
+  values: string[],
+  setValues: (next: string[]) => void,
+  value: string,
+  checked: boolean,
+) {
+  setValues(checked ? [...new Set([...values, value])] : values.filter((item) => item !== value));
+}
+
+function ScopePicker({
+  screens,
+  screenPaths,
+  setScreenPaths,
+  operations,
+  apiPermissions,
+  setApiPermissions,
+}: {
+  screens: string[];
+  screenPaths: string[];
+  setScreenPaths: (next: string[]) => void;
+  operations: ApiOperation[];
+  apiPermissions: string[];
+  setApiPermissions: (next: string[]) => void;
+}) {
+  const [screenQuery, setScreenQuery] = useState("");
+  const [operationQuery, setOperationQuery] = useState("");
+  const screenSearch = screenQuery.trim().toLowerCase();
+  const matchingScreens = screenSearch
+    ? screens.filter((path) =>
+        `${screenLabel(path)} ${path}`.toLowerCase().includes(screenSearch),
+      )
+    : screens;
+  const visibleScreens = matchingScreens.slice(0, 100);
+  const operationSearch = operationQuery.trim().toLowerCase();
+  const matchingOperations = operationSearch
+    ? operations.filter((operation) =>
+        `${operation.method} ${operation.resource} ${operation.path} ${operation.summary}`
+          .toLowerCase()
+          .includes(operationSearch),
+      )
+    : [];
+  const visibleOperations = matchingOperations.slice(0, 100);
+
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <fieldset className="min-w-0">
+        <legend className="text-sm font-medium">Screens</legend>
+        <input
+          type="search"
+          aria-label="Search screens"
+          value={screenQuery}
+          onChange={(event) => setScreenQuery(event.target.value)}
+          className="input mt-2 w-full"
+          placeholder="Search screens"
+        />
+        <div className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded border border-line">
+          {visibleScreens.map((path) => (
+            <label key={path} className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm">
+              <input
+                type="checkbox"
+                checked={screenPaths.includes(path)}
+                onChange={(event) =>
+                  toggleEntry(screenPaths, setScreenPaths, path, event.target.checked)
+                }
+              />
+              <span className="min-w-0 flex-1">{screenLabel(path)}</span>
+              <code className="hidden shrink-0 text-[10px] text-ink/45 xl:block">{path}</code>
+            </label>
+          ))}
+          {visibleScreens.length === 0 && (
+            <p className="p-3 text-sm text-ink/55">No screens match this search.</p>
+          )}
+          {matchingScreens.length > visibleScreens.length && (
+            <p className="p-3 text-sm text-ink/55">
+              Showing the first 100 screens. Search to narrow the list.
+            </p>
+          )}
+        </div>
+        <p className="mt-1 text-xs text-ink/55">{screenPaths.length} screen(s) selected</p>
+      </fieldset>
+
+      <fieldset className="min-w-0">
+        <legend className="text-sm font-medium">API permissions</legend>
+        <p className="mt-1 text-xs text-ink/55">
+          Each permission covers one HTTP method and one API route.
+        </p>
+        <input
+          type="search"
+          aria-label="Search API permissions"
+          value={operationQuery}
+          onChange={(event) => setOperationQuery(event.target.value)}
+          className="input mt-2 w-full"
+          placeholder="Search by method or area"
+        />
+        <div className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded border border-line">
+          {visibleOperations.map((operation) => (
+            <label key={operation.key} className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm">
+              <input
+                type="checkbox"
+                checked={apiPermissions.includes(operation.key)}
+                onChange={(event) =>
+                  toggleEntry(apiPermissions, setApiPermissions, operation.key, event.target.checked)
+                }
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block">{operation.method} · {operation.summary || roleLabel(operation.resource)}</span>
+                <code className="block truncate text-[10px] text-ink/45">{operation.path}</code>
+              </span>
+            </label>
+          ))}
+          {!operationQuery.trim() && (
+            <p className="p-3 text-sm text-ink/55">Search to find individual API operations.</p>
+          )}
+          {matchingOperations.length > visibleOperations.length && (
+            <p className="p-3 text-sm text-ink/55">
+              Showing the first 100 results. Refine your search to find a specific route.
+            </p>
+          )}
+          {visibleOperations.length === 0 && (
+            operationQuery.trim() ? (
+              <p className="p-3 text-sm text-ink/55">No API permissions match this search.</p>
+            ) : null
+          )}
+        </div>
+        <p className="mt-1 text-xs text-ink/55">{apiPermissions.length} permission(s) selected</p>
+      </fieldset>
+    </div>
+  );
+}
 
 function screensForRole(role: string): string[] {
   const portal = rolePortal(role);
@@ -56,6 +199,7 @@ function isActiveGrant(grant: RoleGrant, now = Date.now()): boolean {
 
 export default function RoleGrantMatrix() {
   const [roles, setRoles] = useState<string[] | null>(null);
+  const [operations, setOperations] = useState<ApiOperation[]>([]);
   const [users, setUsers] = useState<UserRow[] | null>(null);
   const [selectedUserId, setSelectedUserId] = useState("");
   const [selectedRole, setSelectedRole] = useState("");
@@ -65,6 +209,14 @@ export default function RoleGrantMatrix() {
   const [grantMode, setGrantMode] = useState<"persistent" | "temporary">("persistent");
   const [expiresAt, setExpiresAt] = useState("");
   const [reason, setReason] = useState("");
+  const [screenPaths, setScreenPaths] = useState<string[]>([]);
+  const [apiPermissions, setApiPermissions] = useState<string[]>([]);
+  const [editingGrantId, setEditingGrantId] = useState<string | null>(null);
+  const [editScreenPaths, setEditScreenPaths] = useState<string[]>([]);
+  const [editApiPermissions, setEditApiPermissions] = useState<string[]>([]);
+  const [overrides, setOverrides] = useState<UserOverrides | null>(null);
+  const [blockedScreens, setBlockedScreens] = useState<string[]>([]);
+  const [blockedApiPermissions, setBlockedApiPermissions] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,13 +224,18 @@ export default function RoleGrantMatrix() {
 
   useEffect(() => {
     let cancelled = false;
-    apiFetch<string[]>("/role-permissions/catalog")
-      .then((roleList) => {
-        if (!cancelled) setRoles(roleList);
+    Promise.all([
+      apiFetch<string[]>("/role-permissions/catalog"),
+      apiFetch<ApiOperation[]>("/role-permissions/operations"),
+    ])
+      .then(([roleList, apiOperations]) => {
+        if (cancelled) return;
+        setRoles(roleList);
+        setOperations(apiOperations);
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Could not load the role register.");
+          setError(err instanceof Error ? err.message : "Could not load access catalogs.");
         }
       })
       .finally(() => {
@@ -120,16 +277,30 @@ export default function RoleGrantMatrix() {
   useEffect(() => {
     if (!selectedUserId) {
       setGrants(null);
+      setOverrides(null);
       return;
     }
     let cancelled = false;
     setGrants(null);
-    apiFetch<UserGrants>(`/users/${selectedUserId}/role-grants`)
-      .then((data) => {
-        if (!cancelled) setGrants(data);
+    setOverrides(null);
+    Promise.all([
+      apiFetch<UserGrants>(`/users/${selectedUserId}/role-grants`),
+      apiFetch<UserOverrides & { user: UserRow }>(`/users/${selectedUserId}/access-overrides`),
+    ])
+      .then(([grantData, overrideData]) => {
+        if (cancelled) return;
+        setGrants(grantData);
+        setOverrides({
+          blockedScreens: overrideData.blockedScreens,
+          blockedApiPermissions: overrideData.blockedApiPermissions,
+        });
+        setBlockedScreens(overrideData.blockedScreens);
+        setBlockedApiPermissions(overrideData.blockedApiPermissions);
       })
       .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Could not load this user's roles.");
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Could not load this user's access.");
+        }
       });
     return () => {
       cancelled = true;
@@ -158,7 +329,18 @@ export default function RoleGrantMatrix() {
     [selectedUserId, userQuery, users],
   );
   const selectedUser = users?.find(({ id }) => id === selectedUserId);
+  const primaryRole = grants?.primaryRole ?? selectedUser?.role ?? "";
   const selectedRoleScreens = selectedRole ? screensForRole(selectedRole) : [];
+  const primaryScreens = [...new Set([...screensForRole(primaryRole), ...blockedScreens])];
+  const restrictionsChanged =
+    overrides !== null &&
+    (blockedScreens.length !== overrides.blockedScreens.length ||
+      blockedScreens.some((path) => !overrides.blockedScreens.includes(path)) ||
+      blockedApiPermissions.length !== overrides.blockedApiPermissions.length ||
+      blockedApiPermissions.some((key) => !overrides.blockedApiPermissions.includes(key)));
+  const assignableRoles = (roles ?? []).filter(
+    (role) => role !== "SUPER_ADMIN" && role !== "OBSERVER",
+  );
   const expiryDate = expiresAt ? new Date(expiresAt) : null;
   const expiryIsValid = grantMode === "persistent" || (!!expiryDate && expiryDate.getTime() > Date.now());
   const duplicateGrant = grants?.grants.some(
@@ -168,9 +350,9 @@ export default function RoleGrantMatrix() {
     !selectedUserId ||
     !grants ||
     !selectedRole ||
-    selectedRole === "SUPER_ADMIN" ||
-    selectedRole === "OBSERVER" ||
     selectedRole === (grants?.primaryRole ?? selectedUser?.role) ||
+    !screenPaths.length ||
+    !apiPermissions.length ||
     !expiryIsValid ||
     !!duplicateGrant ||
     saving;
@@ -186,16 +368,73 @@ export default function RoleGrantMatrix() {
         method: "POST",
         body: JSON.stringify({
           role: selectedRole,
+          screenPaths,
+          apiPermissions,
           expiresAt: grantMode === "temporary" && expiryDate ? expiryDate.toISOString() : null,
           reason: reason.trim() || undefined,
         }),
       });
       setNotice(`${roleLabel(selectedRole)} access granted to ${selectedUser?.email}.`);
       setReason("");
+      setScreenPaths([]);
+      setApiPermissions([]);
       const data = await apiFetch<UserGrants>(`/users/${selectedUserId}/role-grants`);
       setGrants(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not grant this role.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveGrantScopes(grant: RoleGrant) {
+    if (!selectedUserId || !editScreenPaths.length || !editApiPermissions.length) return;
+    setError(null);
+    setNotice(null);
+    setSaving(true);
+    try {
+      await apiFetch(`/users/${selectedUserId}/role-grants/${grant.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          screenPaths: editScreenPaths,
+          apiPermissions: editApiPermissions,
+        }),
+      });
+      setGrants(await apiFetch<UserGrants>(`/users/${selectedUserId}/role-grants`));
+      setEditingGrantId(null);
+      setNotice(`${roleLabel(grant.role)} screen and API access updated.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update role access.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function savePrimaryRestrictions() {
+    if (!selectedUserId || !overrides) return;
+    const addsRestrictions =
+      blockedScreens.some((path) => !overrides.blockedScreens.includes(path)) ||
+      blockedApiPermissions.some((key) => !overrides.blockedApiPermissions.includes(key));
+    if (
+      addsRestrictions &&
+      !(await confirmAction(
+        "Apply these access restrictions? The user may immediately lose access to selected screens or actions.",
+      ))
+    ) {
+      return;
+    }
+    setError(null);
+    setNotice(null);
+    setSaving(true);
+    try {
+      await apiFetch(`/users/${selectedUserId}/access-overrides`, {
+        method: "PUT",
+        body: JSON.stringify({ blockedScreens, blockedApiPermissions }),
+      });
+      setOverrides({ blockedScreens, blockedApiPermissions });
+      setNotice("Primary-role restrictions saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save access restrictions.");
     } finally {
       setSaving(false);
     }
@@ -308,12 +547,16 @@ export default function RoleGrantMatrix() {
               <option value="">Choose a user</option>
               {visibleUsers.map((user) => (
                 <option key={user.id} value={user.id}>
-                  {user.email} · {roleLabel(user.role)}{user.isActive ? "" : " · inactive"}
+                  {user.email} · {roleLabel(user.role)}
+                  {user.department ? ` · ${user.department.name}` : ""}
+                  {user.isActive ? "" : " · inactive"}
                 </option>
               ))}
             </select>
             {selectedUser && (
               <p className="mt-2 text-sm text-ink/60">
+                Department: <strong>{selectedUser.department?.name ?? "Not assigned"}</strong>
+                {" · "}
                 Primary role: <strong>{roleLabel(grants?.primaryRole ?? selectedUser.role)}</strong>
               </p>
             )}
@@ -326,16 +569,30 @@ export default function RoleGrantMatrix() {
             <select
               id="grant-role"
               value={selectedRole}
-              onChange={(event) => setSelectedRole(event.target.value)}
+              onChange={(event) => {
+                setSelectedRole(event.target.value);
+                setScreenPaths([]);
+                setApiPermissions([]);
+              }}
               className="input w-full"
             >
               <option value="">Choose a role</option>
-              {(roles ?? [])
-                .filter((role) => role !== "SUPER_ADMIN" && role !== "OBSERVER")
-                .map((role) => (
-                <option key={role} value={role}>{roleLabel(role)}</option>
+              {assignableRoles.map((role) => (
+                <option key={role} value={role}>
+                  {roleLabel(role)}
+                </option>
               ))}
             </select>
+            {selectedRole && (
+              <ScopePicker
+                screens={selectedRoleScreens}
+                screenPaths={screenPaths}
+                setScreenPaths={setScreenPaths}
+                operations={operations}
+                apiPermissions={apiPermissions}
+                setApiPermissions={setApiPermissions}
+              />
+            )}
 
             <fieldset>
               <legend className="mb-2 text-sm font-medium">Access duration</legend>
@@ -385,12 +642,13 @@ export default function RoleGrantMatrix() {
               />
             </label>
             <button type="submit" disabled={saveDisabled} className="btn-primary disabled:opacity-50">
-              {saving ? "Saving…" : "Grant role"}
+              {saving ? "Saving…" : "Grant selected access"}
             </button>
             {saveDisabled && (
               <p className="text-sm text-ink/60">
-                Select a user and role. Super Admin is primary-only; duplicate roles and past expiry
-                times cannot be granted.
+                Choose a user, an additional role, at least one screen and API permission,
+                and a valid access duration. A role already active or the primary role cannot be
+                assigned again.
               </p>
             )}
           </form>
@@ -426,18 +684,89 @@ export default function RoleGrantMatrix() {
                     </p>
                   </div>
                   {active && (
-                    <button
-                      type="button"
-                      onClick={() => void revokeGrant(grant)}
-                      className="min-h-11 px-3 text-sm font-medium text-red-700 hover:underline"
-                    >
-                      Revoke access
-                    </button>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingGrantId(editingGrantId === grant.id ? null : grant.id);
+                          setEditScreenPaths(grant.screenPaths);
+                          setEditApiPermissions(grant.apiPermissions);
+                        }}
+                        className="min-h-11 px-3 text-sm font-medium text-navy hover:underline"
+                      >
+                        {editingGrantId === grant.id ? "Cancel edit" : "Edit access"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void revokeGrant(grant)}
+                        className="min-h-11 px-3 text-sm font-medium text-red-700 hover:underline"
+                      >
+                        Revoke access
+                      </button>
+                    </div>
+                  )}
+                  {active && editingGrantId === grant.id && (
+                    <div className="w-full space-y-3">
+                      <ScopePicker
+                        screens={screensForRole(grant.role)}
+                        screenPaths={editScreenPaths}
+                        setScreenPaths={setEditScreenPaths}
+                        operations={operations}
+                        apiPermissions={editApiPermissions}
+                        setApiPermissions={setEditApiPermissions}
+                      />
+                      <button
+                        type="button"
+                        disabled={saving || !editScreenPaths.length || !editApiPermissions.length}
+                        onClick={() => void saveGrantScopes(grant)}
+                        className="btn-secondary disabled:opacity-50"
+                      >
+                        {saving ? "Saving…" : "Save selected access"}
+                      </button>
+                    </div>
                   )}
                 </li>
               );
             })}
           </ul>
+        )}
+      </PortalSection>
+
+      <PortalSection
+        title={selectedUser ? `Limit primary-role access · ${selectedUser.email}` : "Limit primary-role access"}
+      >
+        {!selectedUserId && (
+          <p className="text-sm text-ink/55">Choose a user to review and limit their primary role.</p>
+        )}
+        {selectedUserId && !overrides && (
+          <p role="status" className="text-sm text-ink/55">Loading primary-role restrictions…</p>
+        )}
+        {selectedUserId && overrides && (
+          <div className="space-y-4">
+            <p className="text-sm text-ink/60">
+              Checked screens and API permissions are blocked for the user, including access from
+              their primary role. Their role remains unchanged.
+            </p>
+            <ScopePicker
+              screens={primaryScreens}
+              screenPaths={blockedScreens}
+              setScreenPaths={setBlockedScreens}
+              operations={operations}
+              apiPermissions={blockedApiPermissions}
+              setApiPermissions={setBlockedApiPermissions}
+            />
+            <button
+              type="button"
+              onClick={() => void savePrimaryRestrictions()}
+              disabled={saving || !restrictionsChanged}
+              className="btn-primary disabled:opacity-50"
+            >
+              {saving ? "Saving…" : "Save primary-role restrictions"}
+            </button>
+            {!restrictionsChanged && (
+              <p className="text-sm text-ink/55">There are no unsaved access restrictions.</p>
+            )}
+          </div>
         )}
       </PortalSection>
 

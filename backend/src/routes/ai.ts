@@ -86,7 +86,7 @@ aiRouter.post("/trainer-assist", requireAuth, async (req: AuthedRequest, res) =>
   // AI005 — fine-grained AI permission: SUPER_ADMIN can revoke a role's
   // access to a specific AI feature via RolePermission without touching
   // requireRole/code (see routes/role-permissions.ts).
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST", req))) {
     return res.status(403).json({ message: "AI trainer assistance is disabled for your role." });
   }
   const parsed = trainerAssistSchema.safeParse(req.body);
@@ -144,7 +144,7 @@ aiRouter.get("/suggested-difficulty", requireAuth, async (req: AuthedRequest, re
 });
 
 aiRouter.post("/tutor", requireAuth, async (req: AuthedRequest, res) => {
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_TUTOR"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_TUTOR", req))) {
     return res.status(403).json({ message: "The AI tutor is disabled for your role." });
   }
   const parsed = tutorSchema.safeParse(req.body);
@@ -381,7 +381,7 @@ aiRouter.post("/study-planner", requireAuth, async (req: AuthedRequest, res) => 
   // AI005 — same fine-grained override mechanism as the tutor/trainer-assist
   // above; this route previously had none, so SUPER_ADMIN could not disable
   // it per role without editing code.
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "STUDY_PLANNER"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "STUDY_PLANNER", req))) {
     return res.status(403).json({ message: "The AI study planner is disabled for your role." });
   }
   const student = await loadStudentContext(req.user!.id);
@@ -455,7 +455,7 @@ aiRouter.post("/study-planner", requireAuth, async (req: AuthedRequest, res) => 
 
 aiRouter.post("/revision-assistant", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REVISION_ASSISTANT"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REVISION_ASSISTANT", req))) {
     return res
       .status(403)
       .json({ message: "The AI revision assistant is disabled for your role." });
@@ -515,7 +515,7 @@ aiRouter.post("/revision-assistant", requireAuth, async (req: AuthedRequest, res
 });
 
 aiRouter.post("/academic-advisor", requireAuth, async (req: AuthedRequest, res) => {
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_ACADEMIC_ADVISOR"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_ACADEMIC_ADVISOR", req))) {
     return res.status(403).json({ message: "The AI academic advisor is disabled for your role." });
   }
   const parsed = tutorSchema.pick({ message: true }).safeParse(req.body);
@@ -576,7 +576,7 @@ aiRouter.post(
   requireRole("REGISTRAR", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REGISTRAR_ASSISTANT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REGISTRAR_ASSISTANT", req))) {
       return res
         .status(403)
         .json({ message: "The AI registrar assistant is disabled for your role." });
@@ -639,7 +639,7 @@ aiRouter.post(
   requireRole("FINANCE_OFFICER", "ACCOUNTANT", "PRINCIPAL", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "FINANCE_ASSISTANT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "FINANCE_ASSISTANT", req))) {
       return res
         .status(403)
         .json({ message: "The AI finance assistant is disabled for your role." });
@@ -728,7 +728,7 @@ aiRouter.post(
   requireRole("PRINCIPAL", "DEPUTY_PRINCIPAL", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "ADMIN_ASSISTANT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "ADMIN_ASSISTANT", req))) {
       return res
         .status(403)
         .json({ message: "The AI administrative assistant is disabled for your role." });
@@ -774,7 +774,7 @@ aiRouter.post(
   requireRole("PRINCIPAL", "DEPUTY_PRINCIPAL", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "GENERATE_REPORT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "GENERATE_REPORT", req))) {
       return res
         .status(403)
         .json({ message: "The AI report generator is disabled for your role." });
@@ -807,7 +807,7 @@ aiRouter.post(
 // ---------------------------------------------------------------------------
 aiRouter.post("/research-assistant", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "RESEARCH_ASSISTANT"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "RESEARCH_ASSISTANT", req))) {
     return res
       .status(403)
       .json({ message: "The AI research assistant is disabled for your role." });
@@ -877,7 +877,7 @@ aiRouter.post("/research-assistant", requireAuth, async (req: AuthedRequest, res
 // ---------------------------------------------------------------------------
 aiRouter.post("/librarian", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "LIBRARIAN"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "LIBRARIAN", req))) {
     return res.status(403).json({ message: "The AI librarian is disabled for your role." });
   }
   const parsed = z.object({ message: z.string().min(1) }).safeParse(req.body);
@@ -936,7 +936,7 @@ aiRouter.post("/librarian", requireAuth, async (req: AuthedRequest, res) => {
 // ---------------------------------------------------------------------------
 aiRouter.post("/literature-summary", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "LITERATURE_SUMMARY"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "LITERATURE_SUMMARY", req))) {
     return res
       .status(403)
       .json({ message: "The literature summarizer is disabled for your role." });
@@ -1004,7 +1004,7 @@ aiRouter.post(
   requireRole("QA_OFFICER", "PRINCIPAL", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "QA_ASSISTANT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "QA_ASSISTANT", req))) {
       return res.status(403).json({ message: "The AI QA assistant is disabled for your role." });
     }
     const parsed = z.object({ message: z.string().min(1) }).safeParse(req.body);
@@ -1053,7 +1053,7 @@ aiRouter.post(
   requireRole("TRAINER", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REMEDIATION_GENERATOR"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "REMEDIATION_GENERATOR", req))) {
       return res
         .status(403)
         .json({ message: "The AI remediation generator is disabled for your role." });
@@ -1098,7 +1098,7 @@ aiRouter.post(
   requireRole("TRAINER", "EXAMINATION_OFFICER", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
     // AI005
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "MARKING_ASSISTANT"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "MARKING_ASSISTANT", req))) {
       return res
         .status(403)
         .json({ message: "The AI marking assistant is disabled for your role." });
@@ -1247,7 +1247,7 @@ aiRouter.post(
   requireAuth,
   requireRole("TRAINER", "SUPER_ADMIN"),
   async (req: AuthedRequest, res) => {
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST", req))) {
       return res.status(403).json({ message: "AI trainer assistance is disabled for your role." });
     }
     const parsed = saveAsLessonSchema.safeParse(req.body);
@@ -1302,7 +1302,7 @@ aiRouter.post(
   "/trainer-assist/generate-quiz-questions",
   requireAuth,
   async (req: AuthedRequest, res) => {
-    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST"))) {
+    if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "TRAINER_ASSIST", req))) {
       return res.status(403).json({ message: "AI trainer assistance is disabled for your role." });
     }
     const parsed = generateQuizQuestionsSchema.safeParse(req.body);
@@ -1422,7 +1422,7 @@ const practiceSchema = z.object({
   count: z.number().int().optional(),
 });
 aiRouter.post("/practice", requireAuth, async (req: AuthedRequest, res) => {
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "PRACTICE_GENERATOR"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "PRACTICE_GENERATOR", req))) {
     return res.status(403).json({ message: "AI practice generation is disabled for your role." });
   }
   const parsed = practiceSchema.safeParse(req.body);

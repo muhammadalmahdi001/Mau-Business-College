@@ -49,7 +49,7 @@ const EXAMINER_SYSTEM = (unit: string, context: string) =>
   `Unit syllabus reference:\n${context}`;
 
 vivaRouter.post("/turn", requireAuth, async (req: AuthedRequest, res) => {
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_TUTOR"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "USE_TUTOR", req))) {
     return res.status(403).json({ message: "The AI viva is disabled for your role." });
   }
   const parsed = turnSchema.safeParse(req.body);

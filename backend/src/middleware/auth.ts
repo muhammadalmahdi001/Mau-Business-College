@@ -6,6 +6,7 @@ import {
   firstAuthorizedGrantRole,
   getActiveUserRoleGrants,
 } from "../lib/user-role-grants.js";
+import { apiPermissionKey } from "../lib/user-access.js";
 
 export type AuthedRequest = Request & {
   user?: {
@@ -61,7 +62,12 @@ export function requireRole(...roles: string[]) {
     if (roles.includes(req.user.role)) return next();
     try {
       const grants = await getActiveUserRoleGrants(req.user.id);
-      const grantRole = firstAuthorizedGrantRole(roles, grants);
+      const grantRole = firstAuthorizedGrantRole(
+        roles,
+        grants,
+        new Date(),
+        apiPermissionKey(req.method, req.originalUrl),
+      );
       if (!grantRole) {
         return res.status(403).json({ message: "You don't have permission to do that." });
       }

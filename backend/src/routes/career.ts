@@ -68,7 +68,7 @@ const cvSchema = z.object({
 // grounded in their own input, not invented achievements.
 careerRouter.post("/cv-draft", requireAuth, async (req: AuthedRequest, res) => {
   // AI005 — was previously ungated by any fine-grained AI permission.
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "CV_DRAFT"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "CV_DRAFT", req))) {
     return res.status(403).json({ message: "AI CV drafting is disabled for your role." });
   }
   const parsed = cvSchema.safeParse(req.body);
@@ -136,7 +136,7 @@ const interviewSchema = z.object({
 // last answer — never scores the student's employability, just practices.
 careerRouter.post("/mock-interview", requireAuth, async (req: AuthedRequest, res) => {
   // AI005
-  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "MOCK_INTERVIEW"))) {
+  if (!(await hasUserPermission(req.user!.id, req.user!.primaryRole ?? req.user!.role, "AI", "MOCK_INTERVIEW", req))) {
     return res.status(403).json({ message: "The AI mock interview is disabled for your role." });
   }
   const parsed = interviewSchema.safeParse(req.body);

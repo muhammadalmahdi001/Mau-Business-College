@@ -11,9 +11,9 @@ import { mergeNavLinks } from "../../lib/nav-links"; // A26 UX001
 import PortalSidebar from "./PortalSidebar"; // A55 NAV-GRP
 import { locationFor, portalOf } from "../../lib/nav-groups";
 import { portalNavLinks } from "../../lib/portal-nav-links";
-import { getRole, signOut } from "../../lib/api";
+import { getRole, signOut, useCurrentUserSummary } from "../../lib/api";
 import { loadAndApplyAccessibility } from "../../lib/accessibility";
-import { useEffectiveRoles } from "./EffectiveRoleContext";
+import { useDeniedScreens, useEffectiveRoleGrants, useEffectiveRoles } from "./EffectiveRoleContext";
 
 export type PortalLink = { to: string; label: string; icon?: ReactNode };
 
@@ -42,7 +42,10 @@ export default function PortalShell({
   }, []); // A10 — saved text size, contrast, font and motion apply on every portal page
   const settings = usePublicSettings();
   const userRole = getRole();
+  const userSummary = useCurrentUserSummary();
   const effectiveRoles = useEffectiveRoles();
+  const effectiveGrants = useEffectiveRoleGrants();
+  const deniedScreens = useDeniedScreens();
   // A26 UX001: admin pages kept their own lists, so newer screens were missing from most menus; every admin page now also gets the shared list.
   const pathPortal = portalOf(pathname);
   const wsPortal =
@@ -60,7 +63,9 @@ export default function PortalShell({
     ? mergeNavLinks(base, [{ to: `/${wsPortal}/f`, label: "More tools" }])
     : base;
   const visibleLinks = allLinks.filter(
-    (link) => canAccessPath(userRole, link.to, effectiveRoles) && !isHiddenNav(link.to),
+    (link) =>
+      canAccessPath(userRole, link.to, effectiveRoles, effectiveGrants, deniedScreens) &&
+      !isHiddenNav(link.to),
   );
   const { branding } = settings;
   const where = locationFor(portalOf(pathname), pathname, visibleLinks); // A55 — "Finance & Assets › General Ledger"
@@ -117,7 +122,14 @@ export default function PortalShell({
             <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-navy-dark">
               {branding.institutionName}
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-wide text-ink/50">{role}</p>
+            <p className="font-mono text-[11px] uppercase tracking-wide text-ink/50">
+              {userSummary.role
+                ? userSummary.role.replace(/_/g, " ")
+                : role}
+            </p>
+            {userSummary.department && (
+              <p className="mt-1 text-xs text-ink/60">{userSummary.department}</p>
+            )}
           </div>
           <button
             type="button"

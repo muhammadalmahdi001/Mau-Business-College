@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import PortalShell from "../../components/portal/PortalShell";
 import { PortalSection, Badge } from "../../components/portal/Primitives";
-import { apiFetch, useCurrentUserName } from "../../lib/api";
+import { apiFetch, getRole, useCurrentUserName } from "../../lib/api";
 import { LoadingState } from "../../components/portal/StateViews";
 
 const links = [
@@ -76,42 +76,26 @@ type UserRow = {
   email: string;
   role: string;
   isActive: boolean;
+  department?: { id: string; name: string } | null;
   lastLoginAt: string | null;
   staff?: { staffNumber: string | null } | null;
   trainer?: { staffNumber: string | null } | null;
   student?: { studentNumber: string } | null;
 };
 
-// A4 (IAM011/IAM043) — the backend POST /users existed but nothing in the UI called it, so accounts could not be provisioned.
-// The server decides which roles the signed-in admin may create (an ICT admin cannot create a super admin or ICT admin).
-const ROLES = [
-  "TRAINER",
-  "REGISTRAR",
-  "ADMISSIONS_OFFICER",
-  "FINANCE_OFFICER",
-  "ACCOUNTANT",
-  "HR_OFFICER",
-  "QA_OFFICER",
-  "LIBRARIAN",
-  "EXAMINATION_OFFICER",
-  "DEPARTMENT_HEAD",
-  "PROGRAMME_COORDINATOR",
-  "COUNSELLOR",
-  "CAREER_OFFICER",
-  "ATTACHMENT_OFFICER",
-  "PRINCIPAL",
-  "DEPUTY_PRINCIPAL",
-  "BOARD_MEMBER",
-  "EXTERNAL_EXAMINER",
-  "AUDITOR",
-  "REGULATORY_INSPECTOR",
-  "ICT_ADMIN",
-  "SUPER_ADMIN",
-];
+type DepartmentOption = { id: string; name: string; roles: string[] };
 
 export default function AdminUsers() {
   const userName = useCurrentUserName();
-  const [form, setForm] = useState({ fullName: "", email: "", role: "TRAINER", password: "" });
+  const currentRole = getRole();
+  const [departments, setDepartments] = useState<DepartmentOption[] | null>(null);
+  const [form, setForm] = useState({
+    departmentId: "",
+    fullName: "",
+    email: "",
+    role: "",
+    password: "",
+  });
   const [creating, setCreating] = useState(false);
   const [created, setCreated] = useState<string | null>(null);
   const [users, setUsers] = useState<UserRow[] | null>(null);
@@ -123,6 +107,21 @@ export default function AdminUsers() {
       .catch((err) => setError(err instanceof Error ? err.message : "Could not load users."));
   }
   useEffect(load, []);
+  useEffect(() => {
+    apiFetch<DepartmentOption[]>("/departments")
+      .then(setDepartments)
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not load departments."));
+  }, []);
+
+  const selectedDepartment = departments?.find((department) => department.id === form.departmentId);
+  const assignableRoles = (selectedDepartment?.roles ?? []).filter((role) => {
+    if (currentRole === "SUPER_ADMIN") return true;
+    if (currentRole === "ICT_ADMIN") return !["SUPER_ADMIN", "ICT_ADMIN"].includes(role);
+    if (currentRole === "HR_OFFICER") {
+      return !["SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "BOARD_MEMBER"].includes(role);
+    }
+    return false;
+  });
 
   async function toggleActive(id: string, isActive: boolean) {
     try {
@@ -149,7 +148,7 @@ export default function AdminUsers() {
       setCreated(
         `Account created for ${r.email}${r.staffNumber ? ` (${r.staffNumber})` : ""}. ${r.emailStatus === "sent" ? "A welcome email was sent." : "No email was sent (SMTP not configured or delivery failed) — pass the temporary password on yourself."} They must choose their own password at first sign-in.`,
       );
-      setForm({ fullName: "", email: "", role: form.role, password: "" });
+      setForm({ departmentId: form.departmentId, fullName: "", email: "", role: form.role, password: "" });
       load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create the account.");
@@ -178,6 +177,49 @@ export default function AdminUsers() {
         <PortalSection title="Create a staff account">
           <form onSubmit={createAccount} className="grid max-w-3xl gap-4 sm:grid-cols-2">
             <label className="block text-sm">
+              Department
+              <select
+                required
+                className="input mt-1.5"
+                value={form.departmentId}
+                onChange={(e) =>
+                  setForm({ ...form, departmentId: e.target.value, role: "" })
+                }
+              >
+                <option value="">Choose a department first</option>
+                {(departments ?? []).map((department) => (
+                  <option key={department.id} value={department.id}>
+                    {department.name}
+                  </option>
+                ))}
+              </select>
+              {departments?.length === 0 && (
+                <span className="mt-1 block text-xs text-red-700">No departments are available.</span>
+              )}
+            </label>
+            <label className="block text-sm">
+              Department role
+              <select
+                required
+                className="input mt-1.5"
+                value={form.role}
+                disabled={!form.departmentId}
+                onChange={(e) => setForm({ ...form, role: e.target.value })}
+              >
+                <option value="">Choose a role</option>
+                {assignableRoles.map((r) => (
+                  <option key={r} value={r}>
+                    {r.replace(/_/g, " ")}
+                  </option>
+                ))}
+              </select>
+              {form.departmentId && assignableRoles.length === 0 && (
+                <span className="mt-1 block text-xs text-ink/60">
+                  No roles in this department are available to your account.
+                </span>
+              )}
+            </label>
+            <label className="block text-sm">
               Full name
               <input
                 required
@@ -199,20 +241,6 @@ export default function AdminUsers() {
               />
             </label>
             <label className="block text-sm">
-              Role
-              <select
-                className="input mt-1.5"
-                value={form.role}
-                onChange={(e) => setForm({ ...form, role: e.target.value })}
-              >
-                {ROLES.map((r) => (
-                  <option key={r} value={r}>
-                    {r.replace(/_/g, " ")}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm">
               Temporary password
               <input
                 required
@@ -224,7 +252,10 @@ export default function AdminUsers() {
               />
             </label>
             <div className="sm:col-span-2">
-              <button className="btn-primary" disabled={creating}>
+              <button
+                className="btn-primary"
+                disabled={creating || !form.departmentId || !form.role || !departments}
+              >
                 {creating ? "Creating…" : "Create account"}
               </button>
               <p className="mt-2 text-xs text-ink/60">
@@ -246,6 +277,7 @@ export default function AdminUsers() {
                   <tr className="border-b border-line text-ink/50">
                     <th className="pb-3 pr-4 font-medium">Email</th>
                     <th className="pb-3 pr-4 font-medium">Role</th>
+                    <th className="pb-3 pr-4 font-medium">Department</th>
                     <th className="pb-3 pr-4 font-medium">ID</th>
                     <th className="pb-3 pr-4 font-medium">Last login</th>
                     <th className="pb-3 pr-4 font-medium">Status</th>
@@ -257,6 +289,7 @@ export default function AdminUsers() {
                     <tr key={u.id}>
                       <td className="py-3 pr-4">{u.email}</td>
                       <td className="py-3 pr-4 font-mono text-xs">{u.role}</td>
+                      <td className="py-3 pr-4">{u.department?.name ?? "—"}</td>
                       <td className="py-3 pr-4 font-mono text-xs">
                         {u.student?.studentNumber ??
                           u.staff?.staffNumber ??

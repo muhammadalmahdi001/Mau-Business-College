@@ -219,32 +219,42 @@ export function openOrDownloadBlob(blob: Blob, filename: string | null) {
 // module level (one fetch per page load, not one per page component) with a
 // single in-flight promise so mounting several portal pages in quick
 // succession doesn't fire duplicate requests.
-type WhoAmI = { name: string; role: string };
-let whoAmICache: WhoAmI | null = null;
-let whoAmIInFlight: Promise<WhoAmI> | null = null;
+export type CurrentUserSummary = { name: string; role: string; department: string | null };
+let whoAmICache: CurrentUserSummary | null = null;
+let whoAmIInFlight: Promise<CurrentUserSummary> | null = null;
 
-export function useCurrentUserName(): string {
-  const [name, setName] = useState<string>(whoAmICache?.name ?? "");
+export function useCurrentUserSummary(): CurrentUserSummary {
+  const [summary, setSummary] = useState<CurrentUserSummary>(
+    whoAmICache ?? { name: "", role: "", department: null },
+  );
 
   useEffect(() => {
     if (whoAmICache) {
-      setName(whoAmICache.name);
+      setSummary(whoAmICache);
       return;
     }
     if (!whoAmIInFlight) {
-      whoAmIInFlight = apiFetch<WhoAmI>("/me/whoami").catch(() => ({ name: "User", role: "" }));
+      whoAmIInFlight = apiFetch<CurrentUserSummary>("/me/whoami").catch(() => ({
+        name: "User",
+        role: "",
+        department: null,
+      }));
     }
     let cancelled = false;
     whoAmIInFlight.then((result) => {
       whoAmICache = result;
-      if (!cancelled) setName(result.name);
+      if (!cancelled) setSummary(result);
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return name;
+  return summary;
+}
+
+export function useCurrentUserName(): string {
+  return useCurrentUserSummary().name;
 }
 
 export function getRole(): string | null {

@@ -1,29 +1,57 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { canAccessPath, portalHomeForRole } from "../lib/role-access";
-import { apiFetch, getRole } from "../lib/api";
+import { canAccessPath, portalHomeForRole, roleScreenPaths } from "../lib/role-access";
+import { apiFetch, getRole, signOut } from "../lib/api";
 import { useSessionReady } from "../lib/use-session-ready";
 import { LoadingState } from "./portal/StateViews";
 import AiAssistantButton from "./AiAssistantButton";
-import { EffectiveRoleContext } from "./portal/EffectiveRoleContext";
+import {
+  DeniedScreenContext,
+  EffectiveRoleContext,
+  EffectiveRoleGrantContext,
+  type EffectiveRoleGrant,
+} from "./portal/EffectiveRoleContext";
 
 export default function RequirePortalAccess() {
   const location = useLocation();
   const ready = useSessionReady();
   const role = getRole();
-  const [access, setAccess] = useState<{ path: string; roles: string[] } | null>(null);
+  const [access, setAccess] = useState<{
+    path: string;
+    roles: string[];
+    grants: EffectiveRoleGrant[];
+    deniedScreens: string[];
+  } | null>(null);
   const [accessError, setAccessError] = useState<{ path: string; message: string } | null>(null);
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     if (!role) return;
     let cancelled = false;
-    apiFetch<{ roles: string[] }>("/me/access")
-      .then(({ roles }) => {
-        if (!Array.isArray(roles) || !roles.every((value) => typeof value === "string")) {
-          throw new Error("The access service returned an invalid role list.");
+    apiFetch<{
+      roles: string[];
+      grants: EffectiveRoleGrant[];
+      deniedScreens: string[];
+    }>("/me/access")
+      .then(({ roles, grants, deniedScreens }) => {
+        if (
+          !Array.isArray(roles) ||
+          !roles.every((value) => typeof value === "string") ||
+          !Array.isArray(grants) ||
+          !grants.every(
+            (grant) =>
+              typeof grant.role === "string" &&
+              Array.isArray(grant.screenPaths) &&
+              grant.screenPaths.every((value) => typeof value === "string") &&
+              Array.isArray(grant.apiPermissions) &&
+              grant.apiPermissions.every((value) => typeof value === "string"),
+          ) ||
+          !Array.isArray(deniedScreens) ||
+          !deniedScreens.every((value) => typeof value === "string")
+        ) {
+          throw new Error("The access service returned an invalid permission register.");
         }
-        if (!cancelled) setAccess({ path: location.pathname, roles });
+        if (!cancelled) setAccess({ path: location.pathname, roles, grants, deniedScreens });
       })
       .catch((error) => {
         if (!cancelled) {
@@ -54,13 +82,38 @@ export default function RequirePortalAccess() {
   if (!access || access.path !== location.pathname) {
     return <LoadingState label="Checking your access…" />;
   }
-  if (!canAccessPath(role, location.pathname, access.roles)) {
-    return <Navigate to={portalHomeForRole(role)} replace />;
+  if (!canAccessPath(role, location.pathname, access.roles, access.grants, access.deniedScreens)) {
+    const fallback = [
+      portalHomeForRole(role),
+      ...roleScreenPaths(role),
+      "/admin/my-security",
+      "/student/profile",
+    ].find(
+      (path) =>
+        path !== location.pathname &&
+        canAccessPath(role, path, access.roles, access.grants, access.deniedScreens),
+    );
+    if (fallback) return <Navigate to={fallback} replace />;
+    return (
+      <div role="alert" className="mx-auto mt-10 max-w-xl border border-line bg-white p-6">
+        <h1 className="font-display text-xl">Access has been restricted</h1>
+        <p className="mt-2 text-sm text-ink/70">
+          No other screen is available to this account. Contact an administrator for access or sign out.
+        </p>
+        <button type="button" className="btn-primary mt-4" onClick={() => void signOut()}>
+          Sign out
+        </button>
+      </div>
+    );
   }
   return (
     <EffectiveRoleContext.Provider value={access.roles}>
-      <Outlet />
-      <AiAssistantButton />
+      <EffectiveRoleGrantContext.Provider value={access.grants}>
+        <DeniedScreenContext.Provider value={access.deniedScreens}>
+          <Outlet />
+          <AiAssistantButton />
+        </DeniedScreenContext.Provider>
+      </EffectiveRoleGrantContext.Provider>
     </EffectiveRoleContext.Provider>
   );
 }

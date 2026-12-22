@@ -6,10 +6,24 @@ import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { bcryptRounds, validatePassword } from "../lib/password-policy.js";
 import { gatedStaffList } from "../lib/hr-minimisation-service.js"; // B3 ROOT-026 / HRM-028
 import { assertBusinessRecordAccess } from "../lib/business-record-gate-service.js"; // B3 ROOT-026
+import { Role } from "@prisma/client";
 
 export const departmentsRouter = Router();
 
 const DEPT_ADMIN_ROLES = ["PRINCIPAL", "HR_OFFICER", "SUPER_ADMIN"] as const;
+const NON_STAFF_ROLES = new Set<Role>([
+  Role.STUDENT,
+  Role.APPLICANT,
+  Role.ALUMNUS,
+  Role.EMPLOYER,
+  Role.OBSERVER,
+]);
+const departmentRolesSchema = z
+  .array(z.nativeEnum(Role))
+  .max(Object.values(Role).length)
+  .refine((roles) => roles.every((role) => !NON_STAFF_ROLES.has(role)), {
+    message: "Learner, employer and observer roles cannot be assigned to departments.",
+  });
 
 // LMS003 — every department comes back with the programmes it owns and a unit count, so the structure
 // (department → programme → unit) is visible without a second call.
@@ -17,6 +31,7 @@ departmentsRouter.get("/", requireAuth, async (_req, res) => {
   const departments = await prisma.department.findMany({
     orderBy: { name: "asc" },
     include: {
+      roles: { select: { role: true }, orderBy: { role: "asc" } },
       programmes: {
         select: { id: true, name: true, slug: true, _count: { select: { units: true } } },
         orderBy: { name: "asc" },
@@ -24,17 +39,27 @@ departmentsRouter.get("/", requireAuth, async (_req, res) => {
     },
   });
   res.json(
-    departments.map(({ programmes, ...d }) => ({
+    departments.map(({ programmes, roles, ...d }) => ({
       ...d,
+      roles: roles.map(({ role }) => role),
       programmes: programmes.map(({ _count, ...p }) => ({ ...p, unitCount: _count.units })),
       unitCount: programmes.reduce((n, p) => n + p._count.units, 0),
     })),
   );
 });
 
+departmentsRouter.get(
+  "/role-catalog",
+  requireAuth,
+  (_req, res) => {
+    res.json(Object.values(Role).filter((role) => !NON_STAFF_ROLES.has(role)));
+  },
+);
+
 const deptSchema = z.object({
   name: z.string().trim().min(2).max(120),
   headStaffId: z.string().optional(),
+  roles: departmentRolesSchema.optional(),
 });
 
 async function headStaffExists(id: string | undefined) {
@@ -52,7 +77,14 @@ departmentsRouter.post(
       return res.status(400).json({ message: "Head of department is not a known user." });
     if (await prisma.department.findUnique({ where: { name: parsed.data.name } }))
       return res.status(409).json({ message: "A department with that name already exists." });
-    const dept = await prisma.department.create({ data: parsed.data });
+    const { roles = [], ...data } = parsed.data;
+    const dept = await prisma.department.create({
+      data: {
+        ...data,
+        roles: { create: roles.map((role) => ({ role })) },
+      },
+      include: { roles: { select: { role: true } } },
+    });
     res.status(201).json(dept);
   },
 );
@@ -64,6 +96,7 @@ departmentsRouter.patch(
   async (req: AuthedRequest, res) => {
     const parsed = deptSchema
       .partial()
+      .omit({ roles: true })
       .extend({ headStaffId: z.string().nullable().optional() })
       .safeParse(req.body);
     if (!parsed.success) return res.status(400).json({ message: "Invalid department." });
@@ -79,6 +112,40 @@ departmentsRouter.patch(
       return res.status(409).json({ message: "A department with that name already exists." });
     }
     res.json(await prisma.department.update({ where: { id: existing.id }, data: parsed.data }));
+  },
+);
+
+departmentsRouter.put(
+  "/:id/roles",
+  requireAuth,
+  requireRole(...DEPT_ADMIN_ROLES),
+  async (req: AuthedRequest, res) => {
+    const parsed = z.object({ roles: departmentRolesSchema }).safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Choose valid staff roles." });
+    const department = await prisma.department.findUnique({
+      where: { id: req.params.id },
+      select: { id: true },
+    });
+    if (!department) return res.status(404).json({ message: "Department not found." });
+    const roles = [...new Set(parsed.data.roles)];
+    await prisma.$transaction(async (tx) => {
+      await tx.departmentRole.deleteMany({ where: { departmentId: department.id } });
+      if (roles.length) {
+        await tx.departmentRole.createMany({
+          data: roles.map((role) => ({ departmentId: department.id, role })),
+        });
+      }
+      await tx.auditLog.create({
+        data: {
+          userId: req.user!.id,
+          action: "DEPARTMENT_ROLES_SET",
+          entityType: "Department",
+          entityId: department.id,
+          metadata: { roles },
+        },
+      });
+    });
+    res.json({ departmentId: department.id, roles });
   },
 );
 

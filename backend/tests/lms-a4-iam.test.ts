@@ -12,6 +12,7 @@ import {
 } from "../../frontend/src/lib/role-access.ts";
 import { tokenExpired } from "../../frontend/src/lib/session.ts";
 import { firstAuthorizedGrantRole, effectiveRoleNames } from "../src/lib/user-role-grants.js";
+import { apiPermissionKey } from "../src/lib/user-access.js";
 import { assertBudgetAccess } from "../src/lib/exec-common.js";
 import { adminLinks } from "../../frontend/src/pages/admin/adminLinks.ts";
 import { A18_LINKS } from "../../frontend/src/lib/a18-links.ts";
@@ -73,12 +74,15 @@ test("tokens issued before sessionsValidFrom are revoked; newer ones and untouch
   assert.equal(evaluateAccountState("TRAINER", null), "MISSING");
 });
 
-test("an ICT admin cannot create or suspend a super admin or another ICT admin", () => {
+test("staff provisioning cannot create privileged identities outside Super Admin", () => {
   assert.equal(canManageRole("ICT_ADMIN", "SUPER_ADMIN"), false);
   assert.equal(canManageRole("ICT_ADMIN", "ICT_ADMIN"), false);
   assert.equal(canManageRole("ICT_ADMIN", "TRAINER"), true);
   assert.equal(canManageRole("SUPER_ADMIN", "SUPER_ADMIN"), true);
-  for (const r of ALL_ROLES.filter((r) => !["SUPER_ADMIN", "ICT_ADMIN"].includes(r)))
+  assert.equal(canManageRole("HR_OFFICER", "TRAINER"), true);
+  assert.equal(canManageRole("HR_OFFICER", "PRINCIPAL"), false);
+  assert.equal(canManageRole("HR_OFFICER", "SUPER_ADMIN"), false);
+  for (const r of ALL_ROLES.filter((r) => !["SUPER_ADMIN", "ICT_ADMIN", "HR_OFFICER"].includes(r)))
     assert.equal(canManageRole(r, "TRAINER"), false, r);
 });
 
@@ -105,7 +109,13 @@ test("staff screens stay role-specific, with granted roles enabling their own sc
   assert.equal(canAccessPath("COUNSELLOR", "/admin/service-requests"), false);
   assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "feedback"), false);
   assert.equal(
-    canSeeFeaturePage("admin", "COUNSELLOR", "feedback", ["COUNSELLOR", "QA_OFFICER"]),
+    canSeeFeaturePage(
+      "admin",
+      "COUNSELLOR",
+      "feedback",
+      ["COUNSELLOR", "QA_OFFICER"],
+      [{ role: "QA_OFFICER", screenPaths: ["/admin/f/feedback"], apiPermissions: [] }],
+    ),
     true,
   );
   assert.equal(canAccessPath("EXAMINATION_OFFICER", "/admin/finance"), false);
@@ -114,11 +124,24 @@ test("staff screens stay role-specific, with granted roles enabling their own sc
       "EXAMINATION_OFFICER",
       "FINANCE_OFFICER",
     ]),
+    false,
+  );
+  assert.equal(
+    canAccessPath("EXAMINATION_OFFICER", "/admin/finance", [
+      "EXAMINATION_OFFICER",
+      "FINANCE_OFFICER",
+    ], [{ role: "FINANCE_OFFICER", screenPaths: ["/admin/finance"], apiPermissions: [] }]),
     true,
   );
   assert.equal(
-    canAccessPath("STUDENT", "/admin/finance", ["STUDENT", "FINANCE_OFFICER"]),
-    true,
+    canAccessPath(
+      "EXAMINATION_OFFICER",
+      "/admin/finance",
+      ["EXAMINATION_OFFICER", "FINANCE_OFFICER"],
+      [{ role: "FINANCE_OFFICER", screenPaths: ["/admin/finance"], apiPermissions: [] }],
+      ["/admin/finance"],
+    ),
+    false,
   );
   assert.equal(roleAllowedForScope("EXAMINATION_OFFICER", "/finance/balances"), false);
   assert.equal(
@@ -150,9 +173,28 @@ test("generated admin pages are restricted to explicit effective roles", () => {
   assert.equal(canSeeFeaturePage("admin", "FINANCE_OFFICER", "finance-more"), false);
   assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "wellbeing"), true);
   assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "security-controls"), false);
-  assert.equal(canSeeFeaturePage("admin", "COUNSELLOR", "privacy", ["AUDITOR"]), true);
   assert.equal(
-    canSeeFeaturePage("admin", "COUNSELLOR", "security-controls", ["ICT_ADMIN"]),
+    canSeeFeaturePage("student", "STUDENT", "library", [], [], ["/admin/f/library"]),
+    false,
+  );
+  assert.equal(
+    canSeeFeaturePage(
+      "admin",
+      "COUNSELLOR",
+      "privacy",
+      ["COUNSELLOR", "AUDITOR"],
+      [{ role: "AUDITOR", screenPaths: ["/admin/f/privacy"], apiPermissions: [] }],
+    ),
+    true,
+  );
+  assert.equal(
+    canSeeFeaturePage(
+      "admin",
+      "COUNSELLOR",
+      "security-controls",
+      ["COUNSELLOR", "ICT_ADMIN"],
+      [{ role: "ICT_ADMIN", screenPaths: ["/admin/f/security-controls"], apiPermissions: [] }],
+    ),
     true,
   );
   assert.ok(featurePagePathsForRole("admin", "QA_OFFICER").includes("/admin/f/quality-assurance"));
@@ -183,6 +225,30 @@ test("persistent and temporary user grants respect revocation and expiry", () =>
   ]);
   assert.equal(firstAuthorizedGrantRole(["QA_OFFICER"], grants, now), "QA_OFFICER");
   assert.equal(firstAuthorizedGrantRole(["REGISTRAR", "TRAINER"], grants, now), null);
+  const scopedGrant = [
+    {
+      role: "FINANCE_OFFICER",
+      expiresAt: null,
+      revokedAt: null,
+      apiPermissions: ["POST:/api/finance/{id}/balance-adjustments"],
+    },
+  ];
+  const operation = "POST:/api/finance/{id}/balance-adjustments";
+  assert.equal(firstAuthorizedGrantRole(["FINANCE_OFFICER"], scopedGrant, now, operation), "FINANCE_OFFICER");
+  assert.equal(firstAuthorizedGrantRole(["FINANCE_OFFICER"], scopedGrant, now, "GET:/api/finance/{id}/balance-adjustments"), null);
+  assert.equal(firstAuthorizedGrantRole(["FINANCE_OFFICER"], scopedGrant, now, "POST:/api/users"), null);
+});
+
+test("API access keys identify one contract route and match its path parameters", () => {
+  assert.equal(
+    apiPermissionKey("GET", "/api/users/role-grant-targets?take=5"),
+    "GET:/api/users/role-grant-targets",
+  );
+  assert.equal(
+    apiPermissionKey("GET", "/api/users/user-123/role-grants/"),
+    "GET:/api/users/{id}/role-grants",
+  );
+  assert.equal(apiPermissionKey("POST", "/api/users/user-123/role-grants/unknown"), null);
 });
 
 test("client-side expiry check reads the exp claim", () => {

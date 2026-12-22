@@ -1,6 +1,7 @@
 // Allowlisted generated feature pages. Admin features fail closed unless the role has access.
 import type { Portal } from "./feature-kit";
 import { FEATURE_INDEX } from "./features";
+import type { EffectiveRoleGrant } from "../components/portal/EffectiveRoleContext";
 
 const words = (s: string) => new Set(s.split(/\s+/).filter(Boolean));
 
@@ -39,14 +40,22 @@ export function canSeeFeaturePage(
   role: string | null,
   slug: string,
   additionalRoles: readonly string[] = [],
+  scopedGrants: readonly EffectiveRoleGrant[] = [],
+  deniedScreens: readonly string[] = [],
 ): boolean {
+  const path = `/admin/f/${slug}`;
+  if (deniedScreens.some((screen) => path === screen || path.startsWith(`${screen}/`))) return false;
   if (portal === "student") return role === "STUDENT" && STUDENT.has(slug);
   if (portal === "trainer") return role === "TRAINER" && TRAINER.has(slug);
   if (!role) return false;
 
-  const effectiveRoles = [role, ...additionalRoles];
-  if (effectiveRoles.some((effectiveRole) => TECH_ROLES.includes(effectiveRole))) return true;
-  return effectiveRoles.some((effectiveRole) => ROLE_FEATURES[effectiveRole]?.has(slug));
+  if (TECH_ROLES.includes(role) || ROLE_FEATURES[role]?.has(slug)) return true;
+  return scopedGrants.some(
+    (grant) =>
+      additionalRoles.includes(grant.role) &&
+      grant.screenPaths.includes(path) &&
+      (TECH_ROLES.includes(grant.role) || ROLE_FEATURES[grant.role]?.has(slug)),
+  );
 }
 
 export function featurePagePathsForRole(portal: Portal, role: string): string[] {

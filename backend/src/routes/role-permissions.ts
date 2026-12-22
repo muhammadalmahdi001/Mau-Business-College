@@ -5,6 +5,7 @@ import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
 import { hasUserPermission } from "../lib/permissions.js";
 import { isSelfEscalation } from "../lib/authz-core.js";
+import { getApiPermissionCatalog } from "../lib/user-access.js";
 
 const ROLE_NAMES = new Set<string>(Object.values(Role));
 
@@ -21,6 +22,15 @@ rolePermissionsRouter.get(
   requireRole("SUPER_ADMIN"),
   (_req: AuthedRequest, res) => {
     res.json(Object.values(Role));
+  },
+);
+
+rolePermissionsRouter.get(
+  "/operations",
+  requireAuth,
+  requireRole("SUPER_ADMIN"),
+  (_req: AuthedRequest, res) => {
+    res.json(getApiPermissionCatalog());
   },
 );
 
@@ -135,6 +145,7 @@ rolePermissionsRouter.get("/check", requireAuth, async (req: AuthedRequest, res)
     primaryRole,
     resourceType,
     action,
+    req,
   );
   res.json({ roleName: primaryRole, resourceType, action, granted });
 });

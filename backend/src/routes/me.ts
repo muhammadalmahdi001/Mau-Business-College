@@ -45,11 +45,23 @@ export const meRouter = Router();
 
 meRouter.get("/access", requireAuth, async (req: AuthedRequest, res) => {
   const primaryRole = req.user!.primaryRole ?? req.user!.role;
-  const grants = await getActiveUserRoleGrants(req.user!.id);
+  const [grants, screenOverrides] = await Promise.all([
+    getActiveUserRoleGrants(req.user!.id),
+    prisma.userAccessOverride.findMany({
+      where: { userId: req.user!.id, scope: "SCREEN", isAllowed: false },
+      select: { scopeKey: true },
+    }),
+  ]);
   res.json({
     primaryRole,
     roles: effectiveRoleNames(primaryRole, grants),
-    grants: grants.map(({ role, expiresAt }) => ({ role, expiresAt })),
+    grants: grants.map(({ role, expiresAt, screenPaths, apiPermissions }) => ({
+      role,
+      expiresAt,
+      screenPaths,
+      apiPermissions,
+    })),
+    deniedScreens: screenOverrides.map(({ scopeKey }) => scopeKey),
   });
 });
 
@@ -62,24 +74,28 @@ meRouter.get("/access", requireAuth, async (req: AuthedRequest, res) => {
 // no dedicated profile table yet).
 meRouter.get("/whoami", requireAuth, async (req: AuthedRequest, res) => {
   const { id, role } = req.user!;
+  const user = await prisma.user.findUnique({
+    where: { id },
+    select: { email: true, department: { select: { name: true } } },
+  });
+  const department = user?.department?.name ?? null;
 
   const student = await prisma.student.findUnique({ where: { userId: id } });
-  if (student) return res.json({ name: student.fullName, role });
+  if (student) return res.json({ name: student.fullName, role, department });
 
   const trainer = await prisma.trainer.findUnique({ where: { userId: id } });
-  if (trainer) return res.json({ name: trainer.fullName, role });
+  if (trainer) return res.json({ name: trainer.fullName, role, department: trainer.department ?? department });
 
   const staff = await prisma.staffProfile.findUnique({ where: { userId: id } });
-  if (staff) return res.json({ name: staff.fullName, role });
+  if (staff) return res.json({ name: staff.fullName, role, department: staff.department ?? department });
 
   const employer = await prisma.employerProfile.findUnique({
     where: { userId: id },
     include: { employer: true },
   });
-  if (employer) return res.json({ name: employer.employer.name, role });
+  if (employer) return res.json({ name: employer.employer.name, role, department });
 
-  const user = await prisma.user.findUnique({ where: { id } });
-  res.json({ name: user?.email ?? "User", role });
+  res.json({ name: user?.email ?? "User", role, department });
 });
 
 // SP008 — student profile (self-service view/edit of the editable fields).
