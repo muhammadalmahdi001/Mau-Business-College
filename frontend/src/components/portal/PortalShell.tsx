@@ -10,7 +10,7 @@ import { isHiddenNav } from "../../lib/nav-visibility";
 import { mergeNavLinks } from "../../lib/nav-links"; // A26 UX001
 import PortalSidebar from "./PortalSidebar"; // A55 NAV-GRP
 import { locationFor, portalOf } from "../../lib/nav-groups";
-import { A18_LINKS } from "../../lib/a18-links";
+import { portalNavLinks } from "../../lib/portal-nav-links";
 import { getRole, signOut } from "../../lib/api";
 import { loadAndApplyAccessibility } from "../../lib/accessibility";
 
@@ -42,15 +42,18 @@ export default function PortalShell({
   const settings = usePublicSettings();
   const userRole = getRole();
   // A26 UX001: admin pages kept their own lists, so newer screens were missing from most menus; every admin page now also gets the shared list.
+  const pathPortal = portalOf(pathname);
   const wsPortal =
-    role === "Admin portal"
-      ? "admin"
-      : role === "Trainer portal"
-        ? "trainer"
-        : role === "Student portal"
-          ? "student"
-          : null; // A47
-  const base = role === "Admin portal" ? mergeNavLinks(links, A18_LINKS) : links;
+    pathPortal !== "other"
+      ? pathPortal
+      : role === "Admin portal" || role === "Administration"
+        ? "admin"
+        : role === "Trainer portal" || role === "Trainer"
+          ? "trainer"
+          : role === "Student portal" || role === "Student"
+            ? "student"
+            : null;
+  const base = wsPortal ? portalNavLinks(wsPortal, links) : links;
   const allLinks = wsPortal
     ? mergeNavLinks(base, [{ to: `/${wsPortal}/f`, label: "More tools" }])
     : base;

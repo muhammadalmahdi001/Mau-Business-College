@@ -3,8 +3,10 @@ export const studentLinks = [
   { to: "/student/requests", label: "My requests" },
   { to: "/student/data-responses", label: "My data request responses" },
   { to: "/student/registration-slip", label: "Registration confirmation" },
+  { to: "/student/course-registration", label: "Course / Unit Registration" },
   { to: "/student/career-appointments", label: "Career appointments" },
   { to: "/student/dashboard", label: "Dashboard" },
+  { to: "/student/hub", label: "Study hub" },
   { to: "/student/study-desk", label: "Study Desk" },
   { to: "/student/live-room", label: "Live Class Room" },
   { to: "/student/study-groups", label: "Study Groups" },
@@ -15,8 +17,14 @@ export const studentLinks = [
   { to: "/student/path-coach", label: "Path Coach" },
   { to: "/student/ai-companion", label: "AI Companion" },
   { to: "/student/security", label: "Account Security" },
+  { to: "/student/account", label: "Account & Progress" },
+  { to: "/student/record", label: "My Record" },
+  { to: "/student/privacy", label: "Privacy Centre" },
   { to: "/student/files", label: "My Files" },
   { to: "/student/course-files", label: "Course Files" },
+  { to: "/student/content-library", label: "Content Library" },
+  { to: "/student/catalogue", label: "Course Catalogue" },
+  { to: "/student/library-guides", label: "Library Guides" },
   { to: "/student/notification-settings", label: "Notification Settings" },
   { to: "/student/mobile-centre", label: "Mobile & Offline" },
   { to: "/student/competency-tracker", label: "Competency Tracker" },
@@ -36,6 +44,7 @@ export const studentLinks = [
   { to: "/student/exams", label: "Assessment Centre" },
   { to: "/student/learning", label: "My Learning Tools" },
   { to: "/student/alerts", label: "Academic Alerts" },
+  { to: "/student/learning-analytics", label: "My Learning Analytics" },
   { to: "/student/notebook", label: "Knowledge Notebook" },
   { to: "/student/portfolio", label: "Digital Portfolio" },
   { to: "/student/advisor", label: "AI Study Advisor" },
@@ -65,6 +74,7 @@ export const studentLinks = [
   { to: "/student/events", label: "Clubs & Events" },
   { to: "/student/support", label: "Support" },
   { to: "/student/help", label: "Help centre" }, // A37 SUP
+  { to: "/student/guides", label: "Guides and tutorials" },
   { to: "/student/my-settings", label: "My Settings" }, // A60
   { to: "/student/my-data", label: "My Data" }, // A60
   { to: "/student/reassessments", label: "Reassessments" }, // A60

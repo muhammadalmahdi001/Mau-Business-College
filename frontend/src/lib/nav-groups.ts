@@ -42,7 +42,7 @@ export const ADMIN_GROUPS: NavGroupDef[] = [
     "exams",
     "Examinations & Results",
     "check",
-    "exams exam-ops exam-security results-approval grade-ops assignment-moderation similarity-checking integrity appeals examiners examiner appeals-office assessment-evidence assessment-snapshots-desk assignments-desk exam-bank-desk exam-day-office-desk exam-office exam-security-desk examiner-evidence examiner-export-desk examiner-office examiner-trail-desk grade-boundaries-desk grading-office integrity-desk oral-review-desk practical-office proctoring-desk question-bank question-quality-desk result-approval-watch-desk workplace-assignments",
+    "exams exam-ops exam-security results-approval grade-ops assignment-moderation similarity-checking integrity appeals examiners examiner examiner-desk appeals-office assessment-evidence assessment-snapshots-desk assignments-desk exam-bank-desk exam-day-office-desk exam-office exam-security-desk examiner-evidence examiner-export-desk examiner-office examiner-trail-desk grade-boundaries-desk grading-office integrity-desk oral-review-desk practical-office proctoring-desk question-bank question-quality-desk result-approval-watch-desk workplace-assignments",
   ),
   g(
     "elearning",
