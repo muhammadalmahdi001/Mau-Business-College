@@ -37,6 +37,8 @@ jobs:
       - run: PGPASSWORD=postgres psql -h localhost -U postgres -c 'CREATE DATABASE kvbdtc_migrate'
       - run: DATABASE_URL=postgresql://postgres:postgres@localhost:5432/kvbdtc_migrate npx prisma migrate deploy
       - run: DATABASE_URL=postgresql://postgres:postgres@localhost:5432/kvbdtc_migrate npx prisma migrate diff --from-url postgresql://postgres:postgres@localhost:5432/kvbdtc_migrate --to-schema-datamodel prisma/schema.prisma --exit-code
+      # The IAM tests import the generated-feature registry from the frontend package.
+      - run: npm ci --prefix ../frontend
       - run: npm test
       - run: npx prisma db push --skip-generate
       - run: npm run test:db
