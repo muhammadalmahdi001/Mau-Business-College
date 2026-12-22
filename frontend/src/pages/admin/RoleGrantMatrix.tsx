@@ -78,7 +78,7 @@ function ScopePicker({
   const visibleOperations = matchingOperations.slice(0, 100);
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-6 xl:grid-cols-2">
       <fieldset className="min-w-0">
         <legend className="text-sm font-medium">Screens</legend>
         <input
@@ -89,11 +89,12 @@ function ScopePicker({
           className="input mt-2 w-full"
           placeholder="Search screens"
         />
-        <div className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded border border-line">
+        <div className="mt-2 max-h-[65vh] divide-y divide-line overflow-y-auto rounded border border-line">
           {visibleScreens.map((path) => (
-            <label key={path} className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm">
+            <label key={path} className="flex min-h-12 items-center gap-3 px-3 py-3 text-base">
               <input
                 type="checkbox"
+                className="h-5 w-5 shrink-0"
                 checked={screenPaths.includes(path)}
                 onChange={(event) =>
                   toggleEntry(screenPaths, setScreenPaths, path, event.target.checked)
@@ -128,11 +129,12 @@ function ScopePicker({
           className="input mt-2 w-full"
           placeholder="Search by method or area"
         />
-        <div className="mt-2 max-h-64 divide-y divide-line overflow-y-auto rounded border border-line">
+        <div className="mt-2 max-h-[65vh] divide-y divide-line overflow-y-auto rounded border border-line">
           {visibleOperations.map((operation) => (
-            <label key={operation.key} className="flex min-h-11 items-center gap-2 px-3 py-2 text-sm">
+            <label key={operation.key} className="flex min-h-12 items-center gap-3 px-3 py-3 text-base">
               <input
                 type="checkbox"
+                className="h-5 w-5 shrink-0"
                 checked={apiPermissions.includes(operation.key)}
                 onChange={(event) =>
                   toggleEntry(apiPermissions, setApiPermissions, operation.key, event.target.checked)
@@ -140,7 +142,7 @@ function ScopePicker({
               />
               <span className="min-w-0 flex-1">
                 <span className="block">{operation.method} · {operation.summary || roleLabel(operation.resource)}</span>
-                <code className="block truncate text-[10px] text-ink/45">{operation.path}</code>
+                <code className="block break-all text-xs text-ink/45">{operation.path}</code>
               </span>
             </label>
           ))}
@@ -459,7 +461,7 @@ export default function RoleGrantMatrix() {
   return (
     <div className="mt-8 space-y-6">
       <PortalSection title="Role register and screen matrix">
-        <div className="grid gap-5 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(20rem,1.2fr)]">
+        <div className="grid gap-5 lg:grid-cols-2">
           <div>
             <label className="mb-2 block text-sm font-medium" htmlFor="role-register-search">
               Search roles or screens
@@ -472,7 +474,7 @@ export default function RoleGrantMatrix() {
               className="input w-full"
               placeholder="Search a role or screen"
             />
-            <ul className="mt-3 max-h-96 divide-y divide-line overflow-y-auto border border-line">
+            <ul className="mt-3 max-h-[70vh] divide-y divide-line overflow-y-auto border border-line">
               {visibleRoles.map((role) => (
                 <li key={role}>
                   <button
@@ -506,7 +508,7 @@ export default function RoleGrantMatrix() {
               This register lists the routes the selected role is allowed to open.
             </p>
             {selectedRoleScreens.length > 0 ? (
-              <ul className="mt-3 max-h-96 divide-y divide-line overflow-y-auto border border-line">
+              <ul className="mt-3 max-h-[70vh] divide-y divide-line overflow-y-auto border border-line">
                 {selectedRoleScreens.map((path) => (
                   <li key={path} className="flex min-h-11 items-center justify-between gap-3 px-3 py-2 text-sm">
                     <span>{screenLabel(path)}</span>
@@ -522,7 +524,7 @@ export default function RoleGrantMatrix() {
       </PortalSection>
 
       <PortalSection title="Assign additional access">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="space-y-6">
           <div>
             <label className="mb-2 block text-sm font-medium" htmlFor="role-user-search">
               Find a user
