@@ -117,7 +117,8 @@ export default async function (t, W) {
     'B10-025 an RS256 token cannot be checked with an EC key (no algorithm confusion)',
   );
   // service
-  for (const k of ['LC_OIDC_ISSUER', 'LC_OIDC_CLIENT_ID', 'LC_OIDC_REDIRECT_URI']) delete process.env[k];
+  for (const k of ['LC_OIDC_ISSUER', 'LC_OIDC_CLIENT_ID', 'LC_OIDC_CLIENT_SECRET', 'LC_OIDC_REDIRECT_URI'])
+    delete process.env[k];
   ok(
     (await call(null, 'GET', '/api/v1/auth/oidc/config')).j.enabled === false &&
       (await call(null, 'GET', '/api/v1/auth/oidc/start')).s === 501,
@@ -125,9 +126,18 @@ export default async function (t, W) {
   );
   let st = (await call(adm.token, 'GET', '/api/v1/b10/integ/oidc/status')).j.result;
   ok(
-    st.configured === false && st.missing.includes('LC_OIDC_ISSUER'),
-    'B10-025 admin status lists the missing settings',
+    st.configured === false &&
+      st.missing.includes('LC_OIDC_ISSUER') &&
+      st.missing.includes('LC_OIDC_CLIENT_SECRET'),
+    'B10-025 admin status lists the missing settings, including the client secret',
   );
+  delete process.env.LC_OIDC_CLIENT_SECRET;
+  ok(
+    (await call(null, 'GET', '/api/v1/auth/oidc/config')).j.enabled === false &&
+      (await call(null, 'GET', '/api/v1/auth/oidc/start')).s === 501,
+    'B10-025 SSO is not advertised when client authentication is missing',
+  );
+  process.env.LC_OIDC_CLIENT_SECRET = 'sec';
   Object.assign(process.env, {
     LC_OIDC_ISSUER: issuer + '/',
     LC_OIDC_CLIENT_ID: 'lc-client',

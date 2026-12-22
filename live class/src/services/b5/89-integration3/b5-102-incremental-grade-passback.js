@@ -1,6 +1,7 @@
 // B5-102: builds the grade/attendance payload for a cohort, compares it with the last payload that was committed and returns only the students whose numbers changed, with a checksum.
 import crypto from 'node:crypto';
 import { svc, act, kv, F, lib, r1 } from '../../../lib/b5.js';
+import { sendPortalWriteback } from '../../../lib/portal-writeback.js';
 export default svc({
   id: 'incremental-grade-passback',
   code: 'B5-102',
@@ -10,16 +11,16 @@ export default svc({
   who: ['admin'],
   name: 'Incremental grade passback: only students whose numbers changed',
   limit:
-    'The delta and checksum are computed and the committed snapshot is stored; actually sending the delta to the real college portal and its grade schema was not verified (only the local demo portal exists).',
+    'Sends changed quiz and attendance summaries to the portal as advisory results; it does not change official grades.',
   summary:
-    'Preview computes per-student attendance % and mean quiz % (external id, no names) and compares with the last committed snapshot; Commit stores the new snapshot, writes the audit ledger and returns the checksum so the portal can confirm it received the same bytes. Running preview twice with no new data returns zero changes.',
+    'Preview computes per-student attendance % and mean quiz % (external id, no names) and compares with the last accepted snapshot. Send delivers the changed rows and advances the snapshot only after portal confirmation. Running preview twice with no new data returns zero changes.',
   actions: [
     act('preview', 'Preview changes', 'GET', '/api/v1/b5/integration/passback/preview', kv(), {
       fields: [F.cohort({})],
     }),
-    act('commit', 'Commit snapshot', 'POST', '/api/v1/b5/integration/passback/commit', kv(), {
+    act('commit', 'Send changed results', 'POST', '/api/v1/b5/integration/passback/commit', kv(), {
       fields: [F.cohort({})],
-      confirm: 'Store this snapshot as the last sent version?',
+      confirm: 'Send the changed quiz and attendance summaries to the college portal?',
     }),
   ],
   init(ctx) {
@@ -68,9 +69,51 @@ export default svc({
         delta: d.changed.slice(0, 200),
       };
     });
-    ctx.route('POST', '/api/v1/b5/integration/passback/commit', { need: 'admin' }, r => {
+    ctx.route('POST', '/api/v1/b5/integration/passback/commit', { need: 'admin' }, async r => {
       const b = ctx.validate(r.query.cohortId ? r.query : r.body, { cohortId: 'str:1..40' });
       const d = diff(b.cohortId);
+      let delivered = false;
+      if (d.changed.length) {
+        const checksum = crypto.createHash('sha256').update(JSON.stringify(d.changed)).digest('hex');
+        const cohortHash = crypto.createHash('sha256').update(b.cohortId).digest('hex').slice(0, 16);
+        const eventId = `grades_${cohortHash}_${d.cur.checksum}`;
+        const payload = {
+          eventId,
+          type: 'grades',
+          cohortId: b.cohortId,
+          checksum,
+          sourceChecksum: d.cur.checksum,
+          items: d.changed,
+        };
+        let ack;
+        try {
+          ack = await sendPortalWriteback({
+            base: process.env.LC_PORTAL_URL || '',
+            key: process.env.LC_PORTAL_KEY || '',
+            path: '/results',
+            eventId,
+            payload,
+          });
+        } catch (e) {
+          const reason = String(e.message || 'portal_delivery_failed').slice(0, 120);
+          ctx.audit.append({
+            type: 'b5.passback.delivery_failed',
+            actorId: r.user.id,
+            actorRole: r.user.role,
+            payload: { cohortId: b.cohortId, reason },
+          });
+          throw new ctx.HttpError(
+            reason.includes('not_configured') ? 503 : 502,
+            'portal_delivery_failed',
+            { message: reason },
+          );
+        }
+        if (ack?.ok !== true)
+          throw new ctx.HttpError(502, 'portal_invalid_ack', {
+            message: 'The portal did not confirm the results. The local snapshot was not advanced.',
+          });
+        delivered = true;
+      }
       const v = { items: d.cur.items, checksum: d.cur.checksum, at: Date.now() };
       const kvT = ctx.db.t('kv');
       kvT.get(K(b.cohortId)) ? kvT.update(K(b.cohortId), { v }) : kvT.insert({ id: K(b.cohortId), v });
@@ -79,7 +122,7 @@ export default svc({
         changed: d.changed.length,
         checksum: v.checksum,
       });
-      return { committed: true, changed: d.changed.length, checksum: v.checksum };
+      return { committed: true, delivered, changed: d.changed.length, checksum: v.checksum };
     });
   },
 });

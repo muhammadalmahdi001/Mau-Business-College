@@ -99,7 +99,7 @@ export default multi({
     };
     const ready = () => {
       const e = oidcEnv();
-      return !!(e.issuer && e.clientId && e.redirectUri);
+      return !!(e.issuer && e.clientId && e.clientSecret && e.redirectUri);
     };
     const discover = async () => {
       if (disc && Date.now() - disc.at < 3600000) return disc.v;
@@ -128,6 +128,7 @@ export default multi({
       const missing = [
         ['LC_OIDC_ISSUER', e.issuer],
         ['LC_OIDC_CLIENT_ID', e.clientId],
+        ['LC_OIDC_CLIENT_SECRET', e.clientSecret],
         ['LC_OIDC_REDIRECT_URI', e.redirectUri],
       ]
         .filter(x => !x[1])

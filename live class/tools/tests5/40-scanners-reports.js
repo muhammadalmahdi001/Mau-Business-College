@@ -1,4 +1,6 @@
 // Targeted tests for trainer assistant, data-quality, governance, comms, platform, integration, assessment and report services.
+import crypto from 'node:crypto';
+import http from 'node:http';
 export default async function (t, W) {
   const { ctx, call, ok } = t;
   const { tr, tr2, adm, aud, st1, st2, U, lastIct, ids } = W;
@@ -412,13 +414,46 @@ export default async function (t, W) {
   const ll = await auto('event-loop-lag-watch').run(true);
   ok(ll.p95 >= 0, 'B5-096 lag measured');
   // ---------- integration ----------
+  const portalRequests = [];
+  const portalServer = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', chunk => chunks.push(chunk));
+    req.on('end', () => {
+      portalRequests.push({
+        path: req.url,
+        headers: req.headers,
+        body: Buffer.concat(chunks).toString('utf8'),
+      });
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, duplicate: false }));
+    });
+  });
+  await new Promise(resolve => portalServer.listen(0, '127.0.0.1', resolve));
+  portalServer.unref();
+  const oldPortalUrl = process.env.LC_PORTAL_URL;
+  const oldPortalKey = process.env.LC_PORTAL_KEY;
+  const portalKey = 'test-portal-key-with-at-least-24-chars';
+  process.env.LC_PORTAL_URL = `http://127.0.0.1:${portalServer.address().port}/api/sync/live`;
+  process.env.LC_PORTAL_KEY = portalKey;
   const pv = (await G(adm.token, `/api/v1/b5/integration/passback/preview?cohortId=${CO}`)).j;
   ok(
     pv.changed === pv.total && pv.total > 0 && /^[0-9a-f]{64}$/.test(pv.checksum),
     'B5-102 first preview: everyone changed',
   );
   const cm = await call(adm.token, 'POST', `/api/v1/b5/integration/passback/commit?cohortId=${CO}`, {});
-  ok(cm.s === 200 && cm.j.checksum === pv.checksum, 'B5-102 commit stores same checksum');
+  ok(
+    cm.s === 200 && cm.j.checksum === pv.checksum && cm.j.delivered === true,
+    'B5-102 sends changed rows before storing the snapshot',
+  );
+  const gradeWrite = portalRequests[0];
+  ok(
+    gradeWrite.path === '/api/sync/live/results' &&
+      gradeWrite.headers['x-portal-key'] === portalKey &&
+      gradeWrite.headers['x-change-id'] === JSON.parse(gradeWrite.body).eventId &&
+      gradeWrite.headers['x-signature'] ===
+        crypto.createHmac('sha256', portalKey).update(gradeWrite.headers['x-timestamp'] + '.' + gradeWrite.body).digest('hex'),
+    'B5-102 sends a timestamped signed portal request',
+  );
   ok(
     (await G(adm.token, `/api/v1/b5/integration/passback/preview?cohortId=${CO}`)).j.changed === 0,
     'B5-102 nothing changed after commit',
@@ -434,10 +469,17 @@ export default async function (t, W) {
   );
   const b1 = (await G(adm.token, '/api/v1/b5/integration/attendance-batch?limit=5')).j;
   ok(b1.count === 5 && /^b5b_/.test(b1.batchId), 'B5-103 batch of 5 built');
-  const c1 = await call(adm.token, 'POST', '/api/v1/b5/integration/attendance-batch/commit', {
-    batchId: b1.batchId,
+  const c1 = await call(adm.token, 'POST', '/api/v1/b5/integration/attendance-batch/deliver', {
+    limit: 5,
   });
-  ok(c1.j.committed && c1.j.count === 5, 'B5-103 batch committed');
+  ok(c1.j.committed && c1.j.delivered && c1.j.count === 5, 'B5-103 batch delivered without asking for an id');
+  const attendanceWrite = portalRequests[1];
+  ok(
+    attendanceWrite.path === '/api/sync/live/attendance-batch' &&
+      attendanceWrite.headers['x-change-id'] === JSON.parse(attendanceWrite.body).eventId &&
+      JSON.parse(attendanceWrite.body).count === 5,
+    'B5-103 sends the attendance envelope to the portal',
+  );
   const c2 = await call(adm.token, 'POST', '/api/v1/b5/integration/attendance-batch/commit', {
     batchId: b1.batchId,
   });
@@ -450,6 +492,11 @@ export default async function (t, W) {
     b2.items.every(i => !b1.items.some(j => j.attendanceId === i.attendanceId)),
     'B5-103 next batch holds different rows',
   );
+  portalServer.close();
+  if (oldPortalUrl === undefined) delete process.env.LC_PORTAL_URL;
+  else process.env.LC_PORTAL_URL = oldPortalUrl;
+  if (oldPortalKey === undefined) delete process.env.LC_PORTAL_KEY;
+  else process.env.LC_PORTAL_KEY = oldPortalKey;
   ctx.db.t('users').insert({ externalId: 'x1', name: 'Bad Id', role: 'student', active: true });
   ok(
     (await G(adm.token, '/api/v1/b5/integration/id-format')).j.rows.some(r => r.externalId === 'x1'),

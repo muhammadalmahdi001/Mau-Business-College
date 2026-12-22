@@ -35668,6 +35668,130 @@
     }
    }
   },
+  "/api/sync/live/results": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/results",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "GET /api/sync/live/results",
+    "x-guard": "auth",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
+  "/api/sync/live/attendance-batch": {
+   "post": {
+    "tags": [
+     "sync"
+    ],
+    "summary": "POST /api/sync/live/attendance-batch",
+    "x-guard": "NONE",
+    "x-source": "backend/src/routes/integration-live.ts",
+    "security": [
+     {
+      "bearerAuth": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error"
+     },
+     "404": {
+      "$ref": "#/components/responses/Error"
+     }
+    }
+   }
+  },
   "/api/sync/live/config": {
    "get": {
     "tags": [

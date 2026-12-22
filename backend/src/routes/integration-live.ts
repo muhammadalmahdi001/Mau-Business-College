@@ -23,6 +23,10 @@ import {
   authorizeProblem,
   cohortId,
   liveRole,
+  liveClassOidcRedirectUris,
+  liveClassSsoStartUrl,
+  parseAttendancePassback,
+  parseGradePassback,
   pkceChallenge,
   redirectWith,
   safeEqual,
@@ -39,17 +43,25 @@ const env = (k: string) => (process.env[k] ?? "").trim();
 const liveUrl = () => env("LIVE_CLASS_URL").replace(/\/+$/, "");
 const portalKey = () => env("LIVE_CLASS_PORTAL_KEY");
 const apiPublicUrl = () => env("PORTAL_API_PUBLIC_URL").replace(/\/+$/, "");
+const frontendUrl = () => env("FRONTEND_ORIGIN").replace(/\/+$/, "");
 const issuer = () => `${apiPublicUrl()}/api/sync/live/oidc`;
 const client = () => ({
   id: env("LIVE_CLASS_OIDC_CLIENT_ID") || "mau-live-class",
   secret: env("LIVE_CLASS_OIDC_CLIENT_SECRET"),
-  redirectUris: [
-    `${liveUrl()}/api/v1/auth/sso/callback`,
-    ...env("LIVE_CLASS_OIDC_EXTRA_REDIRECTS").split(",").map((s) => s.trim()).filter(Boolean),
-  ],
+  redirectUris: liveClassOidcRedirectUris(
+    liveUrl(),
+    env("LIVE_CLASS_OIDC_EXTRA_REDIRECTS").split(",").map((s) => s.trim()).filter(Boolean),
+  ),
 });
 const oidcReady = () =>
-  Boolean(liveUrl() && apiPublicUrl() && client().secret.length >= 24 && portalKey().length >= 24);
+  Boolean(
+    liveUrl() &&
+      apiPublicUrl() &&
+      frontendUrl() &&
+      client().secret.length >= 24 &&
+      portalKey().length >= 24 &&
+      (process.env.NODE_ENV !== "production" || env("OIDC_SIGNING_KEY_B64").length > 0),
+  );
 
 const notConfigured = (res: Response) =>
   res.status(503).json({ message: "Live Class integration is not configured on this server." });
@@ -84,7 +96,7 @@ type UserWithProfiles = {
   id: string;
   email: string;
   role: string;
-  student: { studentNumber: string; fullName: string } | null;
+  student: { id: string; studentNumber: string; fullName: string } | null;
   trainer: { id: string; staffNumber: string | null; fullName: string } | null;
   staff: { staffNumber: string | null; fullName: string } | null;
 };
@@ -116,7 +128,7 @@ export function personOf(u: UserWithProfiles): Person | null {
 }
 
 const profileInclude = {
-  student: { select: { studentNumber: true, fullName: true } },
+  student: { select: { id: true, studentNumber: true, fullName: true } },
   trainer: { select: { id: true, staffNumber: true, fullName: true } },
   staff: { select: { staffNumber: true, fullName: true } },
 } as const;
@@ -240,9 +252,22 @@ integrationLiveRouter.get("/sync", requirePortalKey, async (_req, res) => {
       trainerAssignments.push({ externalId: p.externalId, cohortId: cohort });
   }
 
-  // administrators and auditors can always sign in directly
+  // administrators and oversight roles can sign in directly as read-only auditors
   const staff = await prisma.user.findMany({
-    where: { isActive: true, role: { in: ["SUPER_ADMIN", "ICT_ADMIN", "QA_OFFICER"] } },
+    where: {
+      isActive: true,
+      role: {
+        in: [
+          "SUPER_ADMIN",
+          "ICT_ADMIN",
+          "QA_OFFICER",
+          "PRINCIPAL",
+          "DEPUTY_PRINCIPAL",
+          "DEPARTMENT_HEAD",
+          "PROGRAMME_COORDINATOR",
+        ],
+      },
+    },
     include: profileInclude,
   });
   for (const u of staff) {
@@ -328,17 +353,336 @@ integrationLiveRouter.post("/timetable-update", requirePortalKey, async (req, re
   res.json({ ok: true, applied });
 });
 
+async function membersForCohorts(codes: string[]): Promise<Map<string, Set<string>>> {
+  const wanted = new Set(codes);
+  const members = new Map(codes.map((code) => [code, new Set<string>()]));
+  if (!wanted.size) return members;
+
+  const enrollments = await prisma.enrollment.findMany({
+    where: {
+      status: "in_progress",
+      student: { academicStatus: "ACTIVE", user: { isActive: true } },
+    },
+    select: {
+      semester: true,
+      unit: { select: { code: true } },
+      student: { select: { studentNumber: true } },
+    },
+  });
+  for (const enrollment of enrollments) {
+    const code = cohortId(enrollment.unit.code, enrollment.semester);
+    if (wanted.has(code)) members.get(code)?.add(enrollment.student.studentNumber);
+  }
+
+  const customRows = await prisma.systemSetting.findMany({
+    where: { key: { startsWith: "live.cohort." } },
+  });
+  for (const row of customRows) {
+    const raw = row.value;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const config = raw as Record<string, unknown>;
+    if (typeof config.code !== "string" || !wanted.has(config.code) || typeof config.unitId !== "string") continue;
+    const studentIds = Array.isArray(config.studentIds)
+      ? config.studentIds.filter((id): id is string => typeof id === "string")
+      : [];
+    const students = await prisma.student.findMany({
+      where: {
+        academicStatus: "ACTIVE",
+        user: { isActive: true },
+        ...(studentIds.length
+          ? { id: { in: studentIds } }
+          : { enrollments: { some: { unitId: config.unitId, status: "in_progress" } } }),
+      },
+      select: { studentNumber: true },
+      take: 500,
+    });
+    for (const student of students) members.get(config.code)?.add(student.studentNumber);
+  }
+  return members;
+}
+
+async function trainerCohorts(trainerId: string): Promise<Set<string>> {
+  const courses = await prisma.course.findMany({
+    where: { trainerId },
+    select: { unitId: true },
+  });
+  const unitIds = [...new Set(courses.map((course) => course.unitId).filter((id): id is string => !!id))];
+  const result = new Set<string>();
+  if (unitIds.length) {
+    const enrollments = await prisma.enrollment.findMany({
+      where: {
+        unitId: { in: unitIds },
+        status: "in_progress",
+        student: { academicStatus: "ACTIVE", user: { isActive: true } },
+      },
+      select: { unitId: true, semester: true, unit: { select: { code: true } } },
+    });
+    const latest = new Map<string, { semester: string; code: string }>();
+    for (const enrollment of enrollments) {
+      const current = latest.get(enrollment.unitId);
+      if (!current || enrollment.semester > current.semester)
+        latest.set(enrollment.unitId, { semester: enrollment.semester, code: enrollment.unit.code });
+    }
+    for (const row of latest.values()) result.add(cohortId(row.code, row.semester));
+  }
+
+  const customRows = await prisma.systemSetting.findMany({
+    where: { key: { startsWith: "live.cohort." } },
+  });
+  for (const row of customRows) {
+    const raw = row.value;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const config = raw as Record<string, unknown>;
+    if (config.trainerId === trainerId && typeof config.code === "string") result.add(config.code);
+  }
+  return result;
+}
+
+async function passbackSignatureValid(req: Request, res: Response, eventId: string): Promise<boolean> {
+  const body = JSON.stringify(req.body ?? {});
+  const verified = verifyChangeSignature(
+    portalKey(),
+    req.header("x-timestamp"),
+    body,
+    req.header("x-signature"),
+  );
+  if (!verified.ok) {
+    res.status(401).json({ error: verified.reason });
+    return false;
+  }
+  if (req.header("x-change-id") !== eventId) {
+    res.status(400).json({ error: "event_id_mismatch" });
+    return false;
+  }
+  return true;
+}
+
+async function storePassback(
+  res: Response,
+  data: { eventId: string; type: string; checksum: string },
+  payload: unknown,
+) {
+  const existing = await prisma.liveClassPassbackBatch.findUnique({ where: { eventId: data.eventId } });
+  if (existing) {
+    if (existing.kind !== data.type || existing.checksum !== data.checksum)
+      return res.status(409).json({ error: "event_id_conflict" });
+    return res.json({ ok: true, duplicate: true, eventId: data.eventId });
+  }
+
+  try {
+    await prisma.liveClassPassbackBatch.create({
+      data: {
+        eventId: data.eventId,
+        kind: data.type,
+        checksum: data.checksum,
+        payload: JSON.parse(JSON.stringify(payload)),
+      },
+    });
+  } catch (error) {
+    const raced = await prisma.liveClassPassbackBatch.findUnique({ where: { eventId: data.eventId } });
+    if (!raced) throw error;
+    if (raced.kind !== data.type || raced.checksum !== data.checksum)
+      return res.status(409).json({ error: "event_id_conflict" });
+    return res.json({ ok: true, duplicate: true, eventId: data.eventId });
+  }
+  await prisma.auditLog.create({
+    data: {
+      action: "LIVE_CLASS_PASSBACK_RECEIVED",
+      entityType: "LiveClassPassbackBatch",
+      entityId: data.eventId,
+      metadata: { kind: data.type, checksum: data.checksum },
+    },
+  });
+  return res.json({ ok: true, duplicate: false, eventId: data.eventId });
+}
+
+integrationLiveRouter.post("/results", requirePortalKey, async (req, res) => {
+  const parsed = parseGradePassback(req.body);
+  if (!parsed.ok) return res.status(400).json({ error: parsed.reason });
+  if (!(await passbackSignatureValid(req, res, parsed.data.eventId))) return;
+  const memberships = await membersForCohorts([parsed.data.cohortId]);
+  const cohortMembers = memberships.get(parsed.data.cohortId);
+  if (!cohortMembers || parsed.data.items.some((item) => !cohortMembers.has(item.externalId)))
+    return res.status(422).json({ error: "student_not_in_cohort" });
+  return storePassback(res, parsed.data, req.body);
+});
+
+integrationLiveRouter.post("/attendance-batch", requirePortalKey, async (req, res) => {
+  const parsed = parseAttendancePassback(req.body);
+  if (!parsed.ok) return res.status(400).json({ error: parsed.reason });
+  if (!(await passbackSignatureValid(req, res, parsed.data.eventId))) return;
+  const memberships = await membersForCohorts([...new Set(parsed.data.items.map((item) => item.cohortId))]);
+  if (
+    parsed.data.items.some(
+      (item) => !memberships.get(item.cohortId)?.has(item.studentId),
+    )
+  )
+    return res.status(422).json({ error: "student_not_in_cohort" });
+  return storePassback(res, parsed.data, req.body);
+});
+
+integrationLiveRouter.get("/results", requireAuth, async (req: AuthedRequest, res) => {
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id }, include: profileInclude });
+  const person = user && user.isActive ? personOf(user as UserWithProfiles) : null;
+  if (!person) return res.status(403).json({ message: "This account does not have Live Class access." });
+  const visibleCohorts =
+    person.role === "trainer"
+      ? user?.trainer
+        ? await trainerCohorts(user.trainer.id)
+        : new Set<string>()
+      : null;
+  const batches = await prisma.liveClassPassbackBatch.findMany({
+    orderBy: { receivedAt: "desc" },
+    take: 100,
+  });
+  const grades: {
+    cohortId: string;
+    studentExternalId: string;
+    quizPct: number | null;
+    attendancePct: number | null;
+    counted: number;
+    receivedAt: string;
+  }[] = [];
+  const attendance: {
+    cohortId: string;
+    studentExternalId: string;
+    classTitle: string;
+    status: string;
+    attendedMin: number;
+    receivedAt: string;
+  }[] = [];
+  const seenGrades = new Set<string>();
+  const seenAttendance = new Set<string>();
+
+  for (const batch of batches) {
+    if (batch.kind === "grades") {
+      const parsed = parseGradePassback(batch.payload, false);
+      if (!parsed.ok) continue;
+      if (visibleCohorts && !visibleCohorts.has(parsed.data.cohortId)) continue;
+      for (const item of parsed.data.items) {
+        if (person.role === "student" && item.externalId !== person.externalId) continue;
+        const key = `${parsed.data.cohortId}:${item.externalId}`;
+        if (seenGrades.has(key)) continue;
+        seenGrades.add(key);
+        grades.push({
+          cohortId: parsed.data.cohortId,
+          studentExternalId: item.externalId,
+          quizPct: item.quizPct,
+          attendancePct: item.attendancePct,
+          counted: item.counted,
+          receivedAt: batch.receivedAt.toISOString(),
+        });
+      }
+    } else if (batch.kind === "attendance") {
+      const parsed = parseAttendancePassback(batch.payload, false);
+      if (!parsed.ok) continue;
+      for (const item of parsed.data.items) {
+        if (person.role === "student" && item.studentId !== person.externalId) continue;
+        if (visibleCohorts && !visibleCohorts.has(item.cohortId)) continue;
+        if (seenAttendance.has(item.attendanceId)) continue;
+        seenAttendance.add(item.attendanceId);
+        attendance.push({
+          cohortId: item.cohortId,
+          studentExternalId: item.studentId,
+          classTitle: item.classRef.startsWith("LCS-") ? "Portal live class" : "Live Class meeting",
+          status: item.status.toLowerCase(),
+          attendedMin: item.attendedMin,
+          receivedAt: batch.receivedAt.toISOString(),
+        });
+      }
+    }
+    if (grades.length >= 200 && attendance.length >= 200) break;
+  }
+
+  const externalIds = [...new Set([...grades, ...attendance].map((row) => row.studentExternalId))];
+  const students = await prisma.student.findMany({
+    where: { studentNumber: { in: externalIds } },
+    select: { studentNumber: true, fullName: true },
+  });
+  const names = new Map(students.map((student) => [student.studentNumber, student.fullName]));
+  const label = (externalId: string) => names.get(externalId) ?? "Student record unavailable";
+  const cohortIds = [...new Set([...grades, ...attendance].map((row) => row.cohortId))];
+  const cohortLabels = new Map<string, string>();
+  if (cohortIds.length) {
+    const enrollments = await prisma.enrollment.findMany({
+      where: { status: { in: ["in_progress", "completed"] } },
+      select: { semester: true, unit: { select: { code: true, title: true } } },
+    });
+    for (const enrollment of enrollments) {
+      const id = cohortId(enrollment.unit.code, enrollment.semester);
+      if (cohortIds.includes(id))
+        cohortLabels.set(id, `${enrollment.unit.title} · ${enrollment.semester}`);
+    }
+    const customRows = await prisma.systemSetting.findMany({
+      where: { key: { startsWith: "live.cohort." } },
+    });
+    for (const row of customRows) {
+      const raw = row.value;
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+      const config = raw as Record<string, unknown>;
+      if (
+        typeof config.code === "string" &&
+        typeof config.name === "string" &&
+        cohortIds.includes(config.code)
+      )
+        cohortLabels.set(config.code, config.name);
+    }
+  }
+  const courseGroup = (id: string) => cohortLabels.get(id) ?? "Live Class group";
+  res.setHeader("Cache-Control", "no-store");
+  res.json({
+    grades: grades
+      .slice(0, 200)
+      .map((row) => ({ ...row, cohortLabel: courseGroup(row.cohortId), studentName: label(row.studentExternalId) })),
+    attendance: attendance
+      .slice(0, 200)
+      .map((row) => ({ ...row, cohortLabel: courseGroup(row.cohortId), studentName: label(row.studentExternalId) })),
+  });
+});
+
 // ---------------------------------------------------------------------------------------------
 // who can see the launch link in the portal
 // ---------------------------------------------------------------------------------------------
 integrationLiveRouter.get("/config", requireAuth, async (req: AuthedRequest, res) => {
+  res.setHeader("Cache-Control", "no-store");
   const role = liveRole(req.user!.role);
+  const base = liveUrl();
+  let status = "ready";
+  let liveClassSsoEnabled = false;
+  if (!role) status = "role_not_enabled";
+  else if (!oidcReady()) status = "portal_sso_not_configured";
+  else {
+    try {
+      const check = await fetch(`${base}/api/v1/auth/oidc/config`, {
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!check.ok) status = "live_class_unavailable";
+      else {
+        const config = (await check.json()) as { enabled?: unknown };
+        liveClassSsoEnabled = config.enabled === true;
+        if (!liveClassSsoEnabled) status = "live_class_sso_not_configured";
+      }
+    } catch {
+      status = "live_class_unavailable";
+    }
+  }
+  const enabled = role !== null && oidcReady() && liveClassSsoEnabled;
   res.json({
-    enabled: oidcReady() && role !== null,
+    enabled,
     role,
-    // opening this address starts the portal sign-in (single sign-on) for the Live Class
-    launchUrl: oidcReady() && role ? `${liveUrl()}/api/v1/auth/sso/start` : null,
-    directUrl: liveUrl() || null,
+    status,
+    message:
+      status === "ready"
+        ? null
+        : status === "role_not_enabled"
+          ? "This account does not have Live Class access."
+          : status === "portal_sso_not_configured"
+            ? "The portal Live Class SSO settings are incomplete."
+            : status === "live_class_sso_not_configured"
+              ? "Live Class SSO is not configured on the Live Class service."
+              : "The Live Class service could not be reached. Try again later.",
+    launchUrl: enabled ? liveClassSsoStartUrl(base) : null,
+    directUrl: base || null,
   });
 });
 
@@ -347,7 +691,7 @@ integrationLiveRouter.get("/config", requireAuth, async (req: AuthedRequest, res
 // ---------------------------------------------------------------------------------------------
 integrationLiveRouter.get("/oidc/.well-known/openid-configuration", (_req, res) => {
   if (!oidcReady()) return notConfigured(res);
-  const front = env("FRONTEND_ORIGIN").replace(/\/+$/, "");
+  const front = frontendUrl();
   res.json({
     issuer: issuer(),
     // the browser step happens on a portal page (it needs the person's portal session)
@@ -374,6 +718,7 @@ integrationLiveRouter.get("/oidc/jwks.json", (_req, res) => {
 // Called by the portal page /oidc/authorize with the person's portal session. Returns where to send
 // the browser next: back to the Live Class with a one-time code (or an OAuth error).
 integrationLiveRouter.post("/oidc/authorize", requireAuth, express.json({ limit: "8kb" }), async (req: AuthedRequest, res) => {
+  res.setHeader("Cache-Control", "no-store");
   if (!oidcReady()) return notConfigured(res);
   const p = (req.body ?? {}) as Record<string, string | undefined>;
   const bad = authorizeProblem(p, client());

@@ -3863,6 +3863,17 @@ model LiveClassAttendee {
   @@index([sessionId])
 }
 
+model LiveClassPassbackBatch {
+  id         String   @id @default(cuid())
+  eventId    String   @unique
+  kind       String
+  checksum   String
+  payload    Json
+  receivedAt DateTime @default(now())
+
+  @@index([kind, receivedAt])
+}
+
 // ---------------------------------------------------------------------------
 // AD025 — GENERIC WORKFLOW ENGINE
 // ---------------------------------------------------------------------------

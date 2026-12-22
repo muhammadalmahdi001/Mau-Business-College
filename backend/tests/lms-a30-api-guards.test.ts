@@ -79,6 +79,8 @@ const PUBLIC_OK = new Set([
   "POST /api/sync/live/auth",
   "GET /api/sync/live/sync",
   "POST /api/sync/live/timetable-update",
+  "POST /api/sync/live/results",
+  "POST /api/sync/live/attendance-batch",
   "POST /api/sync/live/labs/launch",
   "GET /api/sync/live/oidc/.well-known/openid-configuration",
   "GET /api/sync/live/oidc/jwks.json",

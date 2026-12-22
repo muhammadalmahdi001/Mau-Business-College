@@ -5,6 +5,7 @@ import { useSearchParams } from "react-router-dom";
 import PortalShell from "../../components/portal/PortalShell";
 import { Badge, PortalSection } from "../../components/portal/Primitives";
 import { EmptyState } from "../../components/portal/StateViews";
+import LiveClassPortalIntegration from "../../components/portal/LiveClassPortalIntegration";
 import LiveClassRoom from "../../components/portal/LiveClassRoom";
 import RelatedTools from "../../components/portal/RelatedTools";
 import { Loaded, useGet } from "../../components/portal/ui51";
@@ -46,6 +47,9 @@ export default function TrainerLiveRoom() {
   return (
     <PortalShell role="Trainer portal" links={links} userName={userName}>
       <h1 className="font-display text-2xl">Live class room</h1>
+      <div className="mt-4">
+        <LiveClassPortalIntegration />
+      </div>
       <p className="mt-1 max-w-2xl text-sm text-ink/70">
         The tools you use while a class runs — and after it. To schedule a class or open the
         meeting, use Live Teaching.

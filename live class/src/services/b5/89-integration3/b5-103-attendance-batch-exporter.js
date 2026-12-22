@@ -1,6 +1,7 @@
 // B5-103: batches final attendance records not yet exported into a checksummed envelope; committing the batch id marks them exported exactly once.
 import crypto from 'node:crypto';
 import { svc, act, kv, F } from '../../../lib/b5.js';
+import { sendPortalWriteback } from '../../../lib/portal-writeback.js';
 export default svc({
   id: 'attendance-batch-exporter',
   code: 'B5-103',
@@ -10,15 +11,16 @@ export default svc({
   who: ['admin'],
   name: 'Attendance batch exporter: exactly-once batches of final attendance',
   limit:
-    'Batch building, checksum and exactly-once marking are implemented and checked here; delivery to the real portal endpoint and its acceptance of this envelope format are unverified.',
+    'Sends final attendance records to the portal with a signed, idempotent batch; the portal stores them separately from official attendance.',
   summary:
-    'Build collects attendance rows whose state is final and that no committed batch contains (up to the limit, default 200) into an envelope with a deterministic batch id and SHA-256 checksum. Commit with that batch id marks the rows exported; committing the same id again changes nothing.',
+    'Build previews final attendance rows that have not been accepted by the portal. Send delivers the next batch and marks rows delivered only after portal confirmation. Previously committed local-only batches are retried instead of being silently skipped.',
   actions: [
     act('build', 'Build next batch', 'GET', '/api/v1/b5/integration/attendance-batch', kv(), {
       fields: [F.num('limit', 'Max rows', 200)],
     }),
-    act('commit', 'Commit batch', 'POST', '/api/v1/b5/integration/attendance-batch/commit', kv(), {
-      fields: [{ name: 'batchId', label: 'Batch id', type: 'text' }],
+    act('deliver', 'Send next attendance batch', 'POST', '/api/v1/b5/integration/attendance-batch/deliver', kv(), {
+      fields: [F.num('limit', 'Max rows', 200)],
+      confirm: 'Send these final attendance records to the college portal?',
     }),
   ],
   init(ctx) {
@@ -26,7 +28,7 @@ export default svc({
     const pending = lim => {
       const done = new Set(
         X()
-          .all()
+          .where(x => !!x.portalDeliveredAt)
           .map(x => x.attendanceId),
       );
       const out = [];
@@ -61,11 +63,69 @@ export default svc({
       const lim = Math.max(1, Math.min(1000, Number(r.query.limit) || 200));
       return envelope(pending(lim));
     });
-    ctx.route('POST', '/api/v1/b5/integration/attendance-batch/commit', { need: 'admin' }, r => {
-      const b = ctx.validate(r.body, { batchId: 'str:5..60' });
-      if (X().find(x => x.batchId === b.batchId))
+    const deliver = async (r, items) => {
+      const batch = envelope(items);
+      if (!items.length) return { committed: false, delivered: false, count: 0, nextPending: 0 };
+      const eventId = 'attendance_' + batch.batchId;
+      let ack;
+      try {
+        ack = await sendPortalWriteback({
+          base: process.env.LC_PORTAL_URL || '',
+          key: process.env.LC_PORTAL_KEY || '',
+          path: '/attendance-batch',
+          eventId,
+          payload: { ...batch, eventId, type: 'attendance' },
+        });
+      } catch (e) {
+        const reason = String(e.message || 'portal_delivery_failed').slice(0, 120);
+        ctx.audit.append({
+          type: 'b5.attendance_batch.delivery_failed',
+          actorId: r.user.id,
+          actorRole: r.user.role,
+          payload: { batchId: batch.batchId, reason },
+        });
+        throw new ctx.HttpError(
+          reason.includes('not_configured') ? 503 : 502,
+          'portal_delivery_failed',
+          { message: reason },
+        );
+      }
+      if (ack?.ok !== true)
+        throw new ctx.HttpError(502, 'portal_invalid_ack', {
+          message: 'The portal did not confirm the attendance batch. It remains queued for retry.',
+        });
+      for (const item of items) {
+        const prior = X().find(row => row.attendanceId === item.attendanceId);
+        if (prior)
+          X().update(prior.id, { batchId: batch.batchId, portalDeliveredAt: Date.now() });
+        else
+          X().insert({
+            attendanceId: item.attendanceId,
+            batchId: batch.batchId,
+            at: Date.now(),
+            portalDeliveredAt: Date.now(),
+          });
+      }
+      const nextPending = pending(1000).length;
+      ctx.log.audit(r, 'b5.attendance_batch.deliver', { batchId: batch.batchId, count: items.length });
+      return {
+        committed: true,
+        delivered: true,
+        duplicate: ack.duplicate === true,
+        batchId: batch.batchId,
+        count: items.length,
+        nextPending,
+      };
+    };
+    ctx.route('POST', '/api/v1/b5/integration/attendance-batch/deliver', { need: 'admin' }, async r => {
+      const b = ctx.validate(r.body || r.query, { limit: 'int:1..1000?' });
+      const limit = Math.max(1, Math.min(1000, Number(b.limit) || 200));
+      return deliver(r, pending(limit));
+    });
+    ctx.route('POST', '/api/v1/b5/integration/attendance-batch/commit', { need: 'admin' }, async r => {
+      const b = ctx.validate(r.body, { batchId: 'str:5..80' });
+      if (X().find(row => row.batchId === b.batchId && row.portalDeliveredAt))
         return { committed: false, alreadyCommitted: true, batchId: b.batchId };
-      const env = envelope(pending(1000));
       const mine = pending(1000);
       let match = null;
       for (let n = mine.length; n >= 1 && !match; n--) {
@@ -74,14 +134,7 @@ export default svc({
         if (n < mine.length - 400) break;
       }
       ctx.kit.need(match, 409, 'batch_not_current', { hint: 'build a new batch' });
-      for (const i of match) X().insert({ attendanceId: i.attendanceId, batchId: b.batchId, at: Date.now() });
-      ctx.log.audit(r, 'b5.attendance_batch.commit', { batchId: b.batchId, count: match.length });
-      return {
-        committed: true,
-        batchId: b.batchId,
-        count: match.length,
-        nextPending: env.count - match.length,
-      };
+      return deliver(r, match);
     });
   },
 });
