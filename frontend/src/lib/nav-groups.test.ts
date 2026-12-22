@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ADMIN_GROUPS, groupIndexFor, groupNavLinks, locationFor, portalOf } from "./nav-groups";
+import {
+  ADMIN_GROUPS,
+  groupIndexFor,
+  groupNavLinks,
+  locationFor,
+  openActiveNavGroup,
+  portalOf,
+  restoreOpenNavGroups,
+} from "./nav-groups";
 
 describe("nav-groups (A55)", () => {
   const links = [
@@ -42,6 +50,21 @@ describe("nav-groups (A55)", () => {
     expect(portalOf("/trainer/courses")).toBe("trainer");
     expect(groupNavLinks("other", links)).toEqual([]);
     expect(groupIndexFor("other", "/x/y")).toBe(-1);
+  });
+  it("restores expanded groups and opens the active group without collapsing others", () => {
+    const open = restoreOpenNavGroups('{"teaching":true,"account":true}', "trainer");
+    expect(open.teaching).toBe(true);
+    expect(open.account).toBe(true);
+    expect(open.assessment).toBe(false);
+    expect(openActiveNavGroup(open, "assessment")).toMatchObject({
+      teaching: true,
+      account: true,
+      assessment: true,
+    });
+  });
+  it("ignores malformed or non-object saved menu state", () => {
+    expect(restoreOpenNavGroups("{", "student")).toEqual({});
+    expect(restoreOpenNavGroups("[]", "student")).toEqual({});
   });
   it("lists no path in two admin sections", () => {
     const all = ADMIN_GROUPS.flatMap((d) => d.paths);

@@ -7,6 +7,8 @@ import {
   groupNavLinks,
   portalOf,
   groupsFor,
+  openActiveNavGroup,
+  restoreOpenNavGroups,
   type NavEntry,
   type NavPortal,
 } from "../../lib/nav-groups";
@@ -64,11 +66,24 @@ export default function PortalSidebar({
     () => groupsFor(portal)[Math.max(0, groupIndexFor(portal, pathname))]?.key,
     [portal, pathname],
   );
-  // The section holding the current page is open; the person can open or close the others and the choice is kept while they browse.
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const storageKey = `kv-sidebar-groups:${portal}`;
+  const [open, setOpen] = useState<Record<string, boolean>>(() => {
+    try {
+      return restoreOpenNavGroups(sessionStorage.getItem(storageKey), portal);
+    } catch {
+      return {};
+    }
+  });
   useEffect(() => {
-    if (activeKey) setOpen((o) => ({ ...o, [activeKey]: true }));
+    if (activeKey) setOpen((o) => openActiveNavGroup(o, activeKey));
   }, [activeKey]);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(open));
+    } catch {
+      // Sidebar state is a preference; navigation remains usable if storage is unavailable.
+    }
+  }, [open, storageKey]);
   const isOpen = (key: string) => !!query || open[key] === true;
 
   // Portals with no grouping (alumni, employer …) keep the plain list.
@@ -147,13 +162,10 @@ export default function PortalSidebar({
               aria-expanded={expanded}
               aria-controls={`nav-grp-${grp.key}`}
               onClick={() => setOpen((o) => ({ ...o, [grp.key]: !expanded }))}
-              className={`group flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-navy/[0.05] ${here ? "text-gold-dark" : "text-gold-dark/80"}`}
+              className={`group flex min-h-11 w-full items-center gap-2 rounded-md px-2 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-navy/[0.05] ${here ? "text-gold-dark" : "text-gold-dark/80"}`}
             >
               <NavIcon name={grp.icon} />
               <span className="flex-1">{grp.label}</span>
-              <span className="rounded-full bg-navy/[0.07] px-1.5 text-[10px] font-medium normal-case tracking-normal text-ink/50">
-                {grp.links.length}
-              </span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"

@@ -214,6 +214,26 @@ export function groupsFor(portal: NavPortal): NavGroupDef[] {
         ? STUDENT_GROUPS
         : [];
 }
+
+export function restoreOpenNavGroups(value: string | null, portal: NavPortal): Record<string, boolean> {
+  if (!value) return {};
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const saved = parsed as Record<string, unknown>;
+    return Object.fromEntries(groupsFor(portal).map(({ key }) => [key, saved[key] === true]));
+  } catch {
+    return {};
+  }
+}
+
+export function openActiveNavGroup(
+  open: Record<string, boolean>,
+  activeKey: string | undefined,
+): Record<string, boolean> {
+  return activeKey && open[activeKey] !== true ? { ...open, [activeKey]: true } : open;
+}
+
 const slug = (to: string) => to.split("/").filter(Boolean)[1] ?? "";
 
 /** Index of the group a path belongs to (the last group when unlisted), or -1 for a portal with no groups. */
