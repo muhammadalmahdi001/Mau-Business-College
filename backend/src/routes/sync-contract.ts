@@ -5,6 +5,7 @@ import { integrationLiveRouter } from "./integration-live.js"; // MAU Live Class
 import { integrationLiveLabsRouter } from "./integration-live-labs.js"; // Live Class -> Virtual Labs launch
 import { addAdminCohorts, liveCohortsRouter } from "./live-cohorts.js"; // admin-made Live Class cohorts
 import { requireAuth, requireRole, AuthedRequest } from "../middleware/auth.js";
+import { prisma } from "../lib/prisma.js";
 import { objectsToCsv, csvFileName, sendCsv } from "../lib/csv-export.js";
 import {
   exportRows,
@@ -29,6 +30,30 @@ syncContractRouter.use("/live/labs", integrationLiveLabsRouter);
 syncContractRouter.use("/live/cohorts", liveCohortsRouter);
 syncContractRouter.use("/live/sync", addAdminCohorts);
 syncContractRouter.use("/live", integrationLiveRouter);
+// Class picker for the Live Class control room: trainers see the classes they host, oversight roles see all.
+syncContractRouter.get(
+  "/live/sessions",
+  requireAuth,
+  requireRole("TRAINER", "SUPER_ADMIN", "ICT_ADMIN", "PRINCIPAL", "DEPUTY_PRINCIPAL", "QA_OFFICER", "PROGRAMME_COORDINATOR"),
+  async (req: AuthedRequest, res) => {
+    const days = Math.min(Math.max(Number(req.query.days) || 30, 1), 365);
+    const span = days * 86_400_000;
+    try {
+      const rows = await prisma.liveClassSession.findMany({
+        where: {
+          scheduledAt: { gte: new Date(Date.now() - span), lte: new Date(Date.now() + span) },
+          ...(req.user!.role === "TRAINER" ? { hostUserId: req.user!.id } : {}),
+        },
+        select: { id: true, title: true, scheduledAt: true, status: true }, // never the meeting passwords
+        orderBy: { scheduledAt: "desc" },
+        take: 200,
+      });
+      res.json({ sessions: rows.map((r: (typeof rows)[number]) => ({ ...r, startsAt: r.scheduledAt })) });
+    } catch {
+      res.status(500).json({ message: "The class list could not be loaded." });
+    }
+  },
+);
 // MAU Portfolio of Evidence (POE): password check + OpenID Connect provider, reachable at /api/sync/poe/*
 syncContractRouter.use("/poe", integrationPoeRouter);
 const STAFF = [

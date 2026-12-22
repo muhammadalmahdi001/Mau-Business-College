@@ -12,7 +12,6 @@ import { lt } from '../learn/i18n.js';
 export function renderLogin(root, { onSignedIn, notice }) {
   const id = textField(t('login.id'), {
     value: '',
-    placeholder: lt('For example ST001'),
     autocomplete: 'username',
     required: true,
   });
@@ -43,6 +42,24 @@ export function renderLogin(root, { onSignedIn, notice }) {
             { class: 'btn btn-secondary btn-block', href: c.startUrl || '/api/v1/auth/oidc/start' },
             icon('key'),
             h('span', {}, lt('Sign in with your college account')),
+          ),
+        );
+      }
+    })
+    .catch(() => {});
+
+  const sso2 = h('div', { hidden: true });
+  api
+    .get('/api/v1/auth/sso/config', { quiet401: true })
+    .then(c => {
+      if (c?.enabled) {
+        sso2.hidden = false;
+        sso2.append(
+          h(
+            'a',
+            { class: 'btn btn-secondary btn-block', href: '/api/v1/auth/sso/start' },
+            icon('key'),
+            h('span', {}, lt('Sign in with SSO')),
           ),
         );
       }
@@ -94,6 +111,7 @@ export function renderLogin(root, { onSignedIn, notice }) {
     codeBox,
     actionButton(t('login.submit'), submit, { kind: 'primary', block: true, type: 'button' }),
     sso,
+    sso2,
   );
   form.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
@@ -147,13 +165,6 @@ export function renderLogin(root, { onSignedIn, notice }) {
           h('p', { class: 'muted' }, t('login.lede')),
           notice ? banner('waiting', null, notice) : null,
           form,
-          h(
-            'p',
-            { class: 'small faint', style: { marginTop: '16px' } },
-            lt(
-              'Practice site: IDs TR001, TR002 (trainers), ADM001, AUD001, ST001 to ST030 (learners). Password demo123.',
-            ),
-          ),
         ),
       ),
     ),

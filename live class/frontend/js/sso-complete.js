@@ -1,9 +1,11 @@
 // B10-025 client: swaps the one-time code in the page address for the session token, stores it like a normal sign-in and opens the app.
-const code = location.hash.slice(1);
+const raw = location.hash.slice(1);
+const flow = raw.startsWith('sso.') ? 'sso' : 'oidc';
+const code = flow === 'sso' ? raw.slice(4) : raw;
 const m = document.getElementById('m');
 (async () => {
   try {
-    const r = await fetch('/api/v1/auth/oidc/exchange', {
+    const r = await fetch(`/api/v1/auth/${flow}/exchange`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code }),

@@ -34,6 +34,7 @@ export default {
     const ready = () =>
       !!(E('AUTH_URL') && E('TOKEN_URL') && E('USERINFO_URL') && E('CLIENT_ID') && E('REDIRECT_URI'));
     const pending = new Map();
+    const handoff = new Map(); // one-time 60s codes for the browser redirect
     const b64 = b => Buffer.from(b).toString('base64url');
     ctx.route('GET', '/api/v1/b3/sso/status', { need: 'any', roles: ['admin'] }, () => ({
       configured: ready(),
@@ -45,6 +46,14 @@ export default {
       idField: E('ID_FIELD') || 'sub',
       startUrl: '/api/v1/auth/sso/start',
     }));
+    ctx.route('GET', '/api/v1/auth/sso/config', { public: true }, () => ({ enabled: ready() }));
+    ctx.route('POST', '/api/v1/auth/sso/exchange', { public: true }, r => {
+      const b = ctx.validate(r.body, { code: 'str:20..80' });
+      const x = handoff.get(b.code);
+      handoff.delete(b.code);
+      if (!x || x.exp < Date.now()) throw new ctx.HttpError(400, 'code_invalid_or_used');
+      return x.session;
+    });
     ctx.route('GET', '/api/v1/auth/sso/start', { public: true }, r => {
       if (!ready()) throw new ctx.HttpError(501, 'sso_not_configured');
       const state = b64(crypto.randomBytes(18)),
@@ -118,11 +127,17 @@ export default {
         correlationId: r.correlationId,
         payload: { via: 'sso' },
       });
-      return {
+      const session = {
         token: ctx.auth.issue(user),
         user: ctx.identity.publicView(user),
         expiresInSec: ctx.cfg.tokenTtlSec,
       };
+      // API clients get JSON; a browser is sent on to the app (the token never appears in the address)
+      if (!String(r.headers?.accept || '').includes('text/html')) return session;
+      for (const [k, v] of handoff) if (v.exp < Date.now()) handoff.delete(k);
+      const ot = b64(crypto.randomBytes(24));
+      handoff.set(ot, { session, exp: Date.now() + 60000 });
+      return { __raw: { status: 302, body: '', headers: { location: '/sso-complete.html#sso.' + ot } } };
     });
   },
 };

@@ -3,7 +3,7 @@ const get = (path: string) => path;
 const send = (path: string, _method: "POST" | "PUT") => path;
 
 export const L = {
-  sessions: get("/live-classes"),
+  sessions: get("/sync/live/sessions"),
   providers: get("/registry-live43/providers"),
   setProviders: send("/registry-live43/providers", "PUT"),
   sweep: send("/registry-live43/recording-expiry/sweep", "POST"),
