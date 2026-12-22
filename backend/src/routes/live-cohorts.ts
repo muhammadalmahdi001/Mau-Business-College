@@ -18,7 +18,7 @@ const cohortSchema = z.object({
 type Stored = z.infer<typeof cohortSchema> & { code: string };
 
 const include = {
-  student: { select: { studentNumber: true, fullName: true } },
+  student: { select: { id: true, studentNumber: true, fullName: true } },
   trainer: { select: { id: true, staffNumber: true, fullName: true } },
   staff: { select: { staffNumber: true, fullName: true } },
 } as const;
