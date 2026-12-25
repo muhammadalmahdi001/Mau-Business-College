@@ -36,15 +36,20 @@ export default {
       return env.ASSETS.fetch(request);
     }
     const api = getContainer(env.API);
+    const headers = new Headers(request.headers);
+    const ip = request.headers.get("cf-connecting-ip");
+    if (ip) headers.set("x-forwarded-for", ip);
+    headers.set("x-forwarded-proto", "https");
     try {
       // First start also runs `prisma migrate deploy` and the admin seed, so allow plenty of time.
       await api.startAndWaitForPorts({
         ports: [API_PORT],
         cancellationOptions: { portReadyTimeoutMS: 240_000 },
       });
-      return await api.fetch(request);
+      return await api.fetch(new Request(request, { headers }));
     } catch (err) {
-      return new Response(JSON.stringify({ error: "API is starting or unavailable", detail: String(err) }), {
+      console.error(err);
+      return new Response(JSON.stringify({ error: "API is starting or unavailable" }), {
         status: 503,
         headers: { "content-type": "application/json", "retry-after": "15" },
       });

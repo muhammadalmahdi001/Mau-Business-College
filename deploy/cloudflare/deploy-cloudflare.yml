@@ -9,7 +9,7 @@ concurrency:
 
 env:
   CLOUDFLARE_ACCOUNT_ID: 7f1a1a4cfee048097b92b35241c96d9d
-  SUPABASE_REF: dviwwdfiwtapetppfwca
+  SUPABASE_REF: fobsxuyptlvlblmsxrye
   SUPABASE_DB_USER: mau_app
   APP_URL: https://mau-business-college.eneur.workers.dev
 

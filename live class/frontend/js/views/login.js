@@ -29,11 +29,15 @@ export function renderLogin(root, { onSignedIn, notice }) {
   const codeBox = h('div', { hidden: true }, code.el);
   const msg = h('div');
   const sso = h('div', { hidden: true });
+  const sso2 = h('div', { hidden: true });
+  let oidcEnabled = false;
 
   api
     .get('/api/v1/auth/oidc/config', { quiet401: true })
     .then(c => {
       if (c?.enabled) {
+        oidcEnabled = true;
+        sso2.hidden = true;
         sso.hidden = false;
         sso.append(
           h('hr'),
@@ -48,11 +52,10 @@ export function renderLogin(root, { onSignedIn, notice }) {
     })
     .catch(() => {});
 
-  const sso2 = h('div', { hidden: true });
   api
     .get('/api/v1/auth/sso/config', { quiet401: true })
     .then(c => {
-      if (c?.enabled) {
+      if (c?.enabled && !oidcEnabled) {
         sso2.hidden = false;
         sso2.append(
           h(

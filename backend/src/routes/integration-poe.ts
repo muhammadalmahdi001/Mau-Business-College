@@ -39,7 +39,14 @@ const client = () => ({
   ],
 });
 const oidcReady = () =>
-  Boolean(poeUrl() && apiPublicUrl() && client().secret.length >= 24 && portalKey().length >= 24);
+  Boolean(
+    poeUrl() &&
+      apiPublicUrl() &&
+      env("FRONTEND_ORIGIN") &&
+      client().secret.length >= 24 &&
+      portalKey().length >= 24 &&
+      (process.env.NODE_ENV !== "production" || env("OIDC_SIGNING_KEY_B64").length > 0),
+  );
 
 const notConfigured = (res: Response) =>
   res.status(503).json({ message: "Portfolio of Evidence (POE) integration is not configured on this server." });

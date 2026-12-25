@@ -209,7 +209,7 @@ export function openOrDownloadBlob(blob: Blob, filename: string | null) {
     a.download = filename;
     a.click();
   } else {
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }

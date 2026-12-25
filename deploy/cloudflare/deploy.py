@@ -1,6 +1,6 @@
 """Deploys every MAU service to Cloudflare (same service split as Render).
 Needs env: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, DEPLOY_SECRETS (JSON)."""
-import json, os, pathlib, subprocess, sys
+import json, os, pathlib, subprocess, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HERE = ROOT / "deploy/cloudflare"
@@ -33,7 +33,8 @@ def pooler_host():
 HOST = pooler_host()
 
 def db(role, key, query=""):
-    return f"postgresql://{role}.{REF}:{S[key]}@{HOST}:5432/postgres{query}"
+    pwd = urllib.parse.quote_plus(S[key])
+    return f"postgresql://{role}.{REF}:{pwd}@{HOST}:5432/postgres{query}"
 
 def pick(*keys):
     return {k: S[k] for k in keys if S.get(k)}
@@ -103,7 +104,7 @@ def live():
     secret = S["LIVE_CLASS_OIDC_CLIENT_SECRET"]
     container("mau-live-class", "live class", "Dockerfile", 4300, {
         "PORT": "4300", "LC_ENV": "production", "LC_TRUST_PROXY": "1",
-        "LC_PG_URL": db("mau_live", "DB_LIVE", "?sslmode=require"), "LC_PG_PRIMARY": "1", "LC_PG_TLS_VERIFY": "0",
+        "LC_PG_URL": db("mau_live", "DB_LIVE", "?sslmode=require"), "LC_PG_PRIMARY": "1",
         "LC_PORTAL_URL": f"{API}/api/sync/live", "LC_PORTAL_KEY": S["LIVE_CLASS_PORTAL_KEY"],
         "LC_PUBLIC_URL": LIVE, "LC_ORIGINS": WEB, "LC_LAB_ORIGINS": LABS_WEB,
         "LC_OIDC_ISSUER": oidc, "LC_OIDC_CLIENT_ID": "mau-live-class", "LC_OIDC_CLIENT_SECRET": secret,
@@ -145,6 +146,7 @@ def poe():
         "NODE_ENV": "production", "PORT": "8080", "POE_PUBLIC_URL": POE_API, "POE_FRONTEND_URL": POE_APP,
         "POE_CORS_ORIGINS": f"{WEB},{POE_WEB},{POE_APP}", "POE_PORTAL_API_URL": API,
         "POE_TRUSTED_PROXIES": "10.0.0.0/8,172.16.0.0/12", "POE_PG_URL": db("mau_poe", "DB_POE"), "POE_PG_SCHEMA": "poe",
+        "POE_PG_TLS_VERIFY": "1",
         **pick("POE_SECRET", "POE_METRICS_TOKEN", "POE_PORTAL_KEY", "POE_OIDC_CLIENT_SECRET"),
     }, sleep="2h")
     static("mau-poe-web", "mau poe", "npm install --no-audit --no-fund && node tools/build-console.mjs", "dist",
@@ -167,6 +169,13 @@ for step in (sys.argv[1:] or ["all"]):
 
 health = [f"{API}/api/ready", WEB, f"{LIVE}/api/v1/ready", f"{SPANDREL}/api/v1/health/live", f"{LABS_API}/health/live",
           f"{LABS_WEB}/platform/healthz.txt", f"{POE_API}/healthz", POE_WEB, POE_APP]
+unhealthy = []
 for u in health:
-    run(f"curl -s -o /dev/null -m 280 --retry 8 --retry-delay 20 --retry-all-errors -f -w '%{{http_code}} {u}\\n' {u} || echo 'NOT READY {u}'")
+    try:
+        run(f"curl -s -o /dev/null -m 280 --retry 8 --retry-delay 20 --retry-all-errors -f -w '%{{http_code}} {u}\\n' {u}")
+    except subprocess.CalledProcessError:
+        print(f"NOT READY {u}")
+        unhealthy.append(u)
+if unhealthy:
+    failed.extend(unhealthy)
 sys.exit(f"Failed steps: {failed}" if failed else 0)

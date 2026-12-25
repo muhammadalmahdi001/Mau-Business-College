@@ -19,6 +19,7 @@ POE = "https://mau-poe-api.onrender.com"
 PROXY = """const proxy = (request, env) => {
   const url = new URL(request.url);
   const headers = new Headers(request.headers);
+  headers.delete("host");
   const ip = request.headers.get("cf-connecting-ip");
   if (ip) headers.set("x-forwarded-for", ip);
   headers.set("x-forwarded-proto", "https");
@@ -69,12 +70,8 @@ def headers(directory, csp, path="/*", frame="SAMEORIGIN"):
 def find_pooler():
     """Tells which Supabase pooler host serves the new project (no password needed)."""
     try:
-        run("pip install -q pg8000")
-        import site, importlib
-        importlib.reload(site)
         import pg8000.native
         ctx = ssl.create_default_context()
-        ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
         for n in (0, 1):
             host = f"aws-{n}-eu-central-1.pooler.supabase.com"
             try:
@@ -119,7 +116,8 @@ def poe():
     deploy("mau-poe-web", d / "dist")
 
 
-find_pooler()
+if "--probe-pooler" in sys.argv:
+    find_pooler()
 failed = []
 for step in (portal, labs, poe):
     print(f"===== {step.__name__} =====", flush=True)
