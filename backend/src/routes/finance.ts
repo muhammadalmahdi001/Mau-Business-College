@@ -189,9 +189,11 @@ financeRouter.post("/mpesa/stk-push", requireAuth, async (req: AuthedRequest, re
 financeRouter.post("/mpesa/callback", async (req, res) => {
   if (process.env.NODE_ENV === "production" || process.env.DARAJA_ENV === "production") {
     const callbackToken = process.env.DARAJA_CALLBACK_TOKEN;
-    const supplied = typeof req.query.token === "string" ? req.query.token : "";
-    if (!callbackToken || !supplied)
+    if (!callbackToken)
       return res.status(503).json({ message: "M-Pesa callback authentication is not configured." });
+    const supplied = typeof req.query.token === "string" ? req.query.token : "";
+    if (!supplied)
+      return res.status(401).json({ message: "Invalid callback token." });
     const expectedBytes = Buffer.from(callbackToken);
     const suppliedBytes = Buffer.from(supplied);
     if (
@@ -220,12 +222,17 @@ financeRouter.post("/mpesa/callback", async (req, res) => {
           where: { reference: String(receiptNumber) },
         });
         if (!existing) {
-          await recordPayment({
-            invoiceId: pending.invoiceId,
-            amount: Number(amount),
-            method: "mpesa",
-            reference: String(receiptNumber),
-          });
+          try {
+            await recordPayment({
+              invoiceId: pending.invoiceId,
+              amount: Number(amount),
+              method: "mpesa",
+              reference: String(receiptNumber),
+            });
+          } catch (err) {
+            // Concurrent duplicate callback already recorded this unique receipt reference.
+            if ((err as { code?: string })?.code !== "P2002") throw err;
+          }
         }
         await prisma.pendingMpesaPush
           .delete({ where: { checkoutRequestId } })
@@ -261,7 +268,9 @@ financeRouter.post("/card/checkout", requireAuth, async (req: AuthedRequest, res
   if (!parsed.success) return res.status(400).json({ message: "Provide invoiceId and amount." });
 
   const secretKey = process.env.CARD_GATEWAY_SECRET_KEY;
-  const baseUrl = process.env.PUBLIC_BASE_URL ?? process.env.FRONTEND_ORIGIN?.split(",")[0]?.trim();
+  const baseUrl = (
+    process.env.PUBLIC_BASE_URL ?? process.env.FRONTEND_ORIGIN?.split(",")[0]?.trim()
+  )?.replace(/\/+$/, "");
   if (!secretKey) {
     return res.status(503).json({
       message:
@@ -371,9 +380,12 @@ financeRouter.post("/card/webhook", async (req, res) => {
 
   if (event?.type === "checkout.session.completed") {
     const session = event.data?.object;
-    const pending = await prisma.pendingCardCheckout.findUnique({
-      where: { checkoutSessionId: session.id },
-    });
+    const pending =
+      typeof session?.id === "string"
+        ? await prisma.pendingCardCheckout.findUnique({
+            where: { checkoutSessionId: session.id },
+          })
+        : null;
     if (
       pending &&
       session.payment_status === "paid" &&
@@ -383,12 +395,17 @@ financeRouter.post("/card/webhook", async (req, res) => {
       const reference = session.payment_intent ?? session.id;
       const existing = await prisma.payment.findUnique({ where: { reference: String(reference) } });
       if (!existing) {
-        await recordPayment({
-          invoiceId: pending.invoiceId,
-          amount: Number(pending.amount),
-          method: "card",
-          reference: String(reference),
-        });
+        try {
+          await recordPayment({
+            invoiceId: pending.invoiceId,
+            amount: Number(pending.amount),
+            method: "card",
+            reference: String(reference),
+          });
+        } catch (err) {
+          // Concurrent duplicate webhook already recorded this unique payment reference.
+          if ((err as { code?: string })?.code !== "P2002") throw err;
+        }
       }
       await prisma.pendingCardCheckout
         .delete({ where: { checkoutSessionId: session.id } })
