@@ -3,12 +3,7 @@ import PortalShell from "../../components/portal/PortalShell";
 import { PortalSection, Badge } from "../../components/portal/Primitives";
 import { apiFetch, useCurrentUserName } from "../../lib/api";
 import { LoadingState } from "../../components/portal/StateViews";
-
-const links = [
-  { to: "/employer/dashboard", label: "Dashboard" },
-  { to: "/employer/postings", label: "Internship Postings" },
-  { to: "/employer/placements", label: "Students on Placement" },
-];
+import { employerLinks } from "./employerLinks";
 
 type Posting = {
   id: string;
@@ -136,7 +131,7 @@ export default function EmployerPostings() {
   }
 
   return (
-    <PortalShell role="Employer portal" links={links} userName={userName}>
+    <PortalShell role="Employer portal" links={employerLinks} userName={userName}>
       <h1 className="font-display text-2xl">Internship postings</h1>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">

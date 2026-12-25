@@ -480,7 +480,13 @@ export default function RoleGrantMatrix() {
                   <button
                     type="button"
                     disabled={role === "SUPER_ADMIN" || role === "OBSERVER"}
-                    onClick={() => setSelectedRole(role)}
+                    onClick={() => {
+                      if (role !== selectedRole) {
+                        setSelectedRole(role);
+                        setScreenPaths([]);
+                        setApiPermissions([]);
+                      }
+                    }}
                     aria-pressed={selectedRole === role}
                     className={`flex min-h-11 w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-navy/[0.04] disabled:cursor-not-allowed disabled:opacity-50 ${
                       selectedRole === role ? "bg-navy/[0.08] font-semibold" : ""

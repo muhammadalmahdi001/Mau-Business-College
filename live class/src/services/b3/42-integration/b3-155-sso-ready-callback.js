@@ -135,6 +135,7 @@ export default {
       // API clients get JSON; a browser is sent on to the app (the token never appears in the address)
       if (!String(r.headers?.accept || '').includes('text/html')) return session;
       for (const [k, v] of handoff) if (v.exp < Date.now()) handoff.delete(k);
+      if (handoff.size >= 1000) throw new ctx.HttpError(429, 'too_many_pending_sso');
       const ot = b64(crypto.randomBytes(24));
       handoff.set(ot, { session, exp: Date.now() + 60000 });
       return { __raw: { status: 302, body: '', headers: { location: '/sso-complete.html#sso.' + ot } } };

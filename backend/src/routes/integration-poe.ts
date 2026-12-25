@@ -39,7 +39,14 @@ const client = () => ({
   ],
 });
 const oidcReady = () =>
-  Boolean(poeUrl() && apiPublicUrl() && client().secret.length >= 24 && portalKey().length >= 24);
+  Boolean(
+    poeUrl() &&
+      apiPublicUrl() &&
+      env("FRONTEND_ORIGIN") &&
+      client().secret.length >= 24 &&
+      portalKey().length >= 24 &&
+      (process.env.NODE_ENV !== "production" || env("OIDC_SIGNING_KEY_B64").length > 0),
+  );
 
 const notConfigured = (res: Response) =>
   res.status(503).json({ message: "Portfolio of Evidence (POE) integration is not configured on this server." });
@@ -148,10 +155,11 @@ integrationPoeRouter.post("/auth", requirePortalKey, async (req, res) => {
     return res.status(400).json({ error: "invalid_request" });
   const ident = b.externalId.trim();
 
-  // same brute-force policy as the portal's own sign-in, tracked in the same table
+  const user = await findByLoginId(ident);
   const policy = throttlePolicy();
   const now = new Date();
-  const since = new Date(now.getTime() - policy.windowMinutes * 60_000);
+  const windowStart = new Date(now.getTime() - policy.windowMinutes * 60_000);
+  const since = user?.lastLoginAt && user.lastLoginAt > windowStart ? user.lastLoginAt : windowStart;
   const fails = await prisma.failedLoginAttempt.findMany({
     where: { email: { equals: ident, mode: "insensitive" }, attemptedAt: { gt: since }, reason: { not: "locked" } },
     select: { attemptedAt: true },
@@ -164,7 +172,6 @@ integrationPoeRouter.post("/auth", requirePortalKey, async (req, res) => {
     return res.status(429).json({ error: "locked", retryAfterSeconds: lock.retryAfterSeconds });
   }
 
-  const user = await findByLoginId(ident);
   const person = user && user.isActive ? personOf(user) : null;
   // one bcrypt comparison either way so response time does not reveal which ids exist
   const hash = user?.passwordHash ?? "$2a$10$CwTycUXWue0Thq9StjUM0uJ8.NfN1nq5mBmd3m3J7m7qQh3kQz5eK";

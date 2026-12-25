@@ -3,8 +3,6 @@ export const alumniLinks = [
   { to: "/alumni/requests", label: "My requests" },
   { to: "/alumni/events-engagement", label: "Events and engagement" },
   { to: "/alumni/dashboard", label: "Dashboard" },
-  { to: "/alumni/network", label: "Alumni Network" },
-  { to: "/alumni/opportunities", label: "Opportunities" },
   { to: "/alumni/profile", label: "My profile" },
   { to: "/alumni/opportunity-board", label: "Opportunity board" },
   { to: "/alumni/corrections", label: "Correct my details" },

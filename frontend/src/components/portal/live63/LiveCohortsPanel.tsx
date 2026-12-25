@@ -86,7 +86,8 @@ export default function LiveCohortsPanel() {
                     className="min-h-[44px] px-2 text-red-700"
                     onClick={() => {
                       if (confirm !== c.id) return setConfirm(c.id);
-                      act.run(`${BASE}/${c.id}`, "DELETE", undefined, "Cohort removed.");
+                      setConfirm("");
+                      void act.run(`${BASE}/${c.id}`, "DELETE", undefined, "Cohort removed.");
                     }}
                   >
                     {confirm === c.id ? "Confirm remove" : "Remove"}

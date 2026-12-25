@@ -78,9 +78,16 @@ def upload(req: Request, ctx):
     if req.q("async") == "1":
         os.makedirs(app.settings.document_dir + "/_incoming", exist_ok=True)
         fd, path = tempfile.mkstemp(dir=app.settings.document_dir + "/_incoming", suffix=".upload")
-        with os.fdopen(fd, "wb") as fh:
-            fh.write(data)
-        jid = app.jobs.submit("knowledge.ingest", {"path": path, "filename": filename, "source_id": sid, "user_id": req.principal.user_id, **opts}, queue="knowledge", tenant_id=req.principal.tenant_id)
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(data)
+            jid = app.jobs.submit("knowledge.ingest", {"path": path, "filename": filename, "source_id": sid, "user_id": req.principal.user_id, **opts}, queue="knowledge", tenant_id=req.principal.tenant_id)
+        except Exception:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+            raise
         return Response(202, {"data": {"job_id": jid}})
     r = _kn(req).repo.ingest(req.principal, sid, filename, data, mime=mime, **opts)
     return Response(200 if r.unchanged else 201, {"data": vars(r)})

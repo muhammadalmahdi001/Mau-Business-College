@@ -1,6 +1,7 @@
 // KAPI-001/002/003 — writes docs/openapi.json from the static route inventory. Paths, methods, auth requirement and the shared
 // error body are exact; request/response schemas are NOT inferred (marked as generic objects) — refine per route over time.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { inventory } from "./route-inventory.mjs";
 const PUBLIC =
   /^(POST \/api\/(applications|complaints|rpl\/apply|auth\/(login|forgot-password|reset-password)|finance\/mpesa\/callback)|GET \/api\/(registry-certificates\/share\/[^/]+|compliance\/public-status|credentials\/verify|employers\/postings|exams\/admit-cards\/verify|media\/file|programmes|scorm\/content|settings\/public|notices\/active)|(?:GET|POST) \/api\/sync\/(?:live|poe)\/(?:auth|sync|timetable-update|labs\/launch|oidc\/(?:\.well-known\/openid-configuration|jwks\.json|token|userinfo)))/;
@@ -69,11 +70,11 @@ const doc = {
     },
   },
 };
-const out = new URL("../../docs/openapi.json", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../../docs/openapi.json", import.meta.url));
 const text = JSON.stringify(doc, null, 1);
 // A20 (DEV002): `--check` fails when docs/openapi.json no longer matches the routes, so a published schema cannot silently go stale.
 // A20 (DEV001): the API serves its own schema from backend/contracts/openapi.json (the Docker build context is backend/ only).
-const served = new URL("../contracts/openapi.json", import.meta.url).pathname;
+const served = fileURLToPath(new URL("../contracts/openapi.json", import.meta.url));
 if (process.argv.includes("--check")) {
   const current = existsSync(out) ? readFileSync(out, "utf8") : "";
   const copy = existsSync(served) ? readFileSync(served, "utf8") : "";
