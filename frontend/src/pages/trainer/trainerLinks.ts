@@ -81,7 +81,6 @@ export const trainerLinks = [
   { to: "/trainer/mobile-tools", label: "Mobile Tools" },
   { to: "/trainer/business-lab", label: "Virtual Business Lab" },
   { to: "/trainer/files-library", label: "Files and Library" },
-  { to: "/trainer/quality-reviews", label: "Quality and Peer Review" },
   { to: "/trainer/qa-peer-review", label: "Peer Review and Changes" },
   { to: "/trainer/appeals-help", label: "Grade Questions and Appeals" },
   { to: "/trainer/grading-tools", label: "Marks and Results Tools" },

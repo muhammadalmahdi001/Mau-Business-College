@@ -1,21 +1,16 @@
 import PortalShell from "../../components/portal/PortalShell";
 import { PortalSection } from "../../components/portal/Primitives";
 import { useCurrentUserName } from "../../lib/api";
-
-const links = [
-  { to: "/alumni/dashboard", label: "Dashboard" },
-  { to: "/alumni/network", label: "Alumni Network" },
-  { to: "/alumni/opportunities", label: "Opportunities" },
-];
+import { alumniLinks } from "./alumniLinks";
 
 // A26: this page used to show another person's name, programme and a graduation date (demo text) to every alumnus, plus a button that did nothing.
 export default function AlumniDashboard() {
   const userName = useCurrentUserName();
   return (
-    <PortalShell role="Alumni portal" links={links} userName={userName}>
+    <PortalShell role="Alumni portal" links={alumniLinks} userName={userName}>
       <h1 className="font-display text-2xl">Welcome back{userName ? `, ${userName}` : ""}</h1>
       <p className="mt-1 text-sm text-ink/60">
-        The alumni network and opportunities are available from the menu.
+        Events, the opportunity board, your requests and messages are available from the menu.
       </p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
